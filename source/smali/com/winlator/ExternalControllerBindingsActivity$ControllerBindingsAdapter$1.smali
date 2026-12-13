@@ -25,7 +25,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter;Ljava/lang/Runnable;)V
-    .locals 0
+    .registers 3
     .param p1, "this$1"    # Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter;
 
     .line 225
@@ -41,7 +41,7 @@
 
 # virtual methods
 .method public onItemSelected(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
-    .locals 1
+    .registers 7
     .param p2, "view"    # Landroid/view/View;
     .param p3, "position"    # I
     .param p4, "id"    # J
@@ -57,7 +57,7 @@
 .end method
 
 .method public onNothingSelected(Landroid/widget/AdapterView;)V
-    .locals 0
+    .registers 2
 
     .line 232
     .local p1, "parent":Landroid/widget/AdapterView;, "Landroid/widget/AdapterView<*>;"

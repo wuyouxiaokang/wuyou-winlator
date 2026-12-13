@@ -5,7 +5,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 30
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -19,7 +19,7 @@
 .end method
 
 .method public getCornerPath(Lcom/google/android/material/shape/ShapePath;FFLandroid/graphics/RectF;Lcom/google/android/material/shape/CornerSize;)V
-    .locals 1
+    .registers 7
     .param p1, "shapePath"    # Lcom/google/android/material/shape/ShapePath;
     .param p2, "angle"    # F
     .param p3, "interpolation"    # F

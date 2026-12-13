@@ -15,7 +15,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/google/android/material/progressindicator/CircularProgressIndicatorSpec;)V
-    .locals 1
+    .registers 3
     .param p1, "spec"    # Lcom/google/android/material/progressindicator/CircularProgressIndicatorSpec;
 
     .line 40
@@ -31,7 +31,7 @@
 .end method
 
 .method private drawRoundedEnd(Landroid/graphics/Canvas;Landroid/graphics/Paint;FFFZLandroid/graphics/RectF;)V
-    .locals 13
+    .registers 21
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "paint"    # Landroid/graphics/Paint;
     .param p3, "trackSize"    # F
@@ -45,16 +45,16 @@
 
     move-object v7, p1
 
-    if-eqz p6, :cond_0
+    if-eqz p6, :cond_7
 
     const/high16 v1, -0x40800000    # -1.0f
 
-    goto :goto_0
+    goto :goto_9
 
-    :cond_0
+    :cond_7
     const/high16 v1, 0x3f800000    # 1.0f
 
-    :goto_0
+    :goto_9
     move v8, v1
 
     .line 204
@@ -184,7 +184,7 @@
 .end method
 
 .method private getSize()I
-    .locals 2
+    .registers 3
 
     .line 192
     iget-object v0, p0, Lcom/google/android/material/progressindicator/DrawingDelegate;->spec:Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;
@@ -209,7 +209,7 @@
 
 # virtual methods
 .method public adjustCanvas(Landroid/graphics/Canvas;F)V
-    .locals 6
+    .registers 9
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "trackThicknessFraction"    # F
 
@@ -261,16 +261,16 @@
 
     const/4 v3, 0x1
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_2a
 
     move v2, v3
 
-    goto :goto_0
+    goto :goto_2b
 
-    :cond_0
+    :cond_2a
     const/4 v2, -0x1
 
-    :goto_0
+    :goto_2b
     iput v2, p0, Lcom/google/android/material/progressindicator/CircularDrawingDelegate;->arcDirectionFactor:I
 
     .line 79
@@ -331,7 +331,7 @@
 
     const/4 v5, 0x2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_65
 
     iget-object v2, p0, Lcom/google/android/material/progressindicator/DrawingDelegate;->spec:Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;
 
@@ -339,9 +339,9 @@
 
     iget v2, v2, Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;->showAnimationBehavior:I
 
-    if-eq v2, v5, :cond_2
+    if-eq v2, v5, :cond_75
 
-    :cond_1
+    :cond_65
     iget-object v2, p0, Lcom/google/android/material/progressindicator/DrawingDelegate;->drawable:Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;
 
     .line 84
@@ -349,7 +349,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_85
 
     iget-object v2, p0, Lcom/google/android/material/progressindicator/DrawingDelegate;->spec:Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;
 
@@ -357,10 +357,10 @@
 
     iget v2, v2, Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;->hideAnimationBehavior:I
 
-    if-ne v2, v3, :cond_3
+    if-ne v2, v3, :cond_85
 
     .line 89
-    :cond_2
+    :cond_75
     iget v2, p0, Lcom/google/android/material/progressindicator/CircularDrawingDelegate;->adjustedRadius:F
 
     sub-float/2addr v4, p2
@@ -381,17 +381,17 @@
 
     iput v2, p0, Lcom/google/android/material/progressindicator/CircularDrawingDelegate;->adjustedRadius:F
 
-    goto :goto_1
+    goto :goto_b4
 
     .line 90
-    :cond_3
+    :cond_85
     iget-object v2, p0, Lcom/google/android/material/progressindicator/DrawingDelegate;->drawable:Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;
 
     invoke-virtual {v2}, Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;->isShowing()Z
 
     move-result v2
 
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_95
 
     iget-object v2, p0, Lcom/google/android/material/progressindicator/DrawingDelegate;->spec:Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;
 
@@ -399,9 +399,9 @@
 
     iget v2, v2, Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;->showAnimationBehavior:I
 
-    if-eq v2, v3, :cond_5
+    if-eq v2, v3, :cond_a5
 
-    :cond_4
+    :cond_95
     iget-object v2, p0, Lcom/google/android/material/progressindicator/DrawingDelegate;->drawable:Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;
 
     .line 92
@@ -409,7 +409,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_6
+    if-eqz v2, :cond_b4
 
     iget-object v2, p0, Lcom/google/android/material/progressindicator/DrawingDelegate;->spec:Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;
 
@@ -417,10 +417,10 @@
 
     iget v2, v2, Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;->hideAnimationBehavior:I
 
-    if-ne v2, v5, :cond_6
+    if-ne v2, v5, :cond_b4
 
     .line 97
-    :cond_5
+    :cond_a5
     iget v2, p0, Lcom/google/android/material/progressindicator/CircularDrawingDelegate;->adjustedRadius:F
 
     sub-float/2addr v4, p2
@@ -442,13 +442,13 @@
     iput v2, p0, Lcom/google/android/material/progressindicator/CircularDrawingDelegate;->adjustedRadius:F
 
     .line 99
-    :cond_6
-    :goto_1
+    :cond_b4
+    :goto_b4
     return-void
 .end method
 
 .method fillIndicator(Landroid/graphics/Canvas;Landroid/graphics/Paint;FFI)V
-    .locals 24
+    .registers 30
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "paint"    # Landroid/graphics/Paint;
     .param p3, "startFraction"    # F
@@ -462,13 +462,13 @@
 
     cmpl-float v0, p3, p4
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_9
 
     .line 121
     return-void
 
     .line 125
-    :cond_0
+    :cond_9
     sget-object v0, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v14, v0}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
@@ -508,11 +508,11 @@
     .local v22, "startDegree":F
     cmpl-float v1, p4, p3
 
-    if-ltz v1, :cond_1
+    if-ltz v1, :cond_36
 
     sub-float v1, p4, p3
 
-    :goto_0
+    :goto_30
     mul-float/2addr v1, v0
 
     iget v2, v15, Lcom/google/android/material/progressindicator/CircularDrawingDelegate;->arcDirectionFactor:I
@@ -521,18 +521,18 @@
 
     mul-float/2addr v1, v2
 
-    goto :goto_1
+    goto :goto_3d
 
-    :cond_1
+    :cond_36
     const/high16 v1, 0x3f800000    # 1.0f
 
     add-float v1, p4, v1
 
     sub-float v1, v1, p3
 
-    goto :goto_0
+    goto :goto_30
 
-    :goto_1
+    :goto_3d
     move/from16 v23, v1
 
     .line 139
@@ -576,7 +576,7 @@
 
     cmpl-float v1, v1, v2
 
-    if-lez v1, :cond_2
+    if-lez v1, :cond_a3
 
     invoke-static/range {v23 .. v23}, Ljava/lang/Math;->abs(F)F
 
@@ -584,7 +584,7 @@
 
     cmpg-float v0, v1, v0
 
-    if-gez v0, :cond_2
+    if-gez v0, :cond_a3
 
     .line 144
     sget-object v0, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
@@ -651,12 +651,12 @@
 
     .line 168
     .end local v7    # "cornerPatternRectBound":Landroid/graphics/RectF;
-    :cond_2
+    :cond_a3
     return-void
 .end method
 
 .method fillTrack(Landroid/graphics/Canvas;Landroid/graphics/Paint;)V
-    .locals 8
+    .registers 11
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "paint"    # Landroid/graphics/Paint;
 
@@ -737,7 +737,7 @@
 .end method
 
 .method public getPreferredHeight()I
-    .locals 1
+    .registers 2
 
     .line 50
     invoke-direct {p0}, Lcom/google/android/material/progressindicator/CircularDrawingDelegate;->getSize()I
@@ -748,7 +748,7 @@
 .end method
 
 .method public getPreferredWidth()I
-    .locals 1
+    .registers 2
 
     .line 45
     invoke-direct {p0}, Lcom/google/android/material/progressindicator/CircularDrawingDelegate;->getSize()I

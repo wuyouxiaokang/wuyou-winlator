@@ -20,7 +20,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/widget/MultiSelectionComboBox;Landroid/content/Context;I[Ljava/lang/String;)V
-    .locals 0
+    .registers 5
     .param p1, "this$0"    # Lcom/winlator/widget/MultiSelectionComboBox;
     .param p2, "arg0"    # Landroid/content/Context;
     .param p3, "arg1"    # I
@@ -37,7 +37,7 @@
 
 # virtual methods
 .method public getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
-    .locals 3
+    .registers 7
     .param p1, "position"    # I
     .param p2, "convertView"    # Landroid/view/View;
     .param p3, "parent"    # Landroid/view/ViewGroup;
@@ -53,12 +53,14 @@
     .local v0, "checkedTextView":Landroid/widget/CheckedTextView;
     iget-object v1, p0, Lcom/winlator/widget/MultiSelectionComboBox$1;->this$0:Lcom/winlator/widget/MultiSelectionComboBox;
 
+    # getter for: Lcom/winlator/widget/MultiSelectionComboBox;->selectedItemSet:Landroid/util/ArraySet;
     invoke-static {v1}, Lcom/winlator/widget/MultiSelectionComboBox;->access$100(Lcom/winlator/widget/MultiSelectionComboBox;)Landroid/util/ArraySet;
 
     move-result-object v1
 
     iget-object v2, p0, Lcom/winlator/widget/MultiSelectionComboBox$1;->this$0:Lcom/winlator/widget/MultiSelectionComboBox;
 
+    # getter for: Lcom/winlator/widget/MultiSelectionComboBox;->items:[Ljava/lang/String;
     invoke-static {v2}, Lcom/winlator/widget/MultiSelectionComboBox;->access$000(Lcom/winlator/widget/MultiSelectionComboBox;)[Ljava/lang/String;
 
     move-result-object v2
@@ -74,6 +76,7 @@
     .line 100
     iget-object v1, p0, Lcom/winlator/widget/MultiSelectionComboBox$1;->this$0:Lcom/winlator/widget/MultiSelectionComboBox;
 
+    # invokes: Lcom/winlator/widget/MultiSelectionComboBox;->updateDisplayText()V
     invoke-static {v1}, Lcom/winlator/widget/MultiSelectionComboBox;->access$200(Lcom/winlator/widget/MultiSelectionComboBox;)V
 
     .line 101

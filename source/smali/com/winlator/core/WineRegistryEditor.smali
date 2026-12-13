@@ -26,7 +26,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$75GPSCPw4frtVKrARD7ly9CMZwQ(Lcom/winlator/core/WineRegistryEditor$Location;)I
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-static {p0}, Lcom/winlator/core/WineRegistryEditor;->lambda$setRawValues$0(Lcom/winlator/core/WineRegistryEditor$Location;)I
@@ -37,7 +37,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 30
     const-string v0, "winlator"
@@ -49,7 +49,7 @@
 .end method
 
 .method public constructor <init>(Ljava/io/File;)V
-    .locals 2
+    .registers 4
     .param p1, "file"    # Ljava/io/File;
 
     .line 68
@@ -92,38 +92,38 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_2b
 
     .line 73
-    :try_start_0
+    :try_start_23
     iget-object v0, p0, Lcom/winlator/core/WineRegistryEditor;->cloneFile:Ljava/io/File;
 
     invoke-virtual {v0}, Ljava/io/File;->createNewFile()Z
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_28
+    .catch Ljava/io/IOException; {:try_start_23 .. :try_end_28} :catch_29
 
     .line 75
-    :goto_0
-    goto :goto_1
+    :goto_28
+    goto :goto_30
 
-    :catch_0
+    :catch_29
     move-exception v0
 
-    goto :goto_0
+    goto :goto_28
 
     .line 77
-    :cond_0
+    :cond_2b
     iget-object v0, p0, Lcom/winlator/core/WineRegistryEditor;->cloneFile:Ljava/io/File;
 
     invoke-static {p1, v0}, Lcom/winlator/core/FileUtils;->copy(Ljava/io/File;Ljava/io/File;)Z
 
     .line 78
-    :goto_1
+    :goto_30
     return-void
 .end method
 
 .method private createKey(Ljava/lang/String;)Lcom/winlator/core/WineRegistryEditor$Location;
-    .locals 21
+    .registers 23
     .param p1, "key"    # Ljava/lang/String;
 
     .line 101
@@ -169,7 +169,7 @@
     .local v5, "tempFile":Ljava/io/File;
     const/4 v6, 0x1
 
-    :try_start_0
+    :try_start_20
     new-instance v7, Ljava/io/BufferedReader;
 
     new-instance v8, Ljava/io/FileReader;
@@ -179,12 +179,12 @@
     invoke-direct {v8, v9}, Ljava/io/FileReader;-><init>(Ljava/io/File;)V
 
     invoke-direct {v7, v8, v0}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;I)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_2c
+    .catch Ljava/io/IOException; {:try_start_20 .. :try_end_2c} :catch_c7
 
     .line 108
     .local v7, "reader":Ljava/io/BufferedReader;
-    :try_start_1
+    :try_start_2c
     new-instance v8, Ljava/io/BufferedWriter;
 
     new-instance v9, Ljava/io/FileWriter;
@@ -192,8 +192,8 @@
     invoke-direct {v9, v5}, Ljava/io/FileWriter;-><init>(Ljava/io/File;)V
 
     invoke-direct {v8, v9, v0}, Ljava/io/BufferedWriter;-><init>(Ljava/io/Writer;I)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_36
+    .catchall {:try_start_2c .. :try_end_36} :catchall_c9
 
     .line 111
     .local v8, "writer":Ljava/io/BufferedWriter;
@@ -201,20 +201,20 @@
 
     const/4 v9, 0x0
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_55
 
     .line 112
     const/4 v10, 0x0
 
     .local v10, "i":I
-    :try_start_2
+    :try_start_3b
     iget v11, v2, Lcom/winlator/core/WineRegistryEditor$Location;->end:I
 
     add-int/2addr v11, v6
 
     .local v11, "end":I
-    :goto_0
-    if-ge v10, v11, :cond_0
+    :goto_3e
+    if-ge v10, v11, :cond_53
 
     .line 113
     array-length v12, v4
@@ -235,32 +235,32 @@
     .line 112
     add-int/2addr v10, v12
 
-    goto :goto_0
+    goto :goto_3e
 
     .line 107
     .end local v10    # "i":I
     .end local v11    # "end":I
     .end local v12    # "length":I
-    :catchall_0
+    :catchall_4f
     move-exception v0
 
     move-object v9, v0
 
-    goto/16 :goto_5
+    goto/16 :goto_cc
 
     .line 112
     .restart local v10    # "i":I
     .restart local v11    # "end":I
-    :cond_0
+    :cond_53
     nop
 
     .end local v10    # "i":I
     .end local v11    # "end":I
-    goto :goto_2
+    goto :goto_60
 
     .line 118
-    :cond_1
-    :goto_1
+    :cond_55
+    :goto_55
     invoke-virtual {v7, v4}, Ljava/io/Reader;->read([C)I
 
     move-result v10
@@ -268,16 +268,16 @@
     move v11, v10
 
     .local v11, "length":I
-    if-eq v10, v0, :cond_2
+    if-eq v10, v0, :cond_60
 
     invoke-virtual {v8, v4, v9, v11}, Ljava/io/BufferedWriter;->write([CII)V
 
-    goto :goto_1
+    goto :goto_55
 
     .line 120
     .end local v11    # "length":I
-    :cond_2
-    :goto_2
+    :cond_60
+    :goto_60
     const-wide v10, 0x19db1ded53e8000L
 
     .line 121
@@ -362,7 +362,7 @@
     invoke-virtual {v8, v9}, Ljava/io/Writer;->write(Ljava/lang/String;)V
 
     .line 126
-    :goto_3
+    :goto_b3
     invoke-virtual {v7, v4}, Ljava/io/Reader;->read([C)I
 
     move-result v10
@@ -370,18 +370,18 @@
     move v11, v10
 
     .restart local v11    # "length":I
-    if-eq v10, v0, :cond_3
+    if-eq v10, v0, :cond_bf
 
     const/4 v10, 0x0
 
     invoke-virtual {v8, v4, v10, v11}, Ljava/io/BufferedWriter;->write([CII)V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    :try_end_be
+    .catchall {:try_start_3b .. :try_end_be} :catchall_4f
 
-    goto :goto_3
+    goto :goto_b3
 
     .line 127
-    :cond_3
+    :cond_bf
     const/4 v3, 0x1
 
     .line 128
@@ -389,51 +389,51 @@
     .end local v11    # "length":I
     .end local v12    # "currentTime":J
     .end local v19    # "ticks1601To1970":J
-    :try_start_3
+    :try_start_c0
     invoke-virtual {v8}, Ljava/io/BufferedWriter;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_c3
+    .catchall {:try_start_c0 .. :try_end_c3} :catchall_c9
 
     .end local v8    # "writer":Ljava/io/BufferedWriter;
-    :try_start_4
+    :try_start_c3
     invoke-virtual {v7}, Ljava/io/BufferedReader;->close()V
-    :try_end_4
-    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_c6
+    .catch Ljava/io/IOException; {:try_start_c3 .. :try_end_c6} :catch_c7
 
     .line 129
     .end local v7    # "reader":Ljava/io/BufferedReader;
-    :goto_4
-    goto :goto_9
+    :goto_c6
+    goto :goto_e0
 
-    :catch_0
+    :catch_c7
     move-exception v0
 
-    goto :goto_4
+    goto :goto_c6
 
     .line 107
     .restart local v7    # "reader":Ljava/io/BufferedReader;
-    :catchall_1
+    :catchall_c9
     move-exception v0
 
     move-object v8, v0
 
-    goto :goto_7
+    goto :goto_d6
 
     .restart local v8    # "writer":Ljava/io/BufferedWriter;
-    :goto_5
-    :try_start_5
+    :goto_cc
+    :try_start_cc
     invoke-virtual {v8}, Ljava/io/BufferedWriter;->close()V
-    :try_end_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_2
+    :try_end_cf
+    .catchall {:try_start_cc .. :try_end_cf} :catchall_d0
 
-    goto :goto_6
+    goto :goto_d5
 
-    :catchall_2
+    :catchall_d0
     move-exception v0
 
     move-object v10, v0
 
-    :try_start_6
+    :try_start_d2
     invoke-virtual {v9, v10}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v2    # "location":Lcom/winlator/core/WineRegistryEditor$Location;
@@ -442,10 +442,10 @@
     .end local v5    # "tempFile":Ljava/io/File;
     .end local v7    # "reader":Ljava/io/BufferedReader;
     .end local p1    # "key":Ljava/lang/String;
-    :goto_6
+    :goto_d5
     throw v9
-    :try_end_6
-    .catchall {:try_start_6 .. :try_end_6} :catchall_1
+    :try_end_d6
+    .catchall {:try_start_d2 .. :try_end_d6} :catchall_c9
 
     .end local v8    # "writer":Ljava/io/BufferedWriter;
     .restart local v2    # "location":Lcom/winlator/core/WineRegistryEditor$Location;
@@ -454,20 +454,20 @@
     .restart local v5    # "tempFile":Ljava/io/File;
     .restart local v7    # "reader":Ljava/io/BufferedReader;
     .restart local p1    # "key":Ljava/lang/String;
-    :goto_7
-    :try_start_7
+    :goto_d6
+    :try_start_d6
     invoke-virtual {v7}, Ljava/io/BufferedReader;->close()V
-    :try_end_7
-    .catchall {:try_start_7 .. :try_end_7} :catchall_3
+    :try_end_d9
+    .catchall {:try_start_d6 .. :try_end_d9} :catchall_da
 
-    goto :goto_8
+    goto :goto_df
 
-    :catchall_3
+    :catchall_da
     move-exception v0
 
     move-object v9, v0
 
-    :try_start_8
+    :try_start_dc
     invoke-virtual {v8, v9}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v2    # "location":Lcom/winlator/core/WineRegistryEditor$Location;
@@ -475,10 +475,10 @@
     .end local v4    # "buffer":[C
     .end local v5    # "tempFile":Ljava/io/File;
     .end local p1    # "key":Ljava/lang/String;
-    :goto_8
+    :goto_df
     throw v8
-    :try_end_8
-    .catch Ljava/io/IOException; {:try_start_8 .. :try_end_8} :catch_0
+    :try_end_e0
+    .catch Ljava/io/IOException; {:try_start_dc .. :try_end_e0} :catch_c7
 
     .line 131
     .end local v7    # "reader":Ljava/io/BufferedReader;
@@ -487,8 +487,8 @@
     .restart local v4    # "buffer":[C
     .restart local v5    # "tempFile":Ljava/io/File;
     .restart local p1    # "key":Ljava/lang/String;
-    :goto_9
-    if-eqz v3, :cond_4
+    :goto_e0
+    if-eqz v3, :cond_ee
 
     .line 132
     iput-boolean v6, v1, Lcom/winlator/core/WineRegistryEditor;->modified:Z
@@ -506,7 +506,7 @@
     return-object v0
 
     .line 137
-    :cond_4
+    :cond_ee
     invoke-virtual {v5}, Ljava/io/File;->delete()Z
 
     .line 138
@@ -516,7 +516,7 @@
 .end method
 
 .method private static escape(Ljava/lang/String;)Ljava/lang/String;
-    .locals 3
+    .registers 4
     .param p0, "str"    # Ljava/lang/String;
 
     .line 81
@@ -540,7 +540,7 @@
 .end method
 
 .method private getKeyLocation(Ljava/lang/String;)Lcom/winlator/core/WineRegistryEditor$Location;
-    .locals 1
+    .registers 3
     .param p1, "key"    # Ljava/lang/String;
 
     .line 425
@@ -554,7 +554,7 @@
 .end method
 
 .method private getKeyLocation(Ljava/lang/String;Z)Lcom/winlator/core/WineRegistryEditor$Location;
-    .locals 6
+    .registers 9
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "keyAsPrefix"    # Z
 
@@ -567,12 +567,12 @@
 
     const/4 v1, 0x0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_a
 
     return-object v1
 
     .line 430
-    :cond_0
+    :cond_a
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -587,16 +587,16 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    if-nez p2, :cond_1
+    if-nez p2, :cond_20
 
     const-string v2, "]"
 
-    goto :goto_0
+    goto :goto_22
 
-    :cond_1
+    :cond_20
     const-string v2, ""
 
-    :goto_0
+    :goto_22
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
@@ -645,11 +645,11 @@
 
     const/4 v4, -0x1
 
-    if-eq v3, v4, :cond_2
+    if-eq v3, v4, :cond_4c
 
     move-object v1, v2
 
-    :cond_2
+    :cond_4c
     return-object v1
 .end method
 
@@ -657,7 +657,7 @@
 .end method
 
 .method private getParentKeyLocation(Ljava/lang/String;)Lcom/winlator/core/WineRegistryEditor$Location;
-    .locals 6
+    .registers 8
     .param p1, "key"    # Ljava/lang/String;
 
     .line 411
@@ -691,12 +691,12 @@
 
     .line 414
     .local v1, "stack":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Ljava/lang/String;>;"
-    :goto_0
+    :goto_17
     invoke-virtual {v1}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v2
 
-    if-nez v2, :cond_1
+    if-nez v2, :cond_33
 
     .line 415
     const-string v2, "\\"
@@ -713,12 +713,12 @@
 
     .line 417
     .local v3, "location":Lcom/winlator/core/WineRegistryEditor$Location;
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_2a
 
     return-object v3
 
     .line 418
-    :cond_0
+    :cond_2a
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
     move-result v5
@@ -730,17 +730,17 @@
     .line 419
     .end local v2    # "currentKey":Ljava/lang/String;
     .end local v3    # "location":Lcom/winlator/core/WineRegistryEditor$Location;
-    goto :goto_0
+    goto :goto_17
 
     .line 421
-    :cond_1
+    :cond_33
     const/4 v2, 0x0
 
     return-object v2
 .end method
 
 .method private getRawValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 8
+    .registers 11
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "name"    # Ljava/lang/String;
 
@@ -753,24 +753,24 @@
     .local v0, "keyLocation":Lcom/winlator/core/WineRegistryEditor$Location;
     const/4 v1, 0x0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_8
 
     return-object v1
 
     .line 225
-    :cond_0
+    :cond_8
     invoke-direct {p0, v0, p2}, Lcom/winlator/core/WineRegistryEditor;->getValueLocation(Lcom/winlator/core/WineRegistryEditor$Location;Ljava/lang/String;)Lcom/winlator/core/WineRegistryEditor$Location;
 
     move-result-object v2
 
     .line 226
     .local v2, "valueLocation":Lcom/winlator/core/WineRegistryEditor$Location;
-    if-nez v2, :cond_1
+    if-nez v2, :cond_f
 
     return-object v1
 
     .line 227
-    :cond_1
+    :cond_f
     const/4 v3, 0x0
 
     .line 228
@@ -783,7 +783,7 @@
 
     .line 230
     .local v4, "buffer":[C
-    :try_start_0
+    :try_start_16
     new-instance v5, Ljava/io/BufferedReader;
 
     new-instance v6, Ljava/io/FileReader;
@@ -795,12 +795,12 @@
     const/high16 v7, 0x10000
 
     invoke-direct {v5, v6, v7}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;I)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_24
+    .catch Ljava/io/IOException; {:try_start_16 .. :try_end_24} :catch_39
 
     .line 231
     .local v5, "reader":Ljava/io/BufferedReader;
-    :try_start_1
+    :try_start_24
     iget v6, v2, Lcom/winlator/core/WineRegistryEditor$Location;->start:I
 
     int-to-long v6, v6
@@ -813,53 +813,53 @@
     move-result v6
 
     array-length v7, v4
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_2f
+    .catchall {:try_start_24 .. :try_end_2f} :catchall_3b
 
-    if-ne v6, v7, :cond_2
+    if-ne v6, v7, :cond_33
 
     const/4 v6, 0x1
 
-    goto :goto_0
+    goto :goto_34
 
-    :cond_2
+    :cond_33
     const/4 v6, 0x0
 
-    :goto_0
+    :goto_34
     move v3, v6
 
     .line 233
-    :try_start_2
+    :try_start_35
     invoke-virtual {v5}, Ljava/io/BufferedReader;->close()V
-    :try_end_2
-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
+    :try_end_38
+    .catch Ljava/io/IOException; {:try_start_35 .. :try_end_38} :catch_39
 
     .line 234
     .end local v5    # "reader":Ljava/io/BufferedReader;
-    :goto_1
-    goto :goto_3
+    :goto_38
+    goto :goto_45
 
-    :catch_0
+    :catch_39
     move-exception v5
 
-    goto :goto_1
+    goto :goto_38
 
     .line 230
     .restart local v5    # "reader":Ljava/io/BufferedReader;
-    :catchall_0
+    :catchall_3b
     move-exception v6
 
-    :try_start_3
+    :try_start_3c
     invoke-virtual {v5}, Ljava/io/BufferedReader;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_3f
+    .catchall {:try_start_3c .. :try_end_3f} :catchall_40
 
-    goto :goto_2
+    goto :goto_44
 
-    :catchall_1
+    :catchall_40
     move-exception v7
 
-    :try_start_4
+    :try_start_41
     invoke-virtual {v6, v7}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v0    # "keyLocation":Lcom/winlator/core/WineRegistryEditor$Location;
@@ -868,10 +868,10 @@
     .end local v4    # "buffer":[C
     .end local p1    # "key":Ljava/lang/String;
     .end local p2    # "name":Ljava/lang/String;
-    :goto_2
+    :goto_44
     throw v6
-    :try_end_4
-    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_45
+    .catch Ljava/io/IOException; {:try_start_41 .. :try_end_45} :catch_39
 
     .line 235
     .end local v5    # "reader":Ljava/io/BufferedReader;
@@ -881,8 +881,8 @@
     .restart local v4    # "buffer":[C
     .restart local p1    # "key":Ljava/lang/String;
     .restart local p2    # "name":Ljava/lang/String;
-    :goto_3
-    if-eqz v3, :cond_3
+    :goto_45
+    if-eqz v3, :cond_50
 
     new-instance v1, Ljava/lang/String;
 
@@ -892,12 +892,12 @@
 
     move-result-object v1
 
-    :cond_3
+    :cond_50
     return-object v1
 .end method
 
 .method private getValueLocation(Lcom/winlator/core/WineRegistryEditor$Location;Ljava/lang/String;)Lcom/winlator/core/WineRegistryEditor$Location;
-    .locals 6
+    .registers 9
     .param p1, "keyLocation"    # Lcom/winlator/core/WineRegistryEditor$Location;
     .param p2, "name"    # Ljava/lang/String;
 
@@ -910,20 +910,20 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     iget v0, p1, Lcom/winlator/core/WineRegistryEditor$Location;->start:I
 
     iget v2, p1, Lcom/winlator/core/WineRegistryEditor$Location;->end:I
 
-    if-ne v0, v2, :cond_1
+    if-ne v0, v2, :cond_10
 
-    :cond_0
-    goto :goto_1
+    :cond_f
+    goto :goto_53
 
     .line 439
-    :cond_1
-    if-eqz p2, :cond_2
+    :cond_10
+    if-eqz p2, :cond_2d
 
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -947,12 +947,12 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_2f
 
-    :cond_2
+    :cond_2d
     const-string v0, "@="
 
-    :goto_0
+    :goto_2f
     move-object p2, v0
 
     .line 440
@@ -994,17 +994,17 @@
 
     const/4 v4, -0x1
 
-    if-eq v3, v4, :cond_3
+    if-eq v3, v4, :cond_52
 
     move-object v1, v2
 
-    :cond_3
+    :cond_52
     return-object v1
 
     .line 438
     .end local v0    # "result":[I
     .end local v2    # "location":Lcom/winlator/core/WineRegistryEditor$Location;
-    :goto_1
+    :goto_53
     return-object v1
 .end method
 
@@ -1012,7 +1012,7 @@
 .end method
 
 .method private static synthetic lambda$setRawValues$0(Lcom/winlator/core/WineRegistryEditor$Location;)I
-    .locals 1
+    .registers 2
     .param p0, "o"    # Lcom/winlator/core/WineRegistryEditor$Location;
 
     .line 300
@@ -1022,7 +1022,7 @@
 .end method
 
 .method private removeRegion(Lcom/winlator/core/WineRegistryEditor$Location;)Z
-    .locals 12
+    .registers 14
     .param p1, "location"    # Lcom/winlator/core/WineRegistryEditor$Location;
 
     .line 380
@@ -1060,7 +1060,7 @@
     .local v3, "tempFile":Ljava/io/File;
     const/4 v4, 0x1
 
-    :try_start_0
+    :try_start_1a
     new-instance v5, Ljava/io/BufferedReader;
 
     new-instance v6, Ljava/io/FileReader;
@@ -1070,12 +1070,12 @@
     invoke-direct {v6, v7}, Ljava/io/FileReader;-><init>(Ljava/io/File;)V
 
     invoke-direct {v5, v6, v0}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;I)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_26
+    .catch Ljava/io/IOException; {:try_start_1a .. :try_end_26} :catch_7d
 
     .line 386
     .local v5, "reader":Ljava/io/BufferedReader;
-    :try_start_1
+    :try_start_26
     new-instance v6, Ljava/io/BufferedWriter;
 
     new-instance v7, Ljava/io/FileWriter;
@@ -1083,8 +1083,8 @@
     invoke-direct {v7, v3}, Ljava/io/FileWriter;-><init>(Ljava/io/File;)V
 
     invoke-direct {v6, v7, v0}, Ljava/io/BufferedWriter;-><init>(Ljava/io/Writer;I)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_30
+    .catchall {:try_start_26 .. :try_end_30} :catchall_7f
 
     move-object v0, v6
 
@@ -1097,13 +1097,13 @@
     const/4 v7, 0x0
 
     .local v7, "i":I
-    :goto_0
-    :try_start_2
+    :goto_33
+    :try_start_33
     iget v8, p1, Lcom/winlator/core/WineRegistryEditor$Location;->offset:I
 
     const/4 v9, 0x0
 
-    if-ge v7, v8, :cond_0
+    if-ge v7, v8, :cond_4b
 
     .line 390
     array-length v8, v1
@@ -1127,25 +1127,25 @@
     .line 389
     add-int/2addr v7, v6
 
-    goto :goto_0
+    goto :goto_33
 
     .line 385
     .end local v6    # "length":I
     .end local v7    # "i":I
-    :catchall_0
+    :catchall_49
     move-exception v6
 
-    goto :goto_5
+    goto :goto_81
 
     .line 389
     .restart local v6    # "length":I
     .restart local v7    # "i":I
-    :cond_0
+    :cond_4b
     nop
 
     .line 395
     .end local v7    # "i":I
-    if-le v6, v4, :cond_1
+    if-le v6, v4, :cond_58
 
     add-int/lit8 v7, v6, -0x1
 
@@ -1153,16 +1153,16 @@
 
     const/16 v8, 0xa
 
-    if-ne v7, v8, :cond_1
+    if-ne v7, v8, :cond_58
 
     move v7, v4
 
-    goto :goto_1
+    goto :goto_59
 
-    :cond_1
+    :cond_58
     move v7, v9
 
-    :goto_1
+    :goto_59
     nop
 
     .line 396
@@ -1173,16 +1173,16 @@
 
     sub-int/2addr v8, v10
 
-    if-eqz v7, :cond_2
+    if-eqz v7, :cond_63
 
     move v10, v4
 
-    goto :goto_2
+    goto :goto_64
 
-    :cond_2
+    :cond_63
     move v10, v9
 
-    :goto_2
+    :goto_64
     add-int/2addr v8, v10
 
     int-to-long v10, v8
@@ -1190,7 +1190,7 @@
     invoke-virtual {v5, v10, v11}, Ljava/io/BufferedReader;->skip(J)J
 
     .line 397
-    :goto_3
+    :goto_69
     invoke-virtual {v5, v1}, Ljava/io/Reader;->read([C)I
 
     move-result v8
@@ -1199,62 +1199,62 @@
 
     const/4 v10, -0x1
 
-    if-eq v8, v10, :cond_3
+    if-eq v8, v10, :cond_75
 
     invoke-virtual {v0, v1, v9, v6}, Ljava/io/BufferedWriter;->write([CII)V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    :try_end_74
+    .catchall {:try_start_33 .. :try_end_74} :catchall_49
 
-    goto :goto_3
+    goto :goto_69
 
     .line 398
-    :cond_3
+    :cond_75
     const/4 v2, 0x1
 
     .line 399
     .end local v6    # "length":I
     .end local v7    # "skipLine":Z
-    :try_start_3
+    :try_start_76
     invoke-virtual {v0}, Ljava/io/BufferedWriter;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_79
+    .catchall {:try_start_76 .. :try_end_79} :catchall_7f
 
     .end local v0    # "writer":Ljava/io/BufferedWriter;
-    :try_start_4
+    :try_start_79
     invoke-virtual {v5}, Ljava/io/BufferedReader;->close()V
-    :try_end_4
-    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_7c
+    .catch Ljava/io/IOException; {:try_start_79 .. :try_end_7c} :catch_7d
 
     .line 400
     .end local v5    # "reader":Ljava/io/BufferedReader;
-    :goto_4
-    goto :goto_9
+    :goto_7c
+    goto :goto_93
 
-    :catch_0
+    :catch_7d
     move-exception v0
 
-    goto :goto_4
+    goto :goto_7c
 
     .line 385
     .restart local v5    # "reader":Ljava/io/BufferedReader;
-    :catchall_1
+    :catchall_7f
     move-exception v0
 
-    goto :goto_7
+    goto :goto_8a
 
     .restart local v0    # "writer":Ljava/io/BufferedWriter;
-    :goto_5
-    :try_start_5
+    :goto_81
+    :try_start_81
     invoke-virtual {v0}, Ljava/io/BufferedWriter;->close()V
-    :try_end_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_2
+    :try_end_84
+    .catchall {:try_start_81 .. :try_end_84} :catchall_85
 
-    goto :goto_6
+    goto :goto_89
 
-    :catchall_2
+    :catchall_85
     move-exception v7
 
-    :try_start_6
+    :try_start_86
     invoke-virtual {v6, v7}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v1    # "buffer":[C
@@ -1262,10 +1262,10 @@
     .end local v3    # "tempFile":Ljava/io/File;
     .end local v5    # "reader":Ljava/io/BufferedReader;
     .end local p1    # "location":Lcom/winlator/core/WineRegistryEditor$Location;
-    :goto_6
+    :goto_89
     throw v6
-    :try_end_6
-    .catchall {:try_start_6 .. :try_end_6} :catchall_1
+    :try_end_8a
+    .catchall {:try_start_86 .. :try_end_8a} :catchall_7f
 
     .end local v0    # "writer":Ljava/io/BufferedWriter;
     .restart local v1    # "buffer":[C
@@ -1273,28 +1273,28 @@
     .restart local v3    # "tempFile":Ljava/io/File;
     .restart local v5    # "reader":Ljava/io/BufferedReader;
     .restart local p1    # "location":Lcom/winlator/core/WineRegistryEditor$Location;
-    :goto_7
-    :try_start_7
+    :goto_8a
+    :try_start_8a
     invoke-virtual {v5}, Ljava/io/BufferedReader;->close()V
-    :try_end_7
-    .catchall {:try_start_7 .. :try_end_7} :catchall_3
+    :try_end_8d
+    .catchall {:try_start_8a .. :try_end_8d} :catchall_8e
 
-    goto :goto_8
+    goto :goto_92
 
-    :catchall_3
+    :catchall_8e
     move-exception v6
 
-    :try_start_8
+    :try_start_8f
     invoke-virtual {v0, v6}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v1    # "buffer":[C
     .end local v2    # "success":Z
     .end local v3    # "tempFile":Ljava/io/File;
     .end local p1    # "location":Lcom/winlator/core/WineRegistryEditor$Location;
-    :goto_8
+    :goto_92
     throw v0
-    :try_end_8
-    .catch Ljava/io/IOException; {:try_start_8 .. :try_end_8} :catch_0
+    :try_end_93
+    .catch Ljava/io/IOException; {:try_start_8f .. :try_end_93} :catch_7d
 
     .line 402
     .end local v5    # "reader":Ljava/io/BufferedReader;
@@ -1302,8 +1302,8 @@
     .restart local v2    # "success":Z
     .restart local v3    # "tempFile":Ljava/io/File;
     .restart local p1    # "location":Lcom/winlator/core/WineRegistryEditor$Location;
-    :goto_9
-    if-eqz v2, :cond_4
+    :goto_93
+    if-eqz v2, :cond_9d
 
     .line 403
     iput-boolean v4, p0, Lcom/winlator/core/WineRegistryEditor;->modified:Z
@@ -1313,19 +1313,19 @@
 
     invoke-virtual {v3, v0}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
 
-    goto :goto_a
+    goto :goto_a0
 
     .line 406
-    :cond_4
+    :cond_9d
     invoke-virtual {v3}, Ljava/io/File;->delete()Z
 
     .line 407
-    :goto_a
+    :goto_a0
     return v2
 .end method
 
 .method private setRawValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 16
+    .registers 20
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "name"    # Ljava/lang/String;
     .param p3, "value"    # Ljava/lang/String;
@@ -1345,27 +1345,27 @@
 
     .line 240
     .local v4, "keyLocation":Lcom/winlator/core/WineRegistryEditor$Location;
-    if-nez v4, :cond_1
+    if-nez v4, :cond_18
 
     .line 241
     iget-boolean v5, v1, Lcom/winlator/core/WineRegistryEditor;->createKeyIfNotExist:Z
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_17
 
     .line 242
     invoke-direct/range {p0 .. p1}, Lcom/winlator/core/WineRegistryEditor;->createKey(Ljava/lang/String;)Lcom/winlator/core/WineRegistryEditor$Location;
 
     move-result-object v4
 
-    goto :goto_0
+    goto :goto_18
 
     .line 244
-    :cond_0
+    :cond_17
     return-void
 
     .line 247
-    :cond_1
-    :goto_0
+    :cond_18
+    :goto_18
     invoke-direct {v1, v4, v2}, Lcom/winlator/core/WineRegistryEditor;->getValueLocation(Lcom/winlator/core/WineRegistryEditor$Location;Ljava/lang/String;)Lcom/winlator/core/WineRegistryEditor$Location;
 
     move-result-object v5
@@ -1404,7 +1404,7 @@
 
     .line 253
     .local v9, "tempFile":Ljava/io/File;
-    :try_start_0
+    :try_start_35
     new-instance v10, Ljava/io/BufferedReader;
 
     new-instance v11, Ljava/io/FileReader;
@@ -1414,12 +1414,12 @@
     invoke-direct {v11, v12}, Ljava/io/FileReader;-><init>(Ljava/io/File;)V
 
     invoke-direct {v10, v11, v6}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;I)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_41
+    .catch Ljava/io/IOException; {:try_start_35 .. :try_end_41} :catch_c7
 
     .line 254
     .local v10, "reader":Ljava/io/BufferedReader;
-    :try_start_1
+    :try_start_41
     new-instance v11, Ljava/io/BufferedWriter;
 
     new-instance v12, Ljava/io/FileWriter;
@@ -1427,8 +1427,8 @@
     invoke-direct {v12, v9}, Ljava/io/FileWriter;-><init>(Ljava/io/File;)V
 
     invoke-direct {v11, v12, v6}, Ljava/io/BufferedWriter;-><init>(Ljava/io/Writer;I)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_4b
+    .catchall {:try_start_41 .. :try_end_4b} :catchall_c9
 
     move-object v6, v11
 
@@ -1439,35 +1439,35 @@
     .local v11, "i":I
     nop
 
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_57
 
-    :try_start_2
+    :try_start_50
     iget v12, v5, Lcom/winlator/core/WineRegistryEditor$Location;->start:I
 
-    goto :goto_1
+    goto :goto_59
 
     .line 253
     .end local v11    # "i":I
-    :catchall_0
+    :catchall_53
     move-exception v0
 
     move-object v11, v0
 
-    goto/16 :goto_6
+    goto/16 :goto_cc
 
     .line 257
     .restart local v11    # "i":I
-    :cond_2
+    :cond_57
     iget v12, v4, Lcom/winlator/core/WineRegistryEditor$Location;->end:I
 
-    :goto_1
+    :goto_59
     nop
 
     .local v12, "end":I
-    :goto_2
+    :goto_5a
     const/4 v13, 0x0
 
-    if-ge v11, v12, :cond_3
+    if-ge v11, v12, :cond_6c
 
     .line 258
     array-length v14, v7
@@ -1488,16 +1488,16 @@
     .line 257
     add-int/2addr v11, v14
 
-    goto :goto_2
+    goto :goto_5a
 
     .end local v14    # "length":I
-    :cond_3
+    :cond_6c
     nop
 
     .line 263
     .end local v11    # "i":I
     .end local v12    # "end":I
-    if-nez v5, :cond_5
+    if-nez v5, :cond_a8
 
     .line 264
     new-instance v11, Ljava/lang/StringBuilder;
@@ -1510,7 +1510,7 @@
 
     nop
 
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_93
 
     new-instance v12, Ljava/lang/StringBuilder;
 
@@ -1530,12 +1530,12 @@
 
     move-result-object v0
 
-    goto :goto_3
+    goto :goto_95
 
-    :cond_4
+    :cond_93
     const-string v0, "@"
 
-    :goto_3
+    :goto_95
     invoke-virtual {v11, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     const-string v0, "="
@@ -1550,10 +1550,10 @@
 
     invoke-virtual {v6, v0}, Ljava/io/Writer;->write(Ljava/lang/String;)V
 
-    goto :goto_4
+    goto :goto_b3
 
     .line 267
-    :cond_5
+    :cond_a8
     invoke-virtual {v6, v3}, Ljava/io/Writer;->write(Ljava/lang/String;)V
 
     .line 268
@@ -1566,7 +1566,7 @@
     invoke-virtual {v10, v11, v12}, Ljava/io/BufferedReader;->skip(J)J
 
     .line 271
-    :goto_4
+    :goto_b3
     invoke-virtual {v10, v7}, Ljava/io/Reader;->read([C)I
 
     move-result v0
@@ -1576,65 +1576,65 @@
     .local v11, "length":I
     const/4 v12, -0x1
 
-    if-eq v0, v12, :cond_6
+    if-eq v0, v12, :cond_bf
 
     invoke-virtual {v6, v7, v13, v11}, Ljava/io/BufferedWriter;->write([CII)V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    :try_end_be
+    .catchall {:try_start_50 .. :try_end_be} :catchall_53
 
-    goto :goto_4
+    goto :goto_b3
 
     .line 272
-    :cond_6
+    :cond_bf
     const/4 v8, 0x1
 
     .line 273
     .end local v11    # "length":I
-    :try_start_3
+    :try_start_c0
     invoke-virtual {v6}, Ljava/io/BufferedWriter;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_c3
+    .catchall {:try_start_c0 .. :try_end_c3} :catchall_c9
 
     .end local v6    # "writer":Ljava/io/BufferedWriter;
-    :try_start_4
+    :try_start_c3
     invoke-virtual {v10}, Ljava/io/BufferedReader;->close()V
-    :try_end_4
-    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_c6
+    .catch Ljava/io/IOException; {:try_start_c3 .. :try_end_c6} :catch_c7
 
     .line 274
     .end local v10    # "reader":Ljava/io/BufferedReader;
-    :goto_5
-    goto :goto_a
+    :goto_c6
+    goto :goto_e0
 
-    :catch_0
+    :catch_c7
     move-exception v0
 
-    goto :goto_5
+    goto :goto_c6
 
     .line 253
     .restart local v10    # "reader":Ljava/io/BufferedReader;
-    :catchall_1
+    :catchall_c9
     move-exception v0
 
     move-object v6, v0
 
-    goto :goto_8
+    goto :goto_d6
 
     .restart local v6    # "writer":Ljava/io/BufferedWriter;
-    :goto_6
-    :try_start_5
+    :goto_cc
+    :try_start_cc
     invoke-virtual {v6}, Ljava/io/BufferedWriter;->close()V
-    :try_end_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_2
+    :try_end_cf
+    .catchall {:try_start_cc .. :try_end_cf} :catchall_d0
 
-    goto :goto_7
+    goto :goto_d5
 
-    :catchall_2
+    :catchall_d0
     move-exception v0
 
     move-object v12, v0
 
-    :try_start_6
+    :try_start_d2
     invoke-virtual {v11, v12}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v4    # "keyLocation":Lcom/winlator/core/WineRegistryEditor$Location;
@@ -1646,10 +1646,10 @@
     .end local p1    # "key":Ljava/lang/String;
     .end local p2    # "name":Ljava/lang/String;
     .end local p3    # "value":Ljava/lang/String;
-    :goto_7
+    :goto_d5
     throw v11
-    :try_end_6
-    .catchall {:try_start_6 .. :try_end_6} :catchall_1
+    :try_end_d6
+    .catchall {:try_start_d2 .. :try_end_d6} :catchall_c9
 
     .end local v6    # "writer":Ljava/io/BufferedWriter;
     .restart local v4    # "keyLocation":Lcom/winlator/core/WineRegistryEditor$Location;
@@ -1661,20 +1661,20 @@
     .restart local p1    # "key":Ljava/lang/String;
     .restart local p2    # "name":Ljava/lang/String;
     .restart local p3    # "value":Ljava/lang/String;
-    :goto_8
-    :try_start_7
+    :goto_d6
+    :try_start_d6
     invoke-virtual {v10}, Ljava/io/BufferedReader;->close()V
-    :try_end_7
-    .catchall {:try_start_7 .. :try_end_7} :catchall_3
+    :try_end_d9
+    .catchall {:try_start_d6 .. :try_end_d9} :catchall_da
 
-    goto :goto_9
+    goto :goto_df
 
-    :catchall_3
+    :catchall_da
     move-exception v0
 
     move-object v11, v0
 
-    :try_start_8
+    :try_start_dc
     invoke-virtual {v6, v11}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v4    # "keyLocation":Lcom/winlator/core/WineRegistryEditor$Location;
@@ -1685,10 +1685,10 @@
     .end local p1    # "key":Ljava/lang/String;
     .end local p2    # "name":Ljava/lang/String;
     .end local p3    # "value":Ljava/lang/String;
-    :goto_9
+    :goto_df
     throw v6
-    :try_end_8
-    .catch Ljava/io/IOException; {:try_start_8 .. :try_end_8} :catch_0
+    :try_end_e0
+    .catch Ljava/io/IOException; {:try_start_dc .. :try_end_e0} :catch_c7
 
     .line 276
     .end local v10    # "reader":Ljava/io/BufferedReader;
@@ -1700,8 +1700,8 @@
     .restart local p1    # "key":Ljava/lang/String;
     .restart local p2    # "name":Ljava/lang/String;
     .restart local p3    # "value":Ljava/lang/String;
-    :goto_a
-    if-eqz v8, :cond_7
+    :goto_e0
+    if-eqz v8, :cond_eb
 
     .line 277
     const/4 v0, 0x1
@@ -1713,19 +1713,19 @@
 
     invoke-virtual {v9, v0}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
 
-    goto :goto_b
+    goto :goto_ee
 
     .line 280
-    :cond_7
+    :cond_eb
     invoke-virtual {v9}, Ljava/io/File;->delete()Z
 
     .line 281
-    :goto_b
+    :goto_ee
     return-void
 .end method
 
 .method private varargs setRawValues(Ljava/lang/String;[[Ljava/lang/String;)V
-    .locals 18
+    .registers 21
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "items"    # [[Ljava/lang/String;
 
@@ -1742,27 +1742,27 @@
 
     .line 285
     .local v3, "keyLocation":Lcom/winlator/core/WineRegistryEditor$Location;
-    if-nez v3, :cond_1
+    if-nez v3, :cond_16
 
     .line 286
     iget-boolean v4, v1, Lcom/winlator/core/WineRegistryEditor;->createKeyIfNotExist:Z
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_15
 
     .line 287
     invoke-direct/range {p0 .. p1}, Lcom/winlator/core/WineRegistryEditor;->createKey(Ljava/lang/String;)Lcom/winlator/core/WineRegistryEditor$Location;
 
     move-result-object v3
 
-    goto :goto_0
+    goto :goto_16
 
     .line 289
-    :cond_0
+    :cond_15
     return-void
 
     .line 292
-    :cond_1
-    :goto_0
+    :cond_16
+    :goto_16
     new-instance v4, Ljava/util/ArrayList;
 
     invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
@@ -1772,14 +1772,14 @@
     const/4 v5, 0x0
 
     .local v5, "i":I
-    :goto_1
+    :goto_1c
     array-length v6, v2
 
     const/4 v7, -0x1
 
     const/4 v8, 0x0
 
-    if-ge v5, v6, :cond_3
+    if-ge v5, v6, :cond_42
 
     .line 294
     aget-object v6, v2, v5
@@ -1792,7 +1792,7 @@
 
     .line 295
     .local v6, "valueLocation":Lcom/winlator/core/WineRegistryEditor$Location;
-    if-nez v6, :cond_2
+    if-nez v6, :cond_37
 
     new-instance v9, Lcom/winlator/core/WineRegistryEditor$Location;
 
@@ -1809,9 +1809,10 @@
     move-object v6, v9
 
     .line 296
-    :cond_2
+    :cond_37
     aget-object v7, v2, v5
 
+    # setter for: Lcom/winlator/core/WineRegistryEditor$Location;->tag:Ljava/lang/Object;
     invoke-static {v6, v7}, Lcom/winlator/core/WineRegistryEditor$Location;->access$002(Lcom/winlator/core/WineRegistryEditor$Location;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 297
@@ -1821,9 +1822,9 @@
     .end local v6    # "valueLocation":Lcom/winlator/core/WineRegistryEditor$Location;
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_1
+    goto :goto_1c
 
-    :cond_3
+    :cond_42
     nop
 
     .line 300
@@ -1871,7 +1872,7 @@
 
     .line 307
     .local v10, "tempFile":Ljava/io/File;
-    :try_start_0
+    :try_start_68
     new-instance v12, Ljava/io/BufferedReader;
 
     new-instance v13, Ljava/io/FileReader;
@@ -1881,12 +1882,12 @@
     invoke-direct {v13, v14}, Ljava/io/FileReader;-><init>(Ljava/io/File;)V
 
     invoke-direct {v12, v13, v5}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;I)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_74
+    .catch Ljava/io/IOException; {:try_start_68 .. :try_end_74} :catch_15d
 
     .line 308
     .local v12, "reader":Ljava/io/BufferedReader;
-    :try_start_1
+    :try_start_74
     new-instance v13, Ljava/io/BufferedWriter;
 
     new-instance v14, Ljava/io/FileWriter;
@@ -1894,8 +1895,8 @@
     invoke-direct {v14, v10}, Ljava/io/FileWriter;-><init>(Ljava/io/File;)V
 
     invoke-direct {v13, v14, v5}, Ljava/io/BufferedWriter;-><init>(Ljava/io/Writer;I)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_7e
+    .catchall {:try_start_74 .. :try_end_7e} :catchall_15f
 
     move-object v5, v13
 
@@ -1905,17 +1906,17 @@
 
     .line 312
     .local v13, "position":I
-    :try_start_2
+    :try_start_80
     invoke-virtual {v4}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v14
 
-    :goto_2
+    :goto_84
     invoke-interface {v14}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v15
 
-    if-eqz v15, :cond_6
+    if-eqz v15, :cond_d0
 
     invoke-interface {v14}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1927,19 +1928,19 @@
     .local v15, "valueLocation":Lcom/winlator/core/WineRegistryEditor$Location;
     iget v11, v15, Lcom/winlator/core/WineRegistryEditor$Location;->end:I
 
-    if-ne v11, v7, :cond_4
+    if-ne v11, v7, :cond_95
 
-    goto :goto_2
+    goto :goto_84
 
     .line 314
-    :cond_4
+    :cond_95
     move v11, v13
 
     .local v11, "i":I
-    :goto_3
+    :goto_96
     iget v7, v15, Lcom/winlator/core/WineRegistryEditor$Location;->start:I
 
-    if-ge v11, v7, :cond_5
+    if-ge v11, v7, :cond_b2
 
     .line 315
     array-length v7, v6
@@ -1971,29 +1972,30 @@
 
     const/4 v8, 0x0
 
-    goto :goto_3
+    goto :goto_96
 
     .line 307
     .end local v7    # "length":I
     .end local v11    # "i":I
     .end local v13    # "position":I
     .end local v15    # "valueLocation":Lcom/winlator/core/WineRegistryEditor$Location;
-    :catchall_0
+    :catchall_ae
     move-exception v0
 
     move-object v2, v0
 
-    goto/16 :goto_9
+    goto/16 :goto_162
 
     .line 314
     .restart local v11    # "i":I
     .restart local v13    # "position":I
     .restart local v15    # "valueLocation":Lcom/winlator/core/WineRegistryEditor$Location;
-    :cond_5
+    :cond_b2
     nop
 
     .line 321
     .end local v11    # "i":I
+    # getter for: Lcom/winlator/core/WineRegistryEditor$Location;->tag:Ljava/lang/Object;
     invoke-static {v15}, Lcom/winlator/core/WineRegistryEditor$Location;->access$000(Lcom/winlator/core/WineRegistryEditor$Location;)Ljava/lang/Object;
 
     move-result-object v7
@@ -2035,17 +2037,17 @@
 
     const/4 v8, 0x0
 
-    goto :goto_2
+    goto :goto_84
 
     .line 327
-    :cond_6
+    :cond_d0
     move v7, v13
 
     .local v7, "i":I
-    :goto_4
+    :goto_d1
     iget v8, v3, Lcom/winlator/core/WineRegistryEditor$Location;->end:I
 
-    if-ge v7, v8, :cond_7
+    if-ge v7, v8, :cond_e6
 
     .line 328
     array-length v8, v6
@@ -2070,10 +2072,10 @@
     .line 327
     add-int/2addr v7, v8
 
-    goto :goto_4
+    goto :goto_d1
 
     .end local v8    # "length":I
-    :cond_7
+    :cond_e6
     nop
 
     .line 333
@@ -2082,12 +2084,12 @@
 
     move-result-object v7
 
-    :goto_5
+    :goto_eb
     invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v8
 
-    if-eqz v8, :cond_a
+    if-eqz v8, :cond_148
 
     invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -2101,12 +2103,13 @@
 
     const/4 v14, -0x1
 
-    if-eq v11, v14, :cond_8
+    if-eq v11, v14, :cond_fd
 
-    goto :goto_5
+    goto :goto_eb
 
     .line 335
-    :cond_8
+    :cond_fd
+    # getter for: Lcom/winlator/core/WineRegistryEditor$Location;->tag:Ljava/lang/Object;
     invoke-static {v8}, Lcom/winlator/core/WineRegistryEditor$Location;->access$000(Lcom/winlator/core/WineRegistryEditor$Location;)Ljava/lang/Object;
 
     move-result-object v11
@@ -2129,7 +2132,7 @@
 
     nop
 
-    if-eqz v17, :cond_9
+    if-eqz v17, :cond_12e
 
     new-instance v15, Ljava/lang/StringBuilder;
 
@@ -2153,12 +2156,12 @@
 
     move-result-object v2
 
-    goto :goto_6
+    goto :goto_130
 
-    :cond_9
+    :cond_12e
     const-string v2, "@"
 
-    :goto_6
+    :goto_130
     invoke-virtual {v14, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     const-string v2, "="
@@ -2182,11 +2185,11 @@
     .end local v11    # "item":[Ljava/lang/String;
     move-object/from16 v2, p2
 
-    goto :goto_5
+    goto :goto_eb
 
     .line 339
-    :cond_a
-    :goto_7
+    :cond_148
+    :goto_148
     invoke-virtual {v12, v6}, Ljava/io/Reader;->read([C)I
 
     move-result v0
@@ -2196,68 +2199,68 @@
     const/4 v7, -0x1
 
     .local v2, "length":I
-    if-eq v0, v7, :cond_b
+    if-eq v0, v7, :cond_155
 
     const/4 v0, 0x0
 
     invoke-virtual {v5, v6, v0, v2}, Ljava/io/BufferedWriter;->write([CII)V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    :try_end_154
+    .catchall {:try_start_80 .. :try_end_154} :catchall_ae
 
-    goto :goto_7
+    goto :goto_148
 
     .line 340
-    :cond_b
+    :cond_155
     const/4 v9, 0x1
 
     .line 341
     .end local v2    # "length":I
     .end local v13    # "position":I
-    :try_start_3
+    :try_start_156
     invoke-virtual {v5}, Ljava/io/BufferedWriter;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_159
+    .catchall {:try_start_156 .. :try_end_159} :catchall_15f
 
     .end local v5    # "writer":Ljava/io/BufferedWriter;
-    :try_start_4
+    :try_start_159
     invoke-virtual {v12}, Ljava/io/BufferedReader;->close()V
-    :try_end_4
-    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_15c
+    .catch Ljava/io/IOException; {:try_start_159 .. :try_end_15c} :catch_15d
 
     .line 342
     .end local v12    # "reader":Ljava/io/BufferedReader;
-    :goto_8
-    goto :goto_d
+    :goto_15c
+    goto :goto_176
 
-    :catch_0
+    :catch_15d
     move-exception v0
 
-    goto :goto_8
+    goto :goto_15c
 
     .line 307
     .restart local v12    # "reader":Ljava/io/BufferedReader;
-    :catchall_1
+    :catchall_15f
     move-exception v0
 
     move-object v2, v0
 
-    goto :goto_b
+    goto :goto_16c
 
     .restart local v5    # "writer":Ljava/io/BufferedWriter;
-    :goto_9
-    :try_start_5
+    :goto_162
+    :try_start_162
     invoke-virtual {v5}, Ljava/io/BufferedWriter;->close()V
-    :try_end_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_2
+    :try_end_165
+    .catchall {:try_start_162 .. :try_end_165} :catchall_166
 
-    goto :goto_a
+    goto :goto_16b
 
-    :catchall_2
+    :catchall_166
     move-exception v0
 
     move-object v7, v0
 
-    :try_start_6
+    :try_start_168
     invoke-virtual {v2, v7}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v3    # "keyLocation":Lcom/winlator/core/WineRegistryEditor$Location;
@@ -2268,10 +2271,10 @@
     .end local v12    # "reader":Ljava/io/BufferedReader;
     .end local p1    # "key":Ljava/lang/String;
     .end local p2    # "items":[[Ljava/lang/String;
-    :goto_a
+    :goto_16b
     throw v2
-    :try_end_6
-    .catchall {:try_start_6 .. :try_end_6} :catchall_1
+    :try_end_16c
+    .catchall {:try_start_168 .. :try_end_16c} :catchall_15f
 
     .end local v5    # "writer":Ljava/io/BufferedWriter;
     .restart local v3    # "keyLocation":Lcom/winlator/core/WineRegistryEditor$Location;
@@ -2282,20 +2285,20 @@
     .restart local v12    # "reader":Ljava/io/BufferedReader;
     .restart local p1    # "key":Ljava/lang/String;
     .restart local p2    # "items":[[Ljava/lang/String;
-    :goto_b
-    :try_start_7
+    :goto_16c
+    :try_start_16c
     invoke-virtual {v12}, Ljava/io/BufferedReader;->close()V
-    :try_end_7
-    .catchall {:try_start_7 .. :try_end_7} :catchall_3
+    :try_end_16f
+    .catchall {:try_start_16c .. :try_end_16f} :catchall_170
 
-    goto :goto_c
+    goto :goto_175
 
-    :catchall_3
+    :catchall_170
     move-exception v0
 
     move-object v5, v0
 
-    :try_start_8
+    :try_start_172
     invoke-virtual {v2, v5}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v3    # "keyLocation":Lcom/winlator/core/WineRegistryEditor$Location;
@@ -2305,10 +2308,10 @@
     .end local v10    # "tempFile":Ljava/io/File;
     .end local p1    # "key":Ljava/lang/String;
     .end local p2    # "items":[[Ljava/lang/String;
-    :goto_c
+    :goto_175
     throw v2
-    :try_end_8
-    .catch Ljava/io/IOException; {:try_start_8 .. :try_end_8} :catch_0
+    :try_end_176
+    .catch Ljava/io/IOException; {:try_start_172 .. :try_end_176} :catch_15d
 
     .line 344
     .end local v12    # "reader":Ljava/io/BufferedReader;
@@ -2319,8 +2322,8 @@
     .restart local v10    # "tempFile":Ljava/io/File;
     .restart local p1    # "key":Ljava/lang/String;
     .restart local p2    # "items":[[Ljava/lang/String;
-    :goto_d
-    if-eqz v9, :cond_c
+    :goto_176
+    if-eqz v9, :cond_181
 
     .line 345
     const/4 v2, 0x1
@@ -2332,19 +2335,19 @@
 
     invoke-virtual {v10, v0}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
 
-    goto :goto_e
+    goto :goto_184
 
     .line 348
-    :cond_c
+    :cond_181
     invoke-virtual {v10}, Ljava/io/File;->delete()Z
 
     .line 349
-    :goto_e
+    :goto_184
     return-void
 .end method
 
 .method private static unescape(Ljava/lang/String;)Ljava/lang/String;
-    .locals 3
+    .registers 4
     .param p0, "str"    # Ljava/lang/String;
 
     .line 85
@@ -2370,12 +2373,12 @@
 
 # virtual methods
 .method public close()V
-    .locals 2
+    .registers 3
 
     .line 90
     iget-boolean v0, p0, Lcom/winlator/core/WineRegistryEditor;->modified:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     iget-object v0, p0, Lcom/winlator/core/WineRegistryEditor;->cloneFile:Ljava/io/File;
 
@@ -2383,7 +2386,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 91
     iget-object v0, p0, Lcom/winlator/core/WineRegistryEditor;->cloneFile:Ljava/io/File;
@@ -2392,21 +2395,21 @@
 
     invoke-virtual {v0, v1}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
 
-    goto :goto_0
+    goto :goto_19
 
     .line 93
-    :cond_0
+    :cond_14
     iget-object v0, p0, Lcom/winlator/core/WineRegistryEditor;->cloneFile:Ljava/io/File;
 
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
     .line 94
-    :goto_0
+    :goto_19
     return-void
 .end method
 
 .method public getDwordValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Ljava/lang/Integer;
-    .locals 3
+    .registers 7
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "name"    # Ljava/lang/String;
     .param p3, "fallback"    # Ljava/lang/Integer;
@@ -2418,7 +2421,7 @@
 
     .line 169
     .local v0, "value":Ljava/lang/String;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_21
 
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -2444,17 +2447,17 @@
 
     move-result-object v1
 
-    goto :goto_0
+    goto :goto_22
 
-    :cond_0
+    :cond_21
     move-object v1, p3
 
-    :goto_0
+    :goto_22
     return-object v1
 .end method
 
 .method public getHexValues(Ljava/lang/String;Ljava/lang/String;)[B
-    .locals 6
+    .registers 9
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "name"    # Ljava/lang/String;
 
@@ -2465,7 +2468,7 @@
 
     .line 198
     .local v0, "value":Ljava/lang/String;
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_56
 
     const-string v1, "hex:"
 
@@ -2473,7 +2476,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_16
 
     const-string v1, "hex("
 
@@ -2481,10 +2484,10 @@
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_56
 
     .line 199
-    :cond_0
+    :cond_16
     const-string v1, "hex[\\(\\)0-9]*:"
 
     const-string v2, ""
@@ -2516,13 +2519,13 @@
     const/4 v3, 0x0
 
     .local v3, "i":I
-    :goto_0
+    :goto_2e
     array-length v4, v1
 
-    if-ge v3, v4, :cond_1
+    if-ge v3, v4, :cond_54
 
     .line 203
-    :try_start_0
+    :try_start_31
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -2548,25 +2551,25 @@
     move-result v4
 
     aput-byte v4, v2, v3
-    :try_end_0
-    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_4e
+    .catch Ljava/lang/NumberFormatException; {:try_start_31 .. :try_end_4e} :catch_4f
 
     .line 205
-    :goto_1
-    goto :goto_2
+    :goto_4e
+    goto :goto_51
 
-    :catch_0
+    :catch_4f
     move-exception v4
 
-    goto :goto_1
+    goto :goto_4e
 
     .line 201
-    :goto_2
+    :goto_51
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_2e
 
-    :cond_1
+    :cond_54
     nop
 
     .line 207
@@ -2576,14 +2579,14 @@
     .line 209
     .end local v1    # "items":[Ljava/lang/String;
     .end local v2    # "bytes":[B
-    :cond_2
+    :cond_56
     const/4 v1, 0x0
 
     return-object v1
 .end method
 
 .method public getStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 3
+    .registers 7
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "name"    # Ljava/lang/String;
     .param p3, "fallback"    # Ljava/lang/String;
@@ -2595,7 +2598,7 @@
 
     .line 148
     .local v0, "value":Ljava/lang/String;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_11
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
@@ -2609,17 +2612,17 @@
 
     move-result-object v1
 
-    goto :goto_0
+    goto :goto_12
 
-    :cond_0
+    :cond_11
     move-object v1, p3
 
-    :goto_0
+    :goto_12
     return-object v1
 .end method
 
 .method public getSymlinkValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 5
+    .registers 8
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "name"    # Ljava/lang/String;
 
@@ -2630,7 +2633,7 @@
 
     .line 214
     .local v0, "symlinkBytes":[B
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_21
 
     .line 215
     invoke-static {v0}, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
@@ -2665,14 +2668,14 @@
 
     .line 218
     .end local v1    # "buffer":Ljava/nio/CharBuffer;
-    :cond_0
+    :cond_21
     const/4 v1, 0x0
 
     return-object v1
 .end method
 
 .method public removeKey(Ljava/lang/String;)Z
-    .locals 1
+    .registers 3
     .param p1, "key"    # Ljava/lang/String;
 
     .line 361
@@ -2686,7 +2689,7 @@
 .end method
 
 .method public removeKey(Ljava/lang/String;Z)Z
-    .locals 3
+    .registers 6
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "removeTree"    # Z
 
@@ -2695,11 +2698,11 @@
 
     .line 366
     .local v0, "removed":Z
-    if-eqz p2, :cond_2
+    if-eqz p2, :cond_15
 
     .line 368
-    :cond_0
-    :goto_0
+    :cond_3
+    :goto_3
     const/4 v1, 0x1
 
     invoke-direct {p0, p1, v1}, Lcom/winlator/core/WineRegistryEditor;->getKeyLocation(Ljava/lang/String;Z)Lcom/winlator/core/WineRegistryEditor$Location;
@@ -2709,29 +2712,29 @@
     move-object v2, v1
 
     .local v2, "location":Lcom/winlator/core/WineRegistryEditor$Location;
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_13
 
     .line 369
     invoke-direct {p0, v2}, Lcom/winlator/core/WineRegistryEditor;->removeRegion(Lcom/winlator/core/WineRegistryEditor$Location;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_3
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_3
 
     .line 368
-    :cond_1
+    :cond_13
     nop
 
     .line 371
     .end local v2    # "location":Lcom/winlator/core/WineRegistryEditor$Location;
-    goto :goto_1
+    goto :goto_23
 
     .line 373
-    :cond_2
+    :cond_15
     const/4 v1, 0x0
 
     invoke-direct {p0, p1, v1}, Lcom/winlator/core/WineRegistryEditor;->getKeyLocation(Ljava/lang/String;Z)Lcom/winlator/core/WineRegistryEditor$Location;
@@ -2740,25 +2743,25 @@
 
     .line 374
     .local v1, "location":Lcom/winlator/core/WineRegistryEditor$Location;
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_23
 
     invoke-direct {p0, v1}, Lcom/winlator/core/WineRegistryEditor;->removeRegion(Lcom/winlator/core/WineRegistryEditor$Location;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_23
 
     const/4 v0, 0x1
 
     .line 376
     .end local v1    # "location":Lcom/winlator/core/WineRegistryEditor$Location;
-    :cond_3
-    :goto_1
+    :cond_23
+    :goto_23
     return v0
 .end method
 
 .method public removeValue(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 2
+    .registers 5
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "name"    # Ljava/lang/String;
 
@@ -2769,24 +2772,24 @@
 
     .line 353
     .local v0, "keyLocation":Lcom/winlator/core/WineRegistryEditor$Location;
-    if-nez v0, :cond_0
+    if-nez v0, :cond_7
 
     return-void
 
     .line 355
-    :cond_0
+    :cond_7
     invoke-direct {p0, v0, p2}, Lcom/winlator/core/WineRegistryEditor;->getValueLocation(Lcom/winlator/core/WineRegistryEditor$Location;Ljava/lang/String;)Lcom/winlator/core/WineRegistryEditor$Location;
 
     move-result-object v1
 
     .line 356
     .local v1, "valueLocation":Lcom/winlator/core/WineRegistryEditor$Location;
-    if-nez v1, :cond_1
+    if-nez v1, :cond_e
 
     return-void
 
     .line 357
-    :cond_1
+    :cond_e
     invoke-direct {p0, v1}, Lcom/winlator/core/WineRegistryEditor;->removeRegion(Lcom/winlator/core/WineRegistryEditor$Location;)Z
 
     .line 358
@@ -2794,7 +2797,7 @@
 .end method
 
 .method public setCreateKeyIfNotExist(Z)V
-    .locals 0
+    .registers 2
     .param p1, "createKeyIfNotExist"    # Z
 
     .line 97
@@ -2805,7 +2808,7 @@
 .end method
 
 .method public setDwordValue(Ljava/lang/String;Ljava/lang/String;I)V
-    .locals 3
+    .registers 7
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "name"    # Ljava/lang/String;
     .param p3, "value"    # I
@@ -2846,7 +2849,7 @@
 .end method
 
 .method public setHexValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 6
+    .registers 10
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "name"    # Ljava/lang/String;
     .param p3, "value"    # Ljava/lang/String;
@@ -2882,33 +2885,33 @@
     move v3, v0
 
     .local v3, "j":I
-    :goto_0
+    :goto_15
     invoke-virtual {p3}, Ljava/lang/String;->length()I
 
     move-result v4
 
-    if-ge v2, v4, :cond_2
+    if-ge v2, v4, :cond_3f
 
     .line 180
-    if-lez v2, :cond_0
+    if-lez v2, :cond_26
 
     rem-int/lit8 v4, v2, 0x2
 
-    if-nez v4, :cond_0
+    if-nez v4, :cond_26
 
     const-string v4, ","
 
     invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 181
-    :cond_0
+    :cond_26
     add-int/lit8 v4, v3, 0x1
 
     .end local v3    # "j":I
     .local v4, "j":I
     const/16 v5, 0x38
 
-    if-le v3, v5, :cond_1
+    if-le v3, v5, :cond_34
 
     .line 182
     const-string v3, "\\\n  "
@@ -2920,18 +2923,18 @@
 
     .end local v4    # "j":I
     .restart local v3    # "j":I
-    goto :goto_1
+    goto :goto_35
 
     .line 181
     .end local v3    # "j":I
     .restart local v4    # "j":I
-    :cond_1
+    :cond_34
     move v3, v4
 
     .line 185
     .end local v4    # "j":I
     .restart local v3    # "j":I
-    :goto_1
+    :goto_35
     invoke-virtual {p3, v2}, Ljava/lang/String;->charAt(I)C
 
     move-result v4
@@ -2941,9 +2944,9 @@
     .line 179
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_15
 
-    :cond_2
+    :cond_3f
     nop
 
     .line 187
@@ -2970,7 +2973,7 @@
 .end method
 
 .method public setHexValues(Ljava/lang/String;Ljava/lang/String;[B)V
-    .locals 7
+    .registers 11
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "name"    # Ljava/lang/String;
     .param p3, "bytes"    # [B
@@ -2986,8 +2989,8 @@
 
     const/4 v2, 0x0
 
-    :goto_0
-    if-ge v2, v1, :cond_0
+    :goto_7
+    if-ge v2, v1, :cond_25
 
     aget-byte v3, p3, v2
 
@@ -3017,10 +3020,10 @@
     .end local v3    # "b":B
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_7
 
     .line 193
-    :cond_0
+    :cond_25
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v1
@@ -3032,13 +3035,13 @@
 .end method
 
 .method public setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 3
+    .registers 7
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "name"    # Ljava/lang/String;
     .param p3, "value"    # Ljava/lang/String;
 
     .line 152
-    if-eqz p3, :cond_0
+    if-eqz p3, :cond_1b
 
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -3060,12 +3063,12 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_1d
 
-    :cond_0
+    :cond_1b
     const-string v0, "\"\""
 
-    :goto_0
+    :goto_1d
     invoke-direct {p0, p1, p2, v0}, Lcom/winlator/core/WineRegistryEditor;->setRawValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 153
@@ -3073,7 +3076,7 @@
 .end method
 
 .method public varargs setStringValues(Ljava/lang/String;[[Ljava/lang/String;)V
-    .locals 7
+    .registers 10
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "items"    # [[Ljava/lang/String;
 
@@ -3087,10 +3090,10 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_4
     array-length v2, p2
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_3b
 
     .line 158
     aget-object v2, p2, v1
@@ -3105,7 +3108,7 @@
 
     aget-object v3, v3, v4
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_30
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -3131,12 +3134,12 @@
 
     move-result-object v3
 
-    goto :goto_1
+    goto :goto_32
 
-    :cond_0
+    :cond_30
     const-string v3, "\"\""
 
-    :goto_1
+    :goto_32
     filled-new-array {v2, v3}, [Ljava/lang/String;
 
     move-result-object v2
@@ -3146,9 +3149,9 @@
     .line 157
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_4
 
-    :cond_1
+    :cond_3b
     nop
 
     .line 160

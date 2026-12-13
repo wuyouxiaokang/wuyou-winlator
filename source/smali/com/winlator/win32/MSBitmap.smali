@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static create(Landroid/graphics/Bitmap;Ljava/io/File;)Z
-    .locals 24
+    .registers 26
     .param p0, "bitmap"    # Landroid/graphics/Bitmap;
     .param p1, "outputFile"    # Ljava/io/File;
 
@@ -180,8 +180,8 @@
     const/16 v18, 0x0
 
     .local v18, "i":I
-    :goto_0
-    if-ltz v0, :cond_2
+    :goto_75
+    if-ltz v0, :cond_d4
 
     .line 166
     const/16 v19, 0x0
@@ -189,8 +189,8 @@
     move/from16 v11, v19
 
     .local v11, "x":I
-    :goto_1
-    if-ge v11, v9, :cond_0
+    :goto_7b
+    if-ge v11, v9, :cond_b4
 
     .line 167
     mul-int v20, v0, v17
@@ -261,7 +261,7 @@
 
     move/from16 v3, v23
 
-    goto :goto_1
+    goto :goto_7b
 
     .end local v20    # "j":I
     .end local v21    # "i":I
@@ -270,7 +270,7 @@
     .restart local v2    # "imageSize":I
     .restart local v3    # "infoHeaderSize":I
     .local v18, "i":I
-    :cond_0
+    :cond_b4
     move/from16 v22, v2
 
     move/from16 v23, v3
@@ -281,7 +281,7 @@
     .end local v11    # "x":I
     .restart local v22    # "imageSize":I
     .restart local v23    # "infoHeaderSize":I
-    if-lez v1, :cond_1
+    if-lez v1, :cond_cc
 
     .line 175
     mul-int v2, v0, v17
@@ -297,10 +297,10 @@
     move v3, v2
 
     .local v3, "j":I
-    :goto_2
+    :goto_c1
     add-int v11, v2, v1
 
-    if-ge v3, v11, :cond_1
+    if-ge v3, v11, :cond_cc
 
     const/4 v11, -0x1
 
@@ -308,12 +308,12 @@
 
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_2
+    goto :goto_c1
 
     .line 165
     .end local v2    # "fillOffset":I
     .end local v3    # "j":I
-    :cond_1
+    :cond_cc
     add-int/lit8 v0, v0, -0x1
 
     move/from16 v2, v22
@@ -322,13 +322,13 @@
 
     const/4 v11, 0x0
 
-    goto :goto_0
+    goto :goto_75
 
     .end local v22    # "imageSize":I
     .end local v23    # "infoHeaderSize":I
     .local v2, "imageSize":I
     .local v3, "infoHeaderSize":I
-    :cond_2
+    :cond_d4
     move/from16 v22, v2
 
     move/from16 v23, v3
@@ -340,39 +340,39 @@
     .end local v18    # "i":I
     .restart local v22    # "imageSize":I
     .restart local v23    # "infoHeaderSize":I
-    :try_start_0
+    :try_start_d8
     new-instance v0, Ljava/io/FileOutputStream;
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_3
+    :try_end_da
+    .catch Ljava/io/IOException; {:try_start_d8 .. :try_end_da} :catch_107
 
     move-object/from16 v2, p1
 
-    :try_start_1
+    :try_start_dc
     invoke-direct {v0, v2}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
-    :try_end_1
-    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_2
+    :try_end_df
+    .catch Ljava/io/IOException; {:try_start_dc .. :try_end_df} :catch_103
 
     move-object v3, v0
 
     .line 181
     .local v3, "fos":Ljava/io/FileOutputStream;
-    :try_start_2
+    :try_start_e0
     invoke-virtual {v15}, Ljava/nio/ByteBuffer;->array()[B
 
     move-result-object v0
 
     invoke-virtual {v3, v0}, Ljava/io/FileOutputStream;->write([B)V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    :try_end_e7
+    .catchall {:try_start_e0 .. :try_end_e7} :catchall_f1
 
     .line 182
     nop
 
     .line 183
-    :try_start_3
+    :try_start_e8
     invoke-virtual {v3}, Ljava/io/FileOutputStream;->close()V
-    :try_end_3
-    .catch Ljava/io/IOException; {:try_start_3 .. :try_end_3} :catch_0
+    :try_end_eb
+    .catch Ljava/io/IOException; {:try_start_e8 .. :try_end_eb} :catch_ed
 
     .line 182
     const/4 v0, 0x1
@@ -381,30 +381,30 @@
 
     .line 184
     .end local v3    # "fos":Ljava/io/FileOutputStream;
-    :catch_0
+    :catch_ed
     move-exception v0
 
     move/from16 v18, v1
 
-    goto :goto_5
+    goto :goto_10b
 
     .line 180
     .restart local v3    # "fos":Ljava/io/FileOutputStream;
-    :catchall_0
+    :catchall_f1
     move-exception v0
 
     move-object v11, v0
 
-    :try_start_4
+    :try_start_f3
     invoke-virtual {v3}, Ljava/io/FileOutputStream;->close()V
-    :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_1
+    :try_end_f6
+    .catchall {:try_start_f3 .. :try_end_f6} :catchall_f9
 
     move/from16 v18, v1
 
-    goto :goto_3
+    goto :goto_100
 
-    :catchall_1
+    :catchall_f9
     move-exception v0
 
     move/from16 v18, v1
@@ -413,7 +413,7 @@
 
     .end local v1    # "extraBytes":I
     .local v18, "extraBytes":I
-    :try_start_5
+    :try_start_fd
     invoke-virtual {v11, v1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v4    # "dataOffset":I
@@ -434,10 +434,10 @@
     .end local v23    # "infoHeaderSize":I
     .end local p0    # "bitmap":Landroid/graphics/Bitmap;
     .end local p1    # "outputFile":Ljava/io/File;
-    :goto_3
+    :goto_100
     throw v11
-    :try_end_5
-    .catch Ljava/io/IOException; {:try_start_5 .. :try_end_5} :catch_1
+    :try_end_101
+    .catch Ljava/io/IOException; {:try_start_fd .. :try_end_101} :catch_101
 
     .line 184
     .end local v3    # "fos":Ljava/io/FileOutputStream;
@@ -459,35 +459,35 @@
     .restart local v23    # "infoHeaderSize":I
     .restart local p0    # "bitmap":Landroid/graphics/Bitmap;
     .restart local p1    # "outputFile":Ljava/io/File;
-    :catch_1
+    :catch_101
     move-exception v0
 
-    goto :goto_5
+    goto :goto_10b
 
     .end local v18    # "extraBytes":I
     .restart local v1    # "extraBytes":I
-    :catch_2
+    :catch_103
     move-exception v0
 
-    :goto_4
+    :goto_104
     move/from16 v18, v1
 
     .end local v1    # "extraBytes":I
     .restart local v18    # "extraBytes":I
-    goto :goto_5
+    goto :goto_10b
 
     .end local v18    # "extraBytes":I
     .restart local v1    # "extraBytes":I
-    :catch_3
+    :catch_107
     move-exception v0
 
     move-object/from16 v2, p1
 
-    goto :goto_4
+    goto :goto_104
 
     .end local v1    # "extraBytes":I
     .restart local v18    # "extraBytes":I
-    :goto_5
+    :goto_10b
     nop
 
     .line 185
@@ -498,7 +498,7 @@
 .end method
 
 .method public static decodeBuffer(IIILjava/nio/ByteBuffer;)Landroid/graphics/Bitmap;
-    .locals 18
+    .registers 22
     .param p0, "width"    # I
     .param p1, "height"    # I
     .param p2, "bitCount"    # I
@@ -511,20 +511,20 @@
 
     move-object/from16 v2, p3
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
-    if-nez p1, :cond_1
+    if-nez p1, :cond_c
 
-    :cond_0
-    goto/16 :goto_a
+    :cond_a
+    goto/16 :goto_143
 
     .line 20
-    :cond_1
+    :cond_c
     const/4 v3, 0x1
 
     .line 21
     .local v3, "invertY":Z
-    if-gez p1, :cond_2
+    if-gez p1, :cond_13
 
     .line 22
     mul-int/lit8 v4, p1, -0x1
@@ -534,18 +534,18 @@
     .local v4, "height":I
     const/4 v3, 0x0
 
-    goto :goto_0
+    goto :goto_15
 
     .line 21
     .end local v4    # "height":I
     .restart local p1    # "height":I
-    :cond_2
+    :cond_13
     move/from16 v4, p1
 
     .line 26
     .end local p1    # "height":I
     .restart local v4    # "height":I
-    :goto_0
+    :goto_15
     mul-int v5, v0, v4
 
     mul-int/lit8 v5, v5, 0x4
@@ -558,7 +558,7 @@
     .local v5, "pixels":Ljava/nio/ByteBuffer;
     const/16 v6, 0x20
 
-    if-ne v1, v6, :cond_5
+    if-ne v1, v6, :cond_70
 
     .line 29
     add-int/lit8 v6, v4, -0x1
@@ -569,29 +569,29 @@
     move-result v7
 
     .local v7, "i":I
-    :goto_1
-    if-ltz v6, :cond_b
+    :goto_27
+    if-ltz v6, :cond_139
 
     .line 30
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_2d
 
     move v8, v6
 
-    goto :goto_2
+    goto :goto_30
 
-    :cond_3
+    :cond_2d
     add-int/lit8 v8, v4, -0x1
 
     sub-int/2addr v8, v6
 
     .line 32
     .local v8, "line":I
-    :goto_2
+    :goto_30
     const/4 v9, 0x0
 
     .local v9, "x":I
-    :goto_3
-    if-ge v9, v0, :cond_4
+    :goto_31
+    if-ge v9, v0, :cond_6a
 
     .line 33
     add-int/lit8 v10, v7, 0x1
@@ -668,7 +668,7 @@
 
     move v7, v13
 
-    goto :goto_3
+    goto :goto_31
 
     .line 45
     .end local v10    # "g":B
@@ -677,7 +677,7 @@
     .end local v13    # "i":I
     .end local v14    # "j":I
     .local v7, "i":I
-    :cond_4
+    :cond_6a
     rem-int/lit8 v10, v0, 0x4
 
     add-int/2addr v7, v10
@@ -685,19 +685,19 @@
     .line 29
     add-int/lit8 v6, v6, -0x1
 
-    goto :goto_1
+    goto :goto_27
 
     .line 48
     .end local v6    # "y":I
     .end local v7    # "i":I
     .end local v8    # "line":I
     .end local v9    # "x":I
-    :cond_5
+    :cond_70
     const/16 v6, 0x18
 
     const/4 v7, -0x1
 
-    if-ne v1, v6, :cond_8
+    if-ne v1, v6, :cond_be
 
     .line 49
     add-int/lit8 v6, v4, -0x1
@@ -708,29 +708,29 @@
     move-result v8
 
     .local v8, "i":I
-    :goto_4
-    if-ltz v6, :cond_b
+    :goto_7b
+    if-ltz v6, :cond_139
 
     .line 50
-    if-eqz v3, :cond_6
+    if-eqz v3, :cond_81
 
     move v9, v6
 
-    goto :goto_5
+    goto :goto_84
 
-    :cond_6
+    :cond_81
     add-int/lit8 v9, v4, -0x1
 
     sub-int/2addr v9, v6
 
     .line 52
     .local v9, "line":I
-    :goto_5
+    :goto_84
     const/4 v10, 0x0
 
     .local v10, "x":I
-    :goto_6
-    if-ge v10, v0, :cond_7
+    :goto_85
+    if-ge v10, v0, :cond_b8
 
     .line 53
     add-int/lit8 v11, v8, 0x1
@@ -797,7 +797,7 @@
 
     move v8, v13
 
-    goto :goto_6
+    goto :goto_85
 
     .line 64
     .end local v11    # "g":B
@@ -805,7 +805,7 @@
     .end local v13    # "i":I
     .end local v14    # "j":I
     .local v8, "i":I
-    :cond_7
+    :cond_b8
     rem-int/lit8 v11, v0, 0x4
 
     add-int/2addr v8, v11
@@ -813,17 +813,17 @@
     .line 49
     add-int/lit8 v6, v6, -0x1
 
-    goto :goto_4
+    goto :goto_7b
 
     .line 67
     .end local v6    # "y":I
     .end local v8    # "i":I
     .end local v9    # "line":I
     .end local v10    # "x":I
-    :cond_8
+    :cond_be
     const/16 v6, 0x8
 
-    if-gt v1, v6, :cond_b
+    if-gt v1, v6, :cond_139
 
     .line 68
     invoke-virtual/range {p3 .. p3}, Ljava/nio/Buffer;->position()I
@@ -858,29 +858,29 @@
     add-int/2addr v10, v8
 
     .local v10, "i":I
-    :goto_7
-    if-ltz v9, :cond_b
+    :goto_d8
+    if-ltz v9, :cond_139
 
     .line 73
-    if-eqz v3, :cond_9
+    if-eqz v3, :cond_de
 
     move v11, v9
 
-    goto :goto_8
+    goto :goto_e1
 
-    :cond_9
+    :cond_de
     add-int/lit8 v11, v4, -0x1
 
     sub-int/2addr v11, v9
 
     .line 75
     .local v11, "line":I
-    :goto_8
+    :goto_e1
     const/4 v12, 0x0
 
     .local v12, "x":I
-    :goto_9
-    if-ge v12, v0, :cond_a
+    :goto_e2
+    if-ge v12, v0, :cond_12e
 
     .line 76
     add-int/lit8 v13, v10, 0x1
@@ -971,7 +971,7 @@
 
     move-object/from16 v2, p3
 
-    goto :goto_9
+    goto :goto_e2
 
     .line 89
     .end local v7    # "r":B
@@ -980,7 +980,7 @@
     .end local v15    # "g":B
     .end local v16    # "j":I
     .local v10, "i":I
-    :cond_a
+    :cond_12e
     move v2, v7
 
     rem-int/lit8 v1, v0, 0x4
@@ -994,7 +994,7 @@
 
     move-object/from16 v2, p3
 
-    goto :goto_7
+    goto :goto_d8
 
     .line 93
     .end local v6    # "colorTableOffset":I
@@ -1003,7 +1003,7 @@
     .end local v10    # "i":I
     .end local v11    # "line":I
     .end local v12    # "x":I
-    :cond_b
+    :cond_139
     sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
     invoke-static {v0, v4, v1}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
@@ -1023,7 +1023,7 @@
     .end local v4    # "height":I
     .end local v5    # "pixels":Ljava/nio/ByteBuffer;
     .restart local p1    # "height":I
-    :goto_a
+    :goto_143
     const/4 v1, 0x0
 
     return-object v1

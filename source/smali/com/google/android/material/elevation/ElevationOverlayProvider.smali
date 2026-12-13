@@ -15,7 +15,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;)V
-    .locals 2
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
 
     .line 42
@@ -70,7 +70,7 @@
 .end method
 
 .method private isThemeSurfaceColor(I)Z
-    .locals 2
+    .registers 4
     .param p1, "color"    # I
 
     .line 173
@@ -82,23 +82,23 @@
 
     iget v1, p0, Lcom/google/android/material/elevation/ElevationOverlayProvider;->colorSurface:I
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_c
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_d
 
-    :cond_0
+    :cond_c
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_d
     return v0
 .end method
 
 
 # virtual methods
 .method public calculateOverlayAlphaFraction(F)F
-    .locals 3
+    .registers 5
     .param p1, "elevation"    # F
 
     .line 138
@@ -108,17 +108,17 @@
 
     cmpg-float v0, v0, v1
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_b
 
     cmpg-float v0, p1, v1
 
-    if-gtz v0, :cond_1
+    if-gtz v0, :cond_c
 
-    :cond_0
-    goto :goto_0
+    :cond_b
+    goto :goto_26
 
     .line 141
-    :cond_1
+    :cond_c
     iget v0, p0, Lcom/google/android/material/elevation/ElevationOverlayProvider;->displayDensity:F
 
     div-float v0, p1, v0
@@ -159,12 +159,12 @@
     .line 139
     .end local v0    # "elevationDp":F
     .end local v1    # "alphaFraction":F
-    :goto_0
+    :goto_26
     return v1
 .end method
 
 .method public compositeOverlay(IF)I
-    .locals 5
+    .registers 8
     .param p1, "backgroundColor"    # I
     .param p2, "elevation"    # F
 
@@ -206,20 +206,20 @@
 .end method
 
 .method public compositeOverlayIfNeeded(IF)I
-    .locals 1
+    .registers 4
     .param p1, "backgroundColor"    # I
     .param p2, "elevation"    # F
 
     .line 94
     iget-boolean v0, p0, Lcom/google/android/material/elevation/ElevationOverlayProvider;->elevationOverlayEnabled:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     invoke-direct {p0, p1}, Lcom/google/android/material/elevation/ElevationOverlayProvider;->isThemeSurfaceColor(I)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     .line 95
     invoke-virtual {p0, p1, p2}, Lcom/google/android/material/elevation/ElevationOverlayProvider;->compositeOverlay(IF)I
@@ -229,12 +229,12 @@
     return v0
 
     .line 97
-    :cond_0
+    :cond_f
     return p1
 .end method
 
 .method public isThemeElevationOverlayEnabled()Z
-    .locals 1
+    .registers 2
 
     .line 149
     iget-boolean v0, p0, Lcom/google/android/material/elevation/ElevationOverlayProvider;->elevationOverlayEnabled:Z

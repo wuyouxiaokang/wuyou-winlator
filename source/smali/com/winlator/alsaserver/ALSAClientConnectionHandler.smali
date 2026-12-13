@@ -12,7 +12,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/alsaserver/ALSAClient$Options;)V
-    .locals 0
+    .registers 2
     .param p1, "options"    # Lcom/winlator/alsaserver/ALSAClient$Options;
 
     .line 9
@@ -28,7 +28,7 @@
 
 # virtual methods
 .method public handleConnectionShutdown(Lcom/winlator/xconnector/ConnectedClient;)V
-    .locals 1
+    .registers 3
     .param p1, "client"    # Lcom/winlator/xconnector/ConnectedClient;
 
     .line 20
@@ -36,7 +36,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     invoke-virtual {p1}, Lcom/winlator/xconnector/ConnectedClient;->getTag()Ljava/lang/Object;
 
@@ -47,12 +47,12 @@
     invoke-virtual {v0}, Lcom/winlator/alsaserver/ALSAClient;->release()V
 
     .line 21
-    :cond_0
+    :cond_f
     return-void
 .end method
 
 .method public handleNewConnection(Lcom/winlator/xconnector/ConnectedClient;)V
-    .locals 2
+    .registers 4
     .param p1, "client"    # Lcom/winlator/xconnector/ConnectedClient;
 
     .line 15

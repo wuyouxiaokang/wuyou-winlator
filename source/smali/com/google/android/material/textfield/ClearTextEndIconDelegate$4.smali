@@ -23,7 +23,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/textfield/ClearTextEndIconDelegate;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/google/android/material/textfield/ClearTextEndIconDelegate;
 
     .line 84
@@ -37,7 +37,7 @@
 
 # virtual methods
 .method public onEndIconChanged(Lcom/google/android/material/textfield/TextInputLayout;I)V
-    .locals 3
+    .registers 6
     .param p1, "textInputLayout"    # Lcom/google/android/material/textfield/TextInputLayout;
     .param p2, "previousIcon"    # I
 
@@ -48,11 +48,11 @@
 
     .line 88
     .local v0, "editText":Landroid/widget/EditText;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_21
 
     const/4 v1, 0x2
 
-    if-ne p2, v1, :cond_0
+    if-ne p2, v1, :cond_21
 
     .line 90
     new-instance v1, Lcom/google/android/material/textfield/ClearTextEndIconDelegate$4$1;
@@ -68,11 +68,12 @@
 
     iget-object v2, p0, Lcom/google/android/material/textfield/ClearTextEndIconDelegate$4;->this$0:Lcom/google/android/material/textfield/ClearTextEndIconDelegate;
 
+    # getter for: Lcom/google/android/material/textfield/ClearTextEndIconDelegate;->onFocusChangeListener:Landroid/view/View$OnFocusChangeListener;
     invoke-static {v2}, Lcom/google/android/material/textfield/ClearTextEndIconDelegate;->access$200(Lcom/google/android/material/textfield/ClearTextEndIconDelegate;)Landroid/view/View$OnFocusChangeListener;
 
     move-result-object v2
 
-    if-ne v1, v2, :cond_0
+    if-ne v1, v2, :cond_21
 
     .line 98
     const/4 v1, 0x0
@@ -80,6 +81,6 @@
     invoke-virtual {v0, v1}, Landroid/view/View;->setOnFocusChangeListener(Landroid/view/View$OnFocusChangeListener;)V
 
     .line 101
-    :cond_0
+    :cond_21
     return-void
 .end method

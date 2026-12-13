@@ -9,7 +9,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$VJoFzfjOczMzLgeYEOuFr2vhdVA(Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Lcom/winlator/widget/MultiSelectionComboBox;[Ljava/lang/String;Landroid/view/View;)V
-    .locals 0
+    .registers 8
 
     .line 0
     invoke-static/range {p0 .. p7}, Lcom/winlator/contentdialog/VortekConfigDialog;->lambda$new$0(Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Lcom/winlator/widget/MultiSelectionComboBox;[Ljava/lang/String;Landroid/view/View;)V
@@ -18,7 +18,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 2
+    .registers 2
 
     .line 17
     new-instance v0, Ljava/lang/StringBuilder;
@@ -55,7 +55,7 @@
 .end method
 
 .method public constructor <init>(Landroid/view/View;)V
-    .locals 22
+    .registers 24
     .param p1, "anchor"    # Landroid/view/View;
 
     .line 20
@@ -225,11 +225,11 @@
 
     move-result v5
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_9e
 
     const-string v3, "all"
 
-    :cond_0
+    :cond_9e
     move-object v8, v3
 
     .line 42
@@ -239,20 +239,20 @@
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_a9
 
     .line 43
     invoke-virtual {v11, v10}, Lcom/winlator/widget/MultiSelectionComboBox;->setSelectedItems([Ljava/lang/String;)V
 
-    goto :goto_1
+    goto :goto_bf
 
     .line 45
-    :cond_1
+    :cond_a9
     invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
 
-    if-nez v3, :cond_3
+    if-nez v3, :cond_bf
 
     .line 46
     const-string v3, ":"
@@ -267,22 +267,22 @@
 
     const/4 v5, 0x1
 
-    if-le v4, v5, :cond_2
+    if-le v4, v5, :cond_bb
 
     move-object v4, v3
 
-    goto :goto_0
+    goto :goto_bc
 
-    :cond_2
+    :cond_bb
     move-object v4, v10
 
-    :goto_0
+    :goto_bc
     invoke-virtual {v11, v4}, Lcom/winlator/widget/MultiSelectionComboBox;->setSelectedItems([Ljava/lang/String;)V
 
     .line 50
     .end local v3    # "selectedItems":[Ljava/lang/String;
-    :cond_3
-    :goto_1
+    :cond_bf
+    :goto_bf
     const-string v3, "adrenotoolsDriver"
 
     invoke-virtual {v9, v3}, Lcom/winlator/core/KeyValueSet;->get(Ljava/lang/String;)Ljava/lang/String;
@@ -403,7 +403,7 @@
 .end method
 
 .method public static isRequireRestart(Ljava/lang/String;Ljava/lang/String;)Z
-    .locals 4
+    .registers 6
     .param p0, "oldGraphicsDriverConfig"    # Ljava/lang/String;
     .param p1, "newGraphicsDriverConfig"    # Ljava/lang/String;
 
@@ -414,7 +414,7 @@
 
     const/4 v1, 0x0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_2f
 
     .line 79
     new-instance v0, Lcom/winlator/core/KeyValueSet;
@@ -443,34 +443,34 @@
 
     move-result v3
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_2e
 
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_2e
 
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_2e
 
     const/4 v1, 0x1
 
-    :cond_0
+    :cond_2e
     return v1
 
     .line 83
     .end local v0    # "oldAdrenotoolsDriver":Ljava/lang/String;
     .end local v2    # "newAdrenotoolsDriver":Ljava/lang/String;
-    :cond_1
+    :cond_2f
     return v1
 .end method
 
 .method private static synthetic lambda$new$0(Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Lcom/winlator/widget/MultiSelectionComboBox;[Ljava/lang/String;Landroid/view/View;)V
-    .locals 5
+    .registers 13
     .param p0, "sAdrenotoolsDriver"    # Landroid/widget/Spinner;
     .param p1, "sVkMaxVersion"    # Landroid/widget/Spinner;
     .param p2, "sMaxDeviceMemory"    # Landroid/widget/Spinner;
@@ -558,7 +558,7 @@
     .local v1, "selectedItems":[Ljava/lang/String;
     array-length v2, v1
 
-    if-lez v2, :cond_1
+    if-lez v2, :cond_60
 
     .line 68
     array-length v2, v1
@@ -567,17 +567,17 @@
 
     const-string v4, "exposedDeviceExtensions"
 
-    if-ne v2, v3, :cond_0
+    if-ne v2, v3, :cond_57
 
     .line 69
     const-string v2, "all"
 
     invoke-virtual {v0, v4, v2}, Lcom/winlator/core/KeyValueSet;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/KeyValueSet;
 
-    goto :goto_0
+    goto :goto_60
 
     .line 71
-    :cond_0
+    :cond_57
     const-string v2, ":"
 
     invoke-static {v2, v1}, Ljava/lang/String;->join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)Ljava/lang/String;
@@ -587,8 +587,8 @@
     invoke-virtual {v0, v4, v2}, Lcom/winlator/core/KeyValueSet;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/KeyValueSet;
 
     .line 73
-    :cond_1
-    :goto_0
+    :cond_60
+    :goto_60
     invoke-virtual {v0}, Lcom/winlator/core/KeyValueSet;->toString()Ljava/lang/String;
 
     move-result-object v2

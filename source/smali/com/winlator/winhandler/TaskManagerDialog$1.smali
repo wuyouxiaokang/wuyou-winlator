@@ -20,7 +20,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/winhandler/TaskManagerDialog;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/winlator/winhandler/TaskManagerDialog;
 
     .line 114
@@ -34,7 +34,7 @@
 
 # virtual methods
 .method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
-    .locals 8
+    .registers 11
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "intent"    # Landroid/content/Intent;
 
@@ -45,7 +45,7 @@
 
     .line 118
     .local v0, "action":Ljava/lang/String;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_52
 
     const-string v1, "android.intent.action.BATTERY_CHANGED"
 
@@ -53,7 +53,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_52
 
     .line 119
     const-string v1, "voltage"
@@ -92,6 +92,7 @@
     .local v2, "scale":I
     iget-object v5, p0, Lcom/winlator/winhandler/TaskManagerDialog$1;->this$0:Lcom/winlator/winhandler/TaskManagerDialog;
 
+    # getter for: Lcom/winlator/winhandler/TaskManagerDialog;->batteryInfo:Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;
     invoke-static {v5}, Lcom/winlator/winhandler/TaskManagerDialog;->access$100(Lcom/winlator/winhandler/TaskManagerDialog;)Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;
 
     move-result-object v5
@@ -102,11 +103,13 @@
 
     div-float/2addr v6, v7
 
+    # setter for: Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;->voltage:F
     invoke-static {v5, v6}, Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;->access$202(Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;F)F
 
     .line 125
     iget-object v5, p0, Lcom/winlator/winhandler/TaskManagerDialog$1;->this$0:Lcom/winlator/winhandler/TaskManagerDialog;
 
+    # getter for: Lcom/winlator/winhandler/TaskManagerDialog;->batteryInfo:Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;
     invoke-static {v5}, Lcom/winlator/winhandler/TaskManagerDialog;->access$100(Lcom/winlator/winhandler/TaskManagerDialog;)Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;
 
     move-result-object v5
@@ -119,11 +122,13 @@
 
     float-to-int v6, v6
 
+    # setter for: Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;->temperature:I
     invoke-static {v5, v6}, Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;->access$302(Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;I)I
 
     .line 126
     iget-object v5, p0, Lcom/winlator/winhandler/TaskManagerDialog$1;->this$0:Lcom/winlator/winhandler/TaskManagerDialog;
 
+    # getter for: Lcom/winlator/winhandler/TaskManagerDialog;->batteryInfo:Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;
     invoke-static {v5}, Lcom/winlator/winhandler/TaskManagerDialog;->access$100(Lcom/winlator/winhandler/TaskManagerDialog;)Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;
 
     move-result-object v5
@@ -140,6 +145,7 @@
 
     float-to-int v6, v6
 
+    # setter for: Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;->level:I
     invoke-static {v5, v6}, Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;->access$402(Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;I)I
 
     .line 128
@@ -147,6 +153,6 @@
     .end local v2    # "scale":I
     .end local v3    # "temperature":I
     .end local v4    # "level":I
-    :cond_0
+    :cond_52
     return-void
 .end method

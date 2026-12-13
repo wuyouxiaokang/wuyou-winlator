@@ -28,7 +28,7 @@
 
 # direct methods
 .method public synthetic constructor <init>(Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 0
+    .registers 10
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -57,7 +57,7 @@
 
 # virtual methods
 .method public final run()V
-    .locals 9
+    .registers 10
 
     .line 0
     iget-object v0, p0, Lcom/winlator/contentdialog/WineD3DConfigDialog$$ExternalSyntheticLambda0;->f$0:Landroid/widget/Spinner;

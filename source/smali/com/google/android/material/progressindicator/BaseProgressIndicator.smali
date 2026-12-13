@@ -39,7 +39,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 80
     sget v0, Lcom/google/android/material/R$style;->Widget_MaterialComponents_ProgressIndicator:I
@@ -50,7 +50,7 @@
 .end method
 
 .method protected constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
-    .locals 8
+    .registers 13
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -188,7 +188,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/google/android/material/progressindicator/BaseProgressIndicator;)V
-    .locals 0
+    .registers 1
     .param p0, "x0"    # Lcom/google/android/material/progressindicator/BaseProgressIndicator;
 
     .line 70
@@ -198,7 +198,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/google/android/material/progressindicator/BaseProgressIndicator;)V
-    .locals 0
+    .registers 1
     .param p0, "x0"    # Lcom/google/android/material/progressindicator/BaseProgressIndicator;
 
     .line 70
@@ -208,7 +208,7 @@
 .end method
 
 .method static synthetic access$202(Lcom/google/android/material/progressindicator/BaseProgressIndicator;J)J
-    .locals 0
+    .registers 3
     .param p0, "x0"    # Lcom/google/android/material/progressindicator/BaseProgressIndicator;
     .param p1, "x1"    # J
 
@@ -219,7 +219,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/google/android/material/progressindicator/BaseProgressIndicator;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/progressindicator/BaseProgressIndicator;
 
     .line 70
@@ -229,7 +229,7 @@
 .end method
 
 .method static synthetic access$400(Lcom/google/android/material/progressindicator/BaseProgressIndicator;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/progressindicator/BaseProgressIndicator;
 
     .line 70
@@ -239,7 +239,7 @@
 .end method
 
 .method static synthetic access$500(Lcom/google/android/material/progressindicator/BaseProgressIndicator;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/progressindicator/BaseProgressIndicator;
 
     .line 70
@@ -249,7 +249,7 @@
 .end method
 
 .method static synthetic access$600(Lcom/google/android/material/progressindicator/BaseProgressIndicator;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/progressindicator/BaseProgressIndicator;
 
     .line 70
@@ -259,7 +259,7 @@
 .end method
 
 .method private getCurrentDrawingDelegate()Lcom/google/android/material/progressindicator/DrawingDelegate;
-    .locals 2
+    .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",
@@ -275,19 +275,19 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_17
 
     .line 363
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getIndeterminateDrawable()Lcom/google/android/material/progressindicator/IndeterminateDrawable;
 
     move-result-object v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_e
 
-    goto :goto_0
+    goto :goto_16
 
     .line 365
-    :cond_0
+    :cond_e
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getIndeterminateDrawable()Lcom/google/android/material/progressindicator/IndeterminateDrawable;
 
     move-result-object v0
@@ -297,20 +297,20 @@
     move-result-object v1
 
     .line 363
-    :goto_0
+    :goto_16
     return-object v1
 
     .line 367
-    :cond_1
+    :cond_17
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getProgressDrawable()Lcom/google/android/material/progressindicator/DeterminateDrawable;
 
     move-result-object v0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_1e
 
-    goto :goto_1
+    goto :goto_26
 
-    :cond_2
+    :cond_1e
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getProgressDrawable()Lcom/google/android/material/progressindicator/DeterminateDrawable;
 
     move-result-object v0
@@ -319,12 +319,12 @@
 
     move-result-object v1
 
-    :goto_1
+    :goto_26
     return-object v1
 .end method
 
 .method private internalHide()V
-    .locals 3
+    .registers 4
 
     .line 249
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -346,7 +346,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_15
 
     .line 253
     const/4 v0, 0x4
@@ -354,18 +354,18 @@
     invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
 
     .line 255
-    :cond_0
+    :cond_15
     return-void
 .end method
 
 .method private internalShow()V
-    .locals 2
+    .registers 3
 
     .line 213
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
     iget v0, p0, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->minHideDelay:I
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_a
 
     .line 215
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
@@ -375,7 +375,7 @@
     iput-wide v0, p0, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->lastShowStartTime:J
 
     .line 217
-    :cond_0
+    :cond_a
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
@@ -385,7 +385,7 @@
 .end method
 
 .method private isNoLongerNeedToBeVisible()Z
-    .locals 1
+    .registers 2
 
     .line 484
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -393,7 +393,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_10
 
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getProgressDrawable()Lcom/google/android/material/progressindicator/DeterminateDrawable;
 
@@ -403,15 +403,15 @@
 
     move-result v0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_21
 
     .line 485
-    :cond_0
+    :cond_10
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getIndeterminateDrawable()Lcom/google/android/material/progressindicator/IndeterminateDrawable;
 
     move-result-object v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_20
 
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getIndeterminateDrawable()Lcom/google/android/material/progressindicator/IndeterminateDrawable;
 
@@ -421,26 +421,26 @@
 
     move-result v0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_21
 
-    :cond_1
-    goto :goto_0
+    :cond_20
+    goto :goto_23
 
-    :cond_2
+    :cond_21
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_24
 
-    :goto_0
+    :goto_23
     const/4 v0, 0x1
 
     .line 484
-    :goto_1
+    :goto_24
     return v0
 .end method
 
 .method private registerAnimationCallbacks()V
-    .locals 2
+    .registers 3
 
     .line 163
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -448,13 +448,13 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_19
 
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getIndeterminateDrawable()Lcom/google/android/material/progressindicator/IndeterminateDrawable;
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_19
 
     .line 166
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getIndeterminateDrawable()Lcom/google/android/material/progressindicator/IndeterminateDrawable;
@@ -472,12 +472,12 @@
     invoke-virtual {v0, v1}, Lcom/google/android/material/progressindicator/IndeterminateAnimatorDelegate;->registerAnimatorsCompleteCallback(Landroidx/vectordrawable/graphics/drawable/Animatable2Compat$AnimationCallback;)V
 
     .line 172
-    :cond_0
+    :cond_19
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getProgressDrawable()Lcom/google/android/material/progressindicator/DeterminateDrawable;
 
     move-result-object v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_28
 
     .line 173
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getProgressDrawable()Lcom/google/android/material/progressindicator/DeterminateDrawable;
@@ -489,12 +489,12 @@
     invoke-virtual {v0, v1}, Lcom/google/android/material/progressindicator/DeterminateDrawable;->registerAnimationCallback(Landroidx/vectordrawable/graphics/drawable/Animatable2Compat$AnimationCallback;)V
 
     .line 176
-    :cond_1
+    :cond_28
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getIndeterminateDrawable()Lcom/google/android/material/progressindicator/IndeterminateDrawable;
 
     move-result-object v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_37
 
     .line 177
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getIndeterminateDrawable()Lcom/google/android/material/progressindicator/IndeterminateDrawable;
@@ -506,12 +506,12 @@
     invoke-virtual {v0, v1}, Lcom/google/android/material/progressindicator/IndeterminateDrawable;->registerAnimationCallback(Landroidx/vectordrawable/graphics/drawable/Animatable2Compat$AnimationCallback;)V
 
     .line 179
-    :cond_2
+    :cond_37
     return-void
 .end method
 
 .method private unregisterAnimationCallbacks()V
-    .locals 2
+    .registers 3
 
     .line 182
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -519,7 +519,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1a
 
     .line 183
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getIndeterminateDrawable()Lcom/google/android/material/progressindicator/IndeterminateDrawable;
@@ -542,12 +542,12 @@
     invoke-virtual {v0}, Lcom/google/android/material/progressindicator/IndeterminateAnimatorDelegate;->unregisterAnimatorsCompleteCallback()V
 
     .line 186
-    :cond_0
+    :cond_1a
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getProgressDrawable()Lcom/google/android/material/progressindicator/DeterminateDrawable;
 
     move-result-object v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_29
 
     .line 187
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getProgressDrawable()Lcom/google/android/material/progressindicator/DeterminateDrawable;
@@ -559,27 +559,27 @@
     invoke-virtual {v0, v1}, Lcom/google/android/material/progressindicator/DeterminateDrawable;->unregisterAnimationCallback(Landroidx/vectordrawable/graphics/drawable/Animatable2Compat$AnimationCallback;)Z
 
     .line 189
-    :cond_1
+    :cond_29
     return-void
 .end method
 
 
 # virtual methods
 .method protected applyNewVisibility(Z)V
-    .locals 3
+    .registers 5
     .param p1, "animate"    # Z
 
     .line 276
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
     iget-boolean v0, p0, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->isParentDoneInitializing:Z
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_5
 
     .line 277
     return-void
 
     .line 280
-    :cond_0
+    :cond_5
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getCurrentDrawable()Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
@@ -603,7 +603,7 @@
 .end method
 
 .method public getCurrentDrawable()Landroid/graphics/drawable/Drawable;
-    .locals 1
+    .registers 2
 
     .line 356
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -611,25 +611,25 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_b
 
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getIndeterminateDrawable()Lcom/google/android/material/progressindicator/IndeterminateDrawable;
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_0
+    :cond_b
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getProgressDrawable()Lcom/google/android/material/progressindicator/DeterminateDrawable;
 
     move-result-object v0
 
-    :goto_0
+    :goto_f
     return-object v0
 .end method
 
 .method public getHideAnimationBehavior()I
-    .locals 1
+    .registers 2
 
     .line 672
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -641,7 +641,7 @@
 .end method
 
 .method public bridge synthetic getIndeterminateDrawable()Landroid/graphics/drawable/Drawable;
-    .locals 1
+    .registers 2
 
     .line 70
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -653,7 +653,7 @@
 .end method
 
 .method public getIndeterminateDrawable()Lcom/google/android/material/progressindicator/IndeterminateDrawable;
-    .locals 1
+    .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",
@@ -673,7 +673,7 @@
 .end method
 
 .method public getIndicatorColor()[I
-    .locals 1
+    .registers 2
 
     .line 562
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -685,7 +685,7 @@
 .end method
 
 .method public bridge synthetic getProgressDrawable()Landroid/graphics/drawable/Drawable;
-    .locals 1
+    .registers 2
 
     .line 70
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -697,7 +697,7 @@
 .end method
 
 .method public getProgressDrawable()Lcom/google/android/material/progressindicator/DeterminateDrawable;
-    .locals 1
+    .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",
@@ -717,7 +717,7 @@
 .end method
 
 .method public getShowAnimationBehavior()I
-    .locals 1
+    .registers 2
 
     .line 647
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -729,7 +729,7 @@
 .end method
 
 .method public getTrackColor()I
-    .locals 1
+    .registers 2
 
     .line 594
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -741,7 +741,7 @@
 .end method
 
 .method public getTrackCornerRadius()I
-    .locals 1
+    .registers 2
 
     .line 621
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -753,7 +753,7 @@
 .end method
 
 .method public getTrackThickness()I
-    .locals 1
+    .registers 2
 
     .line 535
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -765,7 +765,7 @@
 .end method
 
 .method public invalidate()V
-    .locals 1
+    .registers 2
 
     .line 344
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -776,7 +776,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_10
 
     .line 346
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getCurrentDrawable()Landroid/graphics/drawable/Drawable;
@@ -786,12 +786,12 @@
     invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->invalidateSelf()V
 
     .line 348
-    :cond_0
+    :cond_10
     return-void
 .end method
 
 .method isEffectivelyVisible()Z
-    .locals 5
+    .registers 6
 
     .line 463
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -799,20 +799,20 @@
 
     .line 465
     .local v0, "current":Landroid/view/View;
-    :goto_0
+    :goto_1
     invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
 
     move-result v1
 
     const/4 v2, 0x0
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_9
 
     .line 466
     return v2
 
     .line 468
-    :cond_0
+    :cond_9
     invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v1
@@ -821,42 +821,42 @@
     .local v1, "parent":Landroid/view/ViewParent;
     const/4 v3, 0x1
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_18
 
     .line 470
     invoke-virtual {p0}, Landroid/view/View;->getWindowVisibility()I
 
     move-result v4
 
-    if-nez v4, :cond_1
+    if-nez v4, :cond_17
 
     move v2, v3
 
-    :cond_1
+    :cond_17
     return v2
 
     .line 472
-    :cond_2
+    :cond_18
     instance-of v2, v1, Landroid/view/View;
 
-    if-nez v2, :cond_3
+    if-nez v2, :cond_1d
 
     .line 473
     return v3
 
     .line 475
-    :cond_3
+    :cond_1d
     move-object v0, v1
 
     check-cast v0, Landroid/view/View;
 
     .line 476
     .end local v1    # "parent":Landroid/view/ViewParent;
-    goto :goto_0
+    goto :goto_1
 .end method
 
 .method protected onAttachedToWindow()V
-    .locals 1
+    .registers 2
 
     .line 286
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -870,18 +870,18 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     .line 290
     invoke-direct {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->internalShow()V
 
     .line 292
-    :cond_0
+    :cond_f
     return-void
 .end method
 
 .method protected onDetachedFromWindow()V
-    .locals 1
+    .registers 2
 
     .line 297
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -914,14 +914,14 @@
 .end method
 
 .method protected declared-synchronized onDraw(Landroid/graphics/Canvas;)V
-    .locals 5
+    .registers 7
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
     monitor-enter p0
 
     .line 308
-    :try_start_0
+    :try_start_1
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
     move-result v0
@@ -932,30 +932,30 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_14
 
     invoke-virtual {p0}, Landroid/view/View;->getPaddingTop()I
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_21
 
-    goto :goto_0
+    goto :goto_14
 
     .line 307
     .end local v0    # "saveCount":I
     .end local p0    # "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
     .end local p1    # "canvas":Landroid/graphics/Canvas;
-    :catchall_0
+    :catchall_12
     move-exception p1
 
-    goto :goto_1
+    goto :goto_59
 
     .line 310
     .restart local v0    # "saveCount":I
     .restart local p1    # "canvas":Landroid/graphics/Canvas;
-    :cond_0
-    :goto_0
+    :cond_14
+    :goto_14
     invoke-virtual {p0}, Landroid/view/View;->getPaddingLeft()I
 
     move-result v1
@@ -971,21 +971,21 @@
     invoke-virtual {p1, v1, v2}, Landroid/graphics/Canvas;->translate(FF)V
 
     .line 312
-    :cond_1
+    :cond_21
     invoke-virtual {p0}, Landroid/view/View;->getPaddingRight()I
 
     move-result v1
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_2d
 
     invoke-virtual {p0}, Landroid/view/View;->getPaddingBottom()I
 
     move-result v1
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_4d
 
     .line 313
-    :cond_2
+    :cond_2d
     invoke-virtual {p0}, Landroid/view/View;->getWidth()I
 
     move-result v1
@@ -1029,7 +1029,7 @@
     .line 319
     .end local v1    # "w":I
     .end local v2    # "h":I
-    :cond_3
+    :cond_4d
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getCurrentDrawable()Landroid/graphics/drawable/Drawable;
 
     move-result-object v1
@@ -1038,8 +1038,8 @@
 
     .line 321
     invoke-virtual {p1, v0}, Landroid/graphics/Canvas;->restoreToCount(I)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_57
+    .catchall {:try_start_1 .. :try_end_57} :catchall_12
 
     .line 322
     monitor-exit p0
@@ -1049,14 +1049,14 @@
     .line 307
     .end local v0    # "saveCount":I
     .end local p1    # "canvas":Landroid/graphics/Canvas;
-    :goto_1
+    :goto_59
     monitor-exit p0
 
     throw p1
 .end method
 
 .method protected declared-synchronized onMeasure(II)V
-    .locals 6
+    .registers 9
     .param p1, "widthMeasureSpec"    # I
     .param p2, "heightMeasureSpec"    # I
 
@@ -1064,19 +1064,19 @@
     monitor-enter p0
 
     .line 326
-    :try_start_0
+    :try_start_1
     invoke-super {p0, p1, p2}, Landroid/widget/ProgressBar;->onMeasure(II)V
 
     .line 327
     invoke-direct {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getCurrentDrawingDelegate()Lcom/google/android/material/progressindicator/DrawingDelegate;
 
     move-result-object v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_8
+    .catchall {:try_start_1 .. :try_end_8} :catchall_1b
 
     .line 328
     .local v0, "drawingDelegate":Lcom/google/android/material/progressindicator/DrawingDelegate;, "Lcom/google/android/material/progressindicator/DrawingDelegate<TS;>;"
-    if-nez v0, :cond_0
+    if-nez v0, :cond_c
 
     .line 329
     monitor-exit p0
@@ -1084,8 +1084,8 @@
     return-void
 
     .line 331
-    :cond_0
-    :try_start_1
+    :cond_c
+    :try_start_c
     invoke-virtual {v0}, Lcom/google/android/material/progressindicator/DrawingDelegate;->getPreferredWidth()I
 
     move-result v1
@@ -1098,14 +1098,14 @@
 
     .line 333
     .local v2, "drawableMeasuredHeight":I
-    if-gez v1, :cond_1
+    if-gez v1, :cond_1d
 
     .line 335
     invoke-virtual {p0}, Landroid/view/View;->getMeasuredWidth()I
 
     move-result v3
 
-    goto :goto_0
+    goto :goto_27
 
     .line 325
     .end local v0    # "drawingDelegate":Lcom/google/android/material/progressindicator/DrawingDelegate;, "Lcom/google/android/material/progressindicator/DrawingDelegate<TS;>;"
@@ -1114,10 +1114,10 @@
     .end local p0    # "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
     .end local p1    # "widthMeasureSpec":I
     .end local p2    # "heightMeasureSpec":I
-    :catchall_0
+    :catchall_1b
     move-exception p1
 
-    goto :goto_2
+    goto :goto_3d
 
     .line 336
     .restart local v0    # "drawingDelegate":Lcom/google/android/material/progressindicator/DrawingDelegate;, "Lcom/google/android/material/progressindicator/DrawingDelegate<TS;>;"
@@ -1125,7 +1125,7 @@
     .restart local v2    # "drawableMeasuredHeight":I
     .restart local p1    # "widthMeasureSpec":I
     .restart local p2    # "heightMeasureSpec":I
-    :cond_1
+    :cond_1d
     invoke-virtual {p0}, Landroid/view/View;->getPaddingLeft()I
 
     move-result v3
@@ -1138,18 +1138,18 @@
 
     add-int/2addr v3, v4
 
-    :goto_0
-    if-gez v2, :cond_2
+    :goto_27
+    if-gez v2, :cond_2e
 
     .line 338
     invoke-virtual {p0}, Landroid/view/View;->getMeasuredHeight()I
 
     move-result v4
 
-    goto :goto_1
+    goto :goto_38
 
     .line 339
-    :cond_2
+    :cond_2e
     invoke-virtual {p0}, Landroid/view/View;->getPaddingTop()I
 
     move-result v4
@@ -1163,10 +1163,10 @@
     add-int/2addr v4, v5
 
     .line 333
-    :goto_1
+    :goto_38
     invoke-virtual {p0, v3, v4}, Landroid/view/View;->setMeasuredDimension(II)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_3b
+    .catchall {:try_start_c .. :try_end_3b} :catchall_1b
 
     .line 340
     monitor-exit p0
@@ -1179,14 +1179,14 @@
     .end local v2    # "drawableMeasuredHeight":I
     .end local p1    # "widthMeasureSpec":I
     .end local p2    # "heightMeasureSpec":I
-    :goto_2
+    :goto_3d
     monitor-exit p0
 
     throw p1
 .end method
 
 .method protected onVisibilityChanged(Landroid/view/View;I)V
-    .locals 1
+    .registers 4
     .param p1, "changedView"    # Landroid/view/View;
     .param p2, "visibility"    # I
 
@@ -1195,16 +1195,16 @@
     invoke-super {p0, p1, p2}, Landroid/view/View;->onVisibilityChanged(Landroid/view/View;I)V
 
     .line 260
-    if-nez p2, :cond_0
+    if-nez p2, :cond_7
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_7
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_8
     invoke-virtual {p0, v0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->applyNewVisibility(Z)V
 
     .line 261
@@ -1212,7 +1212,7 @@
 .end method
 
 .method protected onWindowVisibilityChanged(I)V
-    .locals 1
+    .registers 3
     .param p1, "visibility"    # I
 
     .line 265
@@ -1229,7 +1229,7 @@
 .end method
 
 .method public setAnimatorDurationScaleProvider(Lcom/google/android/material/progressindicator/AnimatorDurationScaleProvider;)V
-    .locals 1
+    .registers 3
     .param p1, "animatorDurationScaleProvider"    # Lcom/google/android/material/progressindicator/AnimatorDurationScaleProvider;
 
     .line 763
@@ -1241,7 +1241,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     .line 765
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getProgressDrawable()Lcom/google/android/material/progressindicator/DeterminateDrawable;
@@ -1251,12 +1251,12 @@
     iput-object p1, v0, Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;->animatorDurationScaleProvider:Lcom/google/android/material/progressindicator/AnimatorDurationScaleProvider;
 
     .line 767
-    :cond_0
+    :cond_e
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getIndeterminateDrawable()Lcom/google/android/material/progressindicator/IndeterminateDrawable;
 
     move-result-object v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1a
 
     .line 768
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getIndeterminateDrawable()Lcom/google/android/material/progressindicator/IndeterminateDrawable;
@@ -1266,12 +1266,12 @@
     iput-object p1, v0, Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;->animatorDurationScaleProvider:Lcom/google/android/material/progressindicator/AnimatorDurationScaleProvider;
 
     .line 770
-    :cond_1
+    :cond_1a
     return-void
 .end method
 
 .method public setHideAnimationBehavior(I)V
-    .locals 1
+    .registers 3
     .param p1, "hideAnimationBehavior"    # I
 
     .line 684
@@ -1288,21 +1288,21 @@
 .end method
 
 .method public declared-synchronized setIndeterminate(Z)V
-    .locals 4
+    .registers 6
     .param p1, "indeterminate"    # Z
 
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
     monitor-enter p0
 
     .line 498
-    :try_start_0
+    :try_start_1
     invoke-virtual {p0}, Landroid/widget/ProgressBar;->isIndeterminate()Z
 
     move-result v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_5
+    .catchall {:try_start_1 .. :try_end_5} :catchall_1a
 
-    if-ne p1, v0, :cond_0
+    if-ne p1, v0, :cond_9
 
     .line 500
     monitor-exit p0
@@ -1310,20 +1310,20 @@
     return-void
 
     .line 503
-    :cond_0
-    :try_start_1
+    :cond_9
+    :try_start_9
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->visibleToUser()Z
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_1c
 
-    if-nez p1, :cond_1
+    if-nez p1, :cond_12
 
-    goto :goto_0
+    goto :goto_1c
 
     .line 504
-    :cond_1
+    :cond_12
     new-instance v0, Ljava/lang/IllegalStateException;
 
     const-string v1, "Cannot switch to indeterminate mode while the progress indicator is visible."
@@ -1335,15 +1335,15 @@
     .line 497
     .end local p0    # "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
     .end local p1    # "indeterminate":Z
-    :catchall_0
+    :catchall_1a
     move-exception p1
 
-    goto :goto_1
+    goto :goto_40
 
     .line 510
     .restart local p1    # "indeterminate":Z
-    :cond_2
-    :goto_0
+    :cond_1c
+    :goto_1c
     nop
 
     .line 511
@@ -1355,13 +1355,13 @@
 
     .line 512
     .local v0, "oldDrawable":Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_28
 
     .line 513
     invoke-virtual {v0}, Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;->hideNow()Z
 
     .line 515
-    :cond_3
+    :cond_28
     invoke-super {p0, p1}, Landroid/widget/ProgressBar;->setIndeterminate(Z)V
 
     .line 516
@@ -1378,7 +1378,7 @@
     .local v1, "newDrawable":Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;
     const/4 v2, 0x0
 
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_3c
 
     .line 519
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->visibleToUser()Z
@@ -1388,10 +1388,10 @@
     invoke-virtual {v1, v3, v2, v2}, Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;->setVisible(ZZZ)Z
 
     .line 523
-    :cond_4
+    :cond_3c
     iput-boolean v2, p0, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->isIndeterminateModeChangeRequested:Z
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_3e
+    .catchall {:try_start_9 .. :try_end_3e} :catchall_1a
 
     .line 524
     monitor-exit p0
@@ -1402,19 +1402,19 @@
     .end local v0    # "oldDrawable":Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;
     .end local v1    # "newDrawable":Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;
     .end local p1    # "indeterminate":Z
-    :goto_1
+    :goto_40
     monitor-exit p0
 
     throw p1
 .end method
 
 .method public setIndeterminateDrawable(Landroid/graphics/drawable/Drawable;)V
-    .locals 2
+    .registers 4
     .param p1, "drawable"    # Landroid/graphics/drawable/Drawable;
 
     .line 404
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
-    if-nez p1, :cond_0
+    if-nez p1, :cond_7
 
     .line 405
     const/4 v0, 0x0
@@ -1425,10 +1425,10 @@
     return-void
 
     .line 408
-    :cond_0
+    :cond_7
     instance-of v0, p1, Lcom/google/android/material/progressindicator/IndeterminateDrawable;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_15
 
     .line 409
     move-object v0, p1
@@ -1444,7 +1444,7 @@
     return-void
 
     .line 412
-    :cond_1
+    :cond_15
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Cannot set framework drawable as indeterminate drawable."
@@ -1455,14 +1455,14 @@
 .end method
 
 .method public varargs setIndicatorColor([I)V
-    .locals 3
+    .registers 5
     .param p1, "indicatorColors"    # [I
 
     .line 574
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
     array-length v0, p1
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_13
 
     .line 576
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -1484,7 +1484,7 @@
     move-object p1, v0
 
     .line 578
-    :cond_0
+    :cond_13
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getIndicatorColor()[I
 
     move-result-object v0
@@ -1493,7 +1493,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_2f
 
     .line 579
     iget-object v0, p0, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->spec:Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;
@@ -1515,26 +1515,26 @@
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->invalidate()V
 
     .line 583
-    :cond_1
+    :cond_2f
     return-void
 .end method
 
 .method public declared-synchronized setProgress(I)V
-    .locals 1
+    .registers 3
     .param p1, "progress"    # I
 
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
     monitor-enter p0
 
     .line 699
-    :try_start_0
+    :try_start_1
     invoke-virtual {p0}, Landroid/widget/ProgressBar;->isIndeterminate()Z
 
     move-result v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_5
+    .catchall {:try_start_1 .. :try_end_5} :catchall_f
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     .line 700
     monitor-exit p0
@@ -1542,13 +1542,13 @@
     return-void
 
     .line 702
-    :cond_0
+    :cond_9
     const/4 v0, 0x0
 
-    :try_start_1
+    :try_start_a
     invoke-virtual {p0, p1, v0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->setProgressCompat(IZ)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_d
+    .catchall {:try_start_a .. :try_end_d} :catchall_f
 
     .line 703
     monitor-exit p0
@@ -1558,7 +1558,7 @@
     .line 698
     .end local p0    # "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
     .end local p1    # "progress":I
-    :catchall_0
+    :catchall_f
     move-exception p1
 
     monitor-exit p0
@@ -1567,7 +1567,7 @@
 .end method
 
 .method public setProgressCompat(IZ)V
-    .locals 2
+    .registers 5
     .param p1, "progress"    # I
     .param p2, "animated"    # Z
 
@@ -1577,14 +1577,14 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_48
 
     .line 717
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getProgressDrawable()Lcom/google/android/material/progressindicator/DeterminateDrawable;
 
     move-result-object v0
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_5a
 
     .line 720
     iput p1, p0, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->storedProgress:I
@@ -1608,7 +1608,7 @@
 
     nop
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_3e
 
     iget-object v0, p0, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->animatorDurationScaleProvider:Lcom/google/android/material/progressindicator/AnimatorDurationScaleProvider;
 
@@ -1630,12 +1630,12 @@
 
     cmpl-float v0, v0, v1
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_32
 
-    goto :goto_0
+    goto :goto_3e
 
     .line 730
-    :cond_0
+    :cond_32
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getIndeterminateDrawable()Lcom/google/android/material/progressindicator/IndeterminateDrawable;
 
     move-result-object v0
@@ -1646,11 +1646,11 @@
 
     invoke-virtual {v0}, Lcom/google/android/material/progressindicator/IndeterminateAnimatorDelegate;->requestCancelAnimatorAfterCurrentCycle()V
 
-    goto :goto_1
+    goto :goto_5a
 
     .line 728
-    :cond_1
-    :goto_0
+    :cond_3e
+    :goto_3e
     iget-object v0, p0, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->switchIndeterminateModeCallback:Landroidx/vectordrawable/graphics/drawable/Animatable2Compat$AnimationCallback;
 
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getIndeterminateDrawable()Lcom/google/android/material/progressindicator/IndeterminateDrawable;
@@ -1659,10 +1659,10 @@
 
     invoke-virtual {v0, v1}, Landroidx/vectordrawable/graphics/drawable/Animatable2Compat$AnimationCallback;->onAnimationEnd(Landroid/graphics/drawable/Drawable;)V
 
-    goto :goto_1
+    goto :goto_5a
 
     .line 736
-    :cond_2
+    :cond_48
     invoke-super {p0, p1}, Landroid/widget/ProgressBar;->setProgress(I)V
 
     .line 738
@@ -1670,9 +1670,9 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_5a
 
-    if-nez p2, :cond_3
+    if-nez p2, :cond_5a
 
     .line 739
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->getProgressDrawable()Lcom/google/android/material/progressindicator/DeterminateDrawable;
@@ -1682,18 +1682,18 @@
     invoke-virtual {v0}, Lcom/google/android/material/progressindicator/DeterminateDrawable;->jumpToCurrentState()V
 
     .line 742
-    :cond_3
-    :goto_1
+    :cond_5a
+    :goto_5a
     return-void
 .end method
 
 .method public setProgressDrawable(Landroid/graphics/drawable/Drawable;)V
-    .locals 3
+    .registers 5
     .param p1, "drawable"    # Landroid/graphics/drawable/Drawable;
 
     .line 379
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
-    if-nez p1, :cond_0
+    if-nez p1, :cond_7
 
     .line 380
     const/4 v0, 0x0
@@ -1704,10 +1704,10 @@
     return-void
 
     .line 383
-    :cond_0
+    :cond_7
     instance-of v0, p1, Lcom/google/android/material/progressindicator/DeterminateDrawable;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_24
 
     .line 384
     move-object v0, p1
@@ -1746,7 +1746,7 @@
     return-void
 
     .line 392
-    :cond_1
+    :cond_24
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Cannot set framework drawable as progress drawable."
@@ -1757,7 +1757,7 @@
 .end method
 
 .method public setShowAnimationBehavior(I)V
-    .locals 1
+    .registers 3
     .param p1, "showAnimationBehavior"    # I
 
     .line 659
@@ -1774,7 +1774,7 @@
 .end method
 
 .method public setTrackColor(I)V
-    .locals 1
+    .registers 3
     .param p1, "trackColor"    # I
 
     .line 606
@@ -1783,7 +1783,7 @@
 
     iget v0, v0, Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;->trackColor:I
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_d
 
     .line 607
     iget-object v0, p0, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->spec:Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;
@@ -1794,12 +1794,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->invalidate()V
 
     .line 610
-    :cond_0
+    :cond_d
     return-void
 .end method
 
 .method public setTrackCornerRadius(I)V
-    .locals 2
+    .registers 4
     .param p1, "trackCornerRadius"    # I
 
     .line 633
@@ -1808,7 +1808,7 @@
 
     iget v0, v0, Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;->trackCornerRadius:I
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_14
 
     .line 634
     iget-object v0, p0, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->spec:Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;
@@ -1826,12 +1826,12 @@
     iput v1, v0, Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;->trackCornerRadius:I
 
     .line 636
-    :cond_0
+    :cond_14
     return-void
 .end method
 
 .method public setTrackThickness(I)V
-    .locals 1
+    .registers 3
     .param p1, "trackThickness"    # I
 
     .line 547
@@ -1840,7 +1840,7 @@
 
     iget v0, v0, Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;->trackThickness:I
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_d
 
     .line 548
     iget-object v0, p0, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->spec:Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;
@@ -1851,31 +1851,31 @@
     invoke-virtual {p0}, Landroid/view/View;->requestLayout()V
 
     .line 551
-    :cond_0
+    :cond_d
     return-void
 .end method
 
 .method public setVisibilityAfterHide(I)V
-    .locals 2
+    .registers 4
     .param p1, "visibility"    # I
 
     .line 750
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_9
 
     const/4 v0, 0x4
 
-    if-eq p1, v0, :cond_0
+    if-eq p1, v0, :cond_9
 
     const/16 v0, 0x8
 
-    if-ne p1, v0, :cond_1
+    if-ne p1, v0, :cond_a
 
-    :cond_0
-    goto :goto_0
+    :cond_9
+    goto :goto_12
 
     .line 751
-    :cond_1
+    :cond_a
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "The component\'s visibility must be one of VISIBLE, INVISIBLE, and GONE defined in View."
@@ -1885,7 +1885,7 @@
     throw v0
 
     .line 755
-    :goto_0
+    :goto_12
     iput p1, p0, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->visibilityAfterHide:I
 
     .line 756
@@ -1893,7 +1893,7 @@
 .end method
 
 .method visibleToUser()Z
-    .locals 1
+    .registers 2
 
     .line 434
     .local p0, "this":Lcom/google/android/material/progressindicator/BaseProgressIndicator;, "Lcom/google/android/material/progressindicator/BaseProgressIndicator<TS;>;"
@@ -1901,30 +1901,30 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 435
     invoke-virtual {p0}, Landroid/view/View;->getWindowVisibility()I
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_14
 
     .line 436
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->isEffectivelyVisible()Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_15
 
-    :cond_0
+    :cond_14
     const/4 v0, 0x0
 
     .line 434
-    :goto_0
+    :goto_15
     return v0
 .end method

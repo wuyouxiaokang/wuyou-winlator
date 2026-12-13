@@ -26,7 +26,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$UBSDgrOq9zcXOgUiehFirYpViC4(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter;Lcom/winlator/inputcontrols/ExternalControllerBinding;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter;->lambda$onBindViewHolder$0(Lcom/winlator/inputcontrols/ExternalControllerBinding;Landroid/view/View;)V
@@ -35,7 +35,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$ozN61Ho1vuU7ZJDWPzseMpKQWi4(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;Landroid/content/Context;Lcom/winlator/inputcontrols/ExternalControllerBinding;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter;->lambda$loadBindingSpinner$1(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;Landroid/content/Context;Lcom/winlator/inputcontrols/ExternalControllerBinding;)V
@@ -44,7 +44,7 @@
 .end method
 
 .method private constructor <init>(Lcom/winlator/ExternalControllerBindingsActivity;)V
-    .locals 0
+    .registers 2
 
     .line 165
     iput-object p1, p0, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter;->this$0:Lcom/winlator/ExternalControllerBindingsActivity;
@@ -55,7 +55,7 @@
 .end method
 
 .method synthetic constructor <init>(Lcom/winlator/ExternalControllerBindingsActivity;Lcom/winlator/ExternalControllerBindingsActivity$1;)V
-    .locals 0
+    .registers 3
     .param p1, "x0"    # Lcom/winlator/ExternalControllerBindingsActivity;
     .param p2, "x1"    # Lcom/winlator/ExternalControllerBindingsActivity$1;
 
@@ -66,7 +66,7 @@
 .end method
 
 .method private static synthetic lambda$loadBindingSpinner$1(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;Landroid/content/Context;Lcom/winlator/inputcontrols/ExternalControllerBinding;)V
-    .locals 4
+    .registers 7
     .param p0, "holder"    # Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;
     .param p1, "$this"    # Landroid/content/Context;
     .param p2, "item"    # Lcom/winlator/inputcontrols/ExternalControllerBinding;
@@ -76,6 +76,7 @@
 
     .line 209
     .local v0, "bindingEntries":[Ljava/lang/String;
+    # getter for: Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->bindingType:Landroid/widget/Spinner;
     invoke-static {p0}, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->access$500(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;)Landroid/widget/Spinner;
 
     move-result-object v1
@@ -84,29 +85,29 @@
 
     move-result v1
 
-    packed-switch v1, :pswitch_data_0
+    packed-switch v1, :pswitch_data_3c
 
-    goto :goto_0
+    goto :goto_1c
 
     .line 217
-    :pswitch_0
+    :pswitch_d
     invoke-static {}, Lcom/winlator/inputcontrols/Binding;->gamepadBindingLabels()[Ljava/lang/String;
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_1c
 
     .line 214
-    :pswitch_1
+    :pswitch_12
     invoke-static {}, Lcom/winlator/inputcontrols/Binding;->mouseBindingLabels()[Ljava/lang/String;
 
     move-result-object v0
 
     .line 215
-    goto :goto_0
+    goto :goto_1c
 
     .line 211
-    :pswitch_2
+    :pswitch_17
     invoke-static {}, Lcom/winlator/inputcontrols/Binding;->keyboardBindingLabels()[Ljava/lang/String;
 
     move-result-object v0
@@ -115,7 +116,8 @@
     nop
 
     .line 221
-    :goto_0
+    :goto_1c
+    # getter for: Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->binding:Landroid/widget/Spinner;
     invoke-static {p0}, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->access$700(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;)Landroid/widget/Spinner;
 
     move-result-object v1
@@ -129,6 +131,7 @@
     invoke-virtual {v1, v2}, Landroid/widget/Spinner;->setAdapter(Landroid/widget/SpinnerAdapter;)V
 
     .line 222
+    # getter for: Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->binding:Landroid/widget/Spinner;
     invoke-static {p0}, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->access$700(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;)Landroid/widget/Spinner;
 
     move-result-object v1
@@ -148,22 +151,23 @@
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_3c
     .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_17
+        :pswitch_12
+        :pswitch_d
     .end packed-switch
 .end method
 
 .method private synthetic lambda$onBindViewHolder$0(Lcom/winlator/inputcontrols/ExternalControllerBinding;Landroid/view/View;)V
-    .locals 1
+    .registers 4
     .param p1, "item"    # Lcom/winlator/inputcontrols/ExternalControllerBinding;
     .param p2, "view"    # Landroid/view/View;
 
     .line 192
     iget-object v0, p0, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter;->this$0:Lcom/winlator/ExternalControllerBindingsActivity;
 
+    # getter for: Lcom/winlator/ExternalControllerBindingsActivity;->controller:Lcom/winlator/inputcontrols/ExternalController;
     invoke-static {v0}, Lcom/winlator/ExternalControllerBindingsActivity;->access$200(Lcom/winlator/ExternalControllerBindingsActivity;)Lcom/winlator/inputcontrols/ExternalController;
 
     move-result-object v0
@@ -173,6 +177,7 @@
     .line 193
     iget-object v0, p0, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter;->this$0:Lcom/winlator/ExternalControllerBindingsActivity;
 
+    # getter for: Lcom/winlator/ExternalControllerBindingsActivity;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
     invoke-static {v0}, Lcom/winlator/ExternalControllerBindingsActivity;->access$600(Lcom/winlator/ExternalControllerBindingsActivity;)Lcom/winlator/inputcontrols/ControlsProfile;
 
     move-result-object v0
@@ -185,6 +190,7 @@
     .line 195
     iget-object v0, p0, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter;->this$0:Lcom/winlator/ExternalControllerBindingsActivity;
 
+    # invokes: Lcom/winlator/ExternalControllerBindingsActivity;->updateEmptyTextView()V
     invoke-static {v0}, Lcom/winlator/ExternalControllerBindingsActivity;->access$800(Lcom/winlator/ExternalControllerBindingsActivity;)V
 
     .line 196
@@ -192,7 +198,7 @@
 .end method
 
 .method private loadBindingSpinner(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;Lcom/winlator/inputcontrols/ExternalControllerBinding;)V
-    .locals 6
+    .registers 9
     .param p1, "holder"    # Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;
     .param p2, "item"    # Lcom/winlator/inputcontrols/ExternalControllerBinding;
 
@@ -207,6 +213,7 @@
 
     .line 225
     .local v1, "update":Ljava/lang/Runnable;
+    # getter for: Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->bindingType:Landroid/widget/Spinner;
     invoke-static {p1}, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->access$500(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;)Landroid/widget/Spinner;
 
     move-result-object v2
@@ -230,26 +237,28 @@
 
     const/4 v4, 0x0
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_26
 
     .line 237
+    # getter for: Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->bindingType:Landroid/widget/Spinner;
     invoke-static {p1}, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->access$500(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;)Landroid/widget/Spinner;
 
     move-result-object v3
 
     invoke-virtual {v3, v4, v4}, Landroid/widget/AbsSpinner;->setSelection(IZ)V
 
-    goto :goto_0
+    goto :goto_43
 
     .line 239
-    :cond_0
+    :cond_26
     invoke-virtual {v2}, Lcom/winlator/inputcontrols/Binding;->isMouse()Z
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_35
 
     .line 240
+    # getter for: Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->bindingType:Landroid/widget/Spinner;
     invoke-static {p1}, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->access$500(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;)Landroid/widget/Spinner;
 
     move-result-object v3
@@ -258,17 +267,18 @@
 
     invoke-virtual {v3, v5, v4}, Landroid/widget/AbsSpinner;->setSelection(IZ)V
 
-    goto :goto_0
+    goto :goto_43
 
     .line 242
-    :cond_1
+    :cond_35
     invoke-virtual {v2}, Lcom/winlator/inputcontrols/Binding;->isGamepad()Z
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_43
 
     .line 243
+    # getter for: Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->bindingType:Landroid/widget/Spinner;
     invoke-static {p1}, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->access$500(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;)Landroid/widget/Spinner;
 
     move-result-object v3
@@ -278,8 +288,9 @@
     invoke-virtual {v3, v5, v4}, Landroid/widget/AbsSpinner;->setSelection(IZ)V
 
     .line 246
-    :cond_2
-    :goto_0
+    :cond_43
+    :goto_43
+    # getter for: Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->binding:Landroid/widget/Spinner;
     invoke-static {p1}, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->access$700(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;)Landroid/widget/Spinner;
 
     move-result-object v3
@@ -300,11 +311,12 @@
 
 # virtual methods
 .method public final getItemCount()I
-    .locals 1
+    .registers 2
 
     .line 201
     iget-object v0, p0, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter;->this$0:Lcom/winlator/ExternalControllerBindingsActivity;
 
+    # getter for: Lcom/winlator/ExternalControllerBindingsActivity;->controller:Lcom/winlator/inputcontrols/ExternalController;
     invoke-static {v0}, Lcom/winlator/ExternalControllerBindingsActivity;->access$200(Lcom/winlator/ExternalControllerBindingsActivity;)Lcom/winlator/inputcontrols/ExternalController;
 
     move-result-object v0
@@ -317,7 +329,7 @@
 .end method
 
 .method public bridge synthetic onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V
-    .locals 0
+    .registers 3
 
     .line 165
     check-cast p1, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;
@@ -328,13 +340,14 @@
 .end method
 
 .method public onBindViewHolder(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;I)V
-    .locals 3
+    .registers 6
     .param p1, "holder"    # Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;
     .param p2, "position"    # I
 
     .line 188
     iget-object v0, p0, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter;->this$0:Lcom/winlator/ExternalControllerBindingsActivity;
 
+    # getter for: Lcom/winlator/ExternalControllerBindingsActivity;->controller:Lcom/winlator/inputcontrols/ExternalController;
     invoke-static {v0}, Lcom/winlator/ExternalControllerBindingsActivity;->access$200(Lcom/winlator/ExternalControllerBindingsActivity;)Lcom/winlator/inputcontrols/ExternalController;
 
     move-result-object v0
@@ -345,6 +358,7 @@
 
     .line 189
     .local v0, "item":Lcom/winlator/inputcontrols/ExternalControllerBinding;
+    # getter for: Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->title:Landroid/widget/TextView;
     invoke-static {p1}, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->access$300(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;)Landroid/widget/TextView;
 
     move-result-object v1
@@ -359,6 +373,7 @@
     invoke-direct {p0, p1, v0}, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter;->loadBindingSpinner(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;Lcom/winlator/inputcontrols/ExternalControllerBinding;)V
 
     .line 191
+    # getter for: Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->removeButton:Landroid/widget/ImageButton;
     invoke-static {p1}, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;->access$400(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;)Landroid/widget/ImageButton;
 
     move-result-object v1
@@ -374,7 +389,7 @@
 .end method
 
 .method public bridge synthetic onCreateViewHolder(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;
-    .locals 0
+    .registers 3
 
     .line 165
     invoke-virtual {p0, p1, p2}, Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter;->onCreateViewHolder(Landroid/view/ViewGroup;I)Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;
@@ -385,7 +400,7 @@
 .end method
 
 .method public final onCreateViewHolder(Landroid/view/ViewGroup;I)Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;
-    .locals 4
+    .registers 7
     .param p1, "parent"    # Landroid/view/ViewGroup;
     .param p2, "viewType"    # I
 

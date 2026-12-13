@@ -20,7 +20,7 @@
 
 # direct methods
 .method constructor <init>(Ljava/lang/Runnable;)V
-    .locals 0
+    .registers 2
 
     .line 349
     iput-object p1, p0, Lcom/winlator/core/AppUtils$2;->val$callback:Ljava/lang/Runnable;
@@ -33,7 +33,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 1
+    .registers 2
 
     .line 352
     iget-object v0, p0, Lcom/winlator/core/AppUtils$2;->val$callback:Ljava/lang/Runnable;

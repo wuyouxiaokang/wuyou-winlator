@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static createPixmap(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 9
+    .registers 12
     .param p0, "client"    # Lcom/winlator/xserver/XClient;
     .param p1, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p2, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -45,7 +45,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_3
+    if-eqz v5, :cond_4e
 
     .line 22
     iget-object v5, p0, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
@@ -58,7 +58,7 @@
 
     .line 23
     .local v5, "drawable":Lcom/winlator/xserver/Drawable;
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_48
 
     .line 25
     iget-object v6, p0, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
@@ -71,7 +71,7 @@
 
     .line 26
     .local v6, "backingStore":Lcom/winlator/xserver/Drawable;
-    if-eqz v6, :cond_1
+    if-eqz v6, :cond_42
 
     .line 27
     iget-object v7, p0, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
@@ -84,7 +84,7 @@
 
     .line 28
     .local v7, "pixmap":Lcom/winlator/xserver/Pixmap;
-    if-eqz v7, :cond_0
+    if-eqz v7, :cond_3c
 
     .line 29
     invoke-virtual {p0, v7}, Lcom/winlator/xserver/XClient;->registerAsOwnerOfResource(Lcom/winlator/xserver/XResource;)V
@@ -93,7 +93,7 @@
     return-void
 
     .line 28
-    :cond_0
+    :cond_3c
     new-instance v8, Lcom/winlator/xserver/errors/BadIdChoice;
 
     invoke-direct {v8, v1}, Lcom/winlator/xserver/errors/BadIdChoice;-><init>(I)V
@@ -102,7 +102,7 @@
 
     .line 26
     .end local v7    # "pixmap":Lcom/winlator/xserver/Pixmap;
-    :cond_1
+    :cond_42
     new-instance v7, Lcom/winlator/xserver/errors/BadIdChoice;
 
     invoke-direct {v7, v1}, Lcom/winlator/xserver/errors/BadIdChoice;-><init>(I)V
@@ -111,7 +111,7 @@
 
     .line 23
     .end local v6    # "backingStore":Lcom/winlator/xserver/Drawable;
-    :cond_2
+    :cond_48
     new-instance v6, Lcom/winlator/xserver/errors/BadDrawable;
 
     invoke-direct {v6, v2}, Lcom/winlator/xserver/errors/BadDrawable;-><init>(I)V
@@ -120,7 +120,7 @@
 
     .line 20
     .end local v5    # "drawable":Lcom/winlator/xserver/Drawable;
-    :cond_3
+    :cond_4e
     new-instance v5, Lcom/winlator/xserver/errors/BadIdChoice;
 
     invoke-direct {v5, v1}, Lcom/winlator/xserver/errors/BadIdChoice;-><init>(I)V
@@ -129,7 +129,7 @@
 .end method
 
 .method public static freePixmap(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 2
+    .registers 5
     .param p0, "client"    # Lcom/winlator/xserver/XClient;
     .param p1, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p2, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;

@@ -12,7 +12,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/XServerDisplayActivity;)V
-    .locals 0
+    .registers 2
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -24,7 +24,7 @@
 
 # virtual methods
 .method public onClick(Landroid/content/DialogInterface;I)V
-    .locals 4
+    .registers 7
 
     const/4 v0, 0x0
 
@@ -32,11 +32,11 @@
 
     iget-object v1, p0, Lcom/wuyou/WlKeyboardPrompt$$Yes;->activity:Lcom/winlator/XServerDisplayActivity;
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_8
 
     return-void
 
-    :cond_0
+    :cond_8
     invoke-virtual {v1}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
     move-result-object v1
@@ -53,7 +53,7 @@
 
     const-wide/16 v3, 0x96
 
-    invoke-virtual {v1, v2, v3, v4}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
+    invoke-virtual {v1, v2, v3, p0}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
     return-void
 .end method

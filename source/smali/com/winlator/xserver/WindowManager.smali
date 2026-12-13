@@ -28,7 +28,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$DIpb-S306oSWiBvQAAeRLEKAVpo(Lcom/winlator/xserver/WindowManager;Lcom/winlator/xserver/Window;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/xserver/WindowManager;->lambda$changeWindowGeometry$1(Lcom/winlator/xserver/Window;)V
@@ -37,7 +37,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$Z_Tb4B96U80VuV6uW17zyESeJRw(Lcom/winlator/xserver/WindowManager;Lcom/winlator/xserver/Window;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/xserver/WindowManager;->lambda$createWindow$0(Lcom/winlator/xserver/Window;)V
@@ -46,7 +46,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/xserver/ScreenInfo;Lcom/winlator/xserver/DrawableManager;)V
-    .locals 11
+    .registers 14
     .param p1, "screenInfo"    # Lcom/winlator/xserver/ScreenInfo;
     .param p2, "drawableManager"    # Lcom/winlator/xserver/DrawableManager;
 
@@ -139,7 +139,7 @@
 .end method
 
 .method private changeWindowGeometry(Lcom/winlator/xserver/Window;SSSS)V
-    .locals 5
+    .registers 11
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "x"    # S
     .param p3, "y"    # S
@@ -151,29 +151,29 @@
 
     move-result v0
 
-    if-ne v0, p4, :cond_0
+    if-ne v0, p4, :cond_c
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->getHeight()S
 
     move-result v0
 
-    if-eq v0, p5, :cond_1
+    if-eq v0, p5, :cond_d
 
-    :cond_0
-    goto :goto_0
+    :cond_c
+    goto :goto_f
 
-    :cond_1
+    :cond_d
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_10
 
-    :goto_0
+    :goto_f
     const/4 v0, 0x1
 
     .line 200
     .local v0, "resized":Z
-    :goto_1
-    if-eqz v0, :cond_2
+    :goto_10
+    if-eqz v0, :cond_2d
 
     const/high16 v1, 0x40000
 
@@ -181,7 +181,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_2d
 
     .line 201
     new-instance v1, Lcom/winlator/xserver/events/ResizeRequest;
@@ -206,14 +206,14 @@
     const/4 v0, 0x0
 
     .line 207
-    :cond_2
-    if-eqz v0, :cond_3
+    :cond_2d
+    if-eqz v0, :cond_5c
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->isInputOutput()Z
 
     move-result v1
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_5c
 
     .line 208
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->getContent()Lcom/winlator/xserver/Drawable;
@@ -260,23 +260,23 @@
     .line 216
     .end local v1    # "oldContent":Lcom/winlator/xserver/Drawable;
     .end local v2    # "newContent":Lcom/winlator/xserver/Drawable;
-    :cond_3
-    if-nez v0, :cond_4
+    :cond_5c
+    if-nez v0, :cond_6a
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->getX()S
 
     move-result v1
 
-    if-ne v1, p2, :cond_4
+    if-ne v1, p2, :cond_6a
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->getY()S
 
     move-result v1
 
-    if-eq v1, p3, :cond_5
+    if-eq v1, p3, :cond_79
 
     .line 217
-    :cond_4
+    :cond_6a
     invoke-virtual {p1, p2}, Lcom/winlator/xserver/Window;->setX(S)V
 
     .line 218
@@ -292,14 +292,14 @@
     invoke-virtual {p0, p1, v0}, Lcom/winlator/xserver/WindowManager;->triggerOnUpdateWindowGeometry(Lcom/winlator/xserver/Window;Z)V
 
     .line 224
-    :cond_5
-    if-eqz v0, :cond_6
+    :cond_79
+    if-eqz v0, :cond_91
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->isInputOutput()Z
 
     move-result v1
 
-    if-eqz v1, :cond_6
+    if-eqz v1, :cond_91
 
     iget-object v1, p1, Lcom/winlator/xserver/Window;->attributes:Lcom/winlator/xserver/WindowAttributes;
 
@@ -307,7 +307,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_6
+    if-eqz v1, :cond_91
 
     .line 225
     new-instance v1, Lcom/winlator/xserver/events/Expose;
@@ -317,12 +317,12 @@
     invoke-virtual {p1, v1}, Lcom/winlator/xserver/Window;->sendEvent(Lcom/winlator/xserver/events/Event;)V
 
     .line 227
-    :cond_6
+    :cond_91
     return-void
 .end method
 
 .method private changeWindowZOrder(Lcom/winlator/xserver/Window$StackMode;Lcom/winlator/xserver/Window;Lcom/winlator/xserver/Window;)V
-    .locals 3
+    .registers 7
     .param p1, "stackMode"    # Lcom/winlator/xserver/Window$StackMode;
     .param p2, "window"    # Lcom/winlator/xserver/Window;
     .param p3, "sibling"    # Lcom/winlator/xserver/Window;
@@ -342,39 +342,39 @@
 
     aget v1, v1, v2
 
-    packed-switch v1, :pswitch_data_0
+    packed-switch v1, :pswitch_data_1c
 
-    goto :goto_0
+    goto :goto_18
 
     .line 236
-    :pswitch_0
+    :pswitch_10
     invoke-virtual {v0, p2, p3}, Lcom/winlator/xserver/Window;->moveChildBelow(Lcom/winlator/xserver/Window;Lcom/winlator/xserver/Window;)V
 
-    goto :goto_0
+    goto :goto_18
 
     .line 233
-    :pswitch_1
+    :pswitch_14
     invoke-virtual {v0, p2, p3}, Lcom/winlator/xserver/Window;->moveChildAbove(Lcom/winlator/xserver/Window;Lcom/winlator/xserver/Window;)V
 
     .line 234
     nop
 
     .line 239
-    :goto_0
+    :goto_18
     invoke-virtual {p0, p2}, Lcom/winlator/xserver/WindowManager;->triggerOnChangeWindowZOrder(Lcom/winlator/xserver/Window;)V
 
     .line 240
     return-void
 
-    :pswitch_data_0
+    :pswitch_data_1c
     .packed-switch 0x1
-        :pswitch_1
-        :pswitch_0
+        :pswitch_14
+        :pswitch_10
     .end packed-switch
 .end method
 
 .method private findPointWindow(Lcom/winlator/xserver/Window;SSZ)Lcom/winlator/xserver/Window;
-    .locals 2
+    .registers 7
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "rootX"    # S
     .param p3, "rootY"    # S
@@ -387,49 +387,49 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     invoke-virtual {p1, p2, p3, p4}, Lcom/winlator/xserver/Window;->containsPoint(SSZ)Z
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_f
 
-    :cond_0
-    goto :goto_1
+    :cond_e
+    goto :goto_1c
 
     .line 311
-    :cond_1
+    :cond_f
     invoke-virtual {p1, p2, p3, p4}, Lcom/winlator/xserver/Window;->getChildByCoords(SSZ)Lcom/winlator/xserver/Window;
 
     move-result-object v0
 
     .line 312
     .local v0, "child":Lcom/winlator/xserver/Window;
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_1a
 
     invoke-direct {p0, v0, p2, p3, p4}, Lcom/winlator/xserver/WindowManager;->findPointWindow(Lcom/winlator/xserver/Window;SSZ)Lcom/winlator/xserver/Window;
 
     move-result-object v1
 
-    goto :goto_0
+    goto :goto_1b
 
-    :cond_2
+    :cond_1a
     move-object v1, p1
 
-    :goto_0
+    :goto_1b
     return-object v1
 
     .line 310
     .end local v0    # "child":Lcom/winlator/xserver/Window;
-    :goto_1
+    :goto_1c
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method private synthetic lambda$changeWindowGeometry$1(Lcom/winlator/xserver/Window;)V
-    .locals 0
+    .registers 2
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 212
@@ -439,7 +439,7 @@
 .end method
 
 .method private synthetic lambda$createWindow$0(Lcom/winlator/xserver/Window;)V
-    .locals 0
+    .registers 2
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 191
@@ -449,7 +449,7 @@
 .end method
 
 .method private removeAllSubwindowsAndWindow(Lcom/winlator/xserver/Window;)V
-    .locals 4
+    .registers 6
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 88
@@ -467,12 +467,12 @@
 
     move-result-object v1
 
-    :goto_0
+    :goto_d
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1d
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -484,10 +484,10 @@
     invoke-direct {p0, v2}, Lcom/winlator/xserver/WindowManager;->removeAllSubwindowsAndWindow(Lcom/winlator/xserver/Window;)V
 
     .end local v2    # "child":Lcom/winlator/xserver/Window;
-    goto :goto_0
+    goto :goto_d
 
     .line 91
-    :cond_0
+    :cond_1d
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->getParent()Lcom/winlator/xserver/Window;
 
     move-result-object v1
@@ -523,7 +523,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_4d
 
     iget-object v2, p0, Lcom/winlator/xserver/WindowManager;->drawableManager:Lcom/winlator/xserver/DrawableManager;
 
@@ -536,18 +536,18 @@
     invoke-virtual {v2, v3}, Lcom/winlator/xserver/DrawableManager;->removeDrawable(I)V
 
     .line 96
-    :cond_1
+    :cond_4d
     invoke-virtual {p0, p1}, Lcom/winlator/xserver/XResourceManager;->triggerOnFreeResourceListener(Lcom/winlator/xserver/XResource;)V
 
     .line 97
     iget-object v2, p0, Lcom/winlator/xserver/WindowManager;->focusedWindow:Lcom/winlator/xserver/Window;
 
-    if-ne p1, v2, :cond_2
+    if-ne p1, v2, :cond_57
 
     invoke-virtual {p0}, Lcom/winlator/xserver/WindowManager;->revertFocus()V
 
     .line 98
-    :cond_2
+    :cond_57
     invoke-virtual {v1, p1}, Lcom/winlator/xserver/Window;->removeChild(Lcom/winlator/xserver/Window;)V
 
     .line 99
@@ -557,7 +557,7 @@
 
 # virtual methods
 .method public addOnWindowModificationListener(Lcom/winlator/xserver/WindowManager$OnWindowModificationListener;)V
-    .locals 1
+    .registers 3
     .param p1, "onWindowModificationListener"    # Lcom/winlator/xserver/WindowManager$OnWindowModificationListener;
 
     .line 316
@@ -570,7 +570,7 @@
 .end method
 
 .method public configureWindow(Lcom/winlator/xserver/Window;Lcom/winlator/core/Bitmask;Lcom/winlator/xconnector/XInputStream;)V
-    .locals 24
+    .registers 28
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "valueMask"    # Lcom/winlator/core/Bitmask;
     .param p3, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
@@ -644,12 +644,12 @@
     .local v4, "width":S
     .local v18, "x":S
     .local v19, "y":S
-    :goto_0
+    :goto_29
     invoke-interface {v9}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v7
 
-    if-eqz v7, :cond_0
+    if-eqz v7, :cond_73
 
     invoke-interface {v9}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -663,12 +663,12 @@
 
     .line 252
     .local v7, "index":I
-    sparse-switch v7, :sswitch_data_0
+    sparse-switch v7, :sswitch_data_136
 
-    goto :goto_1
+    goto :goto_72
 
     .line 272
-    :sswitch_0
+    :sswitch_3d
     invoke-static {}, Lcom/winlator/xserver/Window$StackMode;->values()[Lcom/winlator/xserver/Window$StackMode;
 
     move-result-object v8
@@ -679,10 +679,10 @@
 
     aget-object v0, v8, v10
 
-    goto :goto_1
+    goto :goto_72
 
     .line 269
-    :sswitch_1
+    :sswitch_48
     invoke-virtual/range {p3 .. p3}, Lcom/winlator/xconnector/XInputStream;->readInt()I
 
     move-result v8
@@ -692,10 +692,10 @@
     move-result-object v1
 
     .line 270
-    goto :goto_1
+    goto :goto_72
 
     .line 266
-    :sswitch_2
+    :sswitch_51
     invoke-virtual/range {p3 .. p3}, Lcom/winlator/xconnector/XInputStream;->readInt()I
 
     move-result v8
@@ -703,10 +703,10 @@
     int-to-short v2, v8
 
     .line 267
-    goto :goto_1
+    goto :goto_72
 
     .line 263
-    :sswitch_3
+    :sswitch_57
     invoke-virtual/range {p3 .. p3}, Lcom/winlator/xconnector/XInputStream;->readInt()I
 
     move-result v8
@@ -714,10 +714,10 @@
     int-to-short v3, v8
 
     .line 264
-    goto :goto_1
+    goto :goto_72
 
     .line 260
-    :sswitch_4
+    :sswitch_5d
     invoke-virtual/range {p3 .. p3}, Lcom/winlator/xconnector/XInputStream;->readInt()I
 
     move-result v8
@@ -725,10 +725,10 @@
     int-to-short v4, v8
 
     .line 261
-    goto :goto_1
+    goto :goto_72
 
     .line 257
-    :sswitch_5
+    :sswitch_63
     invoke-virtual/range {p3 .. p3}, Lcom/winlator/xconnector/XInputStream;->readInt()I
 
     move-result v8
@@ -740,12 +740,12 @@
     .local v8, "y":S
     move/from16 v19, v8
 
-    goto :goto_1
+    goto :goto_72
 
     .line 254
     .end local v8    # "y":S
     .restart local v19    # "y":S
-    :sswitch_6
+    :sswitch_6b
     invoke-virtual/range {p3 .. p3}, Lcom/winlator/xconnector/XInputStream;->readInt()I
 
     move-result v8
@@ -761,15 +761,15 @@
     .end local v7    # "index":I
     .end local v8    # "x":S
     .restart local v18    # "x":S
-    :goto_1
-    goto :goto_0
+    :goto_72
+    goto :goto_29
 
     .line 277
-    :cond_0
-    if-lez v4, :cond_5
+    :cond_73
+    if-lez v4, :cond_12a
 
     .line 278
-    if-lez v3, :cond_4
+    if-lez v3, :cond_11e
 
     .line 280
     invoke-virtual/range {p1 .. p1}, Lcom/winlator/xserver/Window;->getParent()Lcom/winlator/xserver/Window;
@@ -792,9 +792,9 @@
 
     move-result v7
 
-    if-eqz v7, :cond_2
+    if-eqz v7, :cond_c0
 
-    if-eqz v20, :cond_1
+    if-eqz v20, :cond_91
 
     move-object/from16 v21, v1
 
@@ -802,10 +802,10 @@
 
     move-object v6, v15
 
-    goto :goto_2
+    goto :goto_c5
 
     .line 292
-    :cond_1
+    :cond_91
     new-instance v13, Lcom/winlator/xserver/events/ConfigureRequest;
 
     invoke-virtual/range {p1 .. p1}, Lcom/winlator/xserver/Window;->previousSibling()Lcom/winlator/xserver/Window;
@@ -866,7 +866,7 @@
 
     move-object/from16 v0, p0
 
-    goto/16 :goto_4
+    goto/16 :goto_11d
 
     .line 282
     .end local v6    # "parent":Lcom/winlator/xserver/Window;
@@ -875,7 +875,7 @@
     .restart local v1    # "sibling":Lcom/winlator/xserver/Window;
     .restart local v4    # "width":S
     .restart local v15    # "parent":Lcom/winlator/xserver/Window;
-    :cond_2
+    :cond_c0
     move-object/from16 v21, v1
 
     move/from16 v22, v4
@@ -889,7 +889,7 @@
     .restart local v6    # "parent":Lcom/winlator/xserver/Window;
     .restart local v21    # "sibling":Lcom/winlator/xserver/Window;
     .restart local v22    # "width":S
-    :goto_2
+    :goto_c5
     move-object v15, v0
 
     .end local v0    # "stackMode":Lcom/winlator/xserver/Window$StackMode;
@@ -930,7 +930,7 @@
     invoke-virtual {v10, v13}, Lcom/winlator/xserver/Window;->setBorderWidth(S)V
 
     .line 286
-    if-eqz v15, :cond_3
+    if-eqz v15, :cond_e6
 
     move-object/from16 v0, p0
 
@@ -940,11 +940,11 @@
     .local v1, "parent":Lcom/winlator/xserver/Window;
     invoke-direct {v0, v15, v10, v14}, Lcom/winlator/xserver/WindowManager;->changeWindowZOrder(Lcom/winlator/xserver/Window$StackMode;Lcom/winlator/xserver/Window;Lcom/winlator/xserver/Window;)V
 
-    goto :goto_3
+    goto :goto_e9
 
     .end local v1    # "parent":Lcom/winlator/xserver/Window;
     .restart local v6    # "parent":Lcom/winlator/xserver/Window;
-    :cond_3
+    :cond_e6
     move-object/from16 v0, p0
 
     move-object v1, v6
@@ -952,7 +952,7 @@
     .line 288
     .end local v6    # "parent":Lcom/winlator/xserver/Window;
     .restart local v1    # "parent":Lcom/winlator/xserver/Window;
-    :goto_3
+    :goto_e9
     invoke-virtual/range {p1 .. p1}, Lcom/winlator/xserver/Window;->previousSibling()Lcom/winlator/xserver/Window;
 
     move-result-object v2
@@ -1027,7 +1027,7 @@
     nop
 
     .line 293
-    :goto_4
+    :goto_11d
     return-void
 
     .line 278
@@ -1042,7 +1042,7 @@
     .local v2, "borderWidth":S
     .restart local v3    # "height":S
     .restart local v4    # "width":S
-    :cond_4
+    :cond_11e
     move-object/from16 v22, v0
 
     move-object/from16 v21, v1
@@ -1070,7 +1070,7 @@
     .restart local v0    # "stackMode":Lcom/winlator/xserver/Window$StackMode;
     .restart local v1    # "sibling":Lcom/winlator/xserver/Window;
     .restart local v3    # "height":S
-    :cond_5
+    :cond_12a
     move-object/from16 v21, v1
 
     move-object/from16 v23, v5
@@ -1089,20 +1089,20 @@
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_136
     .sparse-switch
-        0x1 -> :sswitch_6
-        0x2 -> :sswitch_5
-        0x4 -> :sswitch_4
-        0x8 -> :sswitch_3
-        0x10 -> :sswitch_2
-        0x20 -> :sswitch_1
-        0x40 -> :sswitch_0
+        0x1 -> :sswitch_6b
+        0x2 -> :sswitch_63
+        0x4 -> :sswitch_5d
+        0x8 -> :sswitch_57
+        0x10 -> :sswitch_51
+        0x20 -> :sswitch_48
+        0x40 -> :sswitch_3d
     .end sparse-switch
 .end method
 
 .method public createWindow(ILcom/winlator/xserver/Window;SSSSLcom/winlator/xserver/WindowAttributes$WindowClass;Lcom/winlator/xserver/Visual;BLcom/winlator/xserver/XClient;)Lcom/winlator/xserver/Window;
-    .locals 17
+    .registers 28
     .param p1, "id"    # I
     .param p2, "parent"    # Lcom/winlator/xserver/Window;
     .param p3, "x"    # S
@@ -1125,7 +1125,7 @@
 
     move-result v1
 
-    if-gez v1, :cond_a
+    if-gez v1, :cond_c2
 
     .line 161
     const/4 v1, 0x0
@@ -1140,34 +1140,34 @@
 
     aget v2, v2, v3
 
-    packed-switch v2, :pswitch_data_0
+    packed-switch v2, :pswitch_data_d0
 
     move/from16 v10, p9
 
     move v11, v1
 
-    goto :goto_3
+    goto :goto_58
 
     .line 174
-    :pswitch_0
+    :pswitch_1c
     const/4 v1, 0x0
 
     move/from16 v10, p9
 
     move v11, v1
 
-    goto :goto_3
+    goto :goto_58
 
     .line 168
-    :pswitch_1
+    :pswitch_21
     invoke-virtual/range {p2 .. p2}, Lcom/winlator/xserver/Window;->isInputOutput()Z
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_38
 
     .line 169
-    if-nez p9, :cond_0
+    if-nez p9, :cond_32
 
     invoke-virtual/range {p2 .. p2}, Lcom/winlator/xserver/Window;->getContent()Lcom/winlator/xserver/Drawable;
 
@@ -1177,27 +1177,27 @@
 
     iget-byte v2, v2, Lcom/winlator/xserver/Visual;->depth:B
 
-    goto :goto_0
+    goto :goto_34
 
-    :cond_0
+    :cond_32
     move/from16 v2, p9
 
     .line 170
     .end local p9    # "depth":B
     .local v2, "depth":B
-    :goto_0
+    :goto_34
     const/4 v1, 0x1
 
     move v11, v1
 
     move v10, v2
 
-    goto :goto_3
+    goto :goto_58
 
     .line 171
     .end local v2    # "depth":B
     .restart local p9    # "depth":B
-    :cond_1
+    :cond_38
     new-instance v2, Lcom/winlator/xserver/errors/BadMatch;
 
     invoke-direct {v2}, Lcom/winlator/xserver/errors/BadMatch;-><init>()V
@@ -1205,19 +1205,19 @@
     throw v2
 
     .line 164
-    :pswitch_2
-    if-nez p9, :cond_2
+    :pswitch_3e
+    if-nez p9, :cond_46
 
     invoke-virtual/range {p2 .. p2}, Lcom/winlator/xserver/Window;->isInputOutput()Z
 
     move-result v2
 
-    if-nez v2, :cond_3
+    if-nez v2, :cond_47
 
-    :cond_2
-    goto :goto_1
+    :cond_46
+    goto :goto_50
 
-    :cond_3
+    :cond_47
     invoke-virtual/range {p2 .. p2}, Lcom/winlator/xserver/Window;->getContent()Lcom/winlator/xserver/Drawable;
 
     move-result-object v2
@@ -1226,15 +1226,15 @@
 
     iget-byte v2, v2, Lcom/winlator/xserver/Visual;->depth:B
 
-    goto :goto_2
+    goto :goto_52
 
-    :goto_1
+    :goto_50
     move/from16 v2, p9
 
     .line 165
     .end local p9    # "depth":B
     .restart local v2    # "depth":B
-    :goto_2
+    :goto_52
     invoke-virtual/range {p2 .. p2}, Lcom/winlator/xserver/Window;->isInputOutput()Z
 
     move-result v1
@@ -1249,11 +1249,11 @@
     .end local v2    # "depth":B
     .local v10, "depth":B
     .local v11, "isInputOutput":Z
-    :goto_3
-    if-eqz v11, :cond_6
+    :goto_58
+    if-eqz v11, :cond_71
 
     .line 179
-    if-nez p8, :cond_4
+    if-nez p8, :cond_63
 
     invoke-virtual/range {p2 .. p2}, Lcom/winlator/xserver/Window;->getContent()Lcom/winlator/xserver/Drawable;
 
@@ -1261,24 +1261,24 @@
 
     iget-object v1, v1, Lcom/winlator/xserver/Drawable;->visual:Lcom/winlator/xserver/Visual;
 
-    goto :goto_4
+    goto :goto_65
 
-    :cond_4
+    :cond_63
     move-object/from16 v1, p8
 
     .line 180
     .end local p8    # "visual":Lcom/winlator/xserver/Visual;
     .local v1, "visual":Lcom/winlator/xserver/Visual;
-    :goto_4
+    :goto_65
     iget-byte v2, v1, Lcom/winlator/xserver/Visual;->depth:B
 
-    if-ne v10, v2, :cond_5
+    if-ne v10, v2, :cond_6b
 
     move-object v12, v1
 
-    goto :goto_5
+    goto :goto_73
 
-    :cond_5
+    :cond_6b
     new-instance v2, Lcom/winlator/xserver/errors/BadMatch;
 
     invoke-direct {v2}, Lcom/winlator/xserver/errors/BadMatch;-><init>()V
@@ -1288,18 +1288,18 @@
     .line 178
     .end local v1    # "visual":Lcom/winlator/xserver/Visual;
     .restart local p8    # "visual":Lcom/winlator/xserver/Visual;
-    :cond_6
+    :cond_71
     move-object/from16 v12, p8
 
     .line 183
     .end local p8    # "visual":Lcom/winlator/xserver/Visual;
     .local v12, "visual":Lcom/winlator/xserver/Visual;
-    :goto_5
+    :goto_73
     const/4 v1, 0x0
 
     .line 184
     .local v1, "drawable":Lcom/winlator/xserver/Drawable;
-    if-eqz v11, :cond_8
+    if-eqz v11, :cond_8a
 
     .line 185
     iget-object v2, v0, Lcom/winlator/xserver/WindowManager;->drawableManager:Lcom/winlator/xserver/DrawableManager;
@@ -1313,13 +1313,13 @@
     move-result-object v1
 
     .line 186
-    if-eqz v1, :cond_7
+    if-eqz v1, :cond_84
 
     move-object v15, v1
 
-    goto :goto_6
+    goto :goto_8f
 
-    :cond_7
+    :cond_84
     new-instance v2, Lcom/winlator/xserver/errors/BadIdChoice;
 
     invoke-direct {v2, v9}, Lcom/winlator/xserver/errors/BadIdChoice;-><init>(I)V
@@ -1327,7 +1327,7 @@
     throw v2
 
     .line 184
-    :cond_8
+    :cond_8a
     move/from16 v13, p5
 
     move/from16 v14, p6
@@ -1337,7 +1337,7 @@
     .line 189
     .end local v1    # "drawable":Lcom/winlator/xserver/Drawable;
     .local v15, "drawable":Lcom/winlator/xserver/Drawable;
-    :goto_6
+    :goto_8f
     new-instance v16, Lcom/winlator/xserver/Window;
 
     move-object/from16 v1, v16
@@ -1367,7 +1367,7 @@
     invoke-virtual {v2, v3}, Lcom/winlator/xserver/WindowAttributes;->setWindowClass(Lcom/winlator/xserver/WindowAttributes$WindowClass;)V
 
     .line 191
-    if-eqz v15, :cond_9
+    if-eqz v15, :cond_b4
 
     new-instance v2, Lcom/winlator/xserver/WindowManager$$ExternalSyntheticLambda0;
 
@@ -1376,7 +1376,7 @@
     invoke-virtual {v15, v2}, Lcom/winlator/xserver/Drawable;->setOnDrawListener(Ljava/lang/Runnable;)V
 
     .line 192
-    :cond_9
+    :cond_b4
     iget-object v2, v0, Lcom/winlator/xserver/WindowManager;->windows:Landroid/util/SparseArray;
 
     invoke-virtual {v2, v9, v1}, Landroid/util/SparseArray;->put(ILjava/lang/Object;)V
@@ -1400,7 +1400,7 @@
     .end local v15    # "drawable":Lcom/winlator/xserver/Drawable;
     .restart local p8    # "visual":Lcom/winlator/xserver/Visual;
     .restart local p9    # "depth":B
-    :cond_a
+    :cond_c2
     move-object/from16 v2, p2
 
     move/from16 v13, p5
@@ -1415,16 +1415,16 @@
 
     throw v1
 
-    :pswitch_data_0
+    :pswitch_data_d0
     .packed-switch 0x1
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_3e
+        :pswitch_21
+        :pswitch_1c
     .end packed-switch
 .end method
 
 .method public destroyWindow(I)V
-    .locals 2
+    .registers 4
     .param p1, "id"    # I
 
     .line 80
@@ -1434,13 +1434,13 @@
 
     .line 81
     .local v0, "window":Lcom/winlator/xserver/Window;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
     iget-object v1, p0, Lcom/winlator/xserver/WindowManager;->rootWindow:Lcom/winlator/xserver/Window;
 
     iget v1, v1, Lcom/winlator/xserver/XResource;->id:I
 
-    if-eq v1, p1, :cond_0
+    if-eq v1, p1, :cond_12
 
     .line 82
     invoke-virtual {p0, v0}, Lcom/winlator/xserver/WindowManager;->unmapWindow(Lcom/winlator/xserver/Window;)V
@@ -1449,12 +1449,12 @@
     invoke-direct {p0, v0}, Lcom/winlator/xserver/WindowManager;->removeAllSubwindowsAndWindow(Lcom/winlator/xserver/Window;)V
 
     .line 85
-    :cond_0
+    :cond_12
     return-void
 .end method
 
 .method public findDialogWindows(I)Ljava/util/ArrayList;
-    .locals 4
+    .registers 6
     .param p1, "id"    # I
 
     .line 63
@@ -1467,14 +1467,14 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_6
     iget-object v2, p0, Lcom/winlator/xserver/WindowManager;->windows:Landroid/util/SparseArray;
 
     invoke-virtual {v2}, Landroid/util/SparseArray;->size()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_2a
 
     .line 65
     iget-object v2, p0, Lcom/winlator/xserver/WindowManager;->windows:Landroid/util/SparseArray;
@@ -1487,30 +1487,30 @@
 
     .line 66
     .local v2, "window":Lcom/winlator/xserver/Window;
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_27
 
     invoke-virtual {v2}, Lcom/winlator/xserver/Window;->getTransientFor()I
 
     move-result v3
 
-    if-ne v3, p1, :cond_0
+    if-ne v3, p1, :cond_27
 
     invoke-virtual {v2}, Lcom/winlator/xserver/Window;->isDialogBox()Z
 
     move-result v3
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_27
 
     invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 64
     .end local v2    # "window":Lcom/winlator/xserver/Window;
-    :cond_0
+    :cond_27
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_6
 
-    :cond_1
+    :cond_2a
     nop
 
     .line 68
@@ -1519,7 +1519,7 @@
 .end method
 
 .method public findPointWindow(SS)Lcom/winlator/xserver/Window;
-    .locals 2
+    .registers 5
     .param p1, "rootX"    # S
     .param p2, "rootY"    # S
 
@@ -1536,7 +1536,7 @@
 .end method
 
 .method public findPointWindow(SSZ)Lcom/winlator/xserver/Window;
-    .locals 1
+    .registers 5
     .param p1, "rootX"    # S
     .param p2, "rootY"    # S
     .param p3, "useFullscreenTransformation"    # Z
@@ -1552,21 +1552,21 @@
 .end method
 
 .method public findWindowWithProcessId(I)Lcom/winlator/xserver/Window;
-    .locals 3
+    .registers 5
     .param p1, "processId"    # I
 
     .line 72
     const/4 v0, 0x0
 
     .local v0, "i":I
-    :goto_0
+    :goto_1
     iget-object v1, p0, Lcom/winlator/xserver/WindowManager;->windows:Landroid/util/SparseArray;
 
     invoke-virtual {v1}, Landroid/util/SparseArray;->size()I
 
     move-result v1
 
-    if-ge v0, v1, :cond_1
+    if-ge v0, v1, :cond_1d
 
     .line 73
     iget-object v1, p0, Lcom/winlator/xserver/WindowManager;->windows:Landroid/util/SparseArray;
@@ -1579,24 +1579,24 @@
 
     .line 74
     .local v1, "window":Lcom/winlator/xserver/Window;
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1a
 
     invoke-virtual {v1}, Lcom/winlator/xserver/Window;->getProcessId()I
 
     move-result v2
 
-    if-ne v2, p1, :cond_0
+    if-ne v2, p1, :cond_1a
 
     return-object v1
 
     .line 72
     .end local v1    # "window":Lcom/winlator/xserver/Window;
-    :cond_0
+    :cond_1a
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_1
 
-    :cond_1
+    :cond_1d
     nop
 
     .line 76
@@ -1607,7 +1607,7 @@
 .end method
 
 .method public getFocusRevertTo()Lcom/winlator/xserver/WindowManager$FocusRevertTo;
-    .locals 1
+    .registers 2
 
     .line 155
     iget-object v0, p0, Lcom/winlator/xserver/WindowManager;->focusRevertTo:Lcom/winlator/xserver/WindowManager$FocusRevertTo;
@@ -1616,7 +1616,7 @@
 .end method
 
 .method public getFocusedWindow()Lcom/winlator/xserver/Window;
-    .locals 1
+    .registers 2
 
     .line 132
     iget-object v0, p0, Lcom/winlator/xserver/WindowManager;->focusedWindow:Lcom/winlator/xserver/Window;
@@ -1625,7 +1625,7 @@
 .end method
 
 .method public getWindow(I)Lcom/winlator/xserver/Window;
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 59
@@ -1641,7 +1641,7 @@
 .end method
 
 .method public mapSubWindows(Lcom/winlator/xserver/Window;)V
-    .locals 2
+    .registers 4
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 127
@@ -1653,12 +1653,12 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_8
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_18
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1670,10 +1670,10 @@
     invoke-virtual {p0, v1}, Lcom/winlator/xserver/WindowManager;->mapSubWindows(Lcom/winlator/xserver/Window;)V
 
     .end local v1    # "child":Lcom/winlator/xserver/Window;
-    goto :goto_0
+    goto :goto_8
 
     .line 128
-    :cond_0
+    :cond_18
     invoke-virtual {p0, p1}, Lcom/winlator/xserver/WindowManager;->mapWindow(Lcom/winlator/xserver/Window;)V
 
     .line 129
@@ -1681,7 +1681,7 @@
 .end method
 
 .method public mapWindow(Lcom/winlator/xserver/Window;)V
-    .locals 3
+    .registers 5
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 102
@@ -1691,7 +1691,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_4e
 
     .line 103
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->getParent()Lcom/winlator/xserver/Window;
@@ -1706,7 +1706,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1c
 
     iget-object v2, p1, Lcom/winlator/xserver/Window;->attributes:Lcom/winlator/xserver/WindowAttributes;
 
@@ -1714,23 +1714,23 @@
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_1d
 
-    :cond_0
-    goto :goto_0
+    :cond_1c
+    goto :goto_26
 
     .line 111
-    :cond_1
+    :cond_1d
     new-instance v2, Lcom/winlator/xserver/events/MapRequest;
 
     invoke-direct {v2, v0, p1}, Lcom/winlator/xserver/events/MapRequest;-><init>(Lcom/winlator/xserver/Window;Lcom/winlator/xserver/Window;)V
 
     invoke-virtual {v0, v1, v2}, Lcom/winlator/xserver/Window;->sendEvent(ILcom/winlator/xserver/events/Event;)V
 
-    goto :goto_1
+    goto :goto_4e
 
     .line 105
-    :goto_0
+    :goto_26
     iget-object v1, p1, Lcom/winlator/xserver/Window;->attributes:Lcom/winlator/xserver/WindowAttributes;
 
     const/4 v2, 0x1
@@ -1769,13 +1769,13 @@
 
     .line 113
     .end local v0    # "parent":Lcom/winlator/xserver/Window;
-    :cond_2
-    :goto_1
+    :cond_4e
+    :goto_4e
     return-void
 .end method
 
 .method public reparentWindow(Lcom/winlator/xserver/Window;Lcom/winlator/xserver/Window;)V
-    .locals 1
+    .registers 4
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "newParent"    # Lcom/winlator/xserver/Window;
 
@@ -1786,12 +1786,12 @@
 
     .line 297
     .local v0, "oldParent":Lcom/winlator/xserver/Window;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     invoke-virtual {v0, p1}, Lcom/winlator/xserver/Window;->removeChild(Lcom/winlator/xserver/Window;)V
 
     .line 298
-    :cond_0
+    :cond_9
     invoke-virtual {p2, p1}, Lcom/winlator/xserver/Window;->addChild(Lcom/winlator/xserver/Window;)V
 
     .line 299
@@ -1799,7 +1799,7 @@
 .end method
 
 .method public revertFocus()V
-    .locals 2
+    .registers 3
 
     .line 136
     sget-object v0, Lcom/winlator/xserver/WindowManager$1;->$SwitchMap$com$winlator$xserver$WindowManager$FocusRevertTo:[I
@@ -1812,19 +1812,19 @@
 
     aget v0, v0, v1
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_2a
 
-    goto :goto_0
+    goto :goto_28
 
     .line 144
-    :pswitch_0
+    :pswitch_e
     iget-object v0, p0, Lcom/winlator/xserver/WindowManager;->focusedWindow:Lcom/winlator/xserver/Window;
 
     invoke-virtual {v0}, Lcom/winlator/xserver/Window;->getParent()Lcom/winlator/xserver/Window;
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_28
 
     iget-object v0, p0, Lcom/winlator/xserver/WindowManager;->focusedWindow:Lcom/winlator/xserver/Window;
 
@@ -1834,19 +1834,19 @@
 
     iput-object v0, p0, Lcom/winlator/xserver/WindowManager;->focusedWindow:Lcom/winlator/xserver/Window;
 
-    goto :goto_0
+    goto :goto_28
 
     .line 141
-    :pswitch_1
+    :pswitch_1f
     iget-object v0, p0, Lcom/winlator/xserver/WindowManager;->rootWindow:Lcom/winlator/xserver/Window;
 
     iput-object v0, p0, Lcom/winlator/xserver/WindowManager;->focusedWindow:Lcom/winlator/xserver/Window;
 
     .line 142
-    goto :goto_0
+    goto :goto_28
 
     .line 138
-    :pswitch_2
+    :pswitch_24
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/winlator/xserver/WindowManager;->focusedWindow:Lcom/winlator/xserver/Window;
@@ -1855,22 +1855,22 @@
     nop
 
     .line 147
-    :cond_0
-    :goto_0
+    :cond_28
+    :goto_28
     return-void
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_2a
     .packed-switch 0x1
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_24
+        :pswitch_1f
+        :pswitch_e
     .end packed-switch
 .end method
 
 .method public setFocus(Lcom/winlator/xserver/Window;Lcom/winlator/xserver/WindowManager$FocusRevertTo;)V
-    .locals 0
+    .registers 3
     .param p1, "focusedWindow"    # Lcom/winlator/xserver/Window;
     .param p2, "focusRevertTo"    # Lcom/winlator/xserver/WindowManager$FocusRevertTo;
 
@@ -1885,7 +1885,7 @@
 .end method
 
 .method public triggerOnChangeWindowZOrder(Lcom/winlator/xserver/Window;)V
-    .locals 2
+    .registers 4
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 336
@@ -1898,8 +1898,8 @@
     add-int/lit8 v0, v0, -0x1
 
     .local v0, "i":I
-    :goto_0
-    if-ltz v0, :cond_0
+    :goto_8
+    if-ltz v0, :cond_18
 
     .line 337
     iget-object v1, p0, Lcom/winlator/xserver/WindowManager;->onWindowModificationListeners:Ljava/util/ArrayList;
@@ -1915,9 +1915,9 @@
     .line 336
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_18
     nop
 
     .line 339
@@ -1926,7 +1926,7 @@
 .end method
 
 .method public triggerOnMapWindow(Lcom/winlator/xserver/Window;)V
-    .locals 2
+    .registers 4
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 324
@@ -1939,8 +1939,8 @@
     add-int/lit8 v0, v0, -0x1
 
     .local v0, "i":I
-    :goto_0
-    if-ltz v0, :cond_0
+    :goto_8
+    if-ltz v0, :cond_18
 
     .line 325
     iget-object v1, p0, Lcom/winlator/xserver/WindowManager;->onWindowModificationListeners:Ljava/util/ArrayList;
@@ -1956,9 +1956,9 @@
     .line 324
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_18
     nop
 
     .line 327
@@ -1967,7 +1967,7 @@
 .end method
 
 .method public triggerOnModifyWindowProperty(Lcom/winlator/xserver/Window;Lcom/winlator/xserver/Property;)V
-    .locals 2
+    .registers 5
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "property"    # Lcom/winlator/xserver/Property;
 
@@ -1981,8 +1981,8 @@
     add-int/lit8 v0, v0, -0x1
 
     .local v0, "i":I
-    :goto_0
-    if-ltz v0, :cond_0
+    :goto_8
+    if-ltz v0, :cond_18
 
     .line 361
     iget-object v1, p0, Lcom/winlator/xserver/WindowManager;->onWindowModificationListeners:Ljava/util/ArrayList;
@@ -1998,9 +1998,9 @@
     .line 360
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_18
     nop
 
     .line 363
@@ -2009,7 +2009,7 @@
 .end method
 
 .method public triggerOnUnmapWindow(Lcom/winlator/xserver/Window;)V
-    .locals 2
+    .registers 4
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 330
@@ -2022,8 +2022,8 @@
     add-int/lit8 v0, v0, -0x1
 
     .local v0, "i":I
-    :goto_0
-    if-ltz v0, :cond_0
+    :goto_8
+    if-ltz v0, :cond_18
 
     .line 331
     iget-object v1, p0, Lcom/winlator/xserver/WindowManager;->onWindowModificationListeners:Ljava/util/ArrayList;
@@ -2039,9 +2039,9 @@
     .line 330
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_18
     nop
 
     .line 333
@@ -2050,7 +2050,7 @@
 .end method
 
 .method public triggerOnUpdateWindowAttributes(Lcom/winlator/xserver/Window;Lcom/winlator/core/Bitmask;)V
-    .locals 2
+    .registers 5
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "mask"    # Lcom/winlator/core/Bitmask;
 
@@ -2064,8 +2064,8 @@
     add-int/lit8 v0, v0, -0x1
 
     .local v0, "i":I
-    :goto_0
-    if-ltz v0, :cond_0
+    :goto_8
+    if-ltz v0, :cond_18
 
     .line 355
     iget-object v1, p0, Lcom/winlator/xserver/WindowManager;->onWindowModificationListeners:Ljava/util/ArrayList;
@@ -2081,9 +2081,9 @@
     .line 354
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_18
     nop
 
     .line 357
@@ -2092,7 +2092,7 @@
 .end method
 
 .method public triggerOnUpdateWindowContent(Lcom/winlator/xserver/Window;)V
-    .locals 2
+    .registers 4
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 342
@@ -2105,8 +2105,8 @@
     add-int/lit8 v0, v0, -0x1
 
     .local v0, "i":I
-    :goto_0
-    if-ltz v0, :cond_0
+    :goto_8
+    if-ltz v0, :cond_18
 
     .line 343
     iget-object v1, p0, Lcom/winlator/xserver/WindowManager;->onWindowModificationListeners:Ljava/util/ArrayList;
@@ -2122,9 +2122,9 @@
     .line 342
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_18
     nop
 
     .line 345
@@ -2133,7 +2133,7 @@
 .end method
 
 .method public triggerOnUpdateWindowGeometry(Lcom/winlator/xserver/Window;Z)V
-    .locals 2
+    .registers 5
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "resized"    # Z
 
@@ -2147,8 +2147,8 @@
     add-int/lit8 v0, v0, -0x1
 
     .local v0, "i":I
-    :goto_0
-    if-ltz v0, :cond_0
+    :goto_8
+    if-ltz v0, :cond_18
 
     .line 349
     iget-object v1, p0, Lcom/winlator/xserver/WindowManager;->onWindowModificationListeners:Ljava/util/ArrayList;
@@ -2164,9 +2164,9 @@
     .line 348
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_18
     nop
 
     .line 351
@@ -2175,7 +2175,7 @@
 .end method
 
 .method public unmapWindow(Lcom/winlator/xserver/Window;)V
-    .locals 3
+    .registers 5
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 116
@@ -2185,7 +2185,7 @@
 
     iget v1, p1, Lcom/winlator/xserver/XResource;->id:I
 
-    if-eq v0, v1, :cond_1
+    if-eq v0, v1, :cond_38
 
     iget-object v0, p1, Lcom/winlator/xserver/Window;->attributes:Lcom/winlator/xserver/WindowAttributes;
 
@@ -2193,7 +2193,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_38
 
     .line 117
     iget-object v0, p1, Lcom/winlator/xserver/Window;->attributes:Lcom/winlator/xserver/WindowAttributes;
@@ -2229,16 +2229,16 @@
     .line 121
     iget-object v1, p0, Lcom/winlator/xserver/WindowManager;->focusedWindow:Lcom/winlator/xserver/Window;
 
-    if-ne p1, v1, :cond_0
+    if-ne p1, v1, :cond_35
 
     invoke-virtual {p0}, Lcom/winlator/xserver/WindowManager;->revertFocus()V
 
     .line 122
-    :cond_0
+    :cond_35
     invoke-virtual {p0, p1}, Lcom/winlator/xserver/WindowManager;->triggerOnUnmapWindow(Lcom/winlator/xserver/Window;)V
 
     .line 124
     .end local v0    # "parent":Lcom/winlator/xserver/Window;
-    :cond_1
+    :cond_38
     return-void
 .end method

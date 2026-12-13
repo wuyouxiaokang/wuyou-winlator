@@ -47,7 +47,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 1253
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -63,7 +63,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -81,7 +81,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;
 
     .line 1222
@@ -91,7 +91,7 @@
 .end method
 
 .method private addAccessibilityScrollActions(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;)V
-    .locals 9
+    .registers 13
     .param p1, "coordinatorLayout"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "scrollingView"    # Landroid/view/View;
 
@@ -112,14 +112,14 @@
 
     nop
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_19
 
     .line 1612
     invoke-virtual {p3, v2}, Landroid/view/View;->canScrollVertically(I)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_19
 
     .line 1615
     sget-object v0, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;->ACTION_SCROLL_FORWARD:Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
@@ -129,12 +129,12 @@
     invoke-direct {p0, p1, p2, v0, v1}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->addActionToExpand(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;Z)V
 
     .line 1619
-    :cond_0
+    :cond_19
     invoke-virtual {p0}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->getTopBottomOffsetForScrollingSibling()I
 
     move-result v0
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_44
 
     .line 1620
     const/4 v0, -0x1
@@ -143,7 +143,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_3f
 
     .line 1623
     invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getDownNestedPreScrollRange()I
@@ -154,7 +154,7 @@
 
     .line 1625
     .local v0, "dy":I
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_3e
 
     .line 1626
     sget-object v7, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;->ACTION_SCROLL_BACKWARD:Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
@@ -181,23 +181,23 @@
 
     .line 1645
     .end local v0    # "dy":I
-    :cond_1
-    goto :goto_0
+    :cond_3e
+    goto :goto_44
 
     .line 1648
-    :cond_2
+    :cond_3f
     sget-object v0, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;->ACTION_SCROLL_BACKWARD:Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
 
     invoke-direct {p0, p1, p2, v0, v2}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->addActionToExpand(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;Z)V
 
     .line 1651
-    :cond_3
-    :goto_0
+    :cond_44
+    :goto_44
     return-void
 .end method
 
 .method private addActionToExpand(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;Z)V
-    .locals 2
+    .registers 7
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "action"    # Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
     .param p4, "expand"    # Z
@@ -218,7 +218,7 @@
 .end method
 
 .method private animateOffsetTo(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;IF)V
-    .locals 4
+    .registers 9
     .param p1, "coordinatorLayout"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "offset"    # I
     .param p4, "velocity"    # F
@@ -247,7 +247,7 @@
 
     cmpl-float v1, p4, v1
 
-    if-lez v1, :cond_0
+    if-lez v1, :cond_1e
 
     .line 1387
     int-to-float v1, v0
@@ -265,11 +265,11 @@
     mul-int/lit8 v1, v1, 0x3
 
     .local v1, "duration":I
-    goto :goto_0
+    goto :goto_2d
 
     .line 1389
     .end local v1    # "duration":I
-    :cond_0
+    :cond_1e
     int-to-float v1, v0
 
     invoke-virtual {p2}, Landroid/view/View;->getHeight()I
@@ -296,7 +296,7 @@
 
     .line 1393
     .local v1, "duration":I
-    :goto_0
+    :goto_2d
     invoke-direct {p0, p1, p2, p3, v1}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->animateOffsetWithDuration(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;II)V
 
     .line 1394
@@ -304,7 +304,7 @@
 .end method
 
 .method private animateOffsetWithDuration(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;II)V
-    .locals 4
+    .registers 9
     .param p1, "coordinatorLayout"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "offset"    # I
     .param p4, "duration"    # I
@@ -318,12 +318,12 @@
 
     .line 1402
     .local v0, "currentOffset":I
-    if-ne v0, p3, :cond_1
+    if-ne v0, p3, :cond_18
 
     .line 1403
     iget-object v1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->offsetAnimator:Landroid/animation/ValueAnimator;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_17
 
     iget-object v1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->offsetAnimator:Landroid/animation/ValueAnimator;
 
@@ -331,7 +331,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_17
 
     .line 1404
     iget-object v1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->offsetAnimator:Landroid/animation/ValueAnimator;
@@ -339,14 +339,14 @@
     invoke-virtual {v1}, Landroid/animation/ValueAnimator;->cancel()V
 
     .line 1406
-    :cond_0
+    :cond_17
     return-void
 
     .line 1409
-    :cond_1
+    :cond_18
     iget-object v1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->offsetAnimator:Landroid/animation/ValueAnimator;
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_35
 
     .line 1410
     new-instance v1, Landroid/animation/ValueAnimator;
@@ -371,16 +371,16 @@
 
     invoke-virtual {v1, v2}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    goto :goto_0
+    goto :goto_3a
 
     .line 1421
-    :cond_2
+    :cond_35
     iget-object v1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->offsetAnimator:Landroid/animation/ValueAnimator;
 
     invoke-virtual {v1}, Landroid/animation/ValueAnimator;->cancel()V
 
     .line 1424
-    :goto_0
+    :goto_3a
     iget-object v1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->offsetAnimator:Landroid/animation/ValueAnimator;
 
     const/16 v2, 0x258
@@ -412,7 +412,7 @@
 .end method
 
 .method private canScrollChildren(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;)Z
-    .locals 2
+    .registers 6
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "directTargetChild"    # Landroid/view/View;
 
@@ -423,7 +423,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_17
 
     .line 1291
     invoke-virtual {p1}, Landroid/view/View;->getHeight()I
@@ -440,43 +440,43 @@
 
     move-result v1
 
-    if-gt v0, v1, :cond_0
+    if-gt v0, v1, :cond_17
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_18
 
-    :cond_0
+    :cond_17
     const/4 v0, 0x0
 
     .line 1290
-    :goto_0
+    :goto_18
     return v0
 .end method
 
 .method private static checkFlag(II)Z
-    .locals 1
+    .registers 3
     .param p0, "flags"    # I
     .param p1, "check"    # I
 
     .line 1496
     and-int v0, p0, p1
 
-    if-ne v0, p1, :cond_0
+    if-ne v0, p1, :cond_6
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_7
 
-    :cond_0
+    :cond_6
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_7
     return v0
 .end method
 
 .method private findFirstScrollingChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;)Landroid/view/View;
-    .locals 4
+    .registers 6
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
 
     .line 1896
@@ -489,8 +489,8 @@
     move-result v1
 
     .local v1, "z":I
-    :goto_0
-    if-ge v0, v1, :cond_2
+    :goto_5
+    if-ge v0, v1, :cond_1c
 
     .line 1897
     invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -501,34 +501,34 @@
     .local v2, "child":Landroid/view/View;
     instance-of v3, v2, Landroidx/core/view/NestedScrollingChild;
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_17
 
     instance-of v3, v2, Landroid/widget/ListView;
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_17
 
     instance-of v3, v2, Landroid/widget/ScrollView;
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_18
 
-    :cond_0
-    goto :goto_1
+    :cond_17
+    goto :goto_1b
 
     .line 1896
     .end local v2    # "child":Landroid/view/View;
-    :cond_1
+    :cond_18
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_5
 
     .line 1901
     .restart local v2    # "child":Landroid/view/View;
-    :goto_1
+    :goto_1b
     return-object v2
 
     .line 1896
     .end local v2    # "child":Landroid/view/View;
-    :cond_2
+    :cond_1c
     nop
 
     .line 1904
@@ -540,7 +540,7 @@
 .end method
 
 .method private static getAppBarChildOnOffset(Lcom/google/android/material/appbar/AppBarLayout;I)Landroid/view/View;
-    .locals 5
+    .registers 7
     .param p0, "layout"    # Lcom/google/android/material/appbar/AppBarLayout;
     .param p1, "offset"    # I
 
@@ -559,8 +559,8 @@
     move-result v2
 
     .local v2, "z":I
-    :goto_0
-    if-ge v1, v2, :cond_1
+    :goto_9
+    if-ge v1, v2, :cond_1f
 
     .line 1886
     invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -573,25 +573,25 @@
 
     move-result v4
 
-    if-lt v0, v4, :cond_0
+    if-lt v0, v4, :cond_1c
 
     invoke-virtual {v3}, Landroid/view/View;->getBottom()I
 
     move-result v4
 
-    if-gt v0, v4, :cond_0
+    if-gt v0, v4, :cond_1c
 
     .line 1888
     return-object v3
 
     .line 1885
     .end local v3    # "child":Landroid/view/View;
-    :cond_0
+    :cond_1c
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_9
 
-    :cond_1
+    :cond_1f
     nop
 
     .line 1891
@@ -603,7 +603,7 @@
 .end method
 
 .method private getChildIndexOnOffset(Lcom/google/android/material/appbar/AppBarLayout;I)I
-    .locals 8
+    .registers 11
     .param p2, "offset"    # I
 
     .line 1430
@@ -617,8 +617,8 @@
     move-result v1
 
     .local v1, "count":I
-    :goto_0
-    if-ge v0, v1, :cond_2
+    :goto_5
+    if-ge v0, v1, :cond_35
 
     .line 1431
     invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -657,7 +657,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_2b
 
     .line 1438
     iget v6, v5, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
@@ -670,14 +670,14 @@
     add-int/2addr v4, v6
 
     .line 1442
-    :cond_0
+    :cond_2b
     neg-int v6, p2
 
-    if-gt v3, v6, :cond_1
+    if-gt v3, v6, :cond_32
 
     neg-int v6, p2
 
-    if-lt v4, v6, :cond_1
+    if-lt v4, v6, :cond_32
 
     .line 1443
     return v0
@@ -687,12 +687,12 @@
     .end local v3    # "top":I
     .end local v4    # "bottom":I
     .end local v5    # "lp":Lcom/google/android/material/appbar/AppBarLayout$LayoutParams;
-    :cond_1
+    :cond_32
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_5
 
-    :cond_2
+    :cond_35
     nop
 
     .line 1446
@@ -704,7 +704,7 @@
 .end method
 
 .method private interpolateOffset(Lcom/google/android/material/appbar/AppBarLayout;I)I
-    .locals 12
+    .registers 15
     .param p2, "offset"    # I
 
     .line 1771
@@ -724,8 +724,8 @@
     move-result v2
 
     .local v2, "z":I
-    :goto_0
-    if-ge v1, v2, :cond_4
+    :goto_9
+    if-ge v1, v2, :cond_74
 
     .line 1774
     invoke-virtual {p1, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -752,16 +752,16 @@
 
     move-result v6
 
-    if-lt v0, v6, :cond_3
+    if-lt v0, v6, :cond_71
 
     invoke-virtual {v3}, Landroid/view/View;->getBottom()I
 
     move-result v6
 
-    if-gt v0, v6, :cond_3
+    if-gt v0, v6, :cond_71
 
     .line 1779
-    if-eqz v5, :cond_4
+    if-eqz v5, :cond_74
 
     .line 1780
     const/4 v6, 0x0
@@ -776,7 +776,7 @@
     .local v7, "flags":I
     and-int/lit8 v8, v7, 0x1
 
-    if-eqz v8, :cond_0
+    if-eqz v8, :cond_44
 
     .line 1784
     invoke-virtual {v3}, Landroid/view/View;->getHeight()I
@@ -796,7 +796,7 @@
     .line 1786
     and-int/lit8 v8, v7, 0x2
 
-    if-eqz v8, :cond_0
+    if-eqz v8, :cond_44
 
     .line 1789
     invoke-static {v3}, Landroidx/core/view/ViewCompat;->getMinimumHeight(Landroid/view/View;)I
@@ -806,12 +806,12 @@
     sub-int/2addr v6, v8
 
     .line 1793
-    :cond_0
+    :cond_44
     invoke-static {v3}, Landroidx/core/view/ViewCompat;->getFitsSystemWindows(Landroid/view/View;)Z
 
     move-result v8
 
-    if-eqz v8, :cond_1
+    if-eqz v8, :cond_4f
 
     .line 1794
     invoke-virtual {p1}, Lcom/google/android/material/appbar/AppBarLayout;->getTopInset()I
@@ -821,8 +821,8 @@
     sub-int/2addr v6, v8
 
     .line 1797
-    :cond_1
-    if-lez v6, :cond_2
+    :cond_4f
+    if-lez v6, :cond_6f
 
     .line 1798
     invoke-virtual {v3}, Landroid/view/View;->getTop()I
@@ -872,33 +872,33 @@
     .line 1797
     .end local v8    # "offsetForView":I
     .end local v9    # "interpolatedDiff":I
-    :cond_2
+    :cond_6f
     nop
 
     .line 1807
     .end local v6    # "childScrollableHeight":I
     .end local v7    # "flags":I
-    goto :goto_1
+    goto :goto_74
 
     .line 1773
     .end local v3    # "child":Landroid/view/View;
     .end local v4    # "childLp":Lcom/google/android/material/appbar/AppBarLayout$LayoutParams;
     .end local v5    # "interpolator":Landroid/view/animation/Interpolator;
-    :cond_3
+    :cond_71
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_9
 
     .line 1815
     .end local v1    # "i":I
     .end local v2    # "z":I
-    :cond_4
-    :goto_1
+    :cond_74
+    :goto_74
     return p2
 .end method
 
 .method private shouldJumpElevationState(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)Z
-    .locals 8
+    .registers 11
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
 
     .line 1867
@@ -918,10 +918,10 @@
     move-result v2
 
     .local v2, "size":I
-    :goto_0
+    :goto_9
     const/4 v3, 0x0
 
-    if-ge v1, v2, :cond_2
+    if-ge v1, v2, :cond_30
 
     .line 1869
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -951,7 +951,7 @@
     .local v6, "behavior":Landroidx/coordinatorlayout/widget/CoordinatorLayout$Behavior;
     instance-of v7, v6, Lcom/google/android/material/appbar/AppBarLayout$ScrollingViewBehavior;
 
-    if-eqz v7, :cond_1
+    if-eqz v7, :cond_2c
 
     .line 1875
     move-object v7, v6
@@ -962,15 +962,15 @@
 
     move-result v7
 
-    if-eqz v7, :cond_0
+    if-eqz v7, :cond_2b
 
     const/4 v3, 0x1
 
-    :cond_0
+    :cond_2b
     return v3
 
     .line 1874
-    :cond_1
+    :cond_2c
     nop
 
     .line 1868
@@ -979,9 +979,9 @@
     .end local v6    # "behavior":Landroidx/coordinatorlayout/widget/CoordinatorLayout$Behavior;
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_9
 
-    :cond_2
+    :cond_30
     nop
 
     .line 1878
@@ -991,7 +991,7 @@
 .end method
 
 .method private snapToChildIfNeeded(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)V
-    .locals 10
+    .registers 13
     .param p1, "coordinatorLayout"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
 
     .line 1450
@@ -1009,7 +1009,7 @@
 
     .line 1452
     .local v1, "offsetChildIndex":I
-    if-ltz v1, :cond_6
+    if-ltz v1, :cond_78
 
     .line 1453
     invoke-virtual {p2, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -1036,7 +1036,7 @@
 
     const/16 v6, 0x11
 
-    if-ne v5, v6, :cond_6
+    if-ne v5, v6, :cond_78
 
     .line 1459
     invoke-virtual {v2}, Landroid/view/View;->getTop()I
@@ -1061,7 +1061,7 @@
 
     add-int/lit8 v7, v7, -0x1
 
-    if-ne v1, v7, :cond_0
+    if-ne v1, v7, :cond_35
 
     .line 1464
     invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getTopInset()I
@@ -1071,14 +1071,14 @@
     add-int/2addr v6, v7
 
     .line 1467
-    :cond_0
+    :cond_35
     const/4 v7, 0x2
 
     invoke-static {v4, v7}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->checkFlag(II)Z
 
     move-result v8
 
-    if-eqz v8, :cond_1
+    if-eqz v8, :cond_42
 
     .line 1469
     invoke-static {v2}, Landroidx/core/view/ViewCompat;->getMinimumHeight(Landroid/view/View;)I
@@ -1087,17 +1087,17 @@
 
     add-int/2addr v6, v8
 
-    goto :goto_0
+    goto :goto_53
 
     .line 1470
-    :cond_1
+    :cond_42
     const/4 v8, 0x5
 
     invoke-static {v4, v8}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->checkFlag(II)Z
 
     move-result v8
 
-    if-eqz v8, :cond_3
+    if-eqz v8, :cond_53
 
     .line 1474
     invoke-static {v2}, Landroidx/core/view/ViewCompat;->getMinimumHeight(Landroid/view/View;)I
@@ -1108,28 +1108,28 @@
 
     .line 1475
     .local v8, "seam":I
-    if-ge v0, v8, :cond_2
+    if-ge v0, v8, :cond_52
 
     .line 1476
     move v5, v8
 
-    goto :goto_0
+    goto :goto_53
 
     .line 1478
-    :cond_2
+    :cond_52
     move v6, v8
 
     .line 1482
     .end local v8    # "seam":I
-    :cond_3
-    :goto_0
+    :cond_53
+    :goto_53
     const/16 v8, 0x20
 
     invoke-static {v4, v8}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->checkFlag(II)Z
 
     move-result v8
 
-    if-eqz v8, :cond_4
+    if-eqz v8, :cond_61
 
     .line 1484
     iget v8, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
@@ -1142,23 +1142,23 @@
     sub-int/2addr v6, v8
 
     .line 1488
-    :cond_4
+    :cond_61
     add-int v8, v6, v5
 
     div-int/2addr v8, v7
 
-    if-ge v0, v8, :cond_5
+    if-ge v0, v8, :cond_68
 
     move v7, v6
 
-    goto :goto_1
+    goto :goto_69
 
-    :cond_5
+    :cond_68
     move v7, v5
 
     .line 1489
     .local v7, "newOffset":I
-    :goto_1
+    :goto_69
     nop
 
     .line 1490
@@ -1186,12 +1186,12 @@
     .end local v5    # "snapTop":I
     .end local v6    # "snapBottom":I
     .end local v7    # "newOffset":I
-    :cond_6
+    :cond_78
     return-void
 .end method
 
 .method private updateAccessibilityActions(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)V
-    .locals 3
+    .registers 6
     .param p1, "coordinatorLayout"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
 
     .line 1589
@@ -1221,19 +1221,19 @@
 
     .line 1594
     .local v0, "scrollingView":Landroid/view/View;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1e
 
     invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getTotalScrollRange()I
 
     move-result v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_1f
 
-    :cond_0
-    goto :goto_0
+    :cond_1e
+    goto :goto_33
 
     .line 1599
-    :cond_1
+    :cond_1f
     nop
 
     .line 1600
@@ -1251,13 +1251,13 @@
 
     instance-of v2, v2, Lcom/google/android/material/appbar/AppBarLayout$ScrollingViewBehavior;
 
-    if-nez v2, :cond_2
+    if-nez v2, :cond_2f
 
     .line 1602
     return-void
 
     .line 1604
-    :cond_2
+    :cond_2f
     invoke-direct {p0, p1, p2, v0}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->addAccessibilityScrollActions(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;)V
 
     .line 1605
@@ -1265,12 +1265,12 @@
 
     .line 1595
     .end local v1    # "lp":Landroidx/coordinatorlayout/widget/CoordinatorLayout$LayoutParams;
-    :goto_0
+    :goto_33
     return-void
 .end method
 
 .method private updateAppBarLayoutDrawableState(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;IIZ)V
-    .locals 10
+    .registers 16
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "offset"    # I
     .param p4, "direction"    # I
@@ -1285,7 +1285,7 @@
 
     .line 1825
     .local v0, "child":Landroid/view/View;
-    if-eqz v0, :cond_6
+    if-eqz v0, :cond_63
 
     .line 1826
     invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -1308,7 +1308,7 @@
     .local v3, "lifted":Z
     and-int/lit8 v4, v2, 0x1
 
-    if-eqz v4, :cond_3
+    if-eqz v4, :cond_44
 
     .line 1831
     invoke-static {v0}, Landroidx/core/view/ViewCompat;->getMinimumHeight(Landroid/view/View;)I
@@ -1321,11 +1321,11 @@
 
     const/4 v6, 0x1
 
-    if-lez p4, :cond_1
+    if-lez p4, :cond_31
 
     and-int/lit8 v7, v2, 0xc
 
-    if-eqz v7, :cond_1
+    if-eqz v7, :cond_31
 
     .line 1840
     neg-int v7, p3
@@ -1342,20 +1342,20 @@
 
     sub-int/2addr v8, v9
 
-    if-lt v7, v8, :cond_0
+    if-lt v7, v8, :cond_2f
 
     move v5, v6
 
-    :cond_0
+    :cond_2f
     move v3, v5
 
-    goto :goto_0
+    goto :goto_44
 
     .line 1841
-    :cond_1
+    :cond_31
     and-int/lit8 v7, v2, 0x2
 
-    if-eqz v7, :cond_3
+    if-eqz v7, :cond_44
 
     .line 1844
     neg-int v7, p3
@@ -1372,22 +1372,22 @@
 
     sub-int/2addr v8, v9
 
-    if-lt v7, v8, :cond_2
+    if-lt v7, v8, :cond_43
 
     move v5, v6
 
-    :cond_2
+    :cond_43
     move v3, v5
 
     .line 1848
     .end local v4    # "minHeight":I
-    :cond_3
-    :goto_0
+    :cond_44
+    :goto_44
     invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->isLiftOnScroll()Z
 
     move-result v4
 
-    if-eqz v4, :cond_4
+    if-eqz v4, :cond_52
 
     .line 1851
     invoke-direct {p0, p1}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->findFirstScrollingChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;)Landroid/view/View;
@@ -1399,25 +1399,25 @@
     move-result v3
 
     .line 1854
-    :cond_4
+    :cond_52
     invoke-virtual {p2, v3}, Lcom/google/android/material/appbar/AppBarLayout;->setLiftedState(Z)Z
 
     move-result v4
 
     .line 1856
     .local v4, "changed":Z
-    if-nez p5, :cond_5
+    if-nez p5, :cond_60
 
-    if-eqz v4, :cond_6
+    if-eqz v4, :cond_63
 
     invoke-direct {p0, p1, p2}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->shouldJumpElevationState(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_6
+    if-eqz v5, :cond_63
 
     .line 1859
-    :cond_5
+    :cond_60
     invoke-virtual {p2}, Landroid/view/View;->jumpDrawablesToCurrentState()V
 
     .line 1862
@@ -1425,14 +1425,14 @@
     .end local v2    # "flags":I
     .end local v3    # "lifted":Z
     .end local v4    # "changed":Z
-    :cond_6
+    :cond_63
     return-void
 .end method
 
 
 # virtual methods
 .method bridge synthetic canDragView(Landroid/view/View;)Z
-    .locals 0
+    .registers 2
 
     .line 1222
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -1448,7 +1448,7 @@
 .end method
 
 .method canDragView(Lcom/google/android/material/appbar/AppBarLayout;)Z
-    .locals 3
+    .registers 5
 
     .line 1673
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -1460,7 +1460,7 @@
 
     const/4 v1, 0x1
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_21
 
     .line 1681
     iget-object v0, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->lastNestedScrollingChildRef:Ljava/lang/ref/WeakReference;
@@ -1473,7 +1473,7 @@
 
     .line 1682
     .local v0, "scrollingView":Landroid/view/View;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1f
 
     .line 1683
     invoke-virtual {v0}, Landroid/view/View;->isShown()Z
@@ -1482,7 +1482,7 @@
 
     nop
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1f
 
     .line 1684
     const/4 v2, -0x1
@@ -1491,25 +1491,25 @@
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_1f
 
-    goto :goto_0
+    goto :goto_20
 
-    :cond_0
+    :cond_1f
     const/4 v1, 0x0
 
     .line 1682
-    :goto_0
+    :goto_20
     return v1
 
     .line 1687
     .end local v0    # "scrollingView":Landroid/view/View;
-    :cond_1
+    :cond_21
     return v1
 .end method
 
 .method bridge synthetic getMaxDragOffset(Landroid/view/View;)I
-    .locals 0
+    .registers 2
 
     .line 1222
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -1525,7 +1525,7 @@
 .end method
 
 .method getMaxDragOffset(Lcom/google/android/material/appbar/AppBarLayout;)I
-    .locals 1
+    .registers 3
 
     .line 1702
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -1540,7 +1540,7 @@
 .end method
 
 .method bridge synthetic getScrollRangeForDragFling(Landroid/view/View;)I
-    .locals 0
+    .registers 2
 
     .line 1222
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -1556,7 +1556,7 @@
 .end method
 
 .method getScrollRangeForDragFling(Lcom/google/android/material/appbar/AppBarLayout;)I
-    .locals 1
+    .registers 3
 
     .line 1707
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -1569,7 +1569,7 @@
 .end method
 
 .method getTopBottomOffsetForScrollingSibling()I
-    .locals 2
+    .registers 3
 
     .line 1909
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -1585,7 +1585,7 @@
 .end method
 
 .method bridge synthetic onFlingFinished(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 1222
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -1599,7 +1599,7 @@
 .end method
 
 .method onFlingFinished(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)V
-    .locals 1
+    .registers 4
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
 
     .line 1694
@@ -1612,7 +1612,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 1696
     invoke-direct {p0, p1}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->findFirstScrollingChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;)Landroid/view/View;
@@ -1626,12 +1626,12 @@
     invoke-virtual {p2, v0}, Lcom/google/android/material/appbar/AppBarLayout;->setLiftedState(Z)Z
 
     .line 1698
-    :cond_0
+    :cond_14
     return-void
 .end method
 
 .method public bridge synthetic onLayoutChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)Z
-    .locals 0
+    .registers 4
 
     .line 1222
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -1647,7 +1647,7 @@
 .end method
 
 .method public onLayoutChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;I)Z
-    .locals 9
+    .registers 13
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "layoutDirection"    # I
 
@@ -1670,11 +1670,11 @@
 
     const/4 v3, 0x0
 
-    if-ltz v2, :cond_2
+    if-ltz v2, :cond_3c
 
     and-int/lit8 v2, v1, 0x8
 
-    if-nez v2, :cond_2
+    if-nez v2, :cond_3c
 
     .line 1539
     iget v2, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->offsetToChildIndexOnLayout:I
@@ -1695,7 +1695,7 @@
     .local v4, "offset":I
     iget-boolean v5, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->offsetToChildIndexOnLayoutIsMinHeight:Z
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_2b
 
     .line 1542
     invoke-static {v2}, Landroidx/core/view/ViewCompat;->getMinimumHeight(Landroid/view/View;)I
@@ -1710,10 +1710,10 @@
 
     add-int/2addr v4, v5
 
-    goto :goto_0
+    goto :goto_38
 
     .line 1544
-    :cond_0
+    :cond_2b
     invoke-virtual {v2}, Landroid/view/View;->getHeight()I
 
     move-result v5
@@ -1731,38 +1731,38 @@
     add-int/2addr v4, v5
 
     .line 1546
-    :goto_0
+    :goto_38
     invoke-virtual {p0, p1, p2, v4}, Lcom/google/android/material/appbar/HeaderBehavior;->setHeaderTopBottomOffset(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)I
 
     .line 1547
     .end local v2    # "child":Landroid/view/View;
     .end local v4    # "offset":I
-    :cond_1
-    goto :goto_3
+    :cond_3b
+    goto :goto_66
 
-    :cond_2
-    if-eqz v1, :cond_1
+    :cond_3c
+    if-eqz v1, :cond_3b
 
     .line 1548
     and-int/lit8 v2, v1, 0x4
 
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_44
 
     const/4 v2, 0x1
 
-    goto :goto_1
+    goto :goto_45
 
-    :cond_3
+    :cond_44
     move v2, v3
 
     .line 1549
     .local v2, "animate":Z
-    :goto_1
+    :goto_45
     and-int/lit8 v4, v1, 0x2
 
     const/4 v5, 0x0
 
-    if-eqz v4, :cond_6
+    if-eqz v4, :cond_59
 
     .line 1550
     invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getUpNestedPreScrollRange()I
@@ -1773,43 +1773,43 @@
 
     .line 1551
     .restart local v4    # "offset":I
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_55
 
     .line 1552
     invoke-direct {p0, p1, p2, v4, v5}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->animateOffsetTo(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;IF)V
 
-    goto :goto_2
+    goto :goto_58
 
     .line 1554
-    :cond_4
+    :cond_55
     invoke-virtual {p0, p1, p2, v4}, Lcom/google/android/material/appbar/HeaderBehavior;->setHeaderTopBottomOffset(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)I
 
     .line 1556
     .end local v4    # "offset":I
-    :cond_5
-    :goto_2
-    goto :goto_3
+    :cond_58
+    :goto_58
+    goto :goto_66
 
-    :cond_6
+    :cond_59
     and-int/lit8 v4, v1, 0x1
 
-    if-eqz v4, :cond_5
+    if-eqz v4, :cond_58
 
     .line 1557
-    if-eqz v2, :cond_7
+    if-eqz v2, :cond_63
 
     .line 1558
     invoke-direct {p0, p1, p2, v3, v5}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->animateOffsetTo(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;IF)V
 
-    goto :goto_3
+    goto :goto_66
 
     .line 1560
-    :cond_7
+    :cond_63
     invoke-virtual {p0, p1, p2, v3}, Lcom/google/android/material/appbar/HeaderBehavior;->setHeaderTopBottomOffset(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)I
 
     .line 1566
     .end local v2    # "animate":Z
-    :goto_3
+    :goto_66
     invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->resetPendingAction()V
 
     .line 1567
@@ -1874,7 +1874,7 @@
 .end method
 
 .method public bridge synthetic onMeasureChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;IIII)Z
-    .locals 7
+    .registers 14
 
     .line 1222
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -1902,7 +1902,7 @@
 .end method
 
 .method public onMeasureChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;IIII)Z
-    .locals 8
+    .registers 15
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "parentWidthMeasureSpec"    # I
     .param p4, "widthUsed"    # I
@@ -1927,7 +1927,7 @@
 
     const/4 v2, -0x2
 
-    if-ne v1, v2, :cond_0
+    if-ne v1, v2, :cond_1c
 
     .line 1514
     nop
@@ -1958,7 +1958,7 @@
     return v1
 
     .line 1524
-    :cond_0
+    :cond_1c
     invoke-super/range {p0 .. p6}, Landroidx/coordinatorlayout/widget/CoordinatorLayout$Behavior;->onMeasureChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;IIII)Z
 
     move-result v1
@@ -1967,7 +1967,7 @@
 .end method
 
 .method public bridge synthetic onNestedPreScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;II[II)V
-    .locals 8
+    .registers 16
 
     .line 1222
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -1995,7 +1995,7 @@
 .end method
 
 .method public onNestedPreScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;II[II)V
-    .locals 9
+    .registers 17
     .param p1, "coordinatorLayout"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "target"    # Landroid/view/View;
     .param p4, "dx"    # I
@@ -2006,10 +2006,10 @@
     .line 1303
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
     .local p2, "child":Lcom/google/android/material/appbar/AppBarLayout;, "TT;"
-    if-eqz p5, :cond_1
+    if-eqz p5, :cond_28
 
     .line 1306
-    if-gez p5, :cond_0
+    if-gez p5, :cond_11
 
     .line 1308
     invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getTotalScrollRange()I
@@ -2031,12 +2031,12 @@
     move v7, v1
 
     .local v1, "max":I
-    goto :goto_0
+    goto :goto_19
 
     .line 1312
     .end local v0    # "min":I
     .end local v1    # "max":I
-    :cond_0
+    :cond_11
     invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getUpNestedPreScrollRange()I
 
     move-result v0
@@ -2055,8 +2055,8 @@
     .end local v0    # "min":I
     .local v6, "min":I
     .local v7, "max":I
-    :goto_0
-    if-eq v6, v7, :cond_1
+    :goto_19
+    if-eq v6, v7, :cond_28
 
     .line 1316
     const/4 v8, 0x1
@@ -2082,12 +2082,12 @@
     .line 1319
     .end local v6    # "min":I
     .end local v7    # "max":I
-    :cond_1
+    :cond_28
     invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->isLiftOnScroll()Z
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_37
 
     .line 1320
     invoke-virtual {p2, p3}, Lcom/google/android/material/appbar/AppBarLayout;->shouldLift(Landroid/view/View;)Z
@@ -2098,19 +2098,19 @@
 
     invoke-virtual {p2, v0}, Lcom/google/android/material/appbar/AppBarLayout;->setLiftedState(Z)Z
 
-    goto :goto_1
+    goto :goto_38
 
     .line 1319
-    :cond_2
+    :cond_37
     move-object v1, p2
 
     .line 1322
-    :goto_1
+    :goto_38
     return-void
 .end method
 
 .method public bridge synthetic onNestedScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;IIIII[I)V
-    .locals 10
+    .registers 20
 
     .line 1222
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -2142,7 +2142,7 @@
 .end method
 
 .method public onNestedScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;IIIII[I)V
-    .locals 6
+    .registers 16
     .param p1, "coordinatorLayout"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "target"    # Landroid/view/View;
     .param p4, "dxConsumed"    # I
@@ -2155,7 +2155,7 @@
     .line 1335
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
     .local p2, "child":Lcom/google/android/material/appbar/AppBarLayout;, "TT;"
-    if-gez p7, :cond_0
+    if-gez p7, :cond_14
 
     .line 1338
     nop
@@ -2186,19 +2186,19 @@
     aput v0, p9, v1
 
     .line 1342
-    :cond_0
-    if-nez p7, :cond_1
+    :cond_14
+    if-nez p7, :cond_19
 
     .line 1345
     invoke-direct {p0, p1, p2}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->updateAccessibilityActions(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)V
 
     .line 1347
-    :cond_1
+    :cond_19
     return-void
 .end method
 
 .method public bridge synthetic onRestoreInstanceState(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/os/Parcelable;)V
-    .locals 0
+    .registers 4
 
     .line 1222
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -2212,7 +2212,7 @@
 .end method
 
 .method public onRestoreInstanceState(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/os/Parcelable;)V
-    .locals 2
+    .registers 6
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "state"    # Landroid/os/Parcelable;
 
@@ -2221,7 +2221,7 @@
     .local p2, "appBarLayout":Lcom/google/android/material/appbar/AppBarLayout;, "TT;"
     instance-of v0, p3, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1b
 
     .line 1940
     move-object v0, p3
@@ -2253,10 +2253,10 @@
 
     .line 1945
     .end local v0    # "ss":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
-    goto :goto_0
+    goto :goto_21
 
     .line 1946
-    :cond_0
+    :cond_1b
     invoke-super {p0, p1, p2, p3}, Landroidx/coordinatorlayout/widget/CoordinatorLayout$Behavior;->onRestoreInstanceState(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/os/Parcelable;)V
 
     .line 1947
@@ -2265,12 +2265,12 @@
     iput v0, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->offsetToChildIndexOnLayout:I
 
     .line 1949
-    :goto_0
+    :goto_21
     return-void
 .end method
 
 .method public bridge synthetic onSaveInstanceState(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;)Landroid/os/Parcelable;
-    .locals 0
+    .registers 3
 
     .line 1222
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -2286,7 +2286,7 @@
 .end method
 
 .method public onSaveInstanceState(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)Landroid/os/Parcelable;
-    .locals 9
+    .registers 12
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
 
     .line 1914
@@ -2312,8 +2312,8 @@
     move-result v3
 
     .local v3, "count":I
-    :goto_0
-    if-ge v2, v3, :cond_2
+    :goto_d
+    if-ge v2, v3, :cond_46
 
     .line 1919
     invoke-virtual {p2, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -2336,9 +2336,9 @@
 
     add-int/2addr v6, v1
 
-    if-gtz v6, :cond_1
+    if-gtz v6, :cond_43
 
-    if-ltz v5, :cond_1
+    if-ltz v5, :cond_43
 
     .line 1923
     new-instance v6, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
@@ -2363,16 +2363,16 @@
 
     add-int/2addr v7, v8
 
-    if-ne v5, v7, :cond_0
+    if-ne v5, v7, :cond_36
 
     const/4 v7, 0x1
 
-    goto :goto_1
+    goto :goto_37
 
-    :cond_0
+    :cond_36
     const/4 v7, 0x0
 
-    :goto_1
+    :goto_37
     iput-boolean v7, v6, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;->firstVisibleChildAtMinimumHeight:Z
 
     .line 1927
@@ -2395,12 +2395,12 @@
     .end local v4    # "child":Landroid/view/View;
     .end local v5    # "visBottom":I
     .end local v6    # "ss":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
-    :cond_1
+    :cond_43
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_d
 
-    :cond_2
+    :cond_46
     nop
 
     .line 1933
@@ -2410,7 +2410,7 @@
 .end method
 
 .method public bridge synthetic onStartNestedScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;Landroid/view/View;II)Z
-    .locals 7
+    .registers 14
 
     .line 1222
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -2438,7 +2438,7 @@
 .end method
 
 .method public onStartNestedScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;Landroid/view/View;II)Z
-    .locals 2
+    .registers 9
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "directTargetChild"    # Landroid/view/View;
     .param p4, "target"    # Landroid/view/View;
@@ -2450,39 +2450,39 @@
     .local p2, "child":Lcom/google/android/material/appbar/AppBarLayout;, "TT;"
     and-int/lit8 v0, p5, 0x2
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_12
 
     .line 1271
     invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->isLiftOnScroll()Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_10
 
     invoke-direct {p0, p1, p2, p3}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->canScrollChildren(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_12
 
-    :cond_0
+    :cond_10
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_13
 
-    :cond_1
+    :cond_12
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_13
     nop
 
     .line 1273
     .local v0, "started":Z
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_1f
 
     iget-object v1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->offsetAnimator:Landroid/animation/ValueAnimator;
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_1f
 
     .line 1275
     iget-object v1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->offsetAnimator:Landroid/animation/ValueAnimator;
@@ -2490,7 +2490,7 @@
     invoke-virtual {v1}, Landroid/animation/ValueAnimator;->cancel()V
 
     .line 1279
-    :cond_2
+    :cond_1f
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->lastNestedScrollingChildRef:Ljava/lang/ref/WeakReference;
@@ -2503,7 +2503,7 @@
 .end method
 
 .method public bridge synthetic onStopNestedScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;I)V
-    .locals 0
+    .registers 5
 
     .line 1222
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -2517,7 +2517,7 @@
 .end method
 
 .method public onStopNestedScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;I)V
-    .locals 1
+    .registers 6
     .param p1, "coordinatorLayout"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "target"    # Landroid/view/View;
     .param p4, "type"    # I
@@ -2527,14 +2527,14 @@
     .local p2, "abl":Lcom/google/android/material/appbar/AppBarLayout;, "TT;"
     iget v0, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->lastStartedType:I
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     const/4 v0, 0x1
 
-    if-ne p4, v0, :cond_1
+    if-ne p4, v0, :cond_17
 
     .line 1358
-    :cond_0
+    :cond_7
     invoke-direct {p0, p1, p2}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->snapToChildIfNeeded(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)V
 
     .line 1359
@@ -2542,7 +2542,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_17
 
     .line 1360
     invoke-virtual {p2, p3}, Lcom/google/android/material/appbar/AppBarLayout;->shouldLift(Landroid/view/View;)Z
@@ -2552,7 +2552,7 @@
     invoke-virtual {p2, v0}, Lcom/google/android/material/appbar/AppBarLayout;->setLiftedState(Z)Z
 
     .line 1365
-    :cond_1
+    :cond_17
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p3}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -2564,7 +2564,7 @@
 .end method
 
 .method bridge synthetic setHeaderTopBottomOffset(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;III)I
-    .locals 6
+    .registers 12
 
     .line 1222
     .local p0, "this":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;, "Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior<TT;>;"
@@ -2590,7 +2590,7 @@
 .end method
 
 .method setHeaderTopBottomOffset(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;III)I
-    .locals 10
+    .registers 16
     .param p1, "coordinatorLayout"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "newOffset"    # I
     .param p4, "minOffset"    # I
@@ -2609,11 +2609,11 @@
 
     .line 1720
     .local v1, "consumed":I
-    if-eqz p4, :cond_3
+    if-eqz p4, :cond_4b
 
-    if-lt v0, p4, :cond_3
+    if-lt v0, p4, :cond_4b
 
-    if-gt v0, p5, :cond_3
+    if-gt v0, p5, :cond_4b
 
     .line 1723
     invoke-static {p3, p4, p5}, Landroidx/core/math/MathUtils;->clamp(III)I
@@ -2621,7 +2621,7 @@
     move-result p3
 
     .line 1724
-    if-eq v0, p3, :cond_4
+    if-eq v0, p3, :cond_4e
 
     .line 1725
     nop
@@ -2631,19 +2631,19 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1d
 
     .line 1727
     invoke-direct {p0, p2, p3}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->interpolateOffset(Lcom/google/android/material/appbar/AppBarLayout;I)I
 
     move-result v2
 
-    goto :goto_0
+    goto :goto_1e
 
-    :cond_0
+    :cond_1d
     move v2, p3
 
-    :goto_0
+    :goto_1e
     move v8, v2
 
     .line 1730
@@ -2662,19 +2662,19 @@
     iput v2, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->offsetDelta:I
 
     .line 1737
-    if-nez v9, :cond_1
+    if-nez v9, :cond_34
 
     invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->hasChildWithInterpolator()Z
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_34
 
     .line 1742
     invoke-virtual {p1, p2}, Landroidx/coordinatorlayout/widget/CoordinatorLayout;->dispatchDependentViewsChanged(Landroid/view/View;)V
 
     .line 1746
-    :cond_1
+    :cond_34
     invoke-virtual {p0}, Lcom/google/android/material/appbar/ViewOffsetBehavior;->getTopAndBottomOffset()I
 
     move-result v2
@@ -2682,21 +2682,21 @@
     invoke-virtual {p2, v2}, Lcom/google/android/material/appbar/AppBarLayout;->onOffsetChanged(I)V
 
     .line 1749
-    if-ge p3, v0, :cond_2
+    if-ge p3, v0, :cond_40
 
     const/4 v2, -0x1
 
-    :goto_1
+    :goto_3e
     move v6, v2
 
-    goto :goto_2
+    goto :goto_42
 
-    :cond_2
+    :cond_40
     const/4 v2, 0x1
 
-    goto :goto_1
+    goto :goto_3e
 
-    :goto_2
+    :goto_42
     const/4 v7, 0x0
 
     move-object v2, p0
@@ -2712,17 +2712,17 @@
     .line 1755
     .end local v8    # "interpolatedOffset":I
     .end local v9    # "offsetChanged":Z
-    goto :goto_3
+    goto :goto_4e
 
     .line 1758
-    :cond_3
+    :cond_4b
     const/4 v2, 0x0
 
     iput v2, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->offsetDelta:I
 
     .line 1761
-    :cond_4
-    :goto_3
+    :cond_4e
+    :goto_4e
     invoke-direct {p0, p1, p2}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->updateAccessibilityActions(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)V
 
     .line 1762

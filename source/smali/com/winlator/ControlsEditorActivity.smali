@@ -16,7 +16,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$09ahHnIvBRKU0Gss11NqBOugE6A(Lcom/winlator/ControlsEditorActivity;Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/CompoundButton;Z)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/ControlsEditorActivity;->lambda$showControlElementSettings$8(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/CompoundButton;Z)V
@@ -25,7 +25,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$4DiBAt554LOXBlCdbHh1mE6FioE(Lcom/winlator/ControlsEditorActivity;Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/RadioGroup;I)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/ControlsEditorActivity;->lambda$showControlElementSettings$2(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/RadioGroup;I)V
@@ -34,7 +34,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$7-8wq9s-ZjOEx2O16cwrlN0y6_U(Landroid/widget/LinearLayout;Landroid/widget/ImageView;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/ControlsEditorActivity;->lambda$loadIcons$12(Landroid/widget/LinearLayout;Landroid/widget/ImageView;Landroid/view/View;)V
@@ -43,7 +43,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$9uCsc3q7mVr3TKtMvwCllrYz1Ac(Lcom/winlator/ControlsEditorActivity;Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/LinearLayout;Landroid/widget/EditText;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/ControlsEditorActivity;->lambda$showControlElementSettings$9(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/LinearLayout;Landroid/widget/EditText;)V
@@ -52,7 +52,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$E9Y0mx-QWdYgulglCk2y89Jrbl4(Lcom/winlator/ControlsEditorActivity;Landroid/widget/LinearLayout;Lcom/winlator/inputcontrols/ControlElement;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/ControlsEditorActivity;->lambda$loadBindingSpinner$10(Landroid/widget/LinearLayout;Lcom/winlator/inputcontrols/ControlElement;Landroid/view/View;)V
@@ -61,7 +61,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$JUPjiAkTMur9KwVKb3kwrxFuKFY(Lcom/winlator/ControlsEditorActivity;Landroid/widget/Spinner;Landroid/widget/Spinner;Lcom/winlator/inputcontrols/ControlElement;I)V
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/winlator/ControlsEditorActivity;->lambda$loadBindingSpinner$11(Landroid/widget/Spinner;Landroid/widget/Spinner;Lcom/winlator/inputcontrols/ControlElement;I)V
@@ -70,7 +70,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$OeZpSsCZvKmxoApV4mJuSX-MRq0(Lcom/winlator/ControlsEditorActivity;Lcom/winlator/inputcontrols/ControlElement;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/ControlsEditorActivity;->lambda$showControlElementSettings$1(Lcom/winlator/inputcontrols/ControlElement;Landroid/view/View;)V
@@ -79,7 +79,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$SM3NvSNQuJUGMOR3stf-SAhj-UU(Lcom/winlator/ControlsEditorActivity;Lcom/winlator/inputcontrols/ControlElement;Landroid/view/View;Lcom/winlator/widget/NumberPicker;I)V
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/winlator/ControlsEditorActivity;->lambda$showControlElementSettings$4(Lcom/winlator/inputcontrols/ControlElement;Landroid/view/View;Lcom/winlator/widget/NumberPicker;I)V
@@ -88,7 +88,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$UFTXVCWzTLxKNW7tR2rDyQLCnc4(Lcom/winlator/ControlsEditorActivity;Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/CompoundButton;Z)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/ControlsEditorActivity;->lambda$showControlElementSettings$7(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/CompoundButton;Z)V
@@ -97,7 +97,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$W6NgmXL8xVv_XzD6sX8XTgoKgCc(Lcom/winlator/ControlsEditorActivity;Lcom/winlator/inputcontrols/ControlElement;Lcom/winlator/widget/SeekBar;F)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/ControlsEditorActivity;->lambda$showControlElementSettings$5(Lcom/winlator/inputcontrols/ControlElement;Lcom/winlator/widget/SeekBar;F)V
@@ -106,7 +106,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$ZJJsMVuKPZnzl0WI4rQQSrBvCuM(Lcom/winlator/ControlsEditorActivity;Lcom/winlator/inputcontrols/ControlElement;Lcom/winlator/widget/SeekBar;F)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/ControlsEditorActivity;->lambda$showControlElementSettings$6(Lcom/winlator/inputcontrols/ControlElement;Lcom/winlator/widget/SeekBar;F)V
@@ -115,7 +115,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$pjVFtvDp_MNseCX4dM0LQxUY9Ag(Lcom/winlator/ControlsEditorActivity;Landroid/graphics/PointF;[ZLandroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/winlator/ControlsEditorActivity;->lambda$onCreate$0(Landroid/graphics/PointF;[ZLandroid/view/View;Landroid/view/MotionEvent;)Z
@@ -126,7 +126,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$zvyokPXQcFy1nXJpzBF3soWNZRQ(Lcom/winlator/ControlsEditorActivity;Lcom/winlator/inputcontrols/ControlElement;Lcom/winlator/widget/NumberPicker;I)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/ControlsEditorActivity;->lambda$showControlElementSettings$3(Lcom/winlator/inputcontrols/ControlElement;Lcom/winlator/widget/NumberPicker;I)V
@@ -135,7 +135,7 @@
 .end method
 
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 44
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatActivity;-><init>()V
@@ -144,7 +144,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/winlator/ControlsEditorActivity;)Lcom/winlator/inputcontrols/ControlsProfile;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ControlsEditorActivity;
 
     .line 44
@@ -154,7 +154,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/winlator/ControlsEditorActivity;)Lcom/winlator/widget/InputControlsView;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ControlsEditorActivity;
 
     .line 44
@@ -164,7 +164,7 @@
 .end method
 
 .method private synthetic lambda$loadBindingSpinner$10(Landroid/widget/LinearLayout;Lcom/winlator/inputcontrols/ControlElement;Landroid/view/View;)V
-    .locals 2
+    .registers 6
     .param p1, "container"    # Landroid/widget/LinearLayout;
     .param p2, "element"    # Lcom/winlator/inputcontrols/ControlElement;
     .param p3, "v"    # Landroid/view/View;
@@ -180,19 +180,19 @@
 
     move-result v1
 
-    if-ge v0, v1, :cond_0
+    if-ge v0, v1, :cond_e
 
     const/4 v1, 0x0
 
     invoke-direct {p0, p2, p1, v0, v1}, Lcom/winlator/ControlsEditorActivity;->loadBindingSpinner(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/LinearLayout;II)V
 
     .line 342
-    :cond_0
+    :cond_e
     return-void
 .end method
 
 .method private synthetic lambda$loadBindingSpinner$11(Landroid/widget/Spinner;Landroid/widget/Spinner;Lcom/winlator/inputcontrols/ControlElement;I)V
-    .locals 3
+    .registers 8
     .param p1, "sBindingType"    # Landroid/widget/Spinner;
     .param p2, "sBinding"    # Landroid/widget/Spinner;
     .param p3, "element"    # Lcom/winlator/inputcontrols/ControlElement;
@@ -207,29 +207,29 @@
 
     move-result v1
 
-    packed-switch v1, :pswitch_data_0
+    packed-switch v1, :pswitch_data_30
 
-    goto :goto_0
+    goto :goto_18
 
     .line 355
-    :pswitch_0
+    :pswitch_9
     invoke-static {}, Lcom/winlator/inputcontrols/Binding;->gamepadBindingLabels()[Ljava/lang/String;
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_18
 
     .line 352
-    :pswitch_1
+    :pswitch_e
     invoke-static {}, Lcom/winlator/inputcontrols/Binding;->mouseBindingLabels()[Ljava/lang/String;
 
     move-result-object v0
 
     .line 353
-    goto :goto_0
+    goto :goto_18
 
     .line 349
-    :pswitch_2
+    :pswitch_13
     invoke-static {}, Lcom/winlator/inputcontrols/Binding;->keyboardBindingLabels()[Ljava/lang/String;
 
     move-result-object v0
@@ -238,7 +238,7 @@
     nop
 
     .line 359
-    :goto_0
+    :goto_18
     new-instance v1, Landroid/widget/ArrayAdapter;
 
     const v2, 0x1090009
@@ -263,16 +263,16 @@
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_30
     .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_13
+        :pswitch_e
+        :pswitch_9
     .end packed-switch
 .end method
 
 .method private static synthetic lambda$loadIcons$12(Landroid/widget/LinearLayout;Landroid/widget/ImageView;Landroid/view/View;)V
-    .locals 3
+    .registers 6
     .param p0, "parent"    # Landroid/widget/LinearLayout;
     .param p1, "imageView"    # Landroid/widget/ImageView;
     .param p2, "v"    # Landroid/view/View;
@@ -281,12 +281,12 @@
     const/4 v0, 0x0
 
     .local v0, "i":I
-    :goto_0
+    :goto_1
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v1
 
-    if-ge v0, v1, :cond_0
+    if-ge v0, v1, :cond_12
 
     invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
@@ -298,11 +298,11 @@
 
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_1
 
     .line 476
     .end local v0    # "i":I
-    :cond_0
+    :cond_12
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Landroid/widget/ImageView;->setSelected(Z)V
@@ -312,7 +312,7 @@
 .end method
 
 .method private synthetic lambda$onCreate$0(Landroid/graphics/PointF;[ZLandroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 5
+    .registers 10
     .param p1, "startPoint"    # Landroid/graphics/PointF;
     .param p2, "isActionDown"    # [Z
     .param p3, "v"    # Landroid/view/View;
@@ -327,15 +327,15 @@
 
     const/4 v2, 0x0
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_42
 
-    goto :goto_0
+    goto :goto_40
 
     .line 83
-    :pswitch_0
+    :pswitch_a
     aget-boolean v0, p2, v2
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_40
 
     .line 84
     iget-object v0, p0, Lcom/winlator/ControlsEditorActivity;->toolbox:Landroid/view/View;
@@ -379,16 +379,16 @@
     .line 87
     .end local v0    # "newX":F
     .end local v2    # "newY":F
-    goto :goto_0
+    goto :goto_40
 
     .line 90
-    :pswitch_1
+    :pswitch_2e
     aput-boolean v2, p2, v2
 
-    goto :goto_0
+    goto :goto_40
 
     .line 78
-    :pswitch_2
+    :pswitch_31
     invoke-virtual {p4}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
@@ -409,22 +409,22 @@
     nop
 
     .line 93
-    :cond_0
-    :goto_0
+    :cond_40
+    :goto_40
     return v1
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_42
     .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_31
+        :pswitch_2e
+        :pswitch_a
     .end packed-switch
 .end method
 
 .method private synthetic lambda$showControlElementSettings$1(Lcom/winlator/inputcontrols/ControlElement;Landroid/view/View;)V
-    .locals 10
+    .registers 13
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
     .param p2, "view"    # Landroid/view/View;
 
@@ -510,12 +510,12 @@
 
     const/4 v9, 0x0
 
-    packed-switch v3, :pswitch_data_0
+    packed-switch v3, :pswitch_data_a2
 
-    goto :goto_0
+    goto :goto_9e
 
     .line 166
-    :pswitch_0
+    :pswitch_59
     const v1, 0x7f090095
 
     invoke-virtual {p2, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -537,10 +537,10 @@
 
     invoke-virtual {v1, v9}, Landroid/view/View;->setVisibility(I)V
 
-    goto :goto_0
+    goto :goto_9e
 
     .line 163
-    :pswitch_1
+    :pswitch_71
     invoke-virtual {p2, v7}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v1
@@ -548,10 +548,10 @@
     invoke-virtual {v1, v9}, Landroid/view/View;->setVisibility(I)V
 
     .line 164
-    goto :goto_0
+    goto :goto_9e
 
     .line 160
-    :pswitch_2
+    :pswitch_79
     invoke-virtual {p2, v6}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v1
@@ -559,10 +559,10 @@
     invoke-virtual {v1, v9}, Landroid/view/View;->setVisibility(I)V
 
     .line 161
-    goto :goto_0
+    goto :goto_9e
 
     .line 154
-    :pswitch_3
+    :pswitch_81
     invoke-virtual {p2, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v1
@@ -594,23 +594,23 @@
     nop
 
     .line 171
-    :goto_0
+    :goto_9e
     invoke-direct {p0, p1, p2}, Lcom/winlator/ControlsEditorActivity;->loadBindingSpinners(Lcom/winlator/inputcontrols/ControlElement;Landroid/view/View;)V
 
     .line 172
     return-void
 
-    :pswitch_data_0
+    :pswitch_data_a2
     .packed-switch 0x1
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_81
+        :pswitch_79
+        :pswitch_71
+        :pswitch_59
     .end packed-switch
 .end method
 
 .method private synthetic lambda$showControlElementSettings$2(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/RadioGroup;I)V
-    .locals 1
+    .registers 5
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
     .param p2, "group"    # Landroid/widget/RadioGroup;
     .param p3, "checkedId"    # I
@@ -618,16 +618,16 @@
     .line 182
     const v0, 0x7f09009d
 
-    if-ne p3, v0, :cond_0
+    if-ne p3, v0, :cond_7
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_7
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_8
     int-to-byte v0, v0
 
     invoke-virtual {p1, v0}, Lcom/winlator/inputcontrols/ControlElement;->setOrientation(B)V
@@ -647,7 +647,7 @@
 .end method
 
 .method private synthetic lambda$showControlElementSettings$3(Lcom/winlator/inputcontrols/ControlElement;Lcom/winlator/widget/NumberPicker;I)V
-    .locals 1
+    .registers 5
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
     .param p2, "numberPicker"    # Lcom/winlator/widget/NumberPicker;
     .param p3, "value"    # I
@@ -670,7 +670,7 @@
 .end method
 
 .method private synthetic lambda$showControlElementSettings$4(Lcom/winlator/inputcontrols/ControlElement;Landroid/view/View;Lcom/winlator/widget/NumberPicker;I)V
-    .locals 1
+    .registers 6
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
     .param p2, "view"    # Landroid/view/View;
     .param p3, "numberPicker"    # Lcom/winlator/widget/NumberPicker;
@@ -697,7 +697,7 @@
 .end method
 
 .method private synthetic lambda$showControlElementSettings$5(Lcom/winlator/inputcontrols/ControlElement;Lcom/winlator/widget/SeekBar;F)V
-    .locals 1
+    .registers 5
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
     .param p2, "seekBar"    # Lcom/winlator/widget/SeekBar;
     .param p3, "value"    # F
@@ -724,7 +724,7 @@
 .end method
 
 .method private synthetic lambda$showControlElementSettings$6(Lcom/winlator/inputcontrols/ControlElement;Lcom/winlator/widget/SeekBar;F)V
-    .locals 1
+    .registers 5
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
     .param p2, "seekBar"    # Lcom/winlator/widget/SeekBar;
     .param p3, "value"    # F
@@ -751,7 +751,7 @@
 .end method
 
 .method private synthetic lambda$showControlElementSettings$7(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/CompoundButton;Z)V
-    .locals 1
+    .registers 5
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
     .param p2, "buttonView"    # Landroid/widget/CompoundButton;
     .param p3, "isChecked"    # Z
@@ -769,7 +769,7 @@
 .end method
 
 .method private synthetic lambda$showControlElementSettings$8(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/CompoundButton;Z)V
-    .locals 1
+    .registers 5
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
     .param p2, "buttonView"    # Landroid/widget/CompoundButton;
     .param p3, "isChecked"    # Z
@@ -787,7 +787,7 @@
 .end method
 
 .method private synthetic lambda$showControlElementSettings$9(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/LinearLayout;Landroid/widget/EditText;)V
-    .locals 4
+    .registers 8
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
     .param p2, "llIconList"    # Landroid/widget/LinearLayout;
     .param p3, "etCustomText"    # Landroid/widget/EditText;
@@ -803,18 +803,18 @@
 
     sget-object v2, Lcom/winlator/inputcontrols/ControlElement$Type;->BUTTON:Lcom/winlator/inputcontrols/ControlElement$Type;
 
-    if-ne v1, v2, :cond_2
+    if-ne v1, v2, :cond_38
 
     .line 245
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_a
     invoke-virtual {p2}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_29
 
     .line 246
     invoke-virtual {p2, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -827,7 +827,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_25
 
     .line 248
     invoke-virtual {v2}, Landroid/view/View;->getTag()Ljava/lang/Object;
@@ -841,22 +841,22 @@
     move-result v0
 
     .line 249
-    goto :goto_1
+    goto :goto_29
 
     .line 247
-    :cond_0
+    :cond_25
     nop
 
     .line 245
     .end local v2    # "child":Landroid/view/View;
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_a
 
     .line 253
     .end local v1    # "i":I
-    :cond_1
-    :goto_1
+    :cond_29
+    :goto_29
     invoke-virtual {p3}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
     move-result-object v1
@@ -875,7 +875,7 @@
 
     .line 257
     .end local v1    # "text":Ljava/lang/String;
-    :cond_2
+    :cond_38
     invoke-virtual {p1, v0}, Lcom/winlator/inputcontrols/ControlElement;->setIconId(I)V
 
     .line 258
@@ -893,7 +893,7 @@
 .end method
 
 .method private loadBindingSpinner(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/LinearLayout;II)V
-    .locals 18
+    .registers 23
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
     .param p2, "container"    # Landroid/widget/LinearLayout;
     .param p3, "index"    # I
@@ -936,7 +936,7 @@
 
     .line 326
     .local v13, "titleBar":Landroid/widget/LinearLayout;
-    if-lez v10, :cond_0
+    if-lez v10, :cond_32
 
     .line 327
     invoke-virtual {v13, v11}, Landroid/view/View;->setVisibility(I)V
@@ -952,16 +952,16 @@
 
     invoke-virtual {v0, v10}, Landroid/widget/TextView;->setText(I)V
 
-    goto :goto_0
+    goto :goto_37
 
     .line 330
-    :cond_0
+    :cond_32
     const/16 v0, 0x8
 
     invoke-virtual {v13, v0}, Landroid/view/View;->setVisibility(I)V
 
     .line 332
-    :goto_0
+    :goto_37
     const v0, 0x7f0900b1
 
     invoke-virtual {v12, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -994,14 +994,14 @@
     .local v5, "type":Lcom/winlator/inputcontrols/ControlElement$Type;
     sget-object v0, Lcom/winlator/inputcontrols/ControlElement$Type;->BUTTON:Lcom/winlator/inputcontrols/ControlElement$Type;
 
-    if-eq v5, v0, :cond_1
+    if-eq v5, v0, :cond_57
 
     sget-object v0, Lcom/winlator/inputcontrols/ControlElement$Type;->RADIAL_MENU:Lcom/winlator/inputcontrols/ControlElement$Type;
 
-    if-ne v5, v0, :cond_2
+    if-ne v5, v0, :cond_6b
 
     .line 337
-    :cond_1
+    :cond_57
     const v0, 0x7f090004
 
     invoke-virtual {v12, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -1023,7 +1023,7 @@
 
     .line 345
     .end local v0    # "addButton":Landroid/widget/ImageButton;
-    :cond_2
+    :cond_6b
     new-instance v16, Lcom/winlator/ControlsEditorActivity$$ExternalSyntheticLambda12;
 
     move-object/from16 v0, v16
@@ -1063,35 +1063,35 @@
 
     move-result v2
 
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_92
 
     .line 375
     invoke-virtual {v14, v11, v11}, Landroid/widget/AbsSpinner;->setSelection(IZ)V
 
-    goto :goto_1
+    goto :goto_a7
 
     .line 377
-    :cond_3
+    :cond_92
     invoke-virtual {v1}, Lcom/winlator/inputcontrols/Binding;->isMouse()Z
 
     move-result v2
 
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_9d
 
     .line 378
     const/4 v2, 0x1
 
     invoke-virtual {v14, v2, v11}, Landroid/widget/AbsSpinner;->setSelection(IZ)V
 
-    goto :goto_1
+    goto :goto_a7
 
     .line 380
-    :cond_4
+    :cond_9d
     invoke-virtual {v1}, Lcom/winlator/inputcontrols/Binding;->isGamepad()Z
 
     move-result v2
 
-    if-eqz v2, :cond_5
+    if-eqz v2, :cond_a7
 
     .line 381
     const/4 v2, 0x2
@@ -1099,8 +1099,8 @@
     invoke-virtual {v14, v2, v11}, Landroid/widget/AbsSpinner;->setSelection(IZ)V
 
     .line 384
-    :cond_5
-    :goto_1
+    :cond_a7
+    :goto_a7
     new-instance v2, Lcom/winlator/ControlsEditorActivity$4;
 
     invoke-direct {v2, v6, v14, v7, v9}, Lcom/winlator/ControlsEditorActivity$4;-><init>(Lcom/winlator/ControlsEditorActivity;Landroid/widget/Spinner;Lcom/winlator/inputcontrols/ControlElement;I)V
@@ -1118,7 +1118,7 @@
 .end method
 
 .method private loadBindingSpinners(Lcom/winlator/inputcontrols/ControlElement;Landroid/view/View;)V
-    .locals 8
+    .registers 11
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
     .param p2, "view"    # Landroid/view/View;
 
@@ -1146,7 +1146,7 @@
 
     const/4 v3, 0x0
 
-    if-ne v1, v2, :cond_4
+    if-ne v1, v2, :cond_3f
 
     .line 304
     invoke-virtual {p1}, Lcom/winlator/inputcontrols/ControlElement;->getFirstBindingIndex()B
@@ -1161,15 +1161,15 @@
     const/4 v5, 0x0
 
     .local v5, "count":B
-    :goto_0
+    :goto_1b
     invoke-virtual {p1}, Lcom/winlator/inputcontrols/ControlElement;->getBindingCount()B
 
     move-result v6
 
-    if-ge v4, v6, :cond_3
+    if-ge v4, v6, :cond_3d
 
     .line 306
-    if-le v4, v2, :cond_0
+    if-le v4, v2, :cond_2b
 
     invoke-virtual {p1, v4}, Lcom/winlator/inputcontrols/ControlElement;->getBindingAt(I)Lcom/winlator/inputcontrols/Binding;
 
@@ -1177,26 +1177,26 @@
 
     sget-object v7, Lcom/winlator/inputcontrols/Binding;->NONE:Lcom/winlator/inputcontrols/Binding;
 
-    if-eq v6, v7, :cond_2
+    if-eq v6, v7, :cond_39
 
     .line 307
-    :cond_0
+    :cond_2b
     add-int/lit8 v6, v5, 0x1
 
     int-to-byte v6, v6
 
     .end local v5    # "count":B
     .local v6, "count":B
-    if-nez v5, :cond_1
+    if-nez v5, :cond_34
 
     const v5, 0x7f10002c
 
-    goto :goto_1
+    goto :goto_35
 
-    :cond_1
+    :cond_34
     move v5, v3
 
-    :goto_1
+    :goto_35
     invoke-direct {p0, p1, v0, v4, v5}, Lcom/winlator/ControlsEditorActivity;->loadBindingSpinner(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/LinearLayout;II)V
 
     move v5, v6
@@ -1204,55 +1204,55 @@
     .line 305
     .end local v6    # "count":B
     .restart local v5    # "count":B
-    :cond_2
+    :cond_39
     add-int/lit8 v6, v4, 0x1
 
     int-to-byte v4, v6
 
-    goto :goto_0
+    goto :goto_1b
 
-    :cond_3
+    :cond_3d
     nop
 
     .line 310
     .end local v2    # "first":B
     .end local v4    # "i":B
     .end local v5    # "count":B
-    goto :goto_4
+    goto :goto_79
 
     .line 311
-    :cond_4
+    :cond_3f
     sget-object v2, Lcom/winlator/inputcontrols/ControlElement$Type;->D_PAD:Lcom/winlator/inputcontrols/ControlElement$Type;
 
-    if-eq v1, v2, :cond_5
+    if-eq v1, v2, :cond_4b
 
     sget-object v2, Lcom/winlator/inputcontrols/ControlElement$Type;->STICK:Lcom/winlator/inputcontrols/ControlElement$Type;
 
-    if-eq v1, v2, :cond_5
+    if-eq v1, v2, :cond_4b
 
     sget-object v2, Lcom/winlator/inputcontrols/ControlElement$Type;->TRACKPAD:Lcom/winlator/inputcontrols/ControlElement$Type;
 
-    if-ne v1, v2, :cond_6
+    if-ne v1, v2, :cond_4c
 
-    :cond_5
-    goto :goto_3
+    :cond_4b
+    goto :goto_5e
 
     .line 317
-    :cond_6
+    :cond_4c
     sget-object v2, Lcom/winlator/inputcontrols/ControlElement$Type;->RADIAL_MENU:Lcom/winlator/inputcontrols/ControlElement$Type;
 
-    if-ne v1, v2, :cond_7
+    if-ne v1, v2, :cond_79
 
     .line 318
     const/4 v2, 0x0
 
     .local v2, "i":B
-    :goto_2
+    :goto_51
     invoke-virtual {p1}, Lcom/winlator/inputcontrols/ControlElement;->getBindingCount()B
 
     move-result v4
 
-    if-ge v2, v4, :cond_7
+    if-ge v2, v4, :cond_79
 
     invoke-direct {p0, p1, v0, v2, v3}, Lcom/winlator/ControlsEditorActivity;->loadBindingSpinner(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/LinearLayout;II)V
 
@@ -1260,11 +1260,11 @@
 
     int-to-byte v2, v4
 
-    goto :goto_2
+    goto :goto_51
 
     .line 312
     .end local v2    # "i":B
-    :goto_3
+    :goto_5e
     const v2, 0x7f100030
 
     invoke-direct {p0, p1, v0, v3, v2}, Lcom/winlator/ControlsEditorActivity;->loadBindingSpinner(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/LinearLayout;II)V
@@ -1291,13 +1291,13 @@
     invoke-direct {p0, p1, v0, v2, v3}, Lcom/winlator/ControlsEditorActivity;->loadBindingSpinner(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/LinearLayout;II)V
 
     .line 320
-    :cond_7
-    :goto_4
+    :cond_79
+    :goto_79
     return-void
 .end method
 
 .method private loadIcons(Landroid/widget/LinearLayout;B)V
-    .locals 17
+    .registers 20
     .param p1, "parent"    # Landroid/widget/LinearLayout;
     .param p2, "selectedId"    # B
 
@@ -1312,7 +1312,7 @@
 
     .line 451
     .local v4, "iconIds":[B
-    :try_start_0
+    :try_start_7
     invoke-virtual/range {p0 .. p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
 
     move-result-object v0
@@ -1333,10 +1333,10 @@
     const/4 v5, 0x0
 
     .local v5, "i":I
-    :goto_0
+    :goto_14
     array-length v6, v0
 
-    if-ge v5, v6, :cond_0
+    if-ge v5, v6, :cond_28
 
     .line 454
     aget-object v6, v0, v5
@@ -1350,32 +1350,32 @@
     move-result v6
 
     aput-byte v6, v4, v5
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_23
+    .catch Ljava/io/IOException; {:try_start_7 .. :try_end_23} :catch_26
 
     .line 453
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_0
+    goto :goto_14
 
     .line 457
     .end local v0    # "filenames":[Ljava/lang/String;
     .end local v5    # "i":I
-    :catch_0
+    :catch_26
     move-exception v0
 
-    goto :goto_1
+    goto :goto_29
 
     .line 453
     .restart local v0    # "filenames":[Ljava/lang/String;
     .restart local v5    # "i":I
-    :cond_0
+    :cond_28
     nop
 
     .line 457
     .end local v0    # "filenames":[Ljava/lang/String;
     .end local v5    # "i":I
-    :goto_1
+    :goto_29
     nop
 
     .line 459
@@ -1427,8 +1427,8 @@
 
     move v10, v3
 
-    :goto_2
-    if-ge v10, v9, :cond_4
+    :goto_4d
+    if-ge v10, v9, :cond_d1
 
     aget-byte v11, v4, v10
 
@@ -1464,16 +1464,16 @@
     .line 473
     move/from16 v14, p2
 
-    if-ne v11, v14, :cond_1
+    if-ne v11, v14, :cond_72
 
     const/4 v0, 0x1
 
-    goto :goto_3
+    goto :goto_73
 
-    :cond_1
+    :cond_72
     move v0, v3
 
-    :goto_3
+    :goto_73
     invoke-virtual {v13, v0}, Landroid/widget/ImageView;->setSelected(Z)V
 
     .line 474
@@ -1484,7 +1484,7 @@
     invoke-virtual {v13, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 479
-    :try_start_1
+    :try_start_7e
     invoke-virtual/range {p0 .. p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
 
     move-result-object v0
@@ -1508,90 +1508,90 @@
     invoke-virtual {v0, v3}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
 
     move-result-object v0
-    :try_end_1
-    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_1
+    :try_end_9a
+    .catch Ljava/io/IOException; {:try_start_7e .. :try_end_9a} :catch_a8
 
     move-object v3, v0
 
     .line 480
     .local v3, "is":Ljava/io/InputStream;
-    :try_start_2
+    :try_start_9b
     invoke-static {v3}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
     invoke-virtual {v13, v0}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    :try_end_a2
+    .catchall {:try_start_9b .. :try_end_a2} :catchall_af
 
     .line 481
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_ac
 
-    :try_start_3
+    :try_start_a4
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
-    :try_end_3
-    .catch Ljava/io/IOException; {:try_start_3 .. :try_end_3} :catch_1
+    :try_end_a7
+    .catch Ljava/io/IOException; {:try_start_a4 .. :try_end_a7} :catch_a8
 
-    goto :goto_4
+    goto :goto_ac
 
     .line 482
     .end local v3    # "is":Ljava/io/InputStream;
-    :catch_1
+    :catch_a8
     move-exception v0
 
     move-object/from16 v16, v2
 
-    goto :goto_6
+    goto :goto_c7
 
-    :cond_2
-    :goto_4
+    :cond_ac
+    :goto_ac
     move-object/from16 v16, v2
 
-    goto :goto_6
+    goto :goto_c7
 
     .line 479
     .restart local v3    # "is":Ljava/io/InputStream;
-    :catchall_0
+    :catchall_af
     move-exception v0
 
     move-object v15, v0
 
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_c3
 
-    :try_start_4
+    :try_start_b3
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
-    :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_1
+    :try_end_b6
+    .catchall {:try_start_b3 .. :try_end_b6} :catchall_b9
 
     move-object/from16 v16, v2
 
-    goto :goto_5
+    goto :goto_c5
 
-    :catchall_1
+    :catchall_b9
     move-exception v0
 
     move-object/from16 v16, v2
 
     move-object v2, v0
 
-    :try_start_5
+    :try_start_bd
     invoke-virtual {v15, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    goto :goto_5
+    goto :goto_c5
 
     .line 482
     .end local v3    # "is":Ljava/io/InputStream;
-    :catch_2
+    :catch_c1
     move-exception v0
 
-    goto :goto_6
+    goto :goto_c7
 
     .line 479
     .restart local v3    # "is":Ljava/io/InputStream;
-    :cond_3
+    :cond_c3
     move-object/from16 v16, v2
 
-    :goto_5
+    :goto_c5
     nop
 
     .end local v4    # "iconIds":[B
@@ -1604,8 +1604,8 @@
     .end local p1    # "parent":Landroid/widget/LinearLayout;
     .end local p2    # "selectedId":B
     throw v15
-    :try_end_5
-    .catch Ljava/io/IOException; {:try_start_5 .. :try_end_5} :catch_2
+    :try_end_c7
+    .catch Ljava/io/IOException; {:try_start_bd .. :try_end_c7} :catch_c1
 
     .line 484
     .end local v3    # "is":Ljava/io/InputStream;
@@ -1618,7 +1618,7 @@
     .restart local v13    # "imageView":Landroid/widget/ImageView;
     .restart local p1    # "parent":Landroid/widget/LinearLayout;
     .restart local p2    # "selectedId":B
-    :goto_6
+    :goto_c7
     invoke-virtual {v1, v13}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 467
@@ -1630,10 +1630,10 @@
 
     const/4 v3, 0x0
 
-    goto/16 :goto_2
+    goto/16 :goto_4d
 
     .line 486
-    :cond_4
+    :cond_d1
     move-object/from16 v12, p0
 
     move/from16 v14, p2
@@ -1642,7 +1642,7 @@
 .end method
 
 .method private loadNoteSpinner(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/Spinner;)V
-    .locals 3
+    .registers 6
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
     .param p2, "spinner"    # Landroid/widget/Spinner;
 
@@ -1680,7 +1680,7 @@
 .end method
 
 .method private loadRangeSpinner(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/Spinner;)V
-    .locals 3
+    .registers 6
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
     .param p2, "spinner"    # Landroid/widget/Spinner;
 
@@ -1722,7 +1722,7 @@
 .end method
 
 .method private loadShapeSpinner(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/Spinner;)V
-    .locals 3
+    .registers 6
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
     .param p2, "spinner"    # Landroid/widget/Spinner;
 
@@ -1764,7 +1764,7 @@
 .end method
 
 .method private loadTypeSpinner(Lcom/winlator/inputcontrols/ControlElement;Landroid/widget/Spinner;Ljava/lang/Runnable;)V
-    .locals 3
+    .registers 7
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
     .param p2, "spinner"    # Landroid/widget/Spinner;
     .param p3, "callback"    # Ljava/lang/Runnable;
@@ -1807,7 +1807,7 @@
 .end method
 
 .method private moveToolbox(FF)V
-    .locals 8
+    .registers 11
     .param p1, "x"    # F
     .param p2, "y"    # F
 
@@ -1900,7 +1900,7 @@
 .end method
 
 .method private showControlElementSettings(Landroid/view/View;)V
-    .locals 14
+    .registers 16
     .param p1, "anchorView"    # Landroid/view/View;
 
     .line 139
@@ -1992,16 +1992,16 @@
 
     const/4 v5, 0x1
 
-    if-ne v4, v5, :cond_0
+    if-ne v4, v5, :cond_5b
 
     const v4, 0x7f09009d
 
-    goto :goto_0
+    goto :goto_5e
 
-    :cond_0
+    :cond_5b
     const v4, 0x7f09009b
 
-    :goto_0
+    :goto_5e
     invoke-virtual {v3, v4}, Landroid/widget/RadioGroup;->check(I)V
 
     .line 181
@@ -2222,7 +2222,7 @@
 
 # virtual methods
 .method protected attachBaseContext(Landroid/content/Context;)V
-    .locals 1
+    .registers 3
     .param p1, "newBase"    # Landroid/content/Context;
 
     .line 99
@@ -2237,7 +2237,7 @@
 .end method
 
 .method public onClick(Landroid/view/View;)V
-    .locals 2
+    .registers 4
     .param p1, "v"    # Landroid/view/View;
 
     .line 117
@@ -2247,27 +2247,27 @@
 
     const v1, 0x7f100130
 
-    sparse-switch v0, :sswitch_data_0
+    sparse-switch v0, :sswitch_data_36
 
-    goto :goto_0
+    goto :goto_35
 
     .line 124
-    :sswitch_0
+    :sswitch_b
     iget-object v0, p0, Lcom/winlator/ControlsEditorActivity;->inputControlsView:Lcom/winlator/widget/InputControlsView;
 
     invoke-virtual {v0}, Lcom/winlator/widget/InputControlsView;->removeElement()Z
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_35
 
     .line 125
     invoke-static {p0, v1}, Lcom/winlator/core/AppUtils;->showToast(Landroid/content/Context;I)Landroid/widget/Toast;
 
-    goto :goto_0
+    goto :goto_35
 
     .line 129
-    :sswitch_1
+    :sswitch_17
     iget-object v0, p0, Lcom/winlator/ControlsEditorActivity;->inputControlsView:Lcom/winlator/widget/InputControlsView;
 
     invoke-virtual {v0}, Lcom/winlator/widget/InputControlsView;->getSelectedElement()Lcom/winlator/inputcontrols/ControlElement;
@@ -2276,29 +2276,29 @@
 
     .line 130
     .local v0, "selectedElement":Lcom/winlator/inputcontrols/ControlElement;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_23
 
     .line 131
     invoke-direct {p0, p1}, Lcom/winlator/ControlsEditorActivity;->showControlElementSettings(Landroid/view/View;)V
 
-    goto :goto_0
+    goto :goto_35
 
     .line 133
-    :cond_0
+    :cond_23
     invoke-static {p0, v1}, Lcom/winlator/core/AppUtils;->showToast(Landroid/content/Context;I)Landroid/widget/Toast;
 
-    goto :goto_0
+    goto :goto_35
 
     .line 119
     .end local v0    # "selectedElement":Lcom/winlator/inputcontrols/ControlElement;
-    :sswitch_2
+    :sswitch_27
     iget-object v0, p0, Lcom/winlator/ControlsEditorActivity;->inputControlsView:Lcom/winlator/widget/InputControlsView;
 
     invoke-virtual {v0}, Lcom/winlator/widget/InputControlsView;->addElement()Z
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_35
 
     .line 120
     const v0, 0x7f100133
@@ -2306,24 +2306,24 @@
     invoke-static {p0, v0}, Lcom/winlator/core/AppUtils;->showToast(Landroid/content/Context;I)Landroid/widget/Toast;
 
     .line 136
-    :cond_1
-    :goto_0
+    :cond_35
+    :goto_35
     return-void
 
-    :sswitch_data_0
+    :sswitch_data_36
     .sparse-switch
-        0x7f090007 -> :sswitch_2
-        0x7f090015 -> :sswitch_1
-        0x7f090027 -> :sswitch_0
+        0x7f090007 -> :sswitch_27
+        0x7f090015 -> :sswitch_17
+        0x7f090027 -> :sswitch_b
     .end sparse-switch
 .end method
 
 .method public onCreate(Landroid/os/Bundle;)V
-    .locals 5
+    .registers 7
     .param p1, "bundle"    # Landroid/os/Bundle;
 
     .line 51
-    invoke-static {p0}, Lcom/winlator/core/AppUtils;->setActivityTheme(Landroid/app/Activity;)V
+    invoke-static {p0}, Lcom/winlator/core/AppUtils;->setActivityFullscreenTheme(Landroid/app/Activity;)V
 
     .line 52
     invoke-super {p0, p1}, Landroidx/fragment/app/FragmentActivity;->onCreate(Landroid/os/Bundle;)V

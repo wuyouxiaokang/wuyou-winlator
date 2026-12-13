@@ -13,7 +13,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 3
+    .registers 3
 
     .line 9
     const/4 v0, 0x0
@@ -71,7 +71,7 @@
 .end method
 
 .method private static libExtension()Ljava/lang/String;
-    .locals 2
+    .registers 2
 
     .line 35
     invoke-static {}, Lcom/github/luben/zstd/util/Native;->osName()Ljava/lang/String;
@@ -84,7 +84,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_18
 
     invoke-static {}, Lcom/github/luben/zstd/util/Native;->osName()Ljava/lang/String;
 
@@ -96,13 +96,13 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_19
 
-    :cond_0
-    goto :goto_0
+    :cond_18
+    goto :goto_2b
 
     .line 37
-    :cond_1
+    :cond_19
     invoke-static {}, Lcom/github/luben/zstd/util/Native;->osName()Ljava/lang/String;
 
     move-result-object v0
@@ -113,7 +113,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_28
 
     .line 38
     const-string v0, "dll"
@@ -121,20 +121,20 @@
     return-object v0
 
     .line 40
-    :cond_2
+    :cond_28
     const-string v0, "so"
 
     return-object v0
 
     .line 36
-    :goto_0
+    :goto_2b
     const-string v0, "dylib"
 
     return-object v0
 .end method
 
 .method public static declared-synchronized load()V
-    .locals 2
+    .registers 2
 
     const-class v0, Lcom/github/luben/zstd/util/Native;
 
@@ -143,10 +143,10 @@
     .line 55
     const/4 v1, 0x0
 
-    :try_start_0
+    :try_start_4
     invoke-static {v1}, Lcom/github/luben/zstd/util/Native;->load(Ljava/io/File;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_7
+    .catchall {:try_start_4 .. :try_end_7} :catchall_9
 
     .line 56
     monitor-exit v0
@@ -154,7 +154,7 @@
     return-void
 
     .line 54
-    :catchall_0
+    :catchall_9
     move-exception v1
 
     monitor-exit v0
@@ -163,7 +163,7 @@
 .end method
 
 .method public static declared-synchronized load(Ljava/io/File;)V
-    .locals 12
+    .registers 13
     .param p0, "tempFolder"    # Ljava/io/File;
 
     const-class v0, Lcom/github/luben/zstd/util/Native;
@@ -171,12 +171,12 @@
     monitor-enter v0
 
     .line 59
-    :try_start_0
+    :try_start_3
     sget-boolean v1, Lcom/github/luben/zstd/util/Native;->loaded:Z
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_5
+    .catchall {:try_start_3 .. :try_end_5} :catchall_1d
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_9
 
     .line 60
     monitor-exit v0
@@ -184,8 +184,8 @@
     return-void
 
     .line 62
-    :cond_0
-    :try_start_1
+    :cond_9
+    :try_start_9
     invoke-static {}, Lcom/github/luben/zstd/util/Native;->resourceName()Ljava/lang/String;
 
     move-result-object v1
@@ -202,15 +202,15 @@
     .local v2, "overridePath":Ljava/lang/String;
     const/4 v3, 0x1
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_20
 
     .line 67
     invoke-static {v2}, Ljava/lang/System;->load(Ljava/lang/String;)V
 
     .line 68
     sput-boolean v3, Lcom/github/luben/zstd/util/Native;->loaded:Z
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_1b
+    .catchall {:try_start_9 .. :try_end_1b} :catchall_1d
 
     .line 69
     monitor-exit v0
@@ -221,17 +221,17 @@
     .end local v1    # "resourceName":Ljava/lang/String;
     .end local v2    # "overridePath":Ljava/lang/String;
     .end local p0    # "tempFolder":Ljava/io/File;
-    :catchall_0
+    :catchall_1d
     move-exception p0
 
-    goto/16 :goto_a
+    goto/16 :goto_14c
 
     .line 74
     .restart local v1    # "resourceName":Ljava/lang/String;
     .restart local v2    # "overridePath":Ljava/lang/String;
     .restart local p0    # "tempFolder":Ljava/io/File;
-    :cond_1
-    :try_start_2
+    :cond_20
+    :try_start_20
     const-string v4, "org.osgi.framework.BundleEvent"
 
     invoke-static {v4}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -243,8 +243,8 @@
 
     .line 76
     sput-boolean v3, Lcom/github/luben/zstd/util/Native;->loaded:Z
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+    :try_end_2c
+    .catchall {:try_start_20 .. :try_end_2c} :catchall_2e
 
     .line 77
     monitor-exit v0
@@ -252,34 +252,34 @@
     return-void
 
     .line 78
-    :catchall_1
+    :catchall_2e
     move-exception v4
 
     .line 82
-    :try_start_3
+    :try_start_2f
     const-class v4, Lcom/github/luben/zstd/util/Native;
 
     invoke-virtual {v4, v1}, Ljava/lang/Class;->getResourceAsStream(Ljava/lang/String;)Ljava/io/InputStream;
 
     move-result-object v4
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+    :try_end_35
+    .catchall {:try_start_2f .. :try_end_35} :catchall_1d
 
     .line 83
     .local v4, "is":Ljava/io/InputStream;
-    if-nez v4, :cond_2
+    if-nez v4, :cond_69
 
     .line 87
-    :try_start_4
+    :try_start_37
     const-string v5, "zstd-jni-1.5.2-3"
 
     invoke-static {v5}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
 
     .line 88
     sput-boolean v3, Lcom/github/luben/zstd/util/Native;->loaded:Z
-    :try_end_4
-    .catch Ljava/lang/UnsatisfiedLinkError; {:try_start_4 .. :try_end_4} :catch_0
-    .catchall {:try_start_4 .. :try_end_4} :catchall_0
+    :try_end_3e
+    .catch Ljava/lang/UnsatisfiedLinkError; {:try_start_37 .. :try_end_3e} :catch_40
+    .catchall {:try_start_37 .. :try_end_3e} :catchall_1d
 
     .line 89
     monitor-exit v0
@@ -287,14 +287,14 @@
     return-void
 
     .line 90
-    :catch_0
+    :catch_40
     move-exception v3
 
     nop
 
     .line 91
     .local v3, "e":Ljava/lang/UnsatisfiedLinkError;
-    :try_start_5
+    :try_start_42
     new-instance v5, Ljava/lang/UnsatisfiedLinkError;
 
     new-instance v6, Ljava/lang/StringBuilder;
@@ -331,13 +331,13 @@
 
     .line 93
     throw v5
-    :try_end_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_0
+    :try_end_69
+    .catchall {:try_start_42 .. :try_end_69} :catchall_1d
 
     .line 96
     .end local v3    # "e":Ljava/lang/UnsatisfiedLinkError;
     .end local v5    # "err":Ljava/lang/UnsatisfiedLinkError;
-    :cond_2
+    :cond_69
     const/4 v5, 0x0
 
     .line 97
@@ -346,7 +346,7 @@
 
     .line 99
     .local v6, "out":Ljava/io/FileOutputStream;
-    :try_start_6
+    :try_start_6b
     const-string v7, "libzstd-jni-1.5.2-3"
 
     new-instance v8, Ljava/lang/StringBuilder;
@@ -390,152 +390,152 @@
 
     .line 106
     .local v7, "buf":[B
-    :goto_0
+    :goto_94
     invoke-virtual {v4, v7}, Ljava/io/InputStream;->read([B)I
 
     move-result v8
-    :try_end_6
-    .catch Ljava/io/IOException; {:try_start_6 .. :try_end_6} :catch_2
-    .catchall {:try_start_6 .. :try_end_6} :catchall_2
+    :try_end_98
+    .catch Ljava/io/IOException; {:try_start_6b .. :try_end_98} :catch_b0
+    .catchall {:try_start_6b .. :try_end_98} :catchall_a4
 
     .line 107
     .local v8, "read":I
     const/4 v9, -0x1
 
-    if-ne v8, v9, :cond_5
+    if-ne v8, v9, :cond_10b
 
     .line 108
     nop
 
     .line 113
     .end local v8    # "read":I
-    :try_start_7
+    :try_start_9c
     invoke-virtual {v6}, Ljava/io/OutputStream;->flush()V
 
     .line 114
     invoke-virtual {v6}, Ljava/io/FileOutputStream;->close()V
-    :try_end_7
-    .catch Ljava/io/IOException; {:try_start_7 .. :try_end_7} :catch_1
-    .catchall {:try_start_7 .. :try_end_7} :catchall_2
+    :try_end_a2
+    .catch Ljava/io/IOException; {:try_start_9c .. :try_end_a2} :catch_a7
+    .catchall {:try_start_9c .. :try_end_a2} :catchall_a4
 
     .line 115
     const/4 v6, 0x0
 
     .line 118
-    goto :goto_1
+    goto :goto_a8
 
     .line 144
     .end local v7    # "buf":[B
-    :catchall_2
+    :catchall_a4
     move-exception v3
 
-    goto/16 :goto_7
+    goto/16 :goto_134
 
     .line 116
     .restart local v7    # "buf":[B
-    :catch_1
+    :catch_a7
     move-exception v8
 
     .line 120
-    :goto_1
-    :try_start_8
+    :goto_a8
+    :try_start_a8
     invoke-virtual {v5}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object v8
 
     invoke-static {v8}, Ljava/lang/System;->load(Ljava/lang/String;)V
-    :try_end_8
-    .catch Ljava/lang/UnsatisfiedLinkError; {:try_start_8 .. :try_end_8} :catch_3
-    .catch Ljava/io/IOException; {:try_start_8 .. :try_end_8} :catch_2
-    .catchall {:try_start_8 .. :try_end_8} :catchall_2
+    :try_end_af
+    .catch Ljava/lang/UnsatisfiedLinkError; {:try_start_a8 .. :try_end_af} :catch_b2
+    .catch Ljava/io/IOException; {:try_start_a8 .. :try_end_af} :catch_b0
+    .catchall {:try_start_a8 .. :try_end_af} :catchall_a4
 
     .line 135
-    goto :goto_2
+    goto :goto_ba
 
     .line 137
     .end local v7    # "buf":[B
-    :catch_2
+    :catch_b0
     move-exception v3
 
-    goto :goto_6
+    goto :goto_110
 
     .line 121
     .restart local v7    # "buf":[B
-    :catch_3
+    :catch_b2
     move-exception v8
 
     nop
 
     .line 124
     .local v8, "e":Ljava/lang/UnsatisfiedLinkError;
-    :try_start_9
+    :try_start_b4
     const-string v9, "zstd-jni-1.5.2-3"
 
     invoke-static {v9}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
-    :try_end_9
-    .catch Ljava/lang/UnsatisfiedLinkError; {:try_start_9 .. :try_end_9} :catch_5
-    .catch Ljava/io/IOException; {:try_start_9 .. :try_end_9} :catch_2
-    .catchall {:try_start_9 .. :try_end_9} :catchall_2
+    :try_end_b9
+    .catch Ljava/lang/UnsatisfiedLinkError; {:try_start_b4 .. :try_end_b9} :catch_d5
+    .catch Ljava/io/IOException; {:try_start_b4 .. :try_end_b9} :catch_b0
+    .catchall {:try_start_b4 .. :try_end_b9} :catchall_a4
 
     .line 134
     nop
 
     .line 136
     .end local v8    # "e":Ljava/lang/UnsatisfiedLinkError;
-    :goto_2
-    :try_start_a
+    :goto_ba
+    :try_start_ba
     sput-boolean v3, Lcom/github/luben/zstd/util/Native;->loaded:Z
-    :try_end_a
-    .catch Ljava/io/IOException; {:try_start_a .. :try_end_a} :catch_2
-    .catchall {:try_start_a .. :try_end_a} :catchall_2
+    :try_end_bc
+    .catch Ljava/io/IOException; {:try_start_ba .. :try_end_bc} :catch_b0
+    .catchall {:try_start_ba .. :try_end_bc} :catchall_a4
 
     .line 145
     .end local v7    # "buf":[B
-    :try_start_b
+    :try_start_bc
     invoke-virtual {v4}, Ljava/io/InputStream;->close()V
 
     .line 146
-    if-eqz v6, :cond_3
+    if-eqz v6, :cond_c7
 
     .line 147
     invoke-virtual {v6}, Ljava/io/FileOutputStream;->close()V
 
-    goto :goto_3
+    goto :goto_c7
 
     .line 152
-    :catch_4
+    :catch_c5
     move-exception v3
 
-    goto :goto_4
+    goto :goto_d1
 
     .line 149
-    :cond_3
-    :goto_3
+    :cond_c7
+    :goto_c7
     invoke-virtual {v5}, Ljava/io/File;->exists()Z
 
     move-result v3
 
-    if-eqz v3, :cond_4
+    if-eqz v3, :cond_d0
 
     .line 150
     invoke-virtual {v5}, Ljava/io/File;->delete()Z
-    :try_end_b
-    .catch Ljava/io/IOException; {:try_start_b .. :try_end_b} :catch_4
-    .catchall {:try_start_b .. :try_end_b} :catchall_0
+    :try_end_d0
+    .catch Ljava/io/IOException; {:try_start_bc .. :try_end_d0} :catch_c5
+    .catchall {:try_start_bc .. :try_end_d0} :catchall_1d
 
     .line 154
-    :cond_4
-    goto :goto_5
+    :cond_d0
+    goto :goto_d3
 
     .line 152
-    :goto_4
+    :goto_d1
     nop
 
     .line 155
     nop
 
     .line 156
-    :goto_5
+    :goto_d3
     monitor-exit v0
 
     return-void
@@ -543,14 +543,14 @@
     .line 125
     .restart local v7    # "buf":[B
     .restart local v8    # "e":Ljava/lang/UnsatisfiedLinkError;
-    :catch_5
+    :catch_d5
     move-exception v3
 
     nop
 
     .line 128
     .local v3, "e1":Ljava/lang/UnsatisfiedLinkError;
-    :try_start_c
+    :try_start_d7
     new-instance v9, Ljava/lang/UnsatisfiedLinkError;
 
     new-instance v10, Ljava/lang/StringBuilder;
@@ -618,26 +618,26 @@
     .restart local v6    # "out":Ljava/io/FileOutputStream;
     .local v8, "read":I
     .restart local p0    # "tempFolder":Ljava/io/File;
-    :cond_5
+    :cond_10b
     const/4 v9, 0x0
 
     invoke-virtual {v6, v7, v9, v8}, Ljava/io/FileOutputStream;->write([BII)V
-    :try_end_c
-    .catch Ljava/io/IOException; {:try_start_c .. :try_end_c} :catch_2
-    .catchall {:try_start_c .. :try_end_c} :catchall_2
+    :try_end_10f
+    .catch Ljava/io/IOException; {:try_start_d7 .. :try_end_10f} :catch_b0
+    .catchall {:try_start_d7 .. :try_end_10f} :catchall_a4
 
     .line 111
     .end local v8    # "read":I
-    goto :goto_0
+    goto :goto_94
 
     .line 137
     .end local v7    # "buf":[B
-    :goto_6
+    :goto_110
     nop
 
     .line 139
     .local v3, "e":Ljava/io/IOException;
-    :try_start_d
+    :try_start_111
     new-instance v7, Ljava/lang/ExceptionInInitializerError;
 
     new-instance v8, Ljava/lang/StringBuilder;
@@ -679,8 +679,8 @@
     .end local v6    # "out":Ljava/io/FileOutputStream;
     .end local p0    # "tempFolder":Ljava/io/File;
     throw v7
-    :try_end_d
-    .catchall {:try_start_d .. :try_end_d} :catchall_2
+    :try_end_134
+    .catchall {:try_start_111 .. :try_end_134} :catchall_a4
 
     .line 145
     .end local v3    # "e":Ljava/io/IOException;
@@ -691,51 +691,51 @@
     .restart local v5    # "tempLib":Ljava/io/File;
     .restart local v6    # "out":Ljava/io/FileOutputStream;
     .restart local p0    # "tempFolder":Ljava/io/File;
-    :goto_7
-    :try_start_e
+    :goto_134
+    :try_start_134
     invoke-virtual {v4}, Ljava/io/InputStream;->close()V
 
     .line 146
-    if-eqz v6, :cond_6
+    if-eqz v6, :cond_13f
 
     .line 147
     invoke-virtual {v6}, Ljava/io/FileOutputStream;->close()V
 
-    goto :goto_8
+    goto :goto_13f
 
     .line 152
-    :catch_6
+    :catch_13d
     move-exception v7
 
-    goto :goto_9
+    goto :goto_14b
 
     .line 149
-    :cond_6
-    :goto_8
-    if-eqz v5, :cond_7
+    :cond_13f
+    :goto_13f
+    if-eqz v5, :cond_14a
 
     invoke-virtual {v5}, Ljava/io/File;->exists()Z
 
     move-result v7
 
-    if-eqz v7, :cond_7
+    if-eqz v7, :cond_14a
 
     .line 150
     invoke-virtual {v5}, Ljava/io/File;->delete()Z
-    :try_end_e
-    .catch Ljava/io/IOException; {:try_start_e .. :try_end_e} :catch_6
-    .catchall {:try_start_e .. :try_end_e} :catchall_0
+    :try_end_14a
+    .catch Ljava/io/IOException; {:try_start_134 .. :try_end_14a} :catch_13d
+    .catchall {:try_start_134 .. :try_end_14a} :catchall_1d
 
     .line 154
-    :cond_7
+    :cond_14a
     nop
 
     .line 155
-    :goto_9
-    :try_start_f
+    :goto_14b
+    :try_start_14b
     throw v3
-    :try_end_f
-    .catchall {:try_start_f .. :try_end_f} :catchall_0
+    :try_end_14c
+    .catchall {:try_start_14b .. :try_end_14c} :catchall_1d
 
     .line 58
     .end local v1    # "resourceName":Ljava/lang/String;
@@ -744,14 +744,14 @@
     .end local v5    # "tempLib":Ljava/io/File;
     .end local v6    # "out":Ljava/io/FileOutputStream;
     .end local p0    # "tempFolder":Ljava/io/File;
-    :goto_a
+    :goto_14c
     monitor-exit v0
 
     throw p0
 .end method
 
 .method private static osArch()Ljava/lang/String;
-    .locals 1
+    .registers 1
 
     .line 31
     const-string v0, "os.arch"
@@ -764,7 +764,7 @@
 .end method
 
 .method private static osName()Ljava/lang/String;
-    .locals 3
+    .registers 3
 
     .line 20
     const-string v0, "os.name"
@@ -793,20 +793,20 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1b
 
     .line 22
     return-object v1
 
     .line 23
-    :cond_0
+    :cond_1b
     const-string v1, "mac"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_26
 
     .line 24
     const-string v1, "darwin"
@@ -814,12 +814,12 @@
     return-object v1
 
     .line 26
-    :cond_1
+    :cond_26
     return-object v0
 .end method
 
 .method private static resourceName()Ljava/lang/String;
-    .locals 3
+    .registers 3
 
     .line 45
     new-instance v0, Ljava/lang/StringBuilder;
@@ -868,7 +868,7 @@
 .end method
 
 .method public static valueOf(Ljava/lang/String;)Lcom/github/luben/zstd/util/Native;
-    .locals 1
+    .registers 2
     .param p0, "name"    # Ljava/lang/String;
 
     .line 9
@@ -886,7 +886,7 @@
 .end method
 
 .method public static values()[Lcom/github/luben/zstd/util/Native;
-    .locals 1
+    .registers 1
 
     .line 9
     sget-object v0, Lcom/github/luben/zstd/util/Native;->$VALUES:[Lcom/github/luben/zstd/util/Native;

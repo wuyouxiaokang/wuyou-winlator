@@ -16,7 +16,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 2
+    .registers 3
 
     .line 26
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 
 # virtual methods
 .method public evaluate(FLandroid/graphics/Matrix;Landroid/graphics/Matrix;)Landroid/graphics/Matrix;
-    .locals 5
+    .registers 9
     .param p1, "fraction"    # F
     .param p2, "startValue"    # Landroid/graphics/Matrix;
     .param p3, "endValue"    # Landroid/graphics/Matrix;
@@ -65,10 +65,10 @@
     const/4 v0, 0x0
 
     .local v0, "i":I
-    :goto_0
+    :goto_b
     const/16 v1, 0x9
 
-    if-ge v0, v1, :cond_0
+    if-ge v0, v1, :cond_26
 
     .line 37
     iget-object v1, p0, Lcom/google/android/material/animation/MatrixEvaluator;->tempEndValues:[F
@@ -99,9 +99,9 @@
     .end local v1    # "diff":F
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_26
     nop
 
     .line 40

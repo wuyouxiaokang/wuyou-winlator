@@ -42,7 +42,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 2
+    .registers 3
 
     .line 68
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -150,7 +150,7 @@
 .end method
 
 .method public constructor <init>(Lcom/google/android/material/shape/ShapeAppearanceModel;)V
-    .locals 2
+    .registers 4
     .param p1, "other"    # Lcom/google/android/material/shape/ShapeAppearanceModel;
 
     .line 70
@@ -319,7 +319,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;)Lcom/google/android/material/shape/CornerTreatment;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
 
     .line 44
@@ -329,7 +329,7 @@
 .end method
 
 .method static synthetic access$1000(Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;)Lcom/google/android/material/shape/EdgeTreatment;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
 
     .line 44
@@ -339,7 +339,7 @@
 .end method
 
 .method static synthetic access$1100(Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;)Lcom/google/android/material/shape/EdgeTreatment;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
 
     .line 44
@@ -349,7 +349,7 @@
 .end method
 
 .method static synthetic access$1200(Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;)Lcom/google/android/material/shape/EdgeTreatment;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
 
     .line 44
@@ -359,7 +359,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;)Lcom/google/android/material/shape/CornerTreatment;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
 
     .line 44
@@ -369,7 +369,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;)Lcom/google/android/material/shape/CornerTreatment;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
 
     .line 44
@@ -379,7 +379,7 @@
 .end method
 
 .method static synthetic access$400(Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;)Lcom/google/android/material/shape/CornerTreatment;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
 
     .line 44
@@ -389,7 +389,7 @@
 .end method
 
 .method static synthetic access$500(Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;)Lcom/google/android/material/shape/CornerSize;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
 
     .line 44
@@ -399,7 +399,7 @@
 .end method
 
 .method static synthetic access$600(Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;)Lcom/google/android/material/shape/CornerSize;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
 
     .line 44
@@ -409,7 +409,7 @@
 .end method
 
 .method static synthetic access$700(Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;)Lcom/google/android/material/shape/CornerSize;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
 
     .line 44
@@ -419,7 +419,7 @@
 .end method
 
 .method static synthetic access$800(Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;)Lcom/google/android/material/shape/CornerSize;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
 
     .line 44
@@ -429,7 +429,7 @@
 .end method
 
 .method static synthetic access$900(Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;)Lcom/google/android/material/shape/EdgeTreatment;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
 
     .line 44
@@ -439,13 +439,13 @@
 .end method
 
 .method private static compatCornerTreatmentSize(Lcom/google/android/material/shape/CornerTreatment;)F
-    .locals 1
+    .registers 2
     .param p0, "treatment"    # Lcom/google/android/material/shape/CornerTreatment;
 
     .line 418
     instance-of v0, p0, Lcom/google/android/material/shape/RoundedCornerTreatment;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
     .line 419
     move-object v0, p0
@@ -457,10 +457,10 @@
     return v0
 
     .line 420
-    :cond_0
+    :cond_a
     instance-of v0, p0, Lcom/google/android/material/shape/CutCornerTreatment;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_14
 
     .line 421
     move-object v0, p0
@@ -472,7 +472,7 @@
     return v0
 
     .line 423
-    :cond_1
+    :cond_14
     const/high16 v0, -0x40800000    # -1.0f
 
     return v0
@@ -481,7 +481,7 @@
 
 # virtual methods
 .method public build()Lcom/google/android/material/shape/ShapeAppearanceModel;
-    .locals 2
+    .registers 3
 
     .line 429
     new-instance v0, Lcom/google/android/material/shape/ShapeAppearanceModel;
@@ -494,7 +494,7 @@
 .end method
 
 .method public setAllCornerSizes(F)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 1
+    .registers 3
     .param p1, "cornerSize"    # F
 
     .line 131
@@ -522,7 +522,7 @@
 .end method
 
 .method public setAllCornerSizes(Lcom/google/android/material/shape/CornerSize;)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 1
+    .registers 3
     .param p1, "cornerSize"    # Lcom/google/android/material/shape/CornerSize;
 
     .line 122
@@ -550,7 +550,7 @@
 .end method
 
 .method public setBottomLeftCorner(ILcom/google/android/material/shape/CornerSize;)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 1
+    .registers 4
     .param p1, "cornerFamily"    # I
     .param p2, "cornerSize"    # Lcom/google/android/material/shape/CornerSize;
 
@@ -573,7 +573,7 @@
 .end method
 
 .method public setBottomLeftCorner(Lcom/google/android/material/shape/CornerTreatment;)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 2
+    .registers 4
     .param p1, "bottomLeftCorner"    # Lcom/google/android/material/shape/CornerTreatment;
 
     .line 350
@@ -590,18 +590,18 @@
 
     cmpl-float v1, v0, v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_f
 
     .line 354
     invoke-virtual {p0, v0}, Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;->setBottomLeftCornerSize(F)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
 
     .line 356
-    :cond_0
+    :cond_f
     return-object p0
 .end method
 
 .method public setBottomLeftCornerSize(F)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 1
+    .registers 3
     .param p1, "cornerSize"    # F
 
     .line 182
@@ -616,7 +616,7 @@
 .end method
 
 .method public setBottomLeftCornerSize(Lcom/google/android/material/shape/CornerSize;)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 0
+    .registers 2
     .param p1, "cornerSize"    # Lcom/google/android/material/shape/CornerSize;
 
     .line 189
@@ -627,7 +627,7 @@
 .end method
 
 .method public setBottomRightCorner(ILcom/google/android/material/shape/CornerSize;)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 1
+    .registers 4
     .param p1, "cornerFamily"    # I
     .param p2, "cornerSize"    # Lcom/google/android/material/shape/CornerSize;
 
@@ -650,7 +650,7 @@
 .end method
 
 .method public setBottomRightCorner(Lcom/google/android/material/shape/CornerTreatment;)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 2
+    .registers 4
     .param p1, "bottomRightCorner"    # Lcom/google/android/material/shape/CornerTreatment;
 
     .line 308
@@ -667,18 +667,18 @@
 
     cmpl-float v1, v0, v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_f
 
     .line 312
     invoke-virtual {p0, v0}, Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;->setBottomRightCornerSize(F)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
 
     .line 314
-    :cond_0
+    :cond_f
     return-object p0
 .end method
 
 .method public setBottomRightCornerSize(F)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 1
+    .registers 3
     .param p1, "cornerSize"    # F
 
     .line 168
@@ -693,7 +693,7 @@
 .end method
 
 .method public setBottomRightCornerSize(Lcom/google/android/material/shape/CornerSize;)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 0
+    .registers 2
     .param p1, "cornerSize"    # Lcom/google/android/material/shape/CornerSize;
 
     .line 175
@@ -704,7 +704,7 @@
 .end method
 
 .method public setTopLeftCorner(ILcom/google/android/material/shape/CornerSize;)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 1
+    .registers 4
     .param p1, "cornerFamily"    # I
     .param p2, "cornerSize"    # Lcom/google/android/material/shape/CornerSize;
 
@@ -727,7 +727,7 @@
 .end method
 
 .method public setTopLeftCorner(Lcom/google/android/material/shape/CornerTreatment;)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 2
+    .registers 4
     .param p1, "topLeftCorner"    # Lcom/google/android/material/shape/CornerTreatment;
 
     .line 225
@@ -744,18 +744,18 @@
 
     cmpl-float v1, v0, v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_f
 
     .line 229
     invoke-virtual {p0, v0}, Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;->setTopLeftCornerSize(F)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
 
     .line 231
-    :cond_0
+    :cond_f
     return-object p0
 .end method
 
 .method public setTopLeftCornerSize(F)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 1
+    .registers 3
     .param p1, "cornerSize"    # F
 
     .line 140
@@ -770,7 +770,7 @@
 .end method
 
 .method public setTopLeftCornerSize(Lcom/google/android/material/shape/CornerSize;)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 0
+    .registers 2
     .param p1, "cornerSize"    # Lcom/google/android/material/shape/CornerSize;
 
     .line 147
@@ -781,7 +781,7 @@
 .end method
 
 .method public setTopRightCorner(ILcom/google/android/material/shape/CornerSize;)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 1
+    .registers 4
     .param p1, "cornerFamily"    # I
     .param p2, "cornerSize"    # Lcom/google/android/material/shape/CornerSize;
 
@@ -804,7 +804,7 @@
 .end method
 
 .method public setTopRightCorner(Lcom/google/android/material/shape/CornerTreatment;)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 2
+    .registers 4
     .param p1, "topRightCorner"    # Lcom/google/android/material/shape/CornerTreatment;
 
     .line 266
@@ -821,18 +821,18 @@
 
     cmpl-float v1, v0, v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_f
 
     .line 270
     invoke-virtual {p0, v0}, Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;->setTopRightCornerSize(F)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
 
     .line 272
-    :cond_0
+    :cond_f
     return-object p0
 .end method
 
 .method public setTopRightCornerSize(F)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 1
+    .registers 3
     .param p1, "cornerSize"    # F
 
     .line 154
@@ -847,7 +847,7 @@
 .end method
 
 .method public setTopRightCornerSize(Lcom/google/android/material/shape/CornerSize;)Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
-    .locals 0
+    .registers 2
     .param p1, "cornerSize"    # Lcom/google/android/material/shape/CornerSize;
 
     .line 161

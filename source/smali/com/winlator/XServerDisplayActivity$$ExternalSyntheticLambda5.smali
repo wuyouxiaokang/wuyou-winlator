@@ -8,7 +8,7 @@
 
 # direct methods
 .method public synthetic constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -19,7 +19,7 @@
 
 # virtual methods
 .method public final onExtractFile(Ljava/io/File;J)Ljava/io/File;
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-static {p1, p2, p3}, Lcom/winlator/XServerDisplayActivity;->$r8$lambda$yMZnIPrQHXcL7SGbetPtPc4FtM0(Ljava/io/File;J)Ljava/io/File;

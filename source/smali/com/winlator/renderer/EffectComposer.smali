@@ -15,7 +15,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/renderer/GLRenderer;)V
-    .locals 1
+    .registers 3
     .param p1, "renderer"    # Lcom/winlator/renderer/GLRenderer;
 
     .line 16
@@ -44,12 +44,12 @@
 .end method
 
 .method private initBuffers()V
-    .locals 3
+    .registers 4
 
     .line 63
     iget-object v0, p0, Lcom/winlator/renderer/EffectComposer;->readBuffer:Lcom/winlator/renderer/RenderTarget;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_18
 
     .line 64
     new-instance v0, Lcom/winlator/renderer/RenderTarget;
@@ -72,10 +72,10 @@
     invoke-virtual {v0, v1, v2}, Lcom/winlator/renderer/RenderTarget;->allocateFramebuffer(II)V
 
     .line 68
-    :cond_0
+    :cond_18
     iget-object v0, p0, Lcom/winlator/renderer/EffectComposer;->writeBuffer:Lcom/winlator/renderer/RenderTarget;
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_30
 
     .line 69
     new-instance v0, Lcom/winlator/renderer/RenderTarget;
@@ -98,12 +98,12 @@
     invoke-virtual {v0, v1, v2}, Lcom/winlator/renderer/RenderTarget;->allocateFramebuffer(II)V
 
     .line 72
-    :cond_1
+    :cond_30
     return-void
 .end method
 
 .method private renderEffect(Lcom/winlator/renderer/effects/Effect;)V
-    .locals 5
+    .registers 7
     .param p1, "effect"    # Lcom/winlator/renderer/effects/Effect;
 
     .line 48
@@ -189,7 +189,7 @@
 .end method
 
 .method private swapBuffers()V
-    .locals 2
+    .registers 3
 
     .line 42
     iget-object v0, p0, Lcom/winlator/renderer/EffectComposer;->writeBuffer:Lcom/winlator/renderer/RenderTarget;
@@ -210,46 +210,46 @@
 
 # virtual methods
 .method public declared-synchronized addEffect(Lcom/winlator/renderer/effects/Effect;)V
-    .locals 1
+    .registers 3
     .param p1, "effect"    # Lcom/winlator/renderer/effects/Effect;
 
     monitor-enter p0
 
     .line 21
-    :try_start_0
+    :try_start_1
     iget-object v0, p0, Lcom/winlator/renderer/EffectComposer;->effects:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_11
 
     iget-object v0, p0, Lcom/winlator/renderer/EffectComposer;->effects:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    goto :goto_0
+    goto :goto_11
 
     .line 20
     .end local p0    # "this":Lcom/winlator/renderer/EffectComposer;
     .end local p1    # "effect":Lcom/winlator/renderer/effects/Effect;
-    :catchall_0
+    :catchall_f
     move-exception p1
 
-    goto :goto_1
+    goto :goto_1a
 
     .line 22
     .restart local p1    # "effect":Lcom/winlator/renderer/effects/Effect;
-    :cond_0
-    :goto_0
+    :cond_11
+    :goto_11
     iget-object v0, p0, Lcom/winlator/renderer/EffectComposer;->renderer:Lcom/winlator/renderer/GLRenderer;
 
     iget-object v0, v0, Lcom/winlator/renderer/GLRenderer;->xServerView:Lcom/winlator/widget/XServerView;
 
     invoke-virtual {v0}, Landroid/opengl/GLSurfaceView;->requestRender()V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_18
+    .catchall {:try_start_1 .. :try_end_18} :catchall_f
 
     .line 23
     monitor-exit p0
@@ -258,32 +258,32 @@
 
     .line 20
     .end local p1    # "effect":Lcom/winlator/renderer/effects/Effect;
-    :goto_1
+    :goto_1a
     monitor-exit p0
 
     throw p1
 .end method
 
 .method public declared-synchronized getEffect(Ljava/lang/Class;)Lcom/winlator/renderer/effects/Effect;
-    .locals 3
+    .registers 5
 
     .local p1, "effectClass":Ljava/lang/Class;, "Ljava/lang/Class<TT;>;"
     monitor-enter p0
 
     .line 31
-    :try_start_0
+    :try_start_1
     iget-object v0, p0, Lcom/winlator/renderer/EffectComposer;->effects:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
 
-    :goto_0
+    :goto_7
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1e
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -296,10 +296,10 @@
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v2
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_17
+    .catchall {:try_start_1 .. :try_end_17} :catchall_1c
 
-    if-ne v2, p1, :cond_0
+    if-ne v2, p1, :cond_1b
 
     monitor-exit p0
 
@@ -307,20 +307,20 @@
 
     .line 33
     .end local v1    # "effect":Lcom/winlator/renderer/effects/Effect;
-    :cond_0
-    goto :goto_0
+    :cond_1b
+    goto :goto_7
 
     .line 30
     .end local p0    # "this":Lcom/winlator/renderer/EffectComposer;
     .end local p1    # "effectClass":Ljava/lang/Class;, "Ljava/lang/Class<TT;>;"
-    :catchall_0
+    :catchall_1c
     move-exception p1
 
-    goto :goto_1
+    goto :goto_21
 
     .line 34
     .restart local p1    # "effectClass":Ljava/lang/Class;, "Ljava/lang/Class<TT;>;"
-    :cond_1
+    :cond_1e
     monitor-exit p0
 
     const/4 v0, 0x0
@@ -329,26 +329,26 @@
 
     .line 30
     .end local p1    # "effectClass":Ljava/lang/Class;, "Ljava/lang/Class<TT;>;"
-    :goto_1
+    :goto_21
     monitor-exit p0
 
     throw p1
 .end method
 
 .method public declared-synchronized hasEffects()Z
-    .locals 1
+    .registers 2
 
     monitor-enter p0
 
     .line 38
-    :try_start_0
+    :try_start_1
     iget-object v0, p0, Lcom/winlator/renderer/EffectComposer;->effects:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_7
+    .catchall {:try_start_1 .. :try_end_7} :catchall_b
 
     xor-int/lit8 v0, v0, 0x1
 
@@ -357,7 +357,7 @@
     return v0
 
     .end local p0    # "this":Lcom/winlator/renderer/EffectComposer;
-    :catchall_0
+    :catchall_b
     move-exception v0
 
     monitor-exit p0
@@ -366,13 +366,13 @@
 .end method
 
 .method public declared-synchronized removeEffect(Lcom/winlator/renderer/effects/Effect;)V
-    .locals 1
+    .registers 3
     .param p1, "effect"    # Lcom/winlator/renderer/effects/Effect;
 
     monitor-enter p0
 
     .line 26
-    :try_start_0
+    :try_start_1
     iget-object v0, p0, Lcom/winlator/renderer/EffectComposer;->effects:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
@@ -383,8 +383,8 @@
     iget-object v0, v0, Lcom/winlator/renderer/GLRenderer;->xServerView:Lcom/winlator/widget/XServerView;
 
     invoke-virtual {v0}, Landroid/opengl/GLSurfaceView;->requestRender()V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_d
+    .catchall {:try_start_1 .. :try_end_d} :catchall_f
 
     .line 28
     monitor-exit p0
@@ -394,7 +394,7 @@
     .line 25
     .end local p0    # "this":Lcom/winlator/renderer/EffectComposer;
     .end local p1    # "effect":Lcom/winlator/renderer/effects/Effect;
-    :catchall_0
+    :catchall_f
     move-exception p1
 
     monitor-exit p0
@@ -403,12 +403,12 @@
 .end method
 
 .method public declared-synchronized render()V
-    .locals 8
+    .registers 9
 
     monitor-enter p0
 
     .line 75
-    :try_start_0
+    :try_start_1
     invoke-direct {p0}, Lcom/winlator/renderer/EffectComposer;->initBuffers()V
 
     .line 77
@@ -418,7 +418,7 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     iget-object v0, p0, Lcom/winlator/renderer/EffectComposer;->readBuffer:Lcom/winlator/renderer/RenderTarget;
 
@@ -426,20 +426,20 @@
 
     move-result v0
 
-    goto :goto_0
+    goto :goto_15
 
     .line 74
     .end local p0    # "this":Lcom/winlator/renderer/EffectComposer;
-    :catchall_0
+    :catchall_12
     move-exception v0
 
-    goto :goto_4
+    goto :goto_6f
 
     .line 77
-    :cond_0
+    :cond_14
     move v0, v1
 
-    :goto_0
+    :goto_15
     const v2, 0x8d40
 
     invoke-static {v2, v0}, Landroid/opengl/GLES20;->glBindFramebuffer(II)V
@@ -456,12 +456,12 @@
 
     move-result-object v0
 
-    :goto_1
+    :goto_26
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_6d
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -487,19 +487,19 @@
 
     move-result-object v4
 
-    if-ne v3, v4, :cond_1
+    if-ne v3, v4, :cond_44
 
     move v4, v6
 
-    goto :goto_2
+    goto :goto_45
 
-    :cond_1
+    :cond_44
     move v4, v1
 
     .line 83
     .local v4, "renderToScreen":Z
-    :goto_2
-    if-nez v4, :cond_2
+    :goto_45
+    if-nez v4, :cond_4e
 
     iget-object v5, p0, Lcom/winlator/renderer/EffectComposer;->writeBuffer:Lcom/winlator/renderer/RenderTarget;
 
@@ -507,12 +507,12 @@
 
     move-result v5
 
-    goto :goto_3
+    goto :goto_4f
 
-    :cond_2
+    :cond_4e
     move v5, v1
 
-    :goto_3
+    :goto_4f
     invoke-static {v2, v5}, Landroid/opengl/GLES20;->glBindFramebuffer(II)V
 
     .line 84
@@ -541,22 +541,22 @@
 
     .line 89
     invoke-direct {p0}, Lcom/winlator/renderer/EffectComposer;->swapBuffers()V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_6c
+    .catchall {:try_start_1 .. :try_end_6c} :catchall_12
 
     .line 90
     .end local v3    # "effect":Lcom/winlator/renderer/effects/Effect;
     .end local v4    # "renderToScreen":Z
-    goto :goto_1
+    goto :goto_26
 
     .line 91
-    :cond_3
+    :cond_6d
     monitor-exit p0
 
     return-void
 
     .line 74
-    :goto_4
+    :goto_6f
     monitor-exit p0
 
     throw v0

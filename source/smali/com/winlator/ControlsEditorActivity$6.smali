@@ -27,7 +27,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/ControlsEditorActivity;Lcom/winlator/inputcontrols/ControlElement;[Ljava/lang/String;)V
-    .locals 0
+    .registers 4
     .param p1, "this$0"    # Lcom/winlator/ControlsEditorActivity;
 
     .line 435
@@ -45,7 +45,7 @@
 
 # virtual methods
 .method public onItemSelected(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
-    .locals 2
+    .registers 8
     .param p2, "view"    # Landroid/view/View;
     .param p3, "position"    # I
     .param p4, "id"    # J
@@ -63,6 +63,7 @@
     .line 439
     iget-object v0, p0, Lcom/winlator/ControlsEditorActivity$6;->this$0:Lcom/winlator/ControlsEditorActivity;
 
+    # getter for: Lcom/winlator/ControlsEditorActivity;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
     invoke-static {v0}, Lcom/winlator/ControlsEditorActivity;->access$000(Lcom/winlator/ControlsEditorActivity;)Lcom/winlator/inputcontrols/ControlsProfile;
 
     move-result-object v0
@@ -72,6 +73,7 @@
     .line 440
     iget-object v0, p0, Lcom/winlator/ControlsEditorActivity$6;->this$0:Lcom/winlator/ControlsEditorActivity;
 
+    # getter for: Lcom/winlator/ControlsEditorActivity;->inputControlsView:Lcom/winlator/widget/InputControlsView;
     invoke-static {v0}, Lcom/winlator/ControlsEditorActivity;->access$100(Lcom/winlator/ControlsEditorActivity;)Lcom/winlator/widget/InputControlsView;
 
     move-result-object v0
@@ -83,7 +85,7 @@
 .end method
 
 .method public onNothingSelected(Landroid/widget/AdapterView;)V
-    .locals 0
+    .registers 2
 
     .line 444
     .local p1, "parent":Landroid/widget/AdapterView;, "Landroid/widget/AdapterView<*>;"

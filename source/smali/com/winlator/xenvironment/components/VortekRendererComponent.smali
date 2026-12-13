@@ -31,7 +31,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 3
+    .registers 3
 
     .line 29
     const/4 v0, 0x3
@@ -56,7 +56,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/xserver/XServer;Lcom/winlator/xconnector/UnixSocketConfig;Lcom/winlator/xenvironment/components/VortekRendererComponent$Options;)V
-    .locals 2
+    .registers 6
     .param p1, "xServer"    # Lcom/winlator/xserver/XServer;
     .param p2, "socketConfig"    # Lcom/winlator/xconnector/UnixSocketConfig;
     .param p3, "options"    # Lcom/winlator/xenvironment/components/VortekRendererComponent$Options;
@@ -99,11 +99,9 @@
 .end method
 
 .method private getWindowHardwareBuffer(IZ)J
-    .locals 4
+    .registers 7
     .param p1, "windowId"    # I
     .param p2, "useHALPixelFormatBGRA8888"    # Z
-    .annotation build Landroidx/annotation/Keep;
-    .end annotation
 
     .line 112
     iget-object v0, p0, Lcom/winlator/xenvironment/components/VortekRendererComponent;->xServer:Lcom/winlator/xserver/XServer;
@@ -116,7 +114,7 @@
 
     .line 113
     .local v0, "window":Lcom/winlator/xserver/Window;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1a
 
     .line 114
     iget-object v1, p0, Lcom/winlator/xenvironment/components/VortekRendererComponent;->xServer:Lcom/winlator/xserver/XServer;
@@ -141,17 +139,15 @@
 
     .line 117
     .end local v1    # "texture":Lcom/winlator/renderer/GPUImage;
-    :cond_0
+    :cond_1a
     const-wide/16 v1, 0x0
 
     return-wide v1
 .end method
 
 .method private getWindowHeight(I)I
-    .locals 2
+    .registers 4
     .param p1, "windowId"    # I
-    .annotation build Landroidx/annotation/Keep;
-    .end annotation
 
     .line 106
     iget-object v0, p0, Lcom/winlator/xenvironment/components/VortekRendererComponent;->xServer:Lcom/winlator/xserver/XServer;
@@ -164,26 +160,24 @@
 
     .line 107
     .local v0, "window":Lcom/winlator/xserver/Window;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     invoke-virtual {v0}, Lcom/winlator/xserver/Window;->getHeight()S
 
     move-result v1
 
-    goto :goto_0
+    goto :goto_10
 
-    :cond_0
+    :cond_f
     const/4 v1, 0x0
 
-    :goto_0
+    :goto_10
     return v1
 .end method
 
 .method private getWindowWidth(I)I
-    .locals 2
+    .registers 4
     .param p1, "windowId"    # I
-    .annotation build Landroidx/annotation/Keep;
-    .end annotation
 
     .line 100
     iget-object v0, p0, Lcom/winlator/xenvironment/components/VortekRendererComponent;->xServer:Lcom/winlator/xserver/XServer;
@@ -196,18 +190,18 @@
 
     .line 101
     .local v0, "window":Lcom/winlator/xserver/Window;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     invoke-virtual {v0}, Lcom/winlator/xserver/Window;->getWidth()S
 
     move-result v1
 
-    goto :goto_0
+    goto :goto_10
 
-    :cond_0
+    :cond_f
     const/4 v1, 0x0
 
-    :goto_0
+    :goto_10
     return v1
 .end method
 
@@ -218,10 +212,8 @@
 .end method
 
 .method private updateWindowContent(I)V
-    .locals 4
+    .registers 6
     .param p1, "windowId"    # I
-    .annotation build Landroidx/annotation/Keep;
-    .end annotation
 
     .line 122
     iget-object v0, p0, Lcom/winlator/xenvironment/components/VortekRendererComponent;->xServer:Lcom/winlator/xserver/XServer;
@@ -234,7 +226,7 @@
 
     .line 123
     .local v0, "window":Lcom/winlator/xserver/Window;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_19
 
     .line 124
     invoke-virtual {v0}, Lcom/winlator/xserver/Window;->getContent()Lcom/winlator/xserver/Drawable;
@@ -248,34 +240,34 @@
     monitor-enter v2
 
     .line 126
-    :try_start_0
+    :try_start_11
     invoke-virtual {v1}, Lcom/winlator/xserver/Drawable;->forceUpdate()V
 
     .line 127
     monitor-exit v2
 
-    goto :goto_0
+    goto :goto_19
 
-    :catchall_0
+    :catchall_16
     move-exception v3
 
     monitor-exit v2
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_18
+    .catchall {:try_start_11 .. :try_end_18} :catchall_16
 
     throw v3
 
     .line 129
     .end local v1    # "drawable":Lcom/winlator/xserver/Drawable;
-    :cond_0
-    :goto_0
+    :cond_19
+    :goto_19
     return-void
 .end method
 
 
 # virtual methods
 .method public handleConnectionShutdown(Lcom/winlator/xconnector/ConnectedClient;)V
-    .locals 2
+    .registers 4
     .param p1, "client"    # Lcom/winlator/xconnector/ConnectedClient;
 
     .line 133
@@ -283,7 +275,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_13
 
     .line 134
     invoke-virtual {p1}, Lcom/winlator/xconnector/ConnectedClient;->getTag()Ljava/lang/Object;
@@ -302,12 +294,12 @@
 
     .line 137
     .end local v0    # "contextPtr":J
-    :cond_0
+    :cond_13
     return-void
 .end method
 
 .method public handleNewConnection(Lcom/winlator/xconnector/ConnectedClient;)V
-    .locals 0
+    .registers 2
     .param p1, "client"    # Lcom/winlator/xconnector/ConnectedClient;
 
     .line 140
@@ -315,7 +307,7 @@
 .end method
 
 .method public handleRequest(Lcom/winlator/xconnector/ConnectedClient;)Z
-    .locals 9
+    .registers 11
     .param p1, "client"    # Lcom/winlator/xconnector/ConnectedClient;
 
     .line 144
@@ -331,14 +323,14 @@
 
     const/16 v2, 0x8
 
-    if-ge v1, v2, :cond_0
+    if-ge v1, v2, :cond_e
 
     const/4 v1, 0x0
 
     return v1
 
     .line 146
-    :cond_0
+    :cond_e
     invoke-virtual {v0}, Lcom/winlator/xconnector/XInputStream;->readInt()I
 
     move-result v1
@@ -353,7 +345,7 @@
     .local v2, "requestLength":I
     const/4 v3, 0x1
 
-    if-ne v1, v3, :cond_2
+    if-ne v1, v3, :cond_35
 
     .line 150
     iget v4, p1, Lcom/winlator/xconnector/ConnectedClient;->fd:I
@@ -370,7 +362,7 @@
 
     cmp-long v6, v4, v6
 
-    if-lez v6, :cond_1
+    if-lez v6, :cond_2f
 
     .line 152
     invoke-static {v4, v5}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -379,30 +371,30 @@
 
     invoke-virtual {p1, v6}, Lcom/winlator/xconnector/ConnectedClient;->setTag(Ljava/lang/Object;)V
 
-    goto :goto_0
+    goto :goto_34
 
     .line 154
-    :cond_1
+    :cond_2f
     iget-object v6, p0, Lcom/winlator/xenvironment/components/VortekRendererComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
 
     invoke-virtual {v6, p1}, Lcom/winlator/xconnector/XConnectorEpoll;->killConnection(Lcom/winlator/xconnector/ConnectedClient;)V
 
     .line 155
     .end local v4    # "contextPtr":J
-    :goto_0
-    goto :goto_1
+    :goto_34
+    goto :goto_5b
 
     .line 156
-    :cond_2
+    :cond_35
     const/16 v4, 0x7fff
 
-    if-le v1, v4, :cond_4
+    if-le v1, v4, :cond_5b
 
     shr-int/lit8 v4, v1, 0x10
 
     const/4 v5, 0x2
 
-    if-ne v4, v5, :cond_4
+    if-ne v4, v5, :cond_5b
 
     .line 157
     const v4, 0xffff
@@ -429,11 +421,11 @@
 
     .line 160
     .local v7, "success":Z
-    if-eqz v7, :cond_3
+    if-eqz v7, :cond_53
 
-    goto :goto_1
+    goto :goto_5b
 
-    :cond_3
+    :cond_53
     new-instance v3, Ljava/io/IOException;
 
     const-string v8, "Failed to handle extra data request."
@@ -446,23 +438,23 @@
     .end local v4    # "requestId":I
     .end local v5    # "contextPtr":J
     .end local v7    # "success":Z
-    :cond_4
-    :goto_1
+    :cond_5b
+    :goto_5b
     return v3
 .end method
 
 .method public start()V
-    .locals 2
+    .registers 3
 
     .line 83
     iget-object v0, p0, Lcom/winlator/xenvironment/components/VortekRendererComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_5
 
     return-void
 
     .line 84
-    :cond_0
+    :cond_5
     new-instance v0, Lcom/winlator/xconnector/XConnectorEpoll;
 
     iget-object v1, p0, Lcom/winlator/xenvironment/components/VortekRendererComponent;->socketConfig:Lcom/winlator/xconnector/UnixSocketConfig;
@@ -495,12 +487,12 @@
 .end method
 
 .method public stop()V
-    .locals 1
+    .registers 2
 
     .line 92
     iget-object v0, p0, Lcom/winlator/xenvironment/components/VortekRendererComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     .line 93
     iget-object v0, p0, Lcom/winlator/xenvironment/components/VortekRendererComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
@@ -513,6 +505,6 @@
     iput-object v0, p0, Lcom/winlator/xenvironment/components/VortekRendererComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
 
     .line 96
-    :cond_0
+    :cond_c
     return-void
 .end method

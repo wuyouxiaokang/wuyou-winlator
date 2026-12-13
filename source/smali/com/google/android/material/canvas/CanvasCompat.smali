@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static saveLayerAlpha(Landroid/graphics/Canvas;FFFFI)I
-    .locals 1
+    .registers 7
     .param p0, "canvas"    # Landroid/graphics/Canvas;
     .param p1, "left"    # F
     .param p2, "top"    # F

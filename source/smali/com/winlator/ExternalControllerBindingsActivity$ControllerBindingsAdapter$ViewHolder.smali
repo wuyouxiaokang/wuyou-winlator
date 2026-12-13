@@ -28,7 +28,7 @@
 
 # direct methods
 .method private constructor <init>(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter;Landroid/view/View;)V
-    .locals 0
+    .registers 3
     .param p2, "view"    # Landroid/view/View;
 
     .line 172
@@ -86,7 +86,7 @@
 .end method
 
 .method synthetic constructor <init>(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter;Landroid/view/View;Lcom/winlator/ExternalControllerBindingsActivity$1;)V
-    .locals 0
+    .registers 4
     .param p1, "x0"    # Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter;
     .param p2, "x1"    # Landroid/view/View;
     .param p3, "x2"    # Lcom/winlator/ExternalControllerBindingsActivity$1;
@@ -98,7 +98,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;)Landroid/widget/TextView;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;
 
     .line 166
@@ -108,7 +108,7 @@
 .end method
 
 .method static synthetic access$400(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;)Landroid/widget/ImageButton;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;
 
     .line 166
@@ -118,7 +118,7 @@
 .end method
 
 .method static synthetic access$500(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;)Landroid/widget/Spinner;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;
 
     .line 166
@@ -128,7 +128,7 @@
 .end method
 
 .method static synthetic access$700(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;)Landroid/widget/Spinner;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;
 
     .line 166

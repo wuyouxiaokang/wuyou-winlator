@@ -26,7 +26,7 @@
 
 # direct methods
 .method public constructor <init>(IILcom/winlator/xserver/Property$Format;[B)V
-    .locals 0
+    .registers 5
     .param p1, "name"    # I
     .param p2, "type"    # I
     .param p3, "format"    # Lcom/winlator/xserver/Property$Format;
@@ -54,7 +54,7 @@
 
 # virtual methods
 .method public append([B)V
-    .locals 1
+    .registers 3
     .param p1, "values"    # [B
 
     .line 55
@@ -84,7 +84,7 @@
 .end method
 
 .method public getInt(I)I
-    .locals 2
+    .registers 4
     .param p1, "index"    # I
 
     .line 97
@@ -100,7 +100,7 @@
 .end method
 
 .method public getLong(I)J
-    .locals 2
+    .registers 4
     .param p1, "index"    # I
 
     .line 101
@@ -116,7 +116,7 @@
 .end method
 
 .method public prepend([B)V
-    .locals 1
+    .registers 3
     .param p1, "values"    # [B
 
     .line 50
@@ -146,7 +146,7 @@
 .end method
 
 .method public replace([B)V
-    .locals 2
+    .registers 4
     .param p1, "data"    # [B
 
     .line 45
@@ -155,18 +155,18 @@
     iput-object v0, p0, Lcom/winlator/xserver/Property;->cachedString:Ljava/lang/String;
 
     .line 46
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_7
 
     move-object v0, p1
 
-    goto :goto_0
+    goto :goto_a
 
-    :cond_0
+    :cond_7
     const/4 v0, 0x0
 
     new-array v0, v0, [B
 
-    :goto_0
+    :goto_a
     invoke-static {v0}, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
 
     move-result-object v0
@@ -184,7 +184,7 @@
 .end method
 
 .method public toString()Ljava/lang/String;
-    .locals 6
+    .registers 7
 
     .line 62
     iget v0, p0, Lcom/winlator/xserver/Property;->type:I
@@ -206,55 +206,55 @@
 
     const/4 v2, 0x0
 
-    sparse-switch v1, :sswitch_data_0
+    sparse-switch v1, :sswitch_data_c8
 
-    :cond_0
-    goto :goto_0
+    :cond_13
+    goto :goto_32
 
-    :sswitch_0
+    :sswitch_14
     const-string v1, "UTF8_STRING"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_13
 
     move v1, v2
 
-    goto :goto_1
+    goto :goto_33
 
-    :sswitch_1
+    :sswitch_1e
     const-string v1, "ATOM"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_13
 
     const/4 v1, 0x2
 
-    goto :goto_1
+    goto :goto_33
 
-    :sswitch_2
+    :sswitch_28
     const-string v1, "STRING"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_13
 
     const/4 v1, 0x1
 
-    goto :goto_1
+    goto :goto_33
 
-    :goto_0
+    :goto_32
     const/4 v1, -0x1
 
-    :goto_1
-    packed-switch v1, :pswitch_data_0
+    :goto_33
+    packed-switch v1, :pswitch_data_d6
 
     .line 76
     new-instance v1, Ljava/lang/StringBuilder;
@@ -281,18 +281,18 @@
     div-int/2addr v3, v4
 
     .local v3, "size":I
-    :goto_2
-    if-ge v2, v3, :cond_2
+    :goto_49
+    if-ge v2, v3, :cond_81
 
     .line 78
-    if-lez v2, :cond_1
+    if-lez v2, :cond_52
 
     const-string v4, ","
 
     invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 79
-    :cond_1
+    :cond_52
     sget-object v4, Lcom/winlator/xserver/Property$1;->$SwitchMap$com$winlator$xserver$Property$Format:[I
 
     iget-object v5, p0, Lcom/winlator/xserver/Property;->format:Lcom/winlator/xserver/Property$Format;
@@ -303,12 +303,12 @@
 
     aget v4, v4, v5
 
-    packed-switch v4, :pswitch_data_1
+    packed-switch v4, :pswitch_data_e0
 
-    goto :goto_3
+    goto :goto_7e
 
     .line 87
-    :pswitch_0
+    :pswitch_60
     iget-object v4, p0, Lcom/winlator/xserver/Property;->data:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v4}, Ljava/nio/ByteBuffer;->getInt()I
@@ -317,10 +317,10 @@
 
     invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    goto :goto_3
+    goto :goto_7e
 
     .line 84
-    :pswitch_1
+    :pswitch_6a
     iget-object v4, p0, Lcom/winlator/xserver/Property;->data:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v4}, Ljava/nio/ByteBuffer;->getShort()S
@@ -330,10 +330,10 @@
     invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     .line 85
-    goto :goto_3
+    goto :goto_7e
 
     .line 81
-    :pswitch_2
+    :pswitch_74
     iget-object v4, p0, Lcom/winlator/xserver/Property;->data:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v4}, Ljava/nio/ByteBuffer;->get()B
@@ -346,12 +346,12 @@
     nop
 
     .line 77
-    :goto_3
+    :goto_7e
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_2
+    goto :goto_49
 
-    :cond_2
+    :cond_81
     nop
 
     .line 91
@@ -370,7 +370,7 @@
 
     .line 74
     .end local v1    # "sb":Ljava/lang/StringBuilder;
-    :pswitch_3
+    :pswitch_8c
     iget-object v1, p0, Lcom/winlator/xserver/Property;->data:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v1, v2}, Ljava/nio/ByteBuffer;->getInt(I)I
@@ -384,17 +384,17 @@
     return-object v1
 
     .line 70
-    :pswitch_4
+    :pswitch_97
     iget-object v1, p0, Lcom/winlator/xserver/Property;->cachedString:Ljava/lang/String;
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_9e
 
     iget-object v1, p0, Lcom/winlator/xserver/Property;->cachedString:Ljava/lang/String;
 
     return-object v1
 
     .line 71
-    :cond_3
+    :cond_9e
     iget-object v1, p0, Lcom/winlator/xserver/Property;->data:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v1}, Ljava/nio/ByteBuffer;->array()[B
@@ -415,17 +415,17 @@
     return-object v1
 
     .line 66
-    :pswitch_5
+    :pswitch_af
     iget-object v1, p0, Lcom/winlator/xserver/Property;->cachedString:Ljava/lang/String;
 
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_b6
 
     iget-object v1, p0, Lcom/winlator/xserver/Property;->cachedString:Ljava/lang/String;
 
     return-object v1
 
     .line 67
-    :cond_4
+    :cond_b6
     iget-object v1, p0, Lcom/winlator/xserver/Property;->data:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v1}, Ljava/nio/ByteBuffer;->array()[B
@@ -447,24 +447,24 @@
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_c8
     .sparse-switch
-        -0x6d97abef -> :sswitch_2
-        0x1ed151 -> :sswitch_1
-        0xfd8f47f -> :sswitch_0
+        -0x6d97abef -> :sswitch_28
+        0x1ed151 -> :sswitch_1e
+        0xfd8f47f -> :sswitch_14
     .end sparse-switch
 
-    :pswitch_data_0
+    :pswitch_data_d6
     .packed-switch 0x0
-        :pswitch_5
-        :pswitch_4
-        :pswitch_3
+        :pswitch_af
+        :pswitch_97
+        :pswitch_8c
     .end packed-switch
 
-    :pswitch_data_1
+    :pswitch_data_e0
     .packed-switch 0x1
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_74
+        :pswitch_6a
+        :pswitch_60
     .end packed-switch
 .end method

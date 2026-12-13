@@ -19,7 +19,7 @@
 
 # direct methods
 .method public constructor <init>(IIILcom/winlator/xserver/Drawable;Lcom/winlator/xserver/Drawable;Lcom/winlator/xserver/Drawable;)V
-    .locals 1
+    .registers 8
     .param p1, "id"    # I
     .param p2, "hotSpotX"    # I
     .param p3, "hotSpotY"    # I
@@ -57,7 +57,7 @@
 
 # virtual methods
 .method public isVisible()Z
-    .locals 1
+    .registers 2
 
     .line 21
     iget-boolean v0, p0, Lcom/winlator/xserver/Cursor;->visible:Z
@@ -66,7 +66,7 @@
 .end method
 
 .method public setVisible(Z)V
-    .locals 0
+    .registers 2
     .param p1, "visible"    # Z
 
     .line 25

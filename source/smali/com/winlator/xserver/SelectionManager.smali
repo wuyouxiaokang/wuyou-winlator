@@ -20,7 +20,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/WindowManager;)V
-    .locals 1
+    .registers 3
     .param p1, "windowManager"    # Lcom/winlator/xserver/WindowManager;
 
     .line 10
@@ -43,7 +43,7 @@
 
 # virtual methods
 .method public getSelection(I)Lcom/winlator/xserver/SelectionManager$Selection;
-    .locals 2
+    .registers 4
     .param p1, "atom"    # I
 
     .line 29
@@ -57,12 +57,12 @@
 
     .line 30
     .local v0, "selection":Lcom/winlator/xserver/SelectionManager$Selection;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_b
 
     return-object v0
 
     .line 31
-    :cond_0
+    :cond_b
     new-instance v1, Lcom/winlator/xserver/SelectionManager$Selection;
 
     invoke-direct {v1}, Lcom/winlator/xserver/SelectionManager$Selection;-><init>()V
@@ -79,21 +79,21 @@
 .end method
 
 .method public onFreeResource(Lcom/winlator/xserver/XResource;)V
-    .locals 3
+    .registers 5
     .param p1, "resource"    # Lcom/winlator/xserver/XResource;
 
     .line 38
     const/4 v0, 0x0
 
     .local v0, "i":I
-    :goto_0
+    :goto_1
     iget-object v1, p0, Lcom/winlator/xserver/SelectionManager;->selections:Landroid/util/SparseArray;
 
     invoke-virtual {v1}, Landroid/util/SparseArray;->size()I
 
     move-result v1
 
-    if-ge v0, v1, :cond_1
+    if-ge v0, v1, :cond_1b
 
     .line 39
     iget-object v1, p0, Lcom/winlator/xserver/SelectionManager;->selections:Landroid/util/SparseArray;
@@ -108,7 +108,7 @@
     .local v1, "selection":Lcom/winlator/xserver/SelectionManager$Selection;
     iget-object v2, v1, Lcom/winlator/xserver/SelectionManager$Selection;->owner:Lcom/winlator/xserver/Window;
 
-    if-ne v2, p1, :cond_0
+    if-ne v2, p1, :cond_18
 
     const/4 v2, 0x0
 
@@ -116,12 +116,12 @@
 
     .line 38
     .end local v1    # "selection":Lcom/winlator/xserver/SelectionManager$Selection;
-    :cond_0
+    :cond_18
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_1
 
-    :cond_1
+    :cond_1b
     nop
 
     .line 42
@@ -130,7 +130,7 @@
 .end method
 
 .method public setSelection(ILcom/winlator/xserver/Window;Lcom/winlator/xserver/XClient;I)V
-    .locals 3
+    .registers 8
     .param p1, "atom"    # I
     .param p2, "owner"    # Lcom/winlator/xserver/Window;
     .param p3, "client"    # Lcom/winlator/xserver/XClient;
@@ -145,18 +145,20 @@
     .local v0, "selection":Lcom/winlator/xserver/SelectionManager$Selection;
     iget-object v1, v0, Lcom/winlator/xserver/SelectionManager$Selection;->owner:Lcom/winlator/xserver/Window;
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1c
 
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_10
 
+    # getter for: Lcom/winlator/xserver/SelectionManager$Selection;->client:Lcom/winlator/xserver/XClient;
     invoke-static {v0}, Lcom/winlator/xserver/SelectionManager$Selection;->access$000(Lcom/winlator/xserver/SelectionManager$Selection;)Lcom/winlator/xserver/XClient;
 
     move-result-object v1
 
-    if-eq v1, p3, :cond_1
+    if-eq v1, p3, :cond_1c
 
     .line 22
-    :cond_0
+    :cond_10
+    # getter for: Lcom/winlator/xserver/SelectionManager$Selection;->client:Lcom/winlator/xserver/XClient;
     invoke-static {v0}, Lcom/winlator/xserver/SelectionManager$Selection;->access$000(Lcom/winlator/xserver/SelectionManager$Selection;)Lcom/winlator/xserver/XClient;
 
     move-result-object v1
@@ -168,10 +170,11 @@
     invoke-virtual {v1, v2}, Lcom/winlator/xserver/XClient;->sendEvent(Lcom/winlator/xserver/events/Event;)V
 
     .line 24
-    :cond_1
+    :cond_1c
     iput-object p2, v0, Lcom/winlator/xserver/SelectionManager$Selection;->owner:Lcom/winlator/xserver/Window;
 
     .line 25
+    # setter for: Lcom/winlator/xserver/SelectionManager$Selection;->client:Lcom/winlator/xserver/XClient;
     invoke-static {v0, p3}, Lcom/winlator/xserver/SelectionManager$Selection;->access$002(Lcom/winlator/xserver/SelectionManager$Selection;Lcom/winlator/xserver/XClient;)Lcom/winlator/xserver/XClient;
 
     .line 26

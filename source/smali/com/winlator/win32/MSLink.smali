@@ -13,29 +13,29 @@
 
 # direct methods
 .method private static charToHexDigit(C)I
-    .locals 1
+    .registers 2
     .param p0, "chr"    # C
 
     .line 44
     const/16 v0, 0x41
 
-    if-lt p0, v0, :cond_0
+    if-lt p0, v0, :cond_9
 
     add-int/lit8 v0, p0, -0x41
 
     add-int/lit8 v0, v0, 0xa
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_9
     add-int/lit8 v0, p0, -0x30
 
-    :goto_0
+    :goto_b
     return v0
 .end method
 
 .method private static convertCLSIDtoDATA(Ljava/lang/String;)[B
-    .locals 19
+    .registers 20
     .param p0, "str"    # Ljava/lang/String;
 
     .line 52
@@ -390,7 +390,7 @@
 .end method
 
 .method public static createFile(Lcom/winlator/win32/MSLink$LinkInfo;Ljava/io/File;)Z
-    .locals 33
+    .registers 35
     .param p0, "linkInfo"    # Lcom/winlator/win32/MSLink$LinkInfo;
     .param p1, "outputFile"    # Ljava/io/File;
 
@@ -405,7 +405,7 @@
 
     new-array v6, v5, [B
 
-    fill-array-data v6, :array_0
+    fill-array-data v6, :array_2b0
 
     .line 121
     .local v6, "HeaderSize":[B
@@ -423,7 +423,7 @@
     .local v8, "linkFlags":I
     iget-object v9, v1, Lcom/winlator/win32/MSLink$LinkInfo;->arguments:Ljava/lang/String;
 
-    if-eqz v9, :cond_0
+    if-eqz v9, :cond_21
 
     iget-object v9, v1, Lcom/winlator/win32/MSLink$LinkInfo;->arguments:Ljava/lang/String;
 
@@ -431,15 +431,15 @@
 
     move-result v9
 
-    if-nez v9, :cond_0
+    if-nez v9, :cond_21
 
     or-int/lit8 v8, v8, 0x20
 
     .line 125
-    :cond_0
+    :cond_21
     iget-object v9, v1, Lcom/winlator/win32/MSLink$LinkInfo;->iconLocation:Ljava/lang/String;
 
-    if-eqz v9, :cond_1
+    if-eqz v9, :cond_2f
 
     iget-object v9, v1, Lcom/winlator/win32/MSLink$LinkInfo;->iconLocation:Ljava/lang/String;
 
@@ -447,12 +447,12 @@
 
     move-result v9
 
-    if-nez v9, :cond_1
+    if-nez v9, :cond_2f
 
     or-int/lit8 v8, v8, 0x40
 
     .line 127
-    :cond_1
+    :cond_2f
     invoke-static {v8}, Lcom/winlator/win32/MSLink;->intToByteArray(I)[B
 
     move-result-object v9
@@ -474,39 +474,39 @@
     .line 131
     iget-boolean v10, v1, Lcom/winlator/win32/MSLink$LinkInfo;->isDirectory:Z
 
-    if-eqz v10, :cond_2
+    if-eqz v10, :cond_50
 
     .line 132
     new-array v10, v5, [B
 
-    fill-array-data v10, :array_1
+    fill-array-data v10, :array_2b6
 
     .line 133
     .local v10, "FileAttributes":[B
     new-array v0, v0, [B
 
-    fill-array-data v0, :array_2
+    fill-array-data v0, :array_2bc
 
     move-object v11, v10
 
     move-object v10, v0
 
     .local v0, "prefixOfTarget":[B
-    goto :goto_0
+    goto :goto_5c
 
     .line 136
     .end local v0    # "prefixOfTarget":[B
     .end local v10    # "FileAttributes":[B
-    :cond_2
+    :cond_50
     new-array v10, v5, [B
 
-    fill-array-data v10, :array_3
+    fill-array-data v10, :array_2c6
 
     .line 137
     .restart local v10    # "FileAttributes":[B
     new-array v0, v0, [B
 
-    fill-array-data v0, :array_4
+    fill-array-data v0, :array_2cc
 
     move-object v11, v10
 
@@ -515,12 +515,12 @@
     .line 141
     .local v10, "prefixOfTarget":[B
     .local v11, "FileAttributes":[B
-    :goto_0
+    :goto_5c
     const/16 v0, 0x8
 
     new-array v0, v0, [B
 
-    fill-array-data v0, :array_5
+    fill-array-data v0, :array_2d6
 
     move-object v12, v0
 
@@ -558,7 +558,7 @@
     .local v2, "ShowCommand":[B
     new-array v0, v3, [B
 
-    fill-array-data v0, :array_6
+    fill-array-data v0, :array_2de
 
     move-object/from16 v18, v0
 
@@ -566,7 +566,7 @@
     .local v18, "Hotkey":[B
     new-array v0, v3, [B
 
-    fill-array-data v0, :array_7
+    fill-array-data v0, :array_2e4
 
     move-object/from16 v19, v0
 
@@ -574,7 +574,7 @@
     .local v19, "Reserved1":[B
     new-array v0, v5, [B
 
-    fill-array-data v0, :array_8
+    fill-array-data v0, :array_2ea
 
     move-object/from16 v20, v0
 
@@ -582,7 +582,7 @@
     .local v20, "Reserved2":[B
     new-array v0, v5, [B
 
-    fill-array-data v0, :array_9
+    fill-array-data v0, :array_2f0
 
     move-object v5, v0
 
@@ -620,14 +620,14 @@
 
     move-result v0
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_f8
 
     .line 156
     const/4 v0, 0x3
 
     new-array v0, v0, [B
 
-    fill-array-data v0, :array_a
+    fill-array-data v0, :array_2f6
 
     .line 157
     .local v0, "prefixRoot":[B
@@ -653,7 +653,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_3
+    if-nez v0, :cond_da
 
     iget-object v0, v1, Lcom/winlator/win32/MSLink$LinkInfo;->targetPath:Ljava/lang/String;
 
@@ -679,11 +679,11 @@
 
     move-result-object v0
 
-    goto :goto_1
+    goto :goto_dd
 
     .end local v26    # "IconIndex":[B
     .restart local v4    # "IconIndex":[B
-    :cond_3
+    :cond_da
     move-object/from16 v26, v4
 
     .end local v4    # "IconIndex":[B
@@ -692,12 +692,12 @@
 
     .line 159
     .local v0, "targetLeaf":[B
-    :goto_1
+    :goto_dd
     const/4 v2, 0x2
 
     new-array v4, v2, [B
 
-    fill-array-data v4, :array_b
+    fill-array-data v4, :array_2fc
 
     filled-new-array {v4, v5}, [[B
 
@@ -722,7 +722,7 @@
     move-object/from16 v24, v32
 
     .local v2, "itemData":[B
-    goto :goto_2
+    goto :goto_13c
 
     .line 162
     .end local v0    # "targetLeaf":[B
@@ -731,7 +731,7 @@
     .end local v25    # "targetRoot":[B
     .end local v26    # "IconIndex":[B
     .restart local v4    # "IconIndex":[B
-    :cond_4
+    :cond_f8
     move-object/from16 v26, v4
 
     .end local v4    # "IconIndex":[B
@@ -802,7 +802,7 @@
 
     new-array v15, v5, [B
 
-    fill-array-data v15, :array_c
+    fill-array-data v15, :array_302
 
     filled-new-array {v15, v3}, [[B
 
@@ -826,7 +826,7 @@
     .local v2, "prefixRoot":[B
     .local v4, "targetLeaf":[B
     .local v5, "itemData":[B
-    :goto_2
+    :goto_13c
     const/16 v15, 0x15
 
     new-array v15, v15, [B
@@ -886,7 +886,7 @@
 
     .line 173
     .local v0, "IDListItems":[B
-    if-eqz v4, :cond_5
+    if-eqz v4, :cond_181
 
     filled-new-array {v10, v4, v3}, [[B
 
@@ -908,7 +908,7 @@
 
     move-result-object v0
 
-    :cond_5
+    :cond_181
     move-object v2, v0
 
     .line 174
@@ -928,7 +928,7 @@
 
     new-array v0, v0, [B
 
-    fill-array-data v0, :array_d
+    fill-array-data v0, :array_308
 
     move-object/from16 v21, v0
 
@@ -946,7 +946,7 @@
     .local v0, "StringData":[B
     and-int/lit8 v2, v8, 0x20
 
-    if-eqz v2, :cond_6
+    if-eqz v2, :cond_1a7
 
     iget-object v2, v1, Lcom/winlator/win32/MSLink$LinkInfo;->arguments:Ljava/lang/String;
 
@@ -963,10 +963,10 @@
     move-result-object v0
 
     .line 180
-    :cond_6
+    :cond_1a7
     and-int/lit8 v2, v8, 0x40
 
-    if-eqz v2, :cond_7
+    if-eqz v2, :cond_1b9
 
     iget-object v2, v1, Lcom/winlator/win32/MSLink$LinkInfo;->iconLocation:Ljava/lang/String;
 
@@ -982,20 +982,20 @@
 
     move-result-object v0
 
-    :cond_7
+    :cond_1b9
     move-object v2, v0
 
     .line 182
     .end local v0    # "StringData":[B
     .local v2, "StringData":[B
-    :try_start_0
+    :try_start_1ba
     new-instance v0, Ljava/io/FileOutputStream;
 
     move-object/from16 v1, p1
 
     invoke-direct {v0, v1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_2
+    :try_end_1c1
+    .catch Ljava/io/IOException; {:try_start_1ba .. :try_end_1c1} :catch_2a2
 
     move-object/from16 v31, v0
 
@@ -1005,7 +1005,7 @@
 
     .end local v31    # "os":Ljava/io/FileOutputStream;
     .local v1, "os":Ljava/io/FileOutputStream;
-    :try_start_1
+    :try_start_1c5
     invoke-virtual {v1, v6}, Ljava/io/FileOutputStream;->write([B)V
 
     .line 184
@@ -1025,8 +1025,8 @@
 
     .line 189
     invoke-virtual {v1, v12}, Ljava/io/FileOutputStream;->write([B)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_8
+    :try_end_1da
+    .catchall {:try_start_1c5 .. :try_end_1da} :catchall_286
 
     .line 190
     move-object/from16 v31, v4
@@ -1036,10 +1036,10 @@
     .end local v27    # "FileSize":[B
     .local v4, "FileSize":[B
     .local v31, "targetLeaf":[B
-    :try_start_2
+    :try_start_1de
     invoke-virtual {v1, v4}, Ljava/io/FileOutputStream;->write([B)V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_7
+    :try_end_1e1
+    .catchall {:try_start_1de .. :try_end_1e1} :catchall_279
 
     .line 191
     move-object/from16 v27, v4
@@ -1049,10 +1049,10 @@
     .end local v26    # "IconIndex":[B
     .local v4, "IconIndex":[B
     .restart local v27    # "FileSize":[B
-    :try_start_3
+    :try_start_1e5
     invoke-virtual {v1, v4}, Ljava/io/FileOutputStream;->write([B)V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_6
+    :try_end_1e8
+    .catchall {:try_start_1e5 .. :try_end_1e8} :catchall_26c
 
     .line 192
     move-object/from16 v26, v4
@@ -1062,10 +1062,10 @@
     .end local v23    # "ShowCommand":[B
     .local v4, "ShowCommand":[B
     .restart local v26    # "IconIndex":[B
-    :try_start_4
+    :try_start_1ec
     invoke-virtual {v1, v4}, Ljava/io/FileOutputStream;->write([B)V
-    :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_5
+    :try_end_1ef
+    .catchall {:try_start_1ec .. :try_end_1ef} :catchall_25f
 
     .line 193
     move-object/from16 v23, v4
@@ -1075,10 +1075,10 @@
     .end local v18    # "Hotkey":[B
     .local v4, "Hotkey":[B
     .restart local v23    # "ShowCommand":[B
-    :try_start_5
+    :try_start_1f3
     invoke-virtual {v1, v4}, Ljava/io/FileOutputStream;->write([B)V
-    :try_end_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_4
+    :try_end_1f6
+    .catchall {:try_start_1f3 .. :try_end_1f6} :catchall_252
 
     .line 194
     move-object/from16 v18, v4
@@ -1088,10 +1088,10 @@
     .end local v19    # "Reserved1":[B
     .local v4, "Reserved1":[B
     .restart local v18    # "Hotkey":[B
-    :try_start_6
+    :try_start_1fa
     invoke-virtual {v1, v4}, Ljava/io/FileOutputStream;->write([B)V
-    :try_end_6
-    .catchall {:try_start_6 .. :try_end_6} :catchall_3
+    :try_end_1fd
+    .catchall {:try_start_1fa .. :try_end_1fd} :catchall_245
 
     .line 195
     move-object/from16 v19, v4
@@ -1101,10 +1101,10 @@
     .end local v20    # "Reserved2":[B
     .local v4, "Reserved2":[B
     .restart local v19    # "Reserved1":[B
-    :try_start_7
+    :try_start_201
     invoke-virtual {v1, v4}, Ljava/io/FileOutputStream;->write([B)V
-    :try_end_7
-    .catchall {:try_start_7 .. :try_end_7} :catchall_2
+    :try_end_204
+    .catchall {:try_start_201 .. :try_end_204} :catchall_237
 
     .line 196
     move-object/from16 v20, v4
@@ -1114,13 +1114,13 @@
     .end local v22    # "Reserved3":[B
     .local v4, "Reserved3":[B
     .restart local v20    # "Reserved2":[B
-    :try_start_8
+    :try_start_208
     invoke-virtual {v1, v4}, Ljava/io/FileOutputStream;->write([B)V
 
     .line 197
     invoke-virtual {v1, v3}, Ljava/io/FileOutputStream;->write([B)V
-    :try_end_8
-    .catchall {:try_start_8 .. :try_end_8} :catchall_1
+    :try_end_20e
+    .catchall {:try_start_208 .. :try_end_20e} :catchall_22d
 
     .line 198
     move-object/from16 v22, v3
@@ -1130,40 +1130,40 @@
     .end local v21    # "TerminalID":[B
     .local v3, "TerminalID":[B
     .local v22, "IDList":[B
-    :try_start_9
+    :try_start_212
     invoke-virtual {v1, v3}, Ljava/io/FileOutputStream;->write([B)V
 
     .line 200
     array-length v0, v2
 
-    if-lez v0, :cond_8
+    if-lez v0, :cond_222
 
     invoke-virtual {v1, v2}, Ljava/io/FileOutputStream;->write([B)V
-    :try_end_9
-    .catchall {:try_start_9 .. :try_end_9} :catchall_0
+    :try_end_21b
+    .catchall {:try_start_212 .. :try_end_21b} :catchall_21c
 
-    goto :goto_3
+    goto :goto_222
 
     .line 182
-    :catchall_0
+    :catchall_21c
     move-exception v0
 
     move-object/from16 v17, v2
 
     move-object v2, v0
 
-    goto/16 :goto_4
+    goto/16 :goto_292
 
     .line 201
-    :cond_8
-    :goto_3
+    :cond_222
+    :goto_222
     nop
 
     .line 202
-    :try_start_a
+    :try_start_223
     invoke-virtual {v1}, Ljava/io/FileOutputStream;->close()V
-    :try_end_a
-    .catch Ljava/io/IOException; {:try_start_a .. :try_end_a} :catch_0
+    :try_end_226
+    .catch Ljava/io/IOException; {:try_start_223 .. :try_end_226} :catch_228
 
     .line 201
     const/4 v0, 0x1
@@ -1172,19 +1172,19 @@
 
     .line 203
     .end local v1    # "os":Ljava/io/FileOutputStream;
-    :catch_0
+    :catch_228
     move-exception v0
 
     move-object/from16 v17, v2
 
-    goto/16 :goto_6
+    goto/16 :goto_2ad
 
     .line 182
     .end local v22    # "IDList":[B
     .restart local v1    # "os":Ljava/io/FileOutputStream;
     .local v3, "IDList":[B
     .restart local v21    # "TerminalID":[B
-    :catchall_1
+    :catchall_22d
     move-exception v0
 
     move-object/from16 v22, v3
@@ -1198,14 +1198,14 @@
     .end local v21    # "TerminalID":[B
     .local v3, "TerminalID":[B
     .restart local v22    # "IDList":[B
-    goto/16 :goto_4
+    goto/16 :goto_292
 
     .end local v20    # "Reserved2":[B
     .local v3, "IDList":[B
     .local v4, "Reserved2":[B
     .restart local v21    # "TerminalID":[B
     .local v22, "Reserved3":[B
-    :catchall_2
+    :catchall_237
     move-exception v0
 
     move-object/from16 v20, v4
@@ -1225,14 +1225,14 @@
     .local v4, "Reserved3":[B
     .restart local v20    # "Reserved2":[B
     .local v22, "IDList":[B
-    goto/16 :goto_4
+    goto/16 :goto_292
 
     .end local v19    # "Reserved1":[B
     .local v3, "IDList":[B
     .local v4, "Reserved1":[B
     .restart local v21    # "TerminalID":[B
     .local v22, "Reserved3":[B
-    :catchall_3
+    :catchall_245
     move-exception v0
 
     move-object/from16 v19, v4
@@ -1252,14 +1252,14 @@
     .local v4, "Reserved3":[B
     .restart local v19    # "Reserved1":[B
     .local v22, "IDList":[B
-    goto :goto_4
+    goto :goto_292
 
     .end local v18    # "Hotkey":[B
     .local v3, "IDList":[B
     .local v4, "Hotkey":[B
     .restart local v21    # "TerminalID":[B
     .local v22, "Reserved3":[B
-    :catchall_4
+    :catchall_252
     move-exception v0
 
     move-object/from16 v18, v4
@@ -1279,14 +1279,14 @@
     .local v4, "Reserved3":[B
     .restart local v18    # "Hotkey":[B
     .local v22, "IDList":[B
-    goto :goto_4
+    goto :goto_292
 
     .end local v23    # "ShowCommand":[B
     .local v3, "IDList":[B
     .local v4, "ShowCommand":[B
     .restart local v21    # "TerminalID":[B
     .local v22, "Reserved3":[B
-    :catchall_5
+    :catchall_25f
     move-exception v0
 
     move-object/from16 v23, v4
@@ -1306,14 +1306,14 @@
     .local v4, "Reserved3":[B
     .local v22, "IDList":[B
     .restart local v23    # "ShowCommand":[B
-    goto :goto_4
+    goto :goto_292
 
     .end local v26    # "IconIndex":[B
     .local v3, "IDList":[B
     .local v4, "IconIndex":[B
     .restart local v21    # "TerminalID":[B
     .local v22, "Reserved3":[B
-    :catchall_6
+    :catchall_26c
     move-exception v0
 
     move-object/from16 v26, v4
@@ -1333,14 +1333,14 @@
     .local v4, "Reserved3":[B
     .local v22, "IDList":[B
     .restart local v26    # "IconIndex":[B
-    goto :goto_4
+    goto :goto_292
 
     .end local v27    # "FileSize":[B
     .local v3, "IDList":[B
     .local v4, "FileSize":[B
     .restart local v21    # "TerminalID":[B
     .local v22, "Reserved3":[B
-    :catchall_7
+    :catchall_279
     move-exception v0
 
     move-object/from16 v27, v4
@@ -1360,14 +1360,14 @@
     .local v4, "Reserved3":[B
     .local v22, "IDList":[B
     .restart local v27    # "FileSize":[B
-    goto :goto_4
+    goto :goto_292
 
     .end local v31    # "targetLeaf":[B
     .local v3, "IDList":[B
     .local v4, "targetLeaf":[B
     .restart local v21    # "TerminalID":[B
     .local v22, "Reserved3":[B
-    :catchall_8
+    :catchall_286
     move-exception v0
 
     move-object/from16 v31, v4
@@ -1389,17 +1389,17 @@
     .local v17, "StringData":[B
     .local v22, "IDList":[B
     .restart local v31    # "targetLeaf":[B
-    :goto_4
-    :try_start_b
+    :goto_292
+    :try_start_292
     invoke-virtual {v1}, Ljava/io/FileOutputStream;->close()V
-    :try_end_b
-    .catchall {:try_start_b .. :try_end_b} :catchall_9
+    :try_end_295
+    .catchall {:try_start_292 .. :try_end_295} :catchall_298
 
     move-object/from16 v21, v1
 
-    goto :goto_5
+    goto :goto_29f
 
-    :catchall_9
+    :catchall_298
     move-exception v0
 
     move-object/from16 v21, v1
@@ -1408,7 +1408,7 @@
 
     .end local v1    # "os":Ljava/io/FileOutputStream;
     .local v21, "os":Ljava/io/FileOutputStream;
-    :try_start_c
+    :try_start_29c
     invoke-virtual {v2, v1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v3    # "TerminalID":[B
@@ -1440,10 +1440,10 @@
     .end local v31    # "targetLeaf":[B
     .end local p0    # "linkInfo":Lcom/winlator/win32/MSLink$LinkInfo;
     .end local p1    # "outputFile":Ljava/io/File;
-    :goto_5
+    :goto_29f
     throw v2
-    :try_end_c
-    .catch Ljava/io/IOException; {:try_start_c .. :try_end_c} :catch_1
+    :try_end_2a0
+    .catch Ljava/io/IOException; {:try_start_29c .. :try_end_2a0} :catch_2a0
 
     .line 203
     .end local v21    # "os":Ljava/io/FileOutputStream;
@@ -1476,10 +1476,10 @@
     .restart local v31    # "targetLeaf":[B
     .restart local p0    # "linkInfo":Lcom/winlator/win32/MSLink$LinkInfo;
     .restart local p1    # "outputFile":Ljava/io/File;
-    :catch_1
+    :catch_2a0
     move-exception v0
 
-    goto :goto_6
+    goto :goto_2ad
 
     .end local v17    # "StringData":[B
     .end local v31    # "targetLeaf":[B
@@ -1488,7 +1488,7 @@
     .local v4, "targetLeaf":[B
     .local v21, "TerminalID":[B
     .local v22, "Reserved3":[B
-    :catch_2
+    :catch_2a2
     move-exception v0
 
     move-object/from16 v17, v2
@@ -1508,7 +1508,7 @@
     .restart local v17    # "StringData":[B
     .local v22, "IDList":[B
     .restart local v31    # "targetLeaf":[B
-    :goto_6
+    :goto_2ad
     nop
 
     .line 204
@@ -1517,7 +1517,7 @@
 
     return v1
 
-    :array_0
+    :array_2b0
     .array-data 1
         0x4ct
         0x0t
@@ -1525,7 +1525,7 @@
         0x0t
     .end array-data
 
-    :array_1
+    :array_2b6
     .array-data 1
         0x10t
         0x0t
@@ -1533,7 +1533,7 @@
         0x0t
     .end array-data
 
-    :array_2
+    :array_2bc
     .array-data 1
         0x31t
         0x0t
@@ -1549,7 +1549,7 @@
         0x0t
     .end array-data
 
-    :array_3
+    :array_2c6
     .array-data 1
         0x20t
         0x0t
@@ -1557,7 +1557,7 @@
         0x0t
     .end array-data
 
-    :array_4
+    :array_2cc
     .array-data 1
         0x32t
         0x0t
@@ -1573,7 +1573,7 @@
         0x0t
     .end array-data
 
-    :array_5
+    :array_2d6
     .array-data 1
         0x0t
         0x0t
@@ -1585,15 +1585,7 @@
         0x0t
     .end array-data
 
-    :array_6
-    .array-data 1
-        0x0t
-        0x0t
-    .end array-data
-
-    nop
-
-    :array_7
+    :array_2de
     .array-data 1
         0x0t
         0x0t
@@ -1601,7 +1593,15 @@
 
     nop
 
-    :array_8
+    :array_2e4
+    .array-data 1
+        0x0t
+        0x0t
+    .end array-data
+
+    nop
+
+    :array_2ea
     .array-data 1
         0x0t
         0x0t
@@ -1609,7 +1609,7 @@
         0x0t
     .end array-data
 
-    :array_9
+    :array_2f0
     .array-data 1
         0x0t
         0x0t
@@ -1617,14 +1617,14 @@
         0x0t
     .end array-data
 
-    :array_a
+    :array_2f6
     .array-data 1
         -0x3dt
         0x1t
         -0x7ft
     .end array-data
 
-    :array_b
+    :array_2fc
     .array-data 1
         0x1ft
         0x58t
@@ -1632,7 +1632,7 @@
 
     nop
 
-    :array_c
+    :array_302
     .array-data 1
         0x1ft
         0x50t
@@ -1640,7 +1640,7 @@
 
     nop
 
-    :array_d
+    :array_308
     .array-data 1
         0x0t
         0x0t
@@ -1648,7 +1648,7 @@
 .end method
 
 .method public static extractLinkInfo(Ljava/io/File;)Lcom/winlator/win32/MSLink$LinkInfo;
-    .locals 20
+    .registers 21
     .param p0, "linkFile"    # Ljava/io/File;
 
     .line 209
@@ -1666,12 +1666,12 @@
     .local v4, "bytes":[B
     const/4 v5, 0x0
 
-    if-nez v4, :cond_0
+    if-nez v4, :cond_b
 
     return-object v5
 
     .line 212
-    :cond_0
+    :cond_b
     invoke-static {v4}, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
 
     move-result-object v6
@@ -1690,32 +1690,32 @@
 
     const/16 v8, 0x4c
 
-    if-ne v7, v8, :cond_19
+    if-ne v7, v8, :cond_1da
 
     invoke-virtual {v6}, Ljava/nio/ByteBuffer;->get()B
 
     move-result v7
 
-    if-nez v7, :cond_19
+    if-nez v7, :cond_1da
 
     invoke-virtual {v6}, Ljava/nio/ByteBuffer;->get()B
 
     move-result v7
 
-    if-nez v7, :cond_19
+    if-nez v7, :cond_1da
 
     invoke-virtual {v6}, Ljava/nio/ByteBuffer;->get()B
 
     move-result v7
 
-    if-eqz v7, :cond_1
+    if-eqz v7, :cond_33
 
     move-object/from16 v19, v4
 
-    goto/16 :goto_9
+    goto/16 :goto_1dc
 
     .line 215
-    :cond_1
+    :cond_33
     const/16 v5, 0x14
 
     invoke-virtual {v6, v5}, Ljava/nio/ByteBuffer;->getInt(I)I
@@ -1755,7 +1755,7 @@
 
     const-string v13, "\\"
 
-    if-eqz v12, :cond_9
+    if-eqz v12, :cond_fb
 
     .line 225
     invoke-virtual {v6}, Ljava/nio/ByteBuffer;->getShort()S
@@ -1766,18 +1766,18 @@
     .local v12, "IDListSize":S
     new-array v14, v0, [B
 
-    fill-array-data v14, :array_0
+    fill-array-data v14, :array_1de
 
     .line 227
     .local v14, "prefixOfDirectory":[B
     new-array v0, v0, [B
 
-    fill-array-data v0, :array_1
+    fill-array-data v0, :array_1e6
 
     .line 229
     .local v0, "prefixOfArchive":[B
-    :goto_0
-    if-le v12, v2, :cond_8
+    :goto_5c
+    if-le v12, v2, :cond_f4
 
     .line 230
     invoke-virtual {v6}, Ljava/nio/ByteBuffer;->getShort()S
@@ -1803,7 +1803,7 @@
 
     const/16 v2, 0xc
 
-    if-eqz v17, :cond_3
+    if-eqz v17, :cond_a1
 
     .line 235
     array-length v3, v1
@@ -1828,22 +1828,22 @@
 
     move-result v19
 
-    if-nez v19, :cond_2
+    if-nez v19, :cond_8e
 
     move-object/from16 v19, v4
 
     move-object v4, v13
 
-    goto :goto_1
+    goto :goto_92
 
-    :cond_2
+    :cond_8e
     move-object/from16 v19, v4
 
     move-object/from16 v4, v18
 
     .end local v4    # "bytes":[B
     .local v19, "bytes":[B
-    :goto_1
+    :goto_92
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1866,7 +1866,7 @@
 
     const/4 v2, 0x0
 
-    goto :goto_3
+    goto :goto_eb
 
     .line 239
     .end local v2    # "isDirectory":Z
@@ -1875,7 +1875,7 @@
     .restart local v4    # "bytes":[B
     .restart local v9    # "path":Ljava/lang/String;
     .restart local v10    # "isDirectory":Z
-    :cond_3
+    :cond_a1
     move-object/from16 v19, v4
 
     .end local v4    # "bytes":[B
@@ -1884,7 +1884,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_5
+    if-eqz v3, :cond_d3
 
     .line 240
     array-length v3, v1
@@ -1909,16 +1909,16 @@
 
     move-result v4
 
-    if-nez v4, :cond_4
+    if-nez v4, :cond_c2
 
     move-object v4, v13
 
-    goto :goto_2
+    goto :goto_c4
 
-    :cond_4
+    :cond_c2
     move-object/from16 v4, v18
 
-    :goto_2
+    :goto_c4
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1941,30 +1941,30 @@
 
     const/4 v2, 0x0
 
-    goto :goto_3
+    goto :goto_eb
 
     .line 244
     .end local v2    # "isDirectory":Z
     .end local v3    # "path":Ljava/lang/String;
     .restart local v9    # "path":Ljava/lang/String;
     .restart local v10    # "isDirectory":Z
-    :cond_5
+    :cond_d3
     const/4 v2, 0x0
 
     aget-byte v3, v1, v2
 
     const/16 v4, 0x2f
 
-    if-eq v3, v4, :cond_6
+    if-eq v3, v4, :cond_e0
 
     aget-byte v3, v1, v2
 
     const/16 v4, 0x23
 
-    if-ne v3, v4, :cond_7
+    if-ne v3, v4, :cond_eb
 
     .line 245
-    :cond_6
+    :cond_e0
     array-length v3, v1
 
     const/4 v4, 0x1
@@ -1980,8 +1980,8 @@
     move-object v8, v3
 
     .line 248
-    :cond_7
-    :goto_3
+    :cond_eb
+    :goto_eb
     sub-int v3, v12, v15
 
     int-to-short v12, v3
@@ -1995,12 +1995,12 @@
 
     const/4 v2, 0x2
 
-    goto/16 :goto_0
+    goto/16 :goto_5c
 
     .line 251
     .end local v19    # "bytes":[B
     .restart local v4    # "bytes":[B
-    :cond_8
+    :cond_f4
     move-object/from16 v19, v4
 
     const/4 v2, 0x0
@@ -2009,7 +2009,7 @@
     .restart local v19    # "bytes":[B
     invoke-virtual {v6}, Ljava/nio/ByteBuffer;->getShort()S
 
-    goto :goto_4
+    goto :goto_fe
 
     .line 224
     .end local v0    # "prefixOfArchive":[B
@@ -2017,7 +2017,7 @@
     .end local v14    # "prefixOfDirectory":[B
     .end local v19    # "bytes":[B
     .restart local v4    # "bytes":[B
-    :cond_9
+    :cond_fb
     move-object/from16 v19, v4
 
     const/4 v2, 0x0
@@ -2025,12 +2025,12 @@
     .line 254
     .end local v4    # "bytes":[B
     .restart local v19    # "bytes":[B
-    :goto_4
+    :goto_fe
     const/4 v0, 0x2
 
     and-int/lit8 v1, v5, 0x2
 
-    if-eqz v1, :cond_d
+    if-eqz v1, :cond_152
 
     .line 255
     invoke-virtual {v6}, Ljava/nio/Buffer;->position()I
@@ -2059,13 +2059,13 @@
     .local v4, "LinkInfoFlags":I
     const/16 v12, 0x24
 
-    if-ge v3, v12, :cond_c
+    if-ge v3, v12, :cond_14d
 
     const/4 v12, 0x2
 
     and-int/2addr v12, v4
 
-    if-nez v12, :cond_c
+    if-nez v12, :cond_14d
 
     .line 262
     invoke-virtual {v6}, Ljava/nio/ByteBuffer;->getInt()I
@@ -2096,7 +2096,7 @@
 
     and-int/lit8 v18, v4, 0x1
 
-    if-eqz v18, :cond_b
+    if-eqz v18, :cond_149
 
     .line 268
     invoke-virtual {v6}, Ljava/nio/Buffer;->position()I
@@ -2114,7 +2114,7 @@
 
     .line 270
     .local v2, "LocalBasePath":Ljava/lang/String;
-    if-nez v11, :cond_a
+    if-nez v11, :cond_147
 
     new-instance v18, Lcom/winlator/win32/MSLink$LinkInfo;
 
@@ -2123,12 +2123,12 @@
     move-object/from16 v11, v18
 
     .line 271
-    :cond_a
+    :cond_147
     iput-object v2, v11, Lcom/winlator/win32/MSLink$LinkInfo;->targetPath:Ljava/lang/String;
 
     .line 274
     .end local v2    # "LocalBasePath":Ljava/lang/String;
-    :cond_b
+    :cond_149
     invoke-virtual {v6}, Ljava/nio/ByteBuffer;->get()B
 
     .line 275
@@ -2136,10 +2136,10 @@
     .end local v14    # "LocalBasePathOffset":I
     .end local v15    # "CommonNetworkRelativeLinkOffset":I
     .end local v17    # "CommonPathSuffixOffset":I
-    goto :goto_5
+    goto :goto_152
 
     .line 276
-    :cond_c
+    :cond_14d
     add-int v2, v0, v1
 
     invoke-virtual {v6, v2}, Ljava/nio/ByteBuffer;->position(I)Ljava/nio/Buffer;
@@ -2149,22 +2149,22 @@
     .end local v1    # "LinkInfoSize":I
     .end local v3    # "LinkInfoHeaderSize":I
     .end local v4    # "LinkInfoFlags":I
-    :cond_d
-    :goto_5
+    :cond_152
+    :goto_152
     const-string v0, "[A-Za-z]:\\\\?"
 
     invoke-virtual {v8, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_11
+    if-eqz v0, :cond_198
 
     .line 280
     invoke-virtual {v8, v13}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-nez v0, :cond_e
+    if-nez v0, :cond_16f
 
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -2179,8 +2179,8 @@
     move-result-object v8
 
     .line 281
-    :cond_e
-    if-nez v11, :cond_f
+    :cond_16f
+    if-nez v11, :cond_177
 
     new-instance v0, Lcom/winlator/win32/MSLink$LinkInfo;
 
@@ -2189,7 +2189,7 @@
     move-object v11, v0
 
     .line 282
-    :cond_f
+    :cond_177
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2208,7 +2208,7 @@
     iput-boolean v10, v11, Lcom/winlator/win32/MSLink$LinkInfo;->isDirectory:Z
 
     .line 284
-    if-eqz v7, :cond_10
+    if-eqz v7, :cond_193
 
     invoke-static {v7}, Ljava/lang/Math;->abs(I)I
 
@@ -2218,68 +2218,68 @@
 
     add-int/2addr v0, v1
 
-    goto :goto_6
+    goto :goto_195
 
-    :cond_10
+    :cond_193
     const/4 v1, 0x1
 
     const/4 v0, -0x1
 
-    :goto_6
+    :goto_195
     iput v0, v11, Lcom/winlator/win32/MSLink$LinkInfo;->iconIndex:I
 
-    goto :goto_7
+    goto :goto_199
 
     .line 279
-    :cond_11
+    :cond_198
     const/4 v1, 0x1
 
     .line 287
-    :goto_7
+    :goto_199
     and-int/lit16 v0, v5, 0x80
 
-    if-eqz v0, :cond_12
+    if-eqz v0, :cond_19e
 
-    goto :goto_8
+    goto :goto_19f
 
-    :cond_12
+    :cond_19e
     const/4 v1, 0x0
 
-    :goto_8
+    :goto_19f
     move v0, v1
 
     .line 289
     .local v0, "isUnicode":Z
     and-int/lit8 v1, v5, 0x4
 
-    if-eqz v1, :cond_13
+    if-eqz v1, :cond_1a7
 
     .line 290
     invoke-static {v6, v0}, Lcom/winlator/win32/MSLink;->readStringData(Ljava/nio/ByteBuffer;Z)Ljava/lang/String;
 
     .line 293
-    :cond_13
+    :cond_1a7
     and-int/lit8 v1, v5, 0x8
 
-    if-eqz v1, :cond_14
+    if-eqz v1, :cond_1ae
 
     .line 294
     invoke-static {v6, v0}, Lcom/winlator/win32/MSLink;->readStringData(Ljava/nio/ByteBuffer;Z)Ljava/lang/String;
 
     .line 297
-    :cond_14
+    :cond_1ae
     and-int/lit8 v1, v5, 0x10
 
-    if-eqz v1, :cond_15
+    if-eqz v1, :cond_1b5
 
     .line 298
     invoke-static {v6, v0}, Lcom/winlator/win32/MSLink;->readStringData(Ljava/nio/ByteBuffer;Z)Ljava/lang/String;
 
     .line 301
-    :cond_15
+    :cond_1b5
     and-int/lit8 v1, v5, 0x20
 
-    if-eqz v1, :cond_16
+    if-eqz v1, :cond_1c1
 
     .line 302
     invoke-static {v6, v0}, Lcom/winlator/win32/MSLink;->readStringData(Ljava/nio/ByteBuffer;Z)Ljava/lang/String;
@@ -2288,16 +2288,16 @@
 
     .line 303
     .local v1, "arguments":Ljava/lang/String;
-    if-eqz v11, :cond_16
+    if-eqz v11, :cond_1c1
 
     iput-object v1, v11, Lcom/winlator/win32/MSLink$LinkInfo;->arguments:Ljava/lang/String;
 
     .line 306
     .end local v1    # "arguments":Ljava/lang/String;
-    :cond_16
+    :cond_1c1
     and-int/lit8 v1, v5, 0x40
 
-    if-eqz v1, :cond_18
+    if-eqz v1, :cond_1d9
 
     .line 307
     invoke-static {v6, v0}, Lcom/winlator/win32/MSLink;->readStringData(Ljava/nio/ByteBuffer;Z)Ljava/lang/String;
@@ -2306,10 +2306,10 @@
 
     .line 308
     .local v1, "iconLocation":Ljava/lang/String;
-    if-eqz v11, :cond_18
+    if-eqz v11, :cond_1d9
 
     .line 309
-    if-eqz v1, :cond_17
+    if-eqz v1, :cond_1d7
 
     const-string v2, "shell32.dll"
 
@@ -2317,17 +2317,17 @@
 
     move-result v2
 
-    if-eqz v2, :cond_17
+    if-eqz v2, :cond_1d7
 
     const-string v1, "C:/windows/system32/shell32.dll"
 
     .line 310
-    :cond_17
+    :cond_1d7
     iput-object v1, v11, Lcom/winlator/win32/MSLink$LinkInfo;->iconLocation:Ljava/lang/String;
 
     .line 314
     .end local v1    # "iconLocation":Ljava/lang/String;
-    :cond_18
+    :cond_1d9
     return-object v11
 
     .line 213
@@ -2340,17 +2340,17 @@
     .end local v11    # "linkInfo":Lcom/winlator/win32/MSLink$LinkInfo;
     .end local v19    # "bytes":[B
     .local v4, "bytes":[B
-    :cond_19
+    :cond_1da
     move-object/from16 v19, v4
 
     .end local v4    # "bytes":[B
     .restart local v19    # "bytes":[B
-    :goto_9
+    :goto_1dc
     return-object v5
 
     nop
 
-    :array_0
+    :array_1de
     .array-data 1
         0x31t
         0x0t
@@ -2362,7 +2362,7 @@
 
     nop
 
-    :array_1
+    :array_1e6
     .array-data 1
         0x32t
         0x0t
@@ -2374,7 +2374,7 @@
 .end method
 
 .method private static generateIDLIST([B)[B
-    .locals 3
+    .registers 4
     .param p0, "bytes"    # [B
 
     .line 90
@@ -2418,7 +2418,7 @@
 .end method
 
 .method private static generateStringData(Ljava/lang/String;)[B
-    .locals 3
+    .registers 4
     .param p0, "str"    # Ljava/lang/String;
 
     .line 83
@@ -2452,12 +2452,12 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_19
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_0
+    if-ge v1, v2, :cond_2a
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
 
@@ -2469,11 +2469,11 @@
 
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_19
 
     .line 86
     .end local v1    # "i":I
-    :cond_0
+    :cond_2a
     invoke-virtual {v0}, Ljava/nio/ByteBuffer;->array()[B
 
     move-result-object v1
@@ -2482,7 +2482,7 @@
 .end method
 
 .method private static intToByteArray(I)[B
-    .locals 2
+    .registers 3
     .param p0, "value"    # I
 
     .line 79
@@ -2510,7 +2510,7 @@
 .end method
 
 .method private static readNullTerminatedString(Ljava/nio/ByteBuffer;)Ljava/lang/String;
-    .locals 5
+    .registers 6
     .param p0, "data"    # Ljava/nio/ByteBuffer;
 
     .line 106
@@ -2524,7 +2524,7 @@
 
     .line 109
     .local v1, "i":I
-    :goto_0
+    :goto_5
     invoke-virtual {p0}, Ljava/nio/ByteBuffer;->get()B
 
     move-result v2
@@ -2532,7 +2532,7 @@
     move v3, v2
 
     .local v3, "value":B
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_12
 
     add-int/lit8 v2, v1, 0x1
 
@@ -2542,12 +2542,12 @@
 
     move v1, v2
 
-    goto :goto_0
+    goto :goto_5
 
     .line 110
     .end local v2    # "i":I
     .restart local v1    # "i":I
-    :cond_0
+    :cond_12
     new-instance v2, Ljava/lang/String;
 
     invoke-static {v0, v1}, Ljava/util/Arrays;->copyOf([BI)[B
@@ -2560,7 +2560,7 @@
 .end method
 
 .method private static readStringData(Ljava/nio/ByteBuffer;Z)Ljava/lang/String;
-    .locals 6
+    .registers 8
     .param p0, "data"    # Ljava/nio/ByteBuffer;
     .param p1, "isUnicode"    # Z
 
@@ -2571,24 +2571,24 @@
 
     .line 96
     .local v0, "CountCharacters":S
-    if-nez v0, :cond_0
+    if-nez v0, :cond_8
 
     const/4 v1, 0x0
 
     return-object v1
 
     .line 98
-    :cond_0
-    if-eqz p1, :cond_1
+    :cond_8
+    if-eqz p1, :cond_c
 
     const/4 v1, 0x2
 
-    goto :goto_0
+    goto :goto_d
 
-    :cond_1
+    :cond_c
     const/4 v1, 0x1
 
-    :goto_0
+    :goto_d
     mul-int/2addr v1, v0
 
     new-array v1, v1, [B
@@ -2600,20 +2600,20 @@
     .line 100
     new-instance v2, Ljava/lang/String;
 
-    if-eqz p1, :cond_2
+    if-eqz p1, :cond_1d
 
     sget-object v3, Ljava/nio/charset/StandardCharsets;->UTF_16LE:Ljava/nio/charset/Charset;
 
     invoke-direct {v2, v1, v3}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
 
-    goto :goto_1
+    goto :goto_20
 
-    :cond_2
+    :cond_1d
     invoke-direct {v2, v1}, Ljava/lang/String;-><init>([B)V
 
     .line 101
     .local v2, "string":Ljava/lang/String;
-    :goto_1
+    :goto_20
     const/4 v3, 0x0
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->indexOf(I)I
@@ -2624,23 +2624,23 @@
     .local v4, "indexOfNull":I
     const/4 v5, -0x1
 
-    if-eq v4, v5, :cond_3
+    if-eq v4, v5, :cond_2d
 
     invoke-virtual {v2, v3, v4}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object v3
 
-    goto :goto_2
+    goto :goto_2e
 
-    :cond_3
+    :cond_2d
     move-object v3, v2
 
-    :goto_2
+    :goto_2e
     return-object v3
 .end method
 
 .method private static stringToByteArray(Ljava/lang/String;)[B
-    .locals 3
+    .registers 4
     .param p0, "str"    # Ljava/lang/String;
 
     .line 73
@@ -2655,10 +2655,10 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_7
     array-length v2, v0
 
-    if-ge v1, v2, :cond_0
+    if-ge v1, v2, :cond_14
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
 
@@ -2670,16 +2670,16 @@
 
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_7
 
     .line 75
     .end local v1    # "i":I
-    :cond_0
+    :cond_14
     return-object v0
 .end method
 
 .method private static twoCharsToByte(CC)B
-    .locals 2
+    .registers 4
     .param p0, "chr1"    # C
     .param p1, "chr2"    # C
 

@@ -19,7 +19,7 @@
 
 # direct methods
 .method constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 60
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -30,7 +30,7 @@
 
 # virtual methods
 .method public createFromParcel(Landroid/os/Parcel;)Lcom/winlator/core/WineInfo;
-    .locals 2
+    .registers 4
     .param p1, "in"    # Landroid/os/Parcel;
 
     .line 62
@@ -44,7 +44,7 @@
 .end method
 
 .method public bridge synthetic createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
-    .locals 0
+    .registers 2
 
     .line 60
     invoke-virtual {p0, p1}, Lcom/winlator/core/WineInfo$1;->createFromParcel(Landroid/os/Parcel;)Lcom/winlator/core/WineInfo;
@@ -55,7 +55,7 @@
 .end method
 
 .method public newArray(I)[Lcom/winlator/core/WineInfo;
-    .locals 1
+    .registers 3
     .param p1, "size"    # I
 
     .line 66
@@ -65,7 +65,7 @@
 .end method
 
 .method public bridge synthetic newArray(I)[Ljava/lang/Object;
-    .locals 0
+    .registers 2
 
     .line 60
     invoke-virtual {p0, p1}, Lcom/winlator/core/WineInfo$1;->newArray(I)[Lcom/winlator/core/WineInfo;

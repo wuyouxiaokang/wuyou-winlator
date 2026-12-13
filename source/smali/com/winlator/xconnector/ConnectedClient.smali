@@ -17,7 +17,7 @@
 
 # direct methods
 .method public constructor <init>(JI)V
-    .locals 0
+    .registers 4
     .param p1, "nativePtr"    # J
     .param p3, "fd"    # I
 
@@ -37,15 +37,15 @@
 
 # virtual methods
 .method public createInputStream(I)V
-    .locals 2
+    .registers 4
     .param p1, "initialInputBufferCapacity"    # I
 
     .line 16
     iget-object v0, p0, Lcom/winlator/xconnector/ConnectedClient;->inputStream:Lcom/winlator/xconnector/XInputStream;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_f
 
-    if-lez p1, :cond_0
+    if-lez p1, :cond_f
 
     .line 17
     new-instance v0, Lcom/winlator/xconnector/XInputStream;
@@ -57,20 +57,20 @@
     iput-object v0, p0, Lcom/winlator/xconnector/ConnectedClient;->inputStream:Lcom/winlator/xconnector/XInputStream;
 
     .line 19
-    :cond_0
+    :cond_f
     return-void
 .end method
 
 .method public createOutputStream(I)V
-    .locals 2
+    .registers 4
     .param p1, "initialOutputBufferCapacity"    # I
 
     .line 22
     iget-object v0, p0, Lcom/winlator/xconnector/ConnectedClient;->outputStream:Lcom/winlator/xconnector/XOutputStream;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_f
 
-    if-lez p1, :cond_0
+    if-lez p1, :cond_f
 
     .line 23
     new-instance v0, Lcom/winlator/xconnector/XOutputStream;
@@ -82,19 +82,19 @@
     iput-object v0, p0, Lcom/winlator/xconnector/ConnectedClient;->outputStream:Lcom/winlator/xconnector/XOutputStream;
 
     .line 25
-    :cond_0
+    :cond_f
     return-void
 .end method
 
 .method public destroy()V
-    .locals 2
+    .registers 3
 
     .line 44
     iget-object v0, p0, Lcom/winlator/xconnector/ConnectedClient;->inputStream:Lcom/winlator/xconnector/XInputStream;
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     .line 45
     iget-object v0, p0, Lcom/winlator/xconnector/ConnectedClient;->inputStream:Lcom/winlator/xconnector/XInputStream;
@@ -105,10 +105,10 @@
     iput-object v1, p0, Lcom/winlator/xconnector/ConnectedClient;->inputStream:Lcom/winlator/xconnector/XInputStream;
 
     .line 49
-    :cond_0
+    :cond_c
     iget-object v0, p0, Lcom/winlator/xconnector/ConnectedClient;->outputStream:Lcom/winlator/xconnector/XOutputStream;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_17
 
     .line 50
     iget-object v0, p0, Lcom/winlator/xconnector/ConnectedClient;->outputStream:Lcom/winlator/xconnector/XOutputStream;
@@ -119,12 +119,12 @@
     iput-object v1, p0, Lcom/winlator/xconnector/ConnectedClient;->outputStream:Lcom/winlator/xconnector/XOutputStream;
 
     .line 53
-    :cond_1
+    :cond_17
     return-void
 .end method
 
 .method public getInputStream()Lcom/winlator/xconnector/XInputStream;
-    .locals 1
+    .registers 2
 
     .line 28
     iget-object v0, p0, Lcom/winlator/xconnector/ConnectedClient;->inputStream:Lcom/winlator/xconnector/XInputStream;
@@ -133,7 +133,7 @@
 .end method
 
 .method public getOutputStream()Lcom/winlator/xconnector/XOutputStream;
-    .locals 1
+    .registers 2
 
     .line 32
     iget-object v0, p0, Lcom/winlator/xconnector/ConnectedClient;->outputStream:Lcom/winlator/xconnector/XOutputStream;
@@ -142,7 +142,7 @@
 .end method
 
 .method public getTag()Ljava/lang/Object;
-    .locals 1
+    .registers 2
 
     .line 36
     iget-object v0, p0, Lcom/winlator/xconnector/ConnectedClient;->tag:Ljava/lang/Object;
@@ -151,7 +151,7 @@
 .end method
 
 .method public setTag(Ljava/lang/Object;)V
-    .locals 0
+    .registers 2
     .param p1, "tag"    # Ljava/lang/Object;
 
     .line 40

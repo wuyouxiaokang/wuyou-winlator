@@ -19,7 +19,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$-MxLF-xpgLG_fmZggtIU9R0J2dQ([ILandroid/view/View;Lcom/winlator/core/Callback;Ljava/lang/Integer;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-static {p0, p1, p2, p3}, Lcom/winlator/core/AppUtils;->lambda$setupTabLayout$4([ILandroid/view/View;Lcom/winlator/core/Callback;Ljava/lang/Integer;)V
@@ -28,7 +28,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$-QUQvyq2d6mM6u4AG7cKpMUZSEs(Landroid/view/View;I)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/core/AppUtils;->lambda$hideSystemUI$1(Landroid/view/View;I)V
@@ -37,7 +37,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$4YtIZNlaaKVYV_3ru0eVuDSl18c(Landroid/content/Context;Ljava/lang/String;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/core/AppUtils;->lambda$showToast$2(Landroid/content/Context;Ljava/lang/String;)V
@@ -46,7 +46,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$DndgY7Z0C9XrZegamI0iqkzSLCU(Landroid/view/inputmethod/InputMethodManager;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-static {p0}, Lcom/winlator/core/AppUtils;->lambda$showKeyboard$0(Landroid/view/inputmethod/InputMethodManager;)V
@@ -55,7 +55,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$lOrt8vY2LjJ0QrP96BCuwh35wGc(Landroid/view/View;[ZLcom/winlator/core/Callback;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/core/AppUtils;->lambda$observeSoftKeyboardVisibility$3(Landroid/view/View;[ZLcom/winlator/core/Callback;)V
@@ -64,7 +64,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 46
     sget-object v0, Landroid/os/Environment;->DIRECTORY_DOWNLOADS:Ljava/lang/String;
@@ -88,7 +88,7 @@
 .end method
 
 .method public static findViewsWithClass(Landroid/view/ViewGroup;Ljava/lang/Class;Ljava/util/ArrayList;)V
-    .locals 5
+    .registers 8
     .param p0, "parent"    # Landroid/view/ViewGroup;
     .param p1, "viewClass"    # Ljava/lang/Class;
 
@@ -102,8 +102,8 @@
     move-result v1
 
     .local v1, "childCount":I
-    :goto_0
-    if-ge v0, v1, :cond_3
+    :goto_5
+    if-ge v0, v1, :cond_29
 
     .line 336
     invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -118,22 +118,22 @@
 
     .line 338
     .local v3, "_class":Ljava/lang/Class;
-    if-eq v3, p1, :cond_0
+    if-eq v3, p1, :cond_17
 
     invoke-virtual {v3}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
 
     move-result-object v4
 
-    if-ne v4, p1, :cond_1
+    if-ne v4, p1, :cond_18
 
-    :cond_0
-    goto :goto_1
+    :cond_17
+    goto :goto_23
 
     .line 341
-    :cond_1
+    :cond_18
     instance-of v4, v2, Landroid/view/ViewGroup;
 
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_26
 
     .line 342
     move-object v4, v2
@@ -142,22 +142,22 @@
 
     invoke-static {v4, p1, p2}, Lcom/winlator/core/AppUtils;->findViewsWithClass(Landroid/view/ViewGroup;Ljava/lang/Class;Ljava/util/ArrayList;)V
 
-    goto :goto_2
+    goto :goto_26
 
     .line 339
-    :goto_1
+    :goto_23
     invoke-virtual {p2, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 335
     .end local v2    # "child":Landroid/view/View;
     .end local v3    # "_class":Ljava/lang/Class;
-    :cond_2
-    :goto_2
+    :cond_26
+    :goto_26
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_5
 
-    :cond_3
+    :cond_29
     nop
 
     .line 345
@@ -167,7 +167,7 @@
 .end method
 
 .method public static getPreferredDialogWidth(Landroid/content/Context;)I
-    .locals 3
+    .registers 4
     .param p0, "context"    # Landroid/content/Context;
 
     .line 133
@@ -185,18 +185,18 @@
     .local v0, "orientation":I
     const/4 v1, 0x1
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_11
 
     const v1, 0x3f4ccccd    # 0.8f
 
-    goto :goto_0
+    goto :goto_13
 
-    :cond_0
+    :cond_11
     const/high16 v1, 0x3f000000    # 0.5f
 
     .line 135
     .local v1, "scale":F
-    :goto_0
+    :goto_13
     invoke-static {}, Lcom/winlator/core/AppUtils;->getScreenWidth()I
 
     move-result v2
@@ -219,7 +219,7 @@
 .end method
 
 .method public static getScreenHeight()I
-    .locals 1
+    .registers 1
 
     .line 129
     invoke-static {}, Landroid/content/res/Resources;->getSystem()Landroid/content/res/Resources;
@@ -236,7 +236,7 @@
 .end method
 
 .method public static getScreenWidth()I
-    .locals 1
+    .registers 1
 
     .line 125
     invoke-static {}, Landroid/content/res/Resources;->getSystem()Landroid/content/res/Resources;
@@ -253,7 +253,7 @@
 .end method
 
 .method public static getThemeColor(Landroid/content/Context;I)I
-    .locals 3
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "attrId"    # I
 
@@ -279,13 +279,13 @@
 .end method
 
 .method public static getVersionCode(Landroid/content/Context;)I
-    .locals 3
+    .registers 4
     .param p0, "context"    # Landroid/content/Context;
 
     .line 227
     const/4 v0, 0x0
 
-    :try_start_0
+    :try_start_1
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v1
@@ -301,14 +301,14 @@
     .line 228
     .local v1, "pInfo":Landroid/content/pm/PackageInfo;
     iget v0, v1, Landroid/content/pm/PackageInfo;->versionCode:I
-    :try_end_0
-    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_f
+    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_1 .. :try_end_f} :catch_10
 
     return v0
 
     .line 230
     .end local v1    # "pInfo":Landroid/content/pm/PackageInfo;
-    :catch_0
+    :catch_10
     move-exception v1
 
     .line 231
@@ -317,7 +317,7 @@
 .end method
 
 .method public static hideSystemUI(Landroid/app/Activity;)V
-    .locals 5
+    .registers 6
     .param p0, "activity"    # Landroid/app/Activity;
 
     .line 94
@@ -337,7 +337,7 @@
 
     const/16 v3, 0x1e
 
-    if-lt v2, v3, :cond_1
+    if-lt v2, v3, :cond_29
 
     .line 98
     const/4 v2, 0x0
@@ -351,7 +351,7 @@
 
     .line 100
     .local v2, "insetsController":Landroid/view/WindowInsetsController;
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_28
 
     .line 101
     invoke-static {}, Landroidx/core/view/WindowInsetsCompat$TypeImpl30$$ExternalSyntheticApiModelOutline0;->m()I
@@ -373,11 +373,11 @@
 
     .line 104
     .end local v2    # "insetsController":Landroid/view/WindowInsetsController;
-    :cond_0
-    goto :goto_0
+    :cond_28
+    goto :goto_38
 
     .line 106
-    :cond_1
+    :cond_29
     const/16 v2, 0x1706
 
     .line 113
@@ -395,12 +395,12 @@
 
     .line 118
     .end local v2    # "flags":I
-    :goto_0
+    :goto_38
     return-void
 .end method
 
 .method public static isUiThread()Z
-    .locals 2
+    .registers 2
 
     .line 121
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -415,21 +415,21 @@
 
     move-result-object v1
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_10
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_11
 
-    :cond_0
+    :cond_10
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_11
     return v0
 .end method
 
 .method public static keepScreenOn(Landroid/app/Activity;)V
-    .locals 2
+    .registers 3
     .param p0, "activity"    # Landroid/app/Activity;
 
     .line 57
@@ -446,26 +446,26 @@
 .end method
 
 .method private static synthetic lambda$hideSystemUI$1(Landroid/view/View;I)V
-    .locals 1
+    .registers 3
     .param p0, "decorView"    # Landroid/view/View;
     .param p1, "visibility"    # I
 
     .line 115
     and-int/lit8 v0, p1, 0x4
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_9
 
     const/16 v0, 0x1706
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setSystemUiVisibility(I)V
 
     .line 116
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method private static synthetic lambda$observeSoftKeyboardVisibility$3(Landroid/view/View;[ZLcom/winlator/core/Callback;)V
-    .locals 6
+    .registers 9
     .param p0, "rootView"    # Landroid/view/View;
     .param p1, "visible"    # [Z
     .param p2, "callback"    # Lcom/winlator/core/Callback;
@@ -508,12 +508,12 @@
 
     const/4 v4, 0x0
 
-    if-lez v3, :cond_0
+    if-lez v3, :cond_2e
 
     .line 244
     aget-boolean v3, p1, v4
 
-    if-nez v3, :cond_1
+    if-nez v3, :cond_3b
 
     .line 245
     const/4 v3, 0x1
@@ -527,13 +527,13 @@
 
     invoke-interface {p2, v3}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
 
-    goto :goto_0
+    goto :goto_3b
 
     .line 250
-    :cond_0
+    :cond_2e
     aget-boolean v3, p1, v4
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_3b
 
     .line 251
     aput-boolean v4, p1, v4
@@ -546,13 +546,13 @@
     invoke-interface {p2, v3}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
 
     .line 255
-    :cond_1
-    :goto_0
+    :cond_3b
+    :goto_3b
     return-void
 .end method
 
 .method private static synthetic lambda$setupTabLayout$4([ILandroid/view/View;Lcom/winlator/core/Callback;Ljava/lang/Integer;)V
-    .locals 8
+    .registers 12
     .param p0, "tabResIds"    # [I
     .param p1, "view"    # Landroid/view/View;
     .param p2, "onShowTab"    # Lcom/winlator/core/Callback;
@@ -562,10 +562,10 @@
     const/4 v0, 0x0
 
     .local v0, "i":I
-    :goto_0
+    :goto_1
     array-length v1, p0
 
-    if-ge v0, v1, :cond_3
+    if-ge v0, v1, :cond_4f
 
     .line 309
     aget v1, p0, v0
@@ -580,21 +580,21 @@
 
     move-result v2
 
-    if-ne v2, v0, :cond_0
+    if-ne v2, v0, :cond_12
 
     const/4 v2, 0x0
 
-    goto :goto_1
+    goto :goto_14
 
-    :cond_0
+    :cond_12
     const/16 v2, 0x8
 
     .line 311
     .local v2, "visibility":I
-    :goto_1
+    :goto_14
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    if-nez v2, :cond_1
+    if-nez v2, :cond_3f
 
     const/4 v5, 0x0
 
@@ -633,10 +633,10 @@
     invoke-virtual {v5, v6}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     .line 312
-    :cond_1
-    if-nez v2, :cond_2
+    :cond_3f
+    if-nez v2, :cond_4c
 
-    if-eqz p2, :cond_2
+    if-eqz p2, :cond_4c
 
     aget v3, p0, v0
 
@@ -649,12 +649,12 @@
     .line 308
     .end local v1    # "tabView":Landroid/view/View;
     .end local v2    # "visibility":I
-    :cond_2
+    :cond_4c
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_1
 
-    :cond_3
+    :cond_4f
     nop
 
     .line 314
@@ -663,7 +663,7 @@
 .end method
 
 .method private static synthetic lambda$showKeyboard$0(Landroid/view/inputmethod/InputMethodManager;)V
-    .locals 2
+    .registers 3
     .param p0, "imm"    # Landroid/view/inputmethod/InputMethodManager;
 
     .line 88
@@ -677,7 +677,7 @@
 .end method
 
 .method private static synthetic lambda$showToast$2(Landroid/content/Context;Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "text"    # Ljava/lang/String;
 
@@ -688,7 +688,7 @@
 .end method
 
 .method public static observeSoftKeyboardVisibility(Landroid/view/View;Lcom/winlator/core/Callback;)V
-    .locals 3
+    .registers 5
     .param p0, "rootView"    # Landroid/view/View;
 
     .line 236
@@ -718,7 +718,7 @@
 .end method
 
 .method public static restartActivity(Landroid/app/Activity;)V
-    .locals 2
+    .registers 3
     .param p0, "activity"    # Landroid/app/Activity;
 
     .line 61
@@ -743,7 +743,7 @@
 .end method
 
 .method public static restartApplication(Landroid/content/Context;)V
-    .locals 1
+    .registers 2
     .param p0, "context"    # Landroid/content/Context;
 
     .line 68
@@ -756,7 +756,7 @@
 .end method
 
 .method public static restartApplication(Landroid/content/Context;Lcom/winlator/core/AppUtils$RestartApplicationOptions;)V
-    .locals 4
+    .registers 6
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "options"    # Lcom/winlator/core/AppUtils$RestartApplicationOptions;
 
@@ -785,12 +785,12 @@
 
     .line 75
     .local v1, "mainIntent":Landroid/content/Intent;
-    if-eqz p1, :cond_2
+    if-eqz p1, :cond_37
 
     .line 76
     iget v2, p1, Lcom/winlator/core/AppUtils$RestartApplicationOptions;->selectedMenuItemId:I
 
-    if-lez v2, :cond_0
+    if-lez v2, :cond_21
 
     const-string v2, "selected_menu_item_id"
 
@@ -799,10 +799,10 @@
     invoke-virtual {v1, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
     .line 77
-    :cond_0
+    :cond_21
     iget v2, p1, Lcom/winlator/core/AppUtils$RestartApplicationOptions;->containerId:I
 
-    if-lez v2, :cond_1
+    if-lez v2, :cond_2c
 
     const-string v2, "container_id"
 
@@ -811,10 +811,10 @@
     invoke-virtual {v1, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
     .line 78
-    :cond_1
+    :cond_2c
     iget-object v2, p1, Lcom/winlator/core/AppUtils$RestartApplicationOptions;->startPath:Ljava/lang/String;
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_37
 
     const-string v2, "start_path"
 
@@ -823,7 +823,7 @@
     invoke-virtual {v1, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
     .line 81
-    :cond_2
+    :cond_37
     invoke-virtual {p0, v1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
 
     .line 82
@@ -840,17 +840,17 @@
 .end method
 
 .method public static runDelayed(Ljava/lang/Runnable;J)V
-    .locals 2
+    .registers 5
     .param p0, "callback"    # Ljava/lang/Runnable;
     .param p1, "delay"    # J
 
     .line 348
-    if-nez p0, :cond_0
+    if-nez p0, :cond_3
 
     return-void
 
     .line 349
-    :cond_0
+    :cond_3
     new-instance v0, Ljava/util/Timer;
 
     invoke-direct {v0}, Ljava/util/Timer;-><init>()V
@@ -865,8 +865,43 @@
     return-void
 .end method
 
+.method public static setActivityFullscreenTheme(Landroid/app/Activity;)V
+    .registers 5
+
+    invoke-static {p0}, Landroidx/preference/PreferenceManager;->getDefaultSharedPreferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    const-string v1, "app_theme"
+
+    const/4 v2, 0x1
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+
+    move-result v1
+
+    if-nez v1, :cond_14
+
+    const v3, 0x7f11000a
+
+    invoke-virtual {p0, v3}, Landroid/app/Activity;->setTheme(I)V
+
+    goto :goto_1c
+
+    :cond_14
+    if-ne v1, v2, :cond_1c
+
+    const v3, 0x7f11000b
+
+    invoke-virtual {p0, v3}, Landroid/app/Activity;->setTheme(I)V
+
+    :cond_1c
+    :goto_1c
+    return-void
+.end method
+
 .method public static setActivityTheme(Landroid/app/Activity;)V
-    .locals 3
+    .registers 4
     .param p0, "activity"    # Landroid/app/Activity;
 
     .line 379
@@ -886,18 +921,18 @@
 
     .line 381
     .local v1, "appTheme":I
-    if-nez v1, :cond_0
+    if-nez v1, :cond_14
 
     .line 382
     const v2, 0x7f110009
 
     invoke-virtual {p0, v2}, Landroid/app/Activity;->setTheme(I)V
 
-    goto :goto_0
+    goto :goto_1c
 
     .line 384
-    :cond_0
-    if-ne v1, v2, :cond_1
+    :cond_14
+    if-ne v1, v2, :cond_1c
 
     .line 385
     const v2, 0x7f11000c
@@ -905,13 +940,13 @@
     invoke-virtual {p0, v2}, Landroid/app/Activity;->setTheme(I)V
 
     .line 387
-    :cond_1
-    :goto_0
+    :cond_1c
+    :goto_1c
     return-void
 .end method
 
 .method public static setSpinnerSelectionFromIdentifier(Landroid/widget/Spinner;Ljava/lang/String;)Z
-    .locals 3
+    .registers 5
     .param p0, "spinner"    # Landroid/widget/Spinner;
     .param p1, "identifier"    # Ljava/lang/String;
 
@@ -924,12 +959,12 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_5
     invoke-virtual {p0}, Landroid/widget/AdapterView;->getCount()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_21
 
     .line 272
     invoke-virtual {p0, v1}, Landroid/widget/AdapterView;->getItemAtPosition(I)Ljava/lang/Object;
@@ -944,7 +979,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1e
 
     .line 273
     invoke-virtual {p0, v1, v0}, Landroid/widget/AbsSpinner;->setSelection(IZ)V
@@ -955,12 +990,12 @@
     return v0
 
     .line 271
-    :cond_0
+    :cond_1e
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_5
 
-    :cond_1
+    :cond_21
     nop
 
     .line 277
@@ -969,7 +1004,7 @@
 .end method
 
 .method public static setSpinnerSelectionFromMemorySize(Landroid/widget/Spinner;Ljava/lang/String;)Z
-    .locals 3
+    .registers 5
     .param p0, "spinner"    # Landroid/widget/Spinner;
     .param p1, "value"    # Ljava/lang/String;
 
@@ -982,12 +1017,12 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_5
     invoke-virtual {p0}, Landroid/widget/AdapterView;->getCount()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_21
 
     .line 294
     invoke-virtual {p0, v1}, Landroid/widget/AdapterView;->getItemAtPosition(I)Ljava/lang/Object;
@@ -1002,7 +1037,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1e
 
     .line 295
     invoke-virtual {p0, v1, v0}, Landroid/widget/AbsSpinner;->setSelection(IZ)V
@@ -1013,12 +1048,12 @@
     return v0
 
     .line 293
-    :cond_0
+    :cond_1e
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_5
 
-    :cond_1
+    :cond_21
     nop
 
     .line 299
@@ -1027,7 +1062,7 @@
 .end method
 
 .method public static setSpinnerSelectionFromNumber(Landroid/widget/Spinner;Ljava/lang/String;)Z
-    .locals 3
+    .registers 5
     .param p0, "spinner"    # Landroid/widget/Spinner;
     .param p1, "value"    # Ljava/lang/String;
 
@@ -1040,12 +1075,12 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_5
     invoke-virtual {p0}, Landroid/widget/AdapterView;->getCount()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_21
 
     .line 283
     invoke-virtual {p0, v1}, Landroid/widget/AdapterView;->getItemAtPosition(I)Ljava/lang/Object;
@@ -1060,7 +1095,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1e
 
     .line 284
     invoke-virtual {p0, v1, v0}, Landroid/widget/AbsSpinner;->setSelection(IZ)V
@@ -1071,12 +1106,12 @@
     return v0
 
     .line 282
-    :cond_0
+    :cond_1e
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_5
 
-    :cond_1
+    :cond_21
     nop
 
     .line 288
@@ -1085,7 +1120,7 @@
 .end method
 
 .method public static setSpinnerSelectionFromValue(Landroid/widget/Spinner;Ljava/lang/String;)Z
-    .locals 3
+    .registers 5
     .param p0, "spinner"    # Landroid/widget/Spinner;
     .param p1, "value"    # Ljava/lang/String;
 
@@ -1098,12 +1133,12 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_5
     invoke-virtual {p0}, Landroid/widget/AdapterView;->getCount()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_21
 
     .line 261
     invoke-virtual {p0, v1}, Landroid/widget/AdapterView;->getItemAtPosition(I)Ljava/lang/Object;
@@ -1118,7 +1153,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1e
 
     .line 262
     invoke-virtual {p0, v1, v0}, Landroid/widget/AbsSpinner;->setSelection(IZ)V
@@ -1129,12 +1164,12 @@
     return v0
 
     .line 260
-    :cond_0
+    :cond_1e
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_5
 
-    :cond_1
+    :cond_21
     nop
 
     .line 266
@@ -1143,7 +1178,7 @@
 .end method
 
 .method public static varargs setupTabLayout(Landroid/view/View;ILcom/winlator/core/Callback;[I)V
-    .locals 3
+    .registers 7
     .param p0, "view"    # Landroid/view/View;
     .param p1, "tabLayoutResId"    # I
     .param p3, "tabResIds"    # [I
@@ -1184,7 +1219,7 @@
 .end method
 
 .method public static varargs setupTabLayout(Landroid/view/View;I[I)V
-    .locals 1
+    .registers 4
     .param p0, "view"    # Landroid/view/View;
     .param p1, "tabLayoutResId"    # I
     .param p2, "tabResIds"    # [I
@@ -1199,7 +1234,7 @@
 .end method
 
 .method public static showHelpBox(Landroid/content/Context;Landroid/view/View;I)V
-    .locals 1
+    .registers 4
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "anchor"    # Landroid/view/View;
     .param p2, "textResId"    # I
@@ -1216,7 +1251,7 @@
 .end method
 
 .method public static showHelpBox(Landroid/content/Context;Landroid/view/View;Ljava/lang/String;)V
-    .locals 6
+    .registers 9
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "anchor"    # Landroid/view/View;
     .param p2, "text"    # Ljava/lang/String;
@@ -1302,7 +1337,7 @@
 .end method
 
 .method public static showKeyboard(Landroidx/appcompat/app/AppCompatActivity;)V
-    .locals 5
+    .registers 6
     .param p0, "activity"    # Landroidx/appcompat/app/AppCompatActivity;
 
     .line 86
@@ -1320,7 +1355,7 @@
 
     const/16 v2, 0x1d
 
-    if-le v1, v2, :cond_0
+    if-le v1, v2, :cond_21
 
     .line 88
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
@@ -1339,10 +1374,10 @@
 
     invoke-virtual {v1, v2, v3, v4}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    goto :goto_0
+    goto :goto_26
 
     .line 90
-    :cond_0
+    :cond_21
     const/4 v1, 0x2
 
     const/4 v2, 0x0
@@ -1350,12 +1385,12 @@
     invoke-virtual {v0, v1, v2}, Landroid/view/inputmethod/InputMethodManager;->toggleSoftInput(II)V
 
     .line 91
-    :goto_0
+    :goto_26
     return-void
 .end method
 
 .method public static showPopupWindow(Landroid/view/View;Landroid/view/View;II)Landroid/widget/PopupWindow;
-    .locals 6
+    .registers 10
     .param p0, "anchor"    # Landroid/view/View;
     .param p1, "contentView"    # Landroid/view/View;
     .param p2, "width"    # I
@@ -1381,9 +1416,9 @@
     .line 177
     const/4 v2, 0x0
 
-    if-nez p2, :cond_0
+    if-nez p2, :cond_2d
 
-    if-nez p3, :cond_0
+    if-nez p3, :cond_2d
 
     .line 178
     invoke-static {v2, v2}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
@@ -1417,13 +1452,13 @@
     .line 183
     .end local v3    # "widthMeasureSpec":I
     .end local v4    # "heightMeasureSpec":I
-    goto :goto_1
+    goto :goto_4c
 
     .line 185
-    :cond_0
+    :cond_2d
     const/4 v3, -0x2
 
-    if-lez p2, :cond_1
+    if-lez p2, :cond_3a
 
     .line 186
     int-to-float v4, p2
@@ -1436,15 +1471,15 @@
 
     invoke-virtual {v1, v4}, Landroid/widget/PopupWindow;->setWidth(I)V
 
-    goto :goto_0
+    goto :goto_3d
 
     .line 188
-    :cond_1
+    :cond_3a
     invoke-virtual {v1, v3}, Landroid/widget/PopupWindow;->setWidth(I)V
 
     .line 190
-    :goto_0
-    if-lez p3, :cond_2
+    :goto_3d
+    if-lez p3, :cond_49
 
     .line 191
     int-to-float v3, p3
@@ -1457,14 +1492,14 @@
 
     invoke-virtual {v1, v3}, Landroid/widget/PopupWindow;->setHeight(I)V
 
-    goto :goto_1
+    goto :goto_4c
 
     .line 193
-    :cond_2
+    :cond_49
     invoke-virtual {v1, v3}, Landroid/widget/PopupWindow;->setHeight(I)V
 
     .line 196
-    :goto_1
+    :goto_4c
     invoke-virtual {v1, p1}, Landroid/widget/PopupWindow;->setContentView(Landroid/view/View;)V
 
     .line 197
@@ -1492,7 +1527,7 @@
 .end method
 
 .method public static showToast(Landroid/content/Context;I)Landroid/widget/Toast;
-    .locals 1
+    .registers 3
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "textResId"    # I
 
@@ -1509,7 +1544,7 @@
 .end method
 
 .method public static showToast(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/Toast;
-    .locals 5
+    .registers 7
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "text"    # Ljava/lang/String;
 
@@ -1520,12 +1555,12 @@
 
     const/4 v1, 0x0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_17
 
     .line 144
     instance-of v0, p0, Landroid/app/Activity;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_16
 
     .line 145
     move-object v0, p0
@@ -1539,14 +1574,14 @@
     invoke-virtual {v0, v2}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
     .line 147
-    :cond_0
+    :cond_16
     return-object v1
 
     .line 150
-    :cond_1
+    :cond_17
     sget-object v0, Lcom/winlator/core/AppUtils;->globalToastReference:Ljava/lang/ref/WeakReference;
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_2a
 
     .line 151
     sget-object v0, Lcom/winlator/core/AppUtils;->globalToastReference:Ljava/lang/ref/WeakReference;
@@ -1559,17 +1594,17 @@
 
     .line 152
     .local v0, "toast":Landroid/widget/Toast;
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_28
 
     invoke-virtual {v0}, Landroid/widget/Toast;->cancel()V
 
     .line 153
-    :cond_2
+    :cond_28
     sput-object v1, Lcom/winlator/core/AppUtils;->globalToastReference:Ljava/lang/ref/WeakReference;
 
     .line 156
     .end local v0    # "toast":Landroid/widget/Toast;
-    :cond_3
+    :cond_2a
     invoke-static {p0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
 
     move-result-object v0
@@ -1614,11 +1649,11 @@
 
     const/16 v3, 0x28
 
-    if-lt v2, v3, :cond_4
+    if-lt v2, v3, :cond_57
 
     const/4 v4, 0x1
 
-    :cond_4
+    :cond_57
     invoke-virtual {v1, v4}, Landroid/widget/Toast;->setDuration(I)V
 
     .line 162

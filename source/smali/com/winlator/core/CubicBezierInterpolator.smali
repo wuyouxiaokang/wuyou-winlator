@@ -20,7 +20,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 3
+    .registers 4
 
     .line 12
     new-instance v0, Landroid/graphics/PointF;
@@ -40,7 +40,7 @@
 .end method
 
 .method public constructor <init>(Landroid/graphics/PointF;Landroid/graphics/PointF;)V
-    .locals 0
+    .registers 3
     .param p1, "start"    # Landroid/graphics/PointF;
     .param p2, "end"    # Landroid/graphics/PointF;
 
@@ -58,7 +58,7 @@
 .end method
 
 .method private getBezierCoordinateX(F)F
-    .locals 3
+    .registers 5
     .param p1, "time"    # F
 
     .line 57
@@ -125,7 +125,7 @@
 .end method
 
 .method private getBezierCoordinateY(F)F
-    .locals 4
+    .registers 6
     .param p1, "time"    # F
 
     .line 35
@@ -177,7 +177,7 @@
 .end method
 
 .method private getXDerivate(F)F
-    .locals 4
+    .registers 6
     .param p1, "t"    # F
 
     .line 53
@@ -207,7 +207,7 @@
 .end method
 
 .method private getXForTime(F)F
-    .locals 7
+    .registers 9
     .param p1, "time"    # F
 
     .line 42
@@ -218,10 +218,10 @@
     const/4 v1, 0x1
 
     .local v1, "i":I
-    :goto_0
+    :goto_2
     const/16 v2, 0xe
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_24
 
     .line 45
     invoke-direct {p0, v0}, Lcom/winlator/core/CubicBezierInterpolator;->getBezierCoordinateX(F)F
@@ -242,12 +242,12 @@
 
     cmpg-double v3, v3, v5
 
-    if-gez v3, :cond_0
+    if-gez v3, :cond_1a
 
-    goto :goto_1
+    goto :goto_24
 
     .line 47
-    :cond_0
+    :cond_1a
     invoke-direct {p0, v0}, Lcom/winlator/core/CubicBezierInterpolator;->getXDerivate(F)F
 
     move-result v3
@@ -259,20 +259,20 @@
     .line 44
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_2
 
     .line 49
     .end local v1    # "i":I
     .end local v2    # "z":F
-    :cond_1
-    :goto_1
+    :cond_24
+    :goto_24
     return v0
 .end method
 
 
 # virtual methods
 .method public getInterpolation(F)F
-    .locals 1
+    .registers 3
     .param p1, "time"    # F
 
     .line 31
@@ -288,7 +288,7 @@
 .end method
 
 .method public set(FFFF)V
-    .locals 1
+    .registers 6
     .param p1, "x1"    # F
     .param p2, "y1"    # F
     .param p3, "x2"    # F

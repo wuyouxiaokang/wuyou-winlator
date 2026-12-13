@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="no"?><manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="33" android:compileSdkVersionCodename="13" package="com.winlator" platformBuildVersionCode="33" platformBuildVersionName="13">
+<?xml version="1.0" encoding="utf-8" standalone="no"?><manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="33" android:compileSdkVersionCodename="13" package="com.wuyou.wl" platformBuildVersionCode="33" platformBuildVersionName="13">
     <uses-feature android:glEsVersion="0x00020000" android:required="true"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
@@ -22,10 +22,10 @@
         <activity android:exported="false" android:name="com.winlator.ControlsEditorActivity" android:screenOrientation="sensorLandscape" android:theme="@style/AppThemeFullscreenLight"/>
         <activity android:exported="false" android:name="com.winlator.ExternalControllerBindingsActivity" android:screenOrientation="sensor" android:theme="@style/AppThemeLight"/>
         <service android:enabled="true" android:exported="false" android:foregroundServiceType="mediaPlayback" android:name="com.winlator.services.ForegroundService" android:stopWithTask="false"/>
-        <provider android:authorities="com.winlator.FileProvider" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider">
+        <provider android:authorities="com.wuyou.wl.FileProvider" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
         </provider>
-        <provider android:authorities="com.winlator.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider">
+        <provider android:authorities="com.wuyou.wl.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider">
             <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" android:value="androidx.startup"/>
             <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup"/>
         </provider>

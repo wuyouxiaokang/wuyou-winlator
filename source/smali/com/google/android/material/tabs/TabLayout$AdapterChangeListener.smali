@@ -25,7 +25,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/tabs/TabLayout;)V
-    .locals 0
+    .registers 2
 
     .line 3432
     iput-object p1, p0, Lcom/google/android/material/tabs/TabLayout$AdapterChangeListener;->this$0:Lcom/google/android/material/tabs/TabLayout;
@@ -38,7 +38,7 @@
 
 # virtual methods
 .method setAutoRefresh(Z)V
-    .locals 0
+    .registers 2
     .param p1, "autoRefresh"    # Z
 
     .line 3445

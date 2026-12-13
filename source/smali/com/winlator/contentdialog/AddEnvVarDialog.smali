@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$367Lc2_gloA0hUtnLisXODSN9qc(Landroid/content/Context;Landroid/widget/EditText;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/contentdialog/AddEnvVarDialog;->lambda$new$1(Landroid/content/Context;Landroid/widget/EditText;Landroid/view/View;)V
@@ -14,7 +14,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$Kpv2UoVnt6eI63Ls7qiPUWAMcG4(Landroid/widget/EditText;Landroid/view/MenuItem;)Z
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/contentdialog/AddEnvVarDialog;->lambda$new$0(Landroid/widget/EditText;Landroid/view/MenuItem;)Z
@@ -25,7 +25,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$lu0AFf8AUgT3YiukrRBfVbQjQv4(Landroid/widget/EditText;Landroid/widget/EditText;Lcom/winlator/widget/EnvVarsView;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/contentdialog/AddEnvVarDialog;->lambda$new$2(Landroid/widget/EditText;Landroid/widget/EditText;Lcom/winlator/widget/EnvVarsView;)V
@@ -34,7 +34,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Lcom/winlator/widget/EnvVarsView;)V
-    .locals 4
+    .registers 7
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "envVarsView"    # Lcom/winlator/widget/EnvVarsView;
 
@@ -102,7 +102,7 @@
 .end method
 
 .method private static synthetic lambda$new$0(Landroid/widget/EditText;Landroid/view/MenuItem;)Z
-    .locals 1
+    .registers 3
     .param p0, "etName"    # Landroid/widget/EditText;
     .param p1, "menuItem"    # Landroid/view/MenuItem;
 
@@ -120,7 +120,7 @@
 .end method
 
 .method private static synthetic lambda$new$1(Landroid/content/Context;Landroid/widget/EditText;Landroid/view/View;)V
-    .locals 8
+    .registers 11
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "etName"    # Landroid/widget/EditText;
     .param p2, "v"    # Landroid/view/View;
@@ -146,8 +146,8 @@
 
     move v5, v4
 
-    :goto_0
-    if-ge v5, v3, :cond_0
+    :goto_e
+    if-ge v5, v3, :cond_1a
 
     aget-object v6, v2, v5
 
@@ -159,10 +159,10 @@
     .end local v6    # "knownEnvVar":[Ljava/lang/String;
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_0
+    goto :goto_e
 
     .line 25
-    :cond_0
+    :cond_1a
     new-instance v2, Lcom/winlator/contentdialog/AddEnvVarDialog$$ExternalSyntheticLambda2;
 
     invoke-direct {v2, p1}, Lcom/winlator/contentdialog/AddEnvVarDialog$$ExternalSyntheticLambda2;-><init>(Landroid/widget/EditText;)V
@@ -177,7 +177,7 @@
 .end method
 
 .method private static synthetic lambda$new$2(Landroid/widget/EditText;Landroid/widget/EditText;Lcom/winlator/widget/EnvVarsView;)V
-    .locals 4
+    .registers 7
     .param p0, "etName"    # Landroid/widget/EditText;
     .param p1, "etValue"    # Landroid/widget/EditText;
     .param p2, "envVarsView"    # Lcom/winlator/widget/EnvVarsView;
@@ -227,18 +227,18 @@
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_33
 
     invoke-virtual {p2, v0}, Lcom/winlator/widget/EnvVarsView;->containsName(Ljava/lang/String;)Z
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_33
 
     .line 37
     invoke-virtual {p2, v0, v1}, Lcom/winlator/widget/EnvVarsView;->add(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 39
-    :cond_0
+    :cond_33
     return-void
 .end method

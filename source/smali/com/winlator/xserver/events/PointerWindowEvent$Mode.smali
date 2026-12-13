@@ -26,7 +26,7 @@
 
 # direct methods
 .method private static synthetic $values()[Lcom/winlator/xserver/events/PointerWindowEvent$Mode;
-    .locals 3
+    .registers 3
 
     .line 12
     sget-object v0, Lcom/winlator/xserver/events/PointerWindowEvent$Mode;->NORMAL:Lcom/winlator/xserver/events/PointerWindowEvent$Mode;
@@ -43,7 +43,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 3
+    .registers 3
 
     .line 12
     new-instance v0, Lcom/winlator/xserver/events/PointerWindowEvent$Mode;
@@ -86,7 +86,7 @@
 .end method
 
 .method private constructor <init>(Ljava/lang/String;I)V
-    .locals 0
+    .registers 3
 
     .line 12
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
@@ -95,7 +95,7 @@
 .end method
 
 .method public static valueOf(Ljava/lang/String;)Lcom/winlator/xserver/events/PointerWindowEvent$Mode;
-    .locals 1
+    .registers 2
     .param p0, "name"    # Ljava/lang/String;
 
     .line 12
@@ -111,7 +111,7 @@
 .end method
 
 .method public static values()[Lcom/winlator/xserver/events/PointerWindowEvent$Mode;
-    .locals 1
+    .registers 1
 
     .line 12
     sget-object v0, Lcom/winlator/xserver/events/PointerWindowEvent$Mode;->$VALUES:[Lcom/winlator/xserver/events/PointerWindowEvent$Mode;

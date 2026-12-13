@@ -30,7 +30,7 @@
 
 # direct methods
 .method private constructor <init>(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;Landroid/view/View;)V
-    .locals 0
+    .registers 3
     .param p2, "view"    # Landroid/view/View;
 
     .line 131
@@ -99,7 +99,7 @@
 .end method
 
 .method synthetic constructor <init>(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;Landroid/view/View;Lcom/winlator/ShortcutsFragment$1;)V
-    .locals 0
+    .registers 4
     .param p1, "x0"    # Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;
     .param p2, "x1"    # Landroid/view/View;
     .param p3, "x2"    # Lcom/winlator/ShortcutsFragment$1;
@@ -111,7 +111,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;)Landroid/widget/ImageView;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;
 
     .line 124
@@ -121,7 +121,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;)Landroid/widget/TextView;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;
 
     .line 124
@@ -131,7 +131,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;)Landroid/widget/TextView;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;
 
     .line 124
@@ -141,7 +141,7 @@
 .end method
 
 .method static synthetic access$400(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;)Landroid/widget/ImageView;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;
 
     .line 124
@@ -151,7 +151,7 @@
 .end method
 
 .method static synthetic access$500(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;)Landroid/widget/ImageView;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;
 
     .line 124

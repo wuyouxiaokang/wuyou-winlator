@@ -15,7 +15,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 47
     invoke-direct {p0}, Lcom/google/android/material/appbar/ViewOffsetBehavior;-><init>()V
@@ -44,7 +44,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -75,20 +75,20 @@
 .end method
 
 .method private static resolveGravity(I)I
-    .locals 1
+    .registers 2
     .param p0, "gravity"    # I
 
     .line 172
-    if-nez p0, :cond_0
+    if-nez p0, :cond_6
 
     const v0, 0x800033
 
-    goto :goto_0
+    goto :goto_7
 
-    :cond_0
+    :cond_6
     move v0, p0
 
-    :goto_0
+    :goto_7
     return v0
 .end method
 
@@ -98,7 +98,7 @@
 .end method
 
 .method final getOverlapPixelsForOffset(Landroid/view/View;)I
-    .locals 3
+    .registers 5
     .param p1, "header"    # Landroid/view/View;
 
     .line 166
@@ -106,12 +106,12 @@
 
     const/4 v1, 0x0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_6
 
-    goto :goto_0
+    goto :goto_15
 
     .line 168
-    :cond_0
+    :cond_6
     invoke-virtual {p0, p1}, Lcom/google/android/material/appbar/HeaderScrollingViewBehavior;->getOverlapRatioForOffset(Landroid/view/View;)F
 
     move-result v0
@@ -131,7 +131,7 @@
     move-result v1
 
     .line 166
-    :goto_0
+    :goto_15
     return v1
 .end method
 
@@ -139,7 +139,7 @@
 .end method
 
 .method public final getOverlayTop()I
-    .locals 1
+    .registers 2
 
     .line 204
     iget v0, p0, Lcom/google/android/material/appbar/HeaderScrollingViewBehavior;->overlayTop:I
@@ -148,7 +148,7 @@
 .end method
 
 .method getScrollRange(Landroid/view/View;)I
-    .locals 1
+    .registers 3
     .param p1, "v"    # Landroid/view/View;
 
     .line 179
@@ -160,7 +160,7 @@
 .end method
 
 .method final getVerticalLayoutGap()I
-    .locals 1
+    .registers 2
 
     .line 186
     iget v0, p0, Lcom/google/android/material/appbar/HeaderScrollingViewBehavior;->verticalLayoutGap:I
@@ -169,7 +169,7 @@
 .end method
 
 .method protected layoutChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)V
-    .locals 12
+    .registers 16
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "layoutDirection"    # I
@@ -187,7 +187,7 @@
 
     .line 116
     .local v1, "header":Landroid/view/View;
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_97
 
     .line 117
     nop
@@ -271,21 +271,21 @@
 
     .line 127
     .local v10, "parentInsets":Landroidx/core/view/WindowInsetsCompat;
-    if-eqz v10, :cond_0
+    if-eqz v10, :cond_66
 
     .line 128
     invoke-static {p1}, Landroidx/core/view/ViewCompat;->getFitsSystemWindows(Landroid/view/View;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_66
 
     .line 129
     invoke-static {p2}, Landroidx/core/view/ViewCompat;->getFitsSystemWindows(Landroid/view/View;)Z
 
     move-result v3
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_66
 
     .line 133
     iget v3, v9, Landroid/graphics/Rect;->left:I
@@ -310,7 +310,7 @@
     iput v3, v9, Landroid/graphics/Rect;->right:I
 
     .line 137
-    :cond_0
+    :cond_66
     iget-object v11, p0, Lcom/google/android/material/appbar/HeaderScrollingViewBehavior;->tempRect2:Landroid/graphics/Rect;
 
     .line 138
@@ -379,10 +379,10 @@
     .end local v9    # "available":Landroid/graphics/Rect;
     .end local v10    # "parentInsets":Landroidx/core/view/WindowInsetsCompat;
     .end local v11    # "out":Landroid/graphics/Rect;
-    goto :goto_0
+    goto :goto_9d
 
     .line 152
-    :cond_1
+    :cond_97
     invoke-super {p0, p1, p2, p3}, Lcom/google/android/material/appbar/ViewOffsetBehavior;->layoutChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)V
 
     .line 153
@@ -391,12 +391,12 @@
     iput v2, p0, Lcom/google/android/material/appbar/HeaderScrollingViewBehavior;->verticalLayoutGap:I
 
     .line 155
-    :goto_0
+    :goto_9d
     return-void
 .end method
 
 .method public onMeasureChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;IIII)Z
-    .locals 16
+    .registers 23
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "parentWidthMeasureSpec"    # I
@@ -417,22 +417,22 @@
     .local v1, "childLpHeight":I
     const/4 v2, -0x1
 
-    if-eq v1, v2, :cond_0
+    if-eq v1, v2, :cond_e
 
     const/4 v3, -0x2
 
-    if-ne v1, v3, :cond_1
+    if-ne v1, v3, :cond_f
 
-    :cond_0
-    goto :goto_0
+    :cond_e
+    goto :goto_12
 
-    :cond_1
+    :cond_f
     move-object/from16 v15, p2
 
-    goto :goto_4
+    goto :goto_74
 
     .line 67
-    :goto_0
+    :goto_12
     invoke-virtual/range {p1 .. p2}, Landroidx/coordinatorlayout/widget/CoordinatorLayout;->getDependencies(Landroid/view/View;)Ljava/util/List;
 
     move-result-object v3
@@ -445,7 +445,7 @@
 
     .line 69
     .local v4, "header":Landroid/view/View;
-    if-eqz v4, :cond_7
+    if-eqz v4, :cond_72
 
     .line 70
     invoke-static/range {p5 .. p5}, Landroid/view/View$MeasureSpec;->getSize(I)I
@@ -454,14 +454,14 @@
 
     .line 71
     .local v5, "availableHeight":I
-    if-lez v5, :cond_3
+    if-lez v5, :cond_39
 
     .line 72
     invoke-static {v4}, Landroidx/core/view/ViewCompat;->getFitsSystemWindows(Landroid/view/View;)Z
 
     move-result v6
 
-    if-eqz v6, :cond_4
+    if-eqz v6, :cond_3d
 
     .line 73
     invoke-virtual/range {p1 .. p1}, Landroidx/coordinatorlayout/widget/CoordinatorLayout;->getLastWindowInsets()Landroidx/core/view/WindowInsetsCompat;
@@ -470,7 +470,7 @@
 
     .line 74
     .local v6, "parentInsets":Landroidx/core/view/WindowInsetsCompat;
-    if-eqz v6, :cond_2
+    if-eqz v6, :cond_38
 
     .line 75
     invoke-virtual {v6}, Landroidx/core/view/WindowInsetsCompat;->getSystemWindowInsetTop()I
@@ -488,18 +488,18 @@
 
     .line 78
     .end local v6    # "parentInsets":Landroidx/core/view/WindowInsetsCompat;
-    :cond_2
-    goto :goto_1
+    :cond_38
+    goto :goto_3d
 
     .line 81
-    :cond_3
+    :cond_39
     invoke-virtual/range {p1 .. p1}, Landroid/view/View;->getHeight()I
 
     move-result v5
 
     .line 84
-    :cond_4
-    :goto_1
+    :cond_3d
+    :goto_3d
     invoke-virtual {v0, v4}, Lcom/google/android/material/appbar/HeaderScrollingViewBehavior;->getScrollRange(Landroid/view/View;)I
 
     move-result v6
@@ -518,7 +518,7 @@
 
     move-result v8
 
-    if-eqz v8, :cond_5
+    if-eqz v8, :cond_54
 
     .line 87
     neg-int v8, v7
@@ -529,27 +529,27 @@
 
     invoke-virtual {v15, v8}, Landroid/view/View;->setTranslationY(F)V
 
-    goto :goto_2
+    goto :goto_57
 
     .line 89
-    :cond_5
+    :cond_54
     move-object/from16 v15, p2
 
     sub-int/2addr v6, v7
 
     .line 91
-    :goto_2
-    if-ne v1, v2, :cond_6
+    :goto_57
+    if-ne v1, v2, :cond_5c
 
     const/high16 v2, 0x40000000    # 2.0f
 
-    goto :goto_3
+    goto :goto_5e
 
-    :cond_6
+    :cond_5c
     const/high16 v2, -0x80000000
 
     .line 92
-    :goto_3
+    :goto_5e
     invoke-static {v6, v2}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
 
     move-result v2
@@ -580,20 +580,20 @@
     .end local v5    # "availableHeight":I
     .end local v6    # "height":I
     .end local v7    # "headerHeight":I
-    :cond_7
+    :cond_72
     move-object/from16 v15, p2
 
     .line 105
     .end local v3    # "dependencies":Ljava/util/List;, "Ljava/util/List<Landroid/view/View;>;"
     .end local v4    # "header":Landroid/view/View;
-    :goto_4
+    :goto_74
     const/4 v2, 0x0
 
     return v2
 .end method
 
 .method public final setOverlayTop(I)V
-    .locals 0
+    .registers 2
     .param p1, "overlayTop"    # I
 
     .line 196
@@ -604,7 +604,7 @@
 .end method
 
 .method protected shouldHeaderOverlapScrollingChild()Z
-    .locals 1
+    .registers 2
 
     .line 158
     const/4 v0, 0x0

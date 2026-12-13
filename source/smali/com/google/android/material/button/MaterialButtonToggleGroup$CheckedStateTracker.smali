@@ -23,7 +23,7 @@
 
 # direct methods
 .method private constructor <init>(Lcom/google/android/material/button/MaterialButtonToggleGroup;)V
-    .locals 0
+    .registers 2
 
     .line 795
     iput-object p1, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/button/MaterialButtonToggleGroup;
@@ -34,7 +34,7 @@
 .end method
 
 .method synthetic constructor <init>(Lcom/google/android/material/button/MaterialButtonToggleGroup;Lcom/google/android/material/button/MaterialButtonToggleGroup$1;)V
-    .locals 0
+    .registers 3
     .param p1, "x0"    # Lcom/google/android/material/button/MaterialButtonToggleGroup;
     .param p2, "x1"    # Lcom/google/android/material/button/MaterialButtonToggleGroup$1;
 
@@ -47,64 +47,68 @@
 
 # virtual methods
 .method public onCheckedChanged(Lcom/google/android/material/button/MaterialButton;Z)V
-    .locals 4
+    .registers 7
     .param p1, "button"    # Lcom/google/android/material/button/MaterialButton;
     .param p2, "isChecked"    # Z
 
     .line 799
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/button/MaterialButtonToggleGroup;
 
+    # getter for: Lcom/google/android/material/button/MaterialButtonToggleGroup;->skipCheckedStateTracker:Z
     invoke-static {v0}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->access$300(Lcom/google/android/material/button/MaterialButtonToggleGroup;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     .line 800
     return-void
 
     .line 803
-    :cond_0
+    :cond_9
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/button/MaterialButtonToggleGroup;
 
+    # getter for: Lcom/google/android/material/button/MaterialButtonToggleGroup;->singleSelection:Z
     invoke-static {v0}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->access$400(Lcom/google/android/material/button/MaterialButtonToggleGroup;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_1e
 
     .line 804
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/button/MaterialButtonToggleGroup;
 
-    if-eqz p2, :cond_1
+    if-eqz p2, :cond_1a
 
     invoke-virtual {p1}, Landroid/view/View;->getId()I
 
     move-result v1
 
-    goto :goto_0
+    goto :goto_1b
 
-    :cond_1
+    :cond_1a
     const/4 v1, -0x1
 
-    :goto_0
+    :goto_1b
+    # setter for: Lcom/google/android/material/button/MaterialButtonToggleGroup;->checkedId:I
     invoke-static {v0, v1}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->access$502(Lcom/google/android/material/button/MaterialButtonToggleGroup;I)I
 
     .line 807
-    :cond_2
+    :cond_1e
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/button/MaterialButtonToggleGroup;
 
     invoke-virtual {p1}, Landroid/view/View;->getId()I
 
     move-result v1
 
+    # invokes: Lcom/google/android/material/button/MaterialButtonToggleGroup;->updateCheckedStates(IZ)Z
     invoke-static {v0, v1, p2}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->access$600(Lcom/google/android/material/button/MaterialButtonToggleGroup;IZ)Z
 
     move-result v0
 
     .line 808
     .local v0, "buttonCheckedStateChanged":Z
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_37
 
     .line 811
     iget-object v1, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/button/MaterialButtonToggleGroup;
@@ -117,10 +121,11 @@
 
     move-result v3
 
+    # invokes: Lcom/google/android/material/button/MaterialButtonToggleGroup;->dispatchOnButtonChecked(IZ)V
     invoke-static {v1, v2, v3}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->access$700(Lcom/google/android/material/button/MaterialButtonToggleGroup;IZ)V
 
     .line 813
-    :cond_3
+    :cond_37
     iget-object v1, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/button/MaterialButtonToggleGroup;
 
     invoke-virtual {v1}, Landroid/view/View;->invalidate()V

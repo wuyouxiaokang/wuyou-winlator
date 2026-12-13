@@ -21,7 +21,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 1120
     new-instance v0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$SnackbarBaseLayout$1;
@@ -34,7 +34,7 @@
 .end method
 
 .method protected constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 4
+    .registers 7
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -67,7 +67,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_24
 
     .line 1149
     sget v2, Lcom/google/android/material/R$styleable;->SnackbarLayout_elevation:I
@@ -83,7 +83,7 @@
     invoke-static {p0, v2}, Landroidx/core/view/ViewCompat;->setElevation(Landroid/view/View;F)V
 
     .line 1152
-    :cond_0
+    :cond_24
     sget v2, Lcom/google/android/material/R$styleable;->SnackbarLayout_animationMode:I
 
     invoke-virtual {v1, v2, v0}, Landroid/content/res/TypedArray;->getInt(II)I
@@ -162,7 +162,7 @@
 
     move-result-object v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_70
 
     .line 1168
     invoke-direct {p0}, Lcom/google/android/material/snackbar/BaseTransientBottomBar$SnackbarBaseLayout;->createThemedBackground()Landroid/graphics/drawable/Drawable;
@@ -172,12 +172,12 @@
     invoke-static {p0, v0}, Landroidx/core/view/ViewCompat;->setBackground(Landroid/view/View;Landroid/graphics/drawable/Drawable;)V
 
     .line 1170
-    :cond_1
+    :cond_70
     return-void
 .end method
 
 .method private createThemedBackground()Landroid/graphics/drawable/Drawable;
-    .locals 5
+    .registers 6
 
     .line 1274
     nop
@@ -230,7 +230,7 @@
     .line 1285
     iget-object v3, p0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$SnackbarBaseLayout;->backgroundTint:Landroid/content/res/ColorStateList;
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_34
 
     .line 1286
     invoke-static {v1}, Landroidx/core/graphics/drawable/DrawableCompat;->wrap(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
@@ -248,7 +248,7 @@
 
     .line 1290
     .end local v3    # "wrappedDrawable":Landroid/graphics/drawable/Drawable;
-    :cond_0
+    :cond_34
     invoke-static {v1}, Landroidx/core/graphics/drawable/DrawableCompat;->wrap(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
 
     move-result-object v3
@@ -259,7 +259,7 @@
 
 # virtual methods
 .method getActionTextColorAlpha()F
-    .locals 1
+    .registers 2
 
     .line 1269
     iget v0, p0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$SnackbarBaseLayout;->actionTextColorAlpha:F
@@ -268,7 +268,7 @@
 .end method
 
 .method getAnimationMode()I
-    .locals 1
+    .registers 2
 
     .line 1257
     iget v0, p0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$SnackbarBaseLayout;->animationMode:I
@@ -277,7 +277,7 @@
 .end method
 
 .method getBackgroundOverlayColorAlpha()F
-    .locals 1
+    .registers 2
 
     .line 1265
     iget v0, p0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$SnackbarBaseLayout;->backgroundOverlayColorAlpha:F
@@ -286,7 +286,7 @@
 .end method
 
 .method protected onAttachedToWindow()V
-    .locals 0
+    .registers 1
 
     .line 1229
     invoke-super {p0}, Landroid/view/View;->onAttachedToWindow()V
@@ -302,7 +302,7 @@
 .end method
 
 .method protected onDetachedFromWindow()V
-    .locals 0
+    .registers 1
 
     .line 1239
     invoke-super {p0}, Landroid/view/View;->onDetachedFromWindow()V
@@ -315,7 +315,7 @@
 .end method
 
 .method protected onLayout(ZIIII)V
-    .locals 0
+    .registers 6
     .param p1, "changed"    # Z
     .param p2, "l"    # I
     .param p3, "t"    # I
@@ -333,7 +333,7 @@
 .end method
 
 .method setAnimationMode(I)V
-    .locals 0
+    .registers 2
     .param p1, "animationMode"    # I
 
     .line 1261
@@ -344,7 +344,7 @@
 .end method
 
 .method public setBackground(Landroid/graphics/drawable/Drawable;)V
-    .locals 0
+    .registers 2
     .param p1, "drawable"    # Landroid/graphics/drawable/Drawable;
 
     .line 1174
@@ -355,15 +355,15 @@
 .end method
 
 .method public setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
-    .locals 1
+    .registers 3
     .param p1, "drawable"    # Landroid/graphics/drawable/Drawable;
 
     .line 1179
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_18
 
     iget-object v0, p0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$SnackbarBaseLayout;->backgroundTint:Landroid/content/res/ColorStateList;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_18
 
     .line 1180
     invoke-virtual {p1}, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
@@ -385,7 +385,7 @@
     invoke-static {p1, v0}, Landroidx/core/graphics/drawable/DrawableCompat;->setTintMode(Landroid/graphics/drawable/Drawable;Landroid/graphics/PorterDuff$Mode;)V
 
     .line 1184
-    :cond_0
+    :cond_18
     invoke-super {p0, p1}, Landroid/view/View;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 1185
@@ -393,7 +393,7 @@
 .end method
 
 .method public setBackgroundTintList(Landroid/content/res/ColorStateList;)V
-    .locals 2
+    .registers 4
     .param p1, "backgroundTint"    # Landroid/content/res/ColorStateList;
 
     .line 1189
@@ -404,7 +404,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_25
 
     .line 1191
     invoke-virtual {p0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
@@ -433,19 +433,19 @@
 
     move-result-object v1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_25
 
     .line 1195
     invoke-super {p0, v0}, Landroid/view/View;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 1198
     .end local v0    # "wrappedBackground":Landroid/graphics/drawable/Drawable;
-    :cond_0
+    :cond_25
     return-void
 .end method
 
 .method public setBackgroundTintMode(Landroid/graphics/PorterDuff$Mode;)V
-    .locals 2
+    .registers 4
     .param p1, "backgroundTintMode"    # Landroid/graphics/PorterDuff$Mode;
 
     .line 1202
@@ -456,7 +456,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_20
 
     .line 1204
     invoke-virtual {p0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
@@ -480,19 +480,19 @@
 
     move-result-object v1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_20
 
     .line 1207
     invoke-super {p0, v0}, Landroid/view/View;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 1210
     .end local v0    # "wrappedBackground":Landroid/graphics/drawable/Drawable;
-    :cond_0
+    :cond_20
     return-void
 .end method
 
 .method setOnAttachStateChangeListener(Lcom/google/android/material/snackbar/BaseTransientBottomBar$OnAttachStateChangeListener;)V
-    .locals 0
+    .registers 2
     .param p1, "listener"    # Lcom/google/android/material/snackbar/BaseTransientBottomBar$OnAttachStateChangeListener;
 
     .line 1252
@@ -503,20 +503,20 @@
 .end method
 
 .method public setOnClickListener(Landroid/view/View$OnClickListener;)V
-    .locals 1
+    .registers 3
     .param p1, "onClickListener"    # Landroid/view/View$OnClickListener;
 
     .line 1215
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_4
 
     const/4 v0, 0x0
 
-    goto :goto_0
+    goto :goto_6
 
-    :cond_0
+    :cond_4
     sget-object v0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$SnackbarBaseLayout;->consumeAllTouchListener:Landroid/view/View$OnTouchListener;
 
-    :goto_0
+    :goto_6
     invoke-virtual {p0, v0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     .line 1216
@@ -527,7 +527,7 @@
 .end method
 
 .method setOnLayoutChangeListener(Lcom/google/android/material/snackbar/BaseTransientBottomBar$OnLayoutChangeListener;)V
-    .locals 0
+    .registers 2
     .param p1, "onLayoutChangeListener"    # Lcom/google/android/material/snackbar/BaseTransientBottomBar$OnLayoutChangeListener;
 
     .line 1247

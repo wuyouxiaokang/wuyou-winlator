@@ -14,7 +14,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$0xCUe4lLM8rnvQVwx3Gd71FcaGY(Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Ljava/lang/String;Landroid/app/Activity;Ljava/lang/Boolean;)V
-    .locals 0
+    .registers 6
 
     .line 0
     invoke-static/range {p0 .. p5}, Lcom/winlator/core/GeneralComponents;->lambda$downloadComponentFile$1(Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Ljava/lang/String;Landroid/app/Activity;Ljava/lang/Boolean;)V
@@ -23,7 +23,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$5HBp5Cn4ses999Pb3EwKTtP1q1o(Landroid/app/Activity;Lcom/winlator/core/PreloaderDialog;Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 0
+    .registers 6
 
     .line 0
     invoke-static/range {p0 .. p5}, Lcom/winlator/core/GeneralComponents;->lambda$showDownloadableListDialog$6(Landroid/app/Activity;Lcom/winlator/core/PreloaderDialog;Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Ljava/lang/String;)V
@@ -32,7 +32,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$60wtTeOrbfYNe8N4mBZxpQt0LaA(Ljava/io/File;Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-static {p0, p1, p2, p3, p4}, Lcom/winlator/core/GeneralComponents;->lambda$initViews$9(Ljava/io/File;Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Ljava/lang/String;)V
@@ -41,7 +41,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$62fJdoQr6Y9UOHXE1937CWCVAGo(Lcom/winlator/core/PreloaderDialog;Ljava/lang/String;Landroid/app/Activity;Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 0
+    .registers 6
 
     .line 0
     invoke-static/range {p0 .. p5}, Lcom/winlator/core/GeneralComponents;->lambda$showDownloadableListDialog$5(Lcom/winlator/core/PreloaderDialog;Ljava/lang/String;Landroid/app/Activity;Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;)V
@@ -50,7 +50,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$7G1E4AxdinWHWVEyRhxM2RgibAM(Lcom/winlator/core/GeneralComponents$Type;Lcom/winlator/MainActivity;Landroid/widget/Spinner;Ljava/lang/String;Landroid/net/Uri;)V
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-static {p0, p1, p2, p3, p4}, Lcom/winlator/core/GeneralComponents;->lambda$openFileForInstall$3(Lcom/winlator/core/GeneralComponents$Type;Lcom/winlator/MainActivity;Landroid/widget/Spinner;Ljava/lang/String;Landroid/net/Uri;)V
@@ -59,7 +59,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$P-QLWt3DKPANpEWym6YKKRHnwp8(Ljava/lang/String;Ljava/lang/String;)I
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/core/GeneralComponents;->lambda$loadSpinner$11(Ljava/lang/String;Ljava/lang/String;)I
@@ -70,7 +70,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$TkqwpCVXpZMJVqU5Py-QC09yMc0(Ljava/lang/String;Ljava/io/File;J)Ljava/io/File;
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-static {p0, p1, p2, p3}, Lcom/winlator/core/GeneralComponents;->lambda$installFromPackagedFile$2(Ljava/lang/String;Ljava/io/File;J)Ljava/io/File;
@@ -81,7 +81,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$VZiB1n0chfbjCHvV0xuYrMFYAkI(Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Landroid/content/Context;Landroid/view/View;)V
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-static {p0, p1, p2, p3, p4}, Lcom/winlator/core/GeneralComponents;->lambda$initViews$8(Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Landroid/content/Context;Landroid/view/View;)V
@@ -90,7 +90,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$cNSqtRHGo2k3hhimBj0MEsuJlyQ(Lcom/winlator/core/GeneralComponents$Type;[Ljava/lang/String;Landroid/widget/Spinner;Ljava/lang/String;Ljava/util/ArrayList;)V
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-static {p0, p1, p2, p3, p4}, Lcom/winlator/core/GeneralComponents;->lambda$showDownloadableListDialog$4(Lcom/winlator/core/GeneralComponents$Type;[Ljava/lang/String;Landroid/widget/Spinner;Ljava/lang/String;Ljava/util/ArrayList;)V
@@ -99,7 +99,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$e4VSXFuQPiwW0Vdv3ObfkXPzam8(Landroid/widget/Spinner;Lcom/winlator/core/GeneralComponents$Type;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Landroid/view/View;)V
-    .locals 0
+    .registers 6
 
     .line 0
     invoke-static/range {p0 .. p5}, Lcom/winlator/core/GeneralComponents;->lambda$initViews$10(Landroid/widget/Spinner;Lcom/winlator/core/GeneralComponents$Type;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Landroid/view/View;)V
@@ -108,7 +108,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$uOTAk__k0t4YYL1DXrhR1tF3Mms(Landroid/content/Context;Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Landroid/view/MenuItem;)Z
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-static {p0, p1, p2, p3, p4}, Lcom/winlator/core/GeneralComponents;->lambda$initViews$7(Landroid/content/Context;Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Landroid/view/MenuItem;)Z
@@ -119,7 +119,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$wHfjJWXHu19KBM5NHBKcbeMwAgI(Ljava/io/File;Ljava/lang/String;)Z
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/core/GeneralComponents;->lambda$getDefinitivePath$0(Ljava/io/File;Ljava/lang/String;)Z
@@ -130,7 +130,7 @@
 .end method
 
 .method private static downloadComponentFile(Lcom/winlator/core/GeneralComponents$Type;Ljava/lang/String;Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 10
+    .registers 14
     .param p0, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p1, "filename"    # Ljava/lang/String;
     .param p2, "spinner"    # Landroid/widget/Spinner;
@@ -161,16 +161,17 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_19
 
     invoke-virtual {v7}, Ljava/io/File;->delete()Z
 
     .line 235
-    :cond_0
+    :cond_19
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->lowerName()Ljava/lang/String;
     invoke-static {p0}, Lcom/winlator/core/GeneralComponents$Type;->access$000(Lcom/winlator/core/GeneralComponents$Type;)Ljava/lang/String;
 
     move-result-object v2
@@ -220,7 +221,7 @@
 .end method
 
 .method public static extractFile(Lcom/winlator/core/GeneralComponents$Type;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 1
+    .registers 5
     .param p0, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "identifier"    # Ljava/lang/String;
@@ -236,7 +237,7 @@
 .end method
 
 .method public static extractFile(Lcom/winlator/core/GeneralComponents$Type;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/winlator/core/TarCompressorUtils$OnExtractFileListener;)V
-    .locals 9
+    .registers 14
     .param p0, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "identifier"    # Ljava/lang/String;
@@ -260,13 +261,14 @@
 
     const-string v4, "-"
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_39
 
     .line 213
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->assetFolder()Ljava/lang/String;
     invoke-static {p0}, Lcom/winlator/core/GeneralComponents$Type;->access$100(Lcom/winlator/core/GeneralComponents$Type;)Ljava/lang/String;
 
     move-result-object v5
@@ -275,6 +277,7 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->lowerName()Ljava/lang/String;
     invoke-static {p0}, Lcom/winlator/core/GeneralComponents$Type;->access$000(Lcom/winlator/core/GeneralComponents$Type;)Ljava/lang/String;
 
     move-result-object v2
@@ -299,10 +302,10 @@
 
     .line 215
     .end local v1    # "sourcePath":Ljava/lang/String;
-    goto :goto_0
+    goto :goto_8b
 
     .line 217
-    :cond_0
+    :cond_39
     invoke-static {p0, p1}, Lcom/winlator/core/GeneralComponents;->getComponentDir(Lcom/winlator/core/GeneralComponents$Type;Landroid/content/Context;)Ljava/io/File;
 
     move-result-object v1
@@ -315,6 +318,7 @@
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->lowerName()Ljava/lang/String;
     invoke-static {p0}, Lcom/winlator/core/GeneralComponents$Type;->access$000(Lcom/winlator/core/GeneralComponents$Type;)Ljava/lang/String;
 
     move-result-object v7
@@ -343,13 +347,14 @@
 
     .line 220
     .local v6, "success":Z
-    if-nez v6, :cond_1
+    if-nez v6, :cond_8b
 
     .line 221
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->assetFolder()Ljava/lang/String;
     invoke-static {p0}, Lcom/winlator/core/GeneralComponents$Type;->access$100(Lcom/winlator/core/GeneralComponents$Type;)Ljava/lang/String;
 
     move-result-object v8
@@ -358,6 +363,7 @@
 
     invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->lowerName()Ljava/lang/String;
     invoke-static {p0}, Lcom/winlator/core/GeneralComponents$Type;->access$000(Lcom/winlator/core/GeneralComponents$Type;)Ljava/lang/String;
 
     move-result-object v2
@@ -385,13 +391,13 @@
     .end local v2    # "sourcePath":Ljava/lang/String;
     .end local v5    # "source":Ljava/io/File;
     .end local v6    # "success":Z
-    :cond_1
-    :goto_0
+    :cond_8b
+    :goto_8b
     return-void
 .end method
 
 .method public static getBuiltinComponentNames(Lcom/winlator/core/GeneralComponents$Type;)Ljava/util/ArrayList;
-    .locals 3
+    .registers 4
     .param p0, "type"    # Lcom/winlator/core/GeneralComponents$Type;
 
     .line 121
@@ -409,12 +415,12 @@
 
     aget v1, v1, v2
 
-    packed-switch v1, :pswitch_data_0
+    packed-switch v1, :pswitch_data_54
 
-    goto :goto_0
+    goto :goto_49
 
     .line 143
-    :pswitch_0
+    :pswitch_f
     const-string v1, "System"
 
     filled-new-array {v1}, [Ljava/lang/String;
@@ -423,10 +429,10 @@
 
     move-object v0, v1
 
-    goto :goto_0
+    goto :goto_49
 
     .line 140
-    :pswitch_1
+    :pswitch_17
     const-string v1, "SONiVOX-EAS-GM-Wavetable"
 
     filled-new-array {v1}, [Ljava/lang/String;
@@ -436,10 +442,10 @@
     move-object v0, v1
 
     .line 141
-    goto :goto_0
+    goto :goto_49
 
     .line 137
-    :pswitch_2
+    :pswitch_1f
     const-string v1, "10.10"
 
     filled-new-array {v1}, [Ljava/lang/String;
@@ -449,10 +455,10 @@
     move-object v0, v1
 
     .line 138
-    goto :goto_0
+    goto :goto_49
 
     .line 134
-    :pswitch_3
+    :pswitch_27
     const-string v1, "2.14.1"
 
     filled-new-array {v1}, [Ljava/lang/String;
@@ -462,10 +468,10 @@
     move-object v0, v1
 
     .line 135
-    goto :goto_0
+    goto :goto_49
 
     .line 131
-    :pswitch_4
+    :pswitch_2f
     const-string v1, "1.10.3"
 
     const-string v2, "2.4.1"
@@ -477,10 +483,10 @@
     move-object v0, v1
 
     .line 132
-    goto :goto_0
+    goto :goto_49
 
     .line 128
-    :pswitch_5
+    :pswitch_39
     const-string v1, "26.2.0"
 
     filled-new-array {v1}, [Ljava/lang/String;
@@ -490,10 +496,10 @@
     move-object v0, v1
 
     .line 129
-    goto :goto_0
+    goto :goto_49
 
     .line 125
-    :pswitch_6
+    :pswitch_41
     const-string v1, "0.4.4"
 
     filled-new-array {v1}, [Ljava/lang/String;
@@ -506,7 +512,7 @@
     nop
 
     .line 147
-    :goto_0
+    :goto_49
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-static {v0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
@@ -519,20 +525,20 @@
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_54
     .packed-switch 0x1
-        :pswitch_6
-        :pswitch_5
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_41
+        :pswitch_39
+        :pswitch_2f
+        :pswitch_27
+        :pswitch_1f
+        :pswitch_17
+        :pswitch_f
     .end packed-switch
 .end method
 
 .method public static getComponentDir(Lcom/winlator/core/GeneralComponents$Type;Landroid/content/Context;)Ljava/io/File;
-    .locals 4
+    .registers 6
     .param p0, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p1, "context"    # Landroid/content/Context;
 
@@ -551,6 +557,7 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->lowerName()Ljava/lang/String;
     invoke-static {p0}, Lcom/winlator/core/GeneralComponents$Type;->access$000(Lcom/winlator/core/GeneralComponents$Type;)Ljava/lang/String;
 
     move-result-object v3
@@ -569,17 +576,17 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_27
 
     invoke-virtual {v0}, Ljava/io/File;->mkdirs()Z
 
     .line 153
-    :cond_0
+    :cond_27
     return-object v0
 .end method
 
 .method public static getDefinitivePath(Lcom/winlator/core/GeneralComponents$Type;Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
-    .locals 7
+    .registers 10
     .param p0, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "identifier"    # Ljava/lang/String;
@@ -591,21 +598,21 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_8
 
     return-object v1
 
     .line 176
-    :cond_0
+    :cond_8
     sget-object v0, Lcom/winlator/core/GeneralComponents$Type;->SOUNDFONT:Lcom/winlator/core/GeneralComponents$Type;
 
-    if-ne p0, v0, :cond_1
+    if-ne p0, v0, :cond_50
 
     invoke-static {p0, p2}, Lcom/winlator/core/GeneralComponents;->isBuiltinComponent(Lcom/winlator/core/GeneralComponents$Type;Ljava/lang/String;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_50
 
     .line 177
     invoke-virtual {p0, p1}, Lcom/winlator/core/GeneralComponents$Type;->getDestination(Landroid/content/Context;)Ljava/io/File;
@@ -644,6 +651,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->assetFolder()Ljava/lang/String;
     invoke-static {p0}, Lcom/winlator/core/GeneralComponents$Type;->access$100(Lcom/winlator/core/GeneralComponents$Type;)Ljava/lang/String;
 
     move-result-object v3
@@ -672,22 +680,23 @@
     .line 185
     .end local v0    # "destination":Ljava/io/File;
     .end local v1    # "filename":Ljava/lang/String;
-    :cond_1
+    :cond_50
     sget-object v0, Lcom/winlator/core/GeneralComponents$Type;->ADRENOTOOLS_DRIVER:Lcom/winlator/core/GeneralComponents$Type;
 
-    if-ne p0, v0, :cond_4
+    if-ne p0, v0, :cond_93
 
     .line 186
     invoke-static {p0, p2}, Lcom/winlator/core/GeneralComponents;->isBuiltinComponent(Lcom/winlator/core/GeneralComponents$Type;Ljava/lang/String;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_5b
 
     return-object v1
 
     .line 187
-    :cond_2
+    :cond_5b
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->getSource(Landroid/content/Context;Ljava/lang/String;)Ljava/io/File;
     invoke-static {p0, p1, p2}, Lcom/winlator/core/GeneralComponents$Type;->access$200(Lcom/winlator/core/GeneralComponents$Type;Landroid/content/Context;Ljava/lang/String;)Ljava/io/File;
 
     move-result-object v0
@@ -704,10 +713,10 @@
 
     .line 189
     .local v2, "manifestFiles":[Ljava/io/File;
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_93
 
     .line 191
-    :try_start_0
+    :try_start_6a
     new-instance v3, Lorg/json/JSONObject;
 
     const/4 v4, 0x0
@@ -742,38 +751,38 @@
 
     move-result v6
 
-    if-eqz v6, :cond_3
+    if-eqz v6, :cond_90
 
     invoke-virtual {v5}, Ljava/io/File;->getPath()Ljava/lang/String;
 
     move-result-object v1
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_8d
+    .catch Lorg/json/JSONException; {:try_start_6a .. :try_end_8d} :catch_8e
 
-    goto :goto_0
+    goto :goto_90
 
     .line 196
     .end local v3    # "manifestJSONObject":Lorg/json/JSONObject;
     .end local v4    # "libraryName":Ljava/lang/String;
     .end local v5    # "libraryFile":Ljava/io/File;
-    :catch_0
+    :catch_8e
     move-exception v3
 
-    goto :goto_1
+    goto :goto_91
 
     .line 194
     .restart local v3    # "manifestJSONObject":Lorg/json/JSONObject;
     .restart local v4    # "libraryName":Ljava/lang/String;
     .restart local v5    # "libraryFile":Ljava/io/File;
-    :cond_3
-    :goto_0
+    :cond_90
+    :goto_90
     return-object v1
 
     .line 196
     .end local v3    # "manifestJSONObject":Lorg/json/JSONObject;
     .end local v4    # "libraryName":Ljava/lang/String;
     .end local v5    # "libraryFile":Ljava/io/File;
-    :goto_1
+    :goto_91
     nop
 
     .line 197
@@ -784,7 +793,8 @@
     .end local v0    # "source":Ljava/io/File;
     .end local v2    # "manifestFiles":[Ljava/io/File;
     .end local v3    # "e":Lorg/json/JSONException;
-    :cond_4
+    :cond_93
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->getSource(Landroid/content/Context;Ljava/lang/String;)Ljava/io/File;
     invoke-static {p0, p1, p2}, Lcom/winlator/core/GeneralComponents$Type;->access$200(Lcom/winlator/core/GeneralComponents$Type;Landroid/content/Context;Ljava/lang/String;)Ljava/io/File;
 
     move-result-object v0
@@ -797,7 +807,7 @@
 .end method
 
 .method public static getInstalledComponentNames(Lcom/winlator/core/GeneralComponents$Type;Landroid/content/Context;)Ljava/util/ArrayList;
-    .locals 7
+    .registers 9
     .param p0, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p1, "context"    # Landroid/content/Context;
 
@@ -820,7 +830,7 @@
 
     nop
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_27
 
     invoke-virtual {v0}, Ljava/io/File;->list()[Ljava/lang/String;
 
@@ -829,15 +839,15 @@
     move-object v3, v2
 
     .local v3, "names":[Ljava/lang/String;
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_27
 
     .line 162
     array-length v2, v3
 
     const/4 v4, 0x0
 
-    :goto_0
-    if-ge v4, v2, :cond_0
+    :goto_19
+    if-ge v4, v2, :cond_27
 
     aget-object v5, v3, v4
 
@@ -851,16 +861,16 @@
     .end local v5    # "name":Ljava/lang/String;
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_0
+    goto :goto_19
 
     .line 164
     .end local v3    # "names":[Ljava/lang/String;
-    :cond_0
+    :cond_27
     return-object v1
 .end method
 
 .method public static initViews(Lcom/winlator/core/GeneralComponents$Type;Landroid/view/View;Landroid/widget/Spinner;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 9
+    .registers 14
     .param p0, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p1, "toolbox"    # Landroid/view/View;
     .param p2, "spinner"    # Landroid/widget/Spinner;
@@ -919,7 +929,7 @@
 .end method
 
 .method private static installFromPackagedFile(Landroid/content/Context;Lcom/winlator/core/TarCompressorUtils$Type;Lcom/winlator/core/GeneralComponents$Type;Ljava/io/File;Ljava/lang/String;Lorg/json/JSONArray;)V
-    .locals 10
+    .registers 16
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "compressedType"    # Lcom/winlator/core/TarCompressorUtils$Type;
     .param p2, "type"    # Lcom/winlator/core/GeneralComponents$Type;
@@ -940,6 +950,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->lowerName()Ljava/lang/String;
     invoke-static {p2}, Lcom/winlator/core/GeneralComponents$Type;->access$000(Lcom/winlator/core/GeneralComponents$Type;)Ljava/lang/String;
 
     move-result-object v3
@@ -964,24 +975,24 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     invoke-static {v1}, Lcom/winlator/core/FileUtils;->delete(Ljava/io/File;)Z
 
     .line 247
-    :cond_0
+    :cond_2a
     invoke-virtual {v1}, Ljava/io/File;->mkdirs()Z
 
     .line 249
     const/4 v2, 0x0
 
     .local v2, "i":I
-    :goto_0
+    :goto_2e
     invoke-virtual {p5}, Lorg/json/JSONArray;->length()I
 
     move-result v4
 
-    if-ge v2, v4, :cond_4
+    if-ge v2, v4, :cond_a0
 
     .line 250
     invoke-virtual {p5, v2}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
@@ -1008,7 +1019,7 @@
 
     move-result v7
 
-    if-eqz v7, :cond_1
+    if-eqz v7, :cond_63
 
     .line 255
     new-instance v7, Ljava/io/File;
@@ -1035,17 +1046,17 @@
 
     move-object v6, v7
 
-    goto :goto_1
+    goto :goto_86
 
     .line 257
-    :cond_1
+    :cond_63
     const-string v7, "syswow64"
 
     invoke-virtual {v5, v7}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v7
 
-    if-eqz v7, :cond_2
+    if-eqz v7, :cond_86
 
     .line 258
     new-instance v7, Ljava/io/File;
@@ -1073,9 +1084,9 @@
     move-object v6, v7
 
     .line 261
-    :cond_2
-    :goto_1
-    if-eqz v6, :cond_3
+    :cond_86
+    :goto_86
+    if-eqz v6, :cond_9d
 
     .line 262
     invoke-virtual {v6}, Ljava/io/File;->getParentFile()Ljava/io/File;
@@ -1107,12 +1118,12 @@
     .end local v6    # "file":Ljava/io/File;
     .end local v7    # "parent":Ljava/io/File;
     .end local v8    # "source":Ljava/lang/String;
-    :cond_3
+    :cond_9d
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_2e
 
-    :cond_4
+    :cond_a0
     nop
 
     .line 269
@@ -1121,6 +1132,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->lowerName()Ljava/lang/String;
     invoke-static {p2}, Lcom/winlator/core/GeneralComponents$Type;->access$000(Lcom/winlator/core/GeneralComponents$Type;)Ljava/lang/String;
 
     move-result-object v4
@@ -1167,7 +1179,7 @@
 .end method
 
 .method public static isBuiltinComponent(Lcom/winlator/core/GeneralComponents$Type;Ljava/lang/String;)Z
-    .locals 3
+    .registers 5
     .param p0, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p1, "identifier"    # Ljava/lang/String;
 
@@ -1180,12 +1192,12 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_8
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1d
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1199,7 +1211,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1c
 
     const/4 v0, 0x1
 
@@ -1207,18 +1219,18 @@
 
     .line 170
     .end local v1    # "builtinComponentName":Ljava/lang/String;
-    :cond_0
-    goto :goto_0
+    :cond_1c
+    goto :goto_8
 
     .line 171
-    :cond_1
+    :cond_1d
     const/4 v0, 0x0
 
     return v0
 .end method
 
 .method private static synthetic lambda$downloadComponentFile$1(Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Ljava/lang/String;Landroid/app/Activity;Ljava/lang/Boolean;)V
-    .locals 1
+    .registers 7
     .param p0, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p1, "spinner"    # Landroid/widget/Spinner;
     .param p2, "filename"    # Ljava/lang/String;
@@ -1231,7 +1243,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     .line 237
     invoke-static {p0, p2}, Lcom/winlator/core/GeneralComponents;->parseDisplayText(Lcom/winlator/core/GeneralComponents$Type;Ljava/lang/String;)Ljava/lang/String;
@@ -1240,21 +1252,21 @@
 
     invoke-static {p0, p1, v0, p3}, Lcom/winlator/core/GeneralComponents;->loadSpinner(Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_0
+    goto :goto_14
 
     .line 239
-    :cond_0
+    :cond_e
     const v0, 0x7f100001
 
     invoke-static {p4, v0}, Lcom/winlator/core/AppUtils;->showToast(Landroid/content/Context;I)Landroid/widget/Toast;
 
     .line 240
-    :goto_0
+    :goto_14
     return-void
 .end method
 
 .method private static synthetic lambda$getDefinitivePath$0(Ljava/io/File;Ljava/lang/String;)Z
-    .locals 1
+    .registers 3
     .param p0, "file"    # Ljava/io/File;
     .param p1, "name"    # Ljava/lang/String;
 
@@ -1269,7 +1281,7 @@
 .end method
 
 .method private static synthetic lambda$initViews$10(Landroid/widget/Spinner;Lcom/winlator/core/GeneralComponents$Type;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Landroid/view/View;)V
-    .locals 9
+    .registers 15
     .param p0, "spinner"    # Landroid/widget/Spinner;
     .param p1, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p2, "context"    # Landroid/content/Context;
@@ -1292,7 +1304,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_15
 
     .line 389
     const v1, 0x7f1001b1
@@ -1303,7 +1315,8 @@
     return-void
 
     .line 393
-    :cond_0
+    :cond_15
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->getSource(Landroid/content/Context;Ljava/lang/String;)Ljava/io/File;
     invoke-static {p1, p2, v0}, Lcom/winlator/core/GeneralComponents$Type;->access$200(Lcom/winlator/core/GeneralComponents$Type;Landroid/content/Context;Ljava/lang/String;)Ljava/io/File;
 
     move-result-object v1
@@ -1314,7 +1327,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_30
 
     .line 395
     new-instance v8, Lcom/winlator/core/GeneralComponents$$ExternalSyntheticLambda3;
@@ -1338,12 +1351,12 @@
     invoke-static {p2, v2, v8}, Lcom/winlator/contentdialog/ContentDialog;->confirm(Landroid/content/Context;ILjava/lang/Runnable;)V
 
     .line 400
-    :cond_1
+    :cond_30
     return-void
 .end method
 
 .method private static synthetic lambda$initViews$7(Landroid/content/Context;Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Landroid/view/MenuItem;)Z
-    .locals 2
+    .registers 7
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p2, "spinner"    # Landroid/widget/Spinner;
@@ -1359,7 +1372,7 @@
     .local v0, "itemId":I
     const v1, 0x7f0901ee
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_10
 
     .line 373
     move-object v1, p0
@@ -1368,27 +1381,27 @@
 
     invoke-static {v1, p1, p2, p3}, Lcom/winlator/core/GeneralComponents;->openFileForInstall(Lcom/winlator/MainActivity;Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;)V
 
-    goto :goto_0
+    goto :goto_18
 
     .line 375
-    :cond_0
+    :cond_10
     const v1, 0x7f0901dd
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_18
 
     .line 376
     invoke-static {p1, p2, p3}, Lcom/winlator/core/GeneralComponents;->showDownloadableListDialog(Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;)V
 
     .line 378
-    :cond_1
-    :goto_0
+    :cond_18
+    :goto_18
     const/4 v1, 0x1
 
     return v1
 .end method
 
 .method private static synthetic lambda$initViews$8(Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Landroid/content/Context;Landroid/view/View;)V
-    .locals 4
+    .registers 9
     .param p0, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p1, "spinner"    # Landroid/widget/Spinner;
     .param p2, "defaultItem"    # Ljava/lang/String;
@@ -1396,6 +1409,7 @@
     .param p4, "v"    # Landroid/view/View;
 
     .line 358
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->getInstallMode()Lcom/winlator/core/GeneralComponents$InstallMode;
     invoke-static {p0}, Lcom/winlator/core/GeneralComponents$Type;->access$400(Lcom/winlator/core/GeneralComponents$Type;)Lcom/winlator/core/GeneralComponents$InstallMode;
 
     move-result-object v0
@@ -1410,12 +1424,12 @@
 
     aget v1, v1, v2
 
-    packed-switch v1, :pswitch_data_0
+    packed-switch v1, :pswitch_data_3e
 
-    goto :goto_0
+    goto :goto_3c
 
     .line 367
-    :pswitch_0
+    :pswitch_10
     new-instance v1, Landroid/widget/PopupMenu;
 
     invoke-direct {v1, p3, p4}, Landroid/widget/PopupMenu;-><init>(Landroid/content/Context;Landroid/view/View;)V
@@ -1426,14 +1440,14 @@
 
     const/16 v3, 0x1d
 
-    if-lt v2, v3, :cond_0
+    if-lt v2, v3, :cond_1f
 
     const/4 v2, 0x1
 
     invoke-static {v1, v2}, Lcom/winlator/ContainerDetailFragment$$ExternalSyntheticApiModelOutline0;->m(Landroid/widget/PopupMenu;Z)V
 
     .line 369
-    :cond_0
+    :cond_1f
     const v2, 0x7f0d0007
 
     invoke-virtual {v1, v2}, Landroid/widget/PopupMenu;->inflate(I)V
@@ -1448,11 +1462,11 @@
     .line 380
     invoke-virtual {v1}, Landroid/widget/PopupMenu;->show()V
 
-    goto :goto_0
+    goto :goto_3c
 
     .line 364
     .end local v1    # "popupMenu":Landroid/widget/PopupMenu;
-    :pswitch_1
+    :pswitch_31
     move-object v1, p3
 
     check-cast v1, Lcom/winlator/MainActivity;
@@ -1460,31 +1474,31 @@
     invoke-static {v1, p0, p1, p2}, Lcom/winlator/core/GeneralComponents;->openFileForInstall(Lcom/winlator/MainActivity;Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;)V
 
     .line 365
-    goto :goto_0
+    goto :goto_3c
 
     .line 361
-    :pswitch_2
+    :pswitch_38
     invoke-static {p0, p1, p2}, Lcom/winlator/core/GeneralComponents;->showDownloadableListDialog(Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;)V
 
     .line 362
     nop
 
     .line 383
-    :goto_0
+    :goto_3c
     return-void
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_3e
     .packed-switch 0x1
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_38
+        :pswitch_31
+        :pswitch_10
     .end packed-switch
 .end method
 
 .method private static synthetic lambda$initViews$9(Ljava/io/File;Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 0
+    .registers 5
     .param p0, "source"    # Ljava/io/File;
     .param p1, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p2, "spinner"    # Landroid/widget/Spinner;
@@ -1502,7 +1516,7 @@
 .end method
 
 .method private static synthetic lambda$installFromPackagedFile$2(Ljava/lang/String;Ljava/io/File;J)Ljava/io/File;
-    .locals 1
+    .registers 5
     .param p0, "source"    # Ljava/lang/String;
     .param p1, "destination"    # Ljava/io/File;
     .param p2, "size"    # J
@@ -1516,21 +1530,21 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     move-object v0, p1
 
-    goto :goto_0
+    goto :goto_d
 
-    :cond_0
+    :cond_c
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_d
     return-object v0
 .end method
 
 .method private static synthetic lambda$loadSpinner$11(Ljava/lang/String;Ljava/lang/String;)I
-    .locals 2
+    .registers 4
     .param p0, "o1"    # Ljava/lang/String;
     .param p1, "o2"    # Ljava/lang/String;
 
@@ -1551,7 +1565,7 @@
 .end method
 
 .method private static synthetic lambda$openFileForInstall$3(Lcom/winlator/core/GeneralComponents$Type;Lcom/winlator/MainActivity;Landroid/widget/Spinner;Ljava/lang/String;Landroid/net/Uri;)V
-    .locals 17
+    .registers 22
     .param p0, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p1, "activity"    # Lcom/winlator/MainActivity;
     .param p2, "spinner"    # Landroid/widget/Spinner;
@@ -1571,13 +1585,13 @@
 
     .line 278
     .local v10, "path":Ljava/lang/String;
-    if-nez v10, :cond_0
+    if-nez v10, :cond_d
 
     return-void
 
     .line 281
-    :cond_0
-    :try_start_0
+    :cond_d
+    :try_start_d
     new-instance v0, Ljava/io/File;
 
     invoke-direct {v0, v10}, Ljava/io/File;-><init>(Ljava/lang/String;)V
@@ -1591,17 +1605,17 @@
     move-result v2
 
     aget v1, v1, v2
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_1a
+    .catch Lorg/json/JSONException; {:try_start_d .. :try_end_1a} :catch_34
 
     const-string v2, ""
 
     const-string v3, "*.json"
 
-    packed-switch v1, :pswitch_data_0
+    packed-switch v1, :pswitch_data_e6
 
     .line 303
-    :try_start_1
+    :try_start_21
     sget-object v1, Lcom/winlator/core/TarCompressorUtils$Type;->ZSTD:Lcom/winlator/core/TarCompressorUtils$Type;
 
     .line 304
@@ -1612,7 +1626,7 @@
 
     .line 305
     .local v4, "manifestData":[B
-    if-nez v4, :cond_1
+    if-nez v4, :cond_31
 
     sget-object v5, Lcom/winlator/core/TarCompressorUtils$Type;->XZ:Lcom/winlator/core/TarCompressorUtils$Type;
 
@@ -1624,28 +1638,28 @@
 
     move-object v4, v3
 
-    :cond_1
+    :cond_31
     move-object v11, v1
 
     move-object v12, v4
 
-    goto :goto_0
+    goto :goto_37
 
     .line 321
     .end local v0    # "source":Ljava/io/File;
     .end local v1    # "compressedType":Lcom/winlator/core/TarCompressorUtils$Type;
     .end local v4    # "manifestData":[B
-    :catch_0
+    :catch_34
     move-exception v0
 
-    goto/16 :goto_1
+    goto/16 :goto_e4
 
     .line 306
     .restart local v0    # "source":Ljava/io/File;
     .local v11, "compressedType":Lcom/winlator/core/TarCompressorUtils$Type;
     .local v12, "manifestData":[B
-    :goto_0
-    if-eqz v12, :cond_6
+    :goto_37
+    if-eqz v12, :cond_e4
 
     .line 307
     new-instance v1, Lorg/json/JSONObject;
@@ -1708,15 +1722,15 @@
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_85
 
     invoke-virtual {v15}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_85
 
-    if-eqz v16, :cond_2
+    if-eqz v16, :cond_85
 
     .line 313
     move-object/from16 v1, p1
@@ -1741,20 +1755,20 @@
     .end local v14    # "contentType":Ljava/lang/String;
     .end local v15    # "identifier":Ljava/lang/String;
     .end local v16    # "filesJSONArray":Lorg/json/JSONArray;
-    :cond_2
-    goto :goto_1
+    :cond_85
+    goto :goto_e4
 
     .line 291
     .end local v11    # "compressedType":Lcom/winlator/core/TarCompressorUtils$Type;
     .end local v12    # "manifestData":[B
-    :pswitch_0
+    :pswitch_86
     invoke-static {v0, v3}, Lcom/winlator/core/ZipUtils;->read(Ljava/io/File;Ljava/lang/String;)[B
 
     move-result-object v1
 
     .line 292
     .local v1, "manifestData":[B
-    if-eqz v1, :cond_6
+    if-eqz v1, :cond_e4
 
     .line 293
     new-instance v3, Lorg/json/JSONObject;
@@ -1795,12 +1809,12 @@
 
     move-result v5
 
-    if-eqz v5, :cond_3
+    if-eqz v5, :cond_b4
 
     invoke-static {v4}, Lcom/winlator/core/FileUtils;->delete(Ljava/io/File;)Z
 
     .line 297
-    :cond_3
+    :cond_b4
     invoke-virtual {v4}, Ljava/io/File;->mkdirs()Z
 
     .line 298
@@ -1808,7 +1822,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_4
+    if-eqz v5, :cond_c0
 
     invoke-static {v7, v8, v2, v9}, Lcom/winlator/core/GeneralComponents;->loadSpinner(Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1816,12 +1830,12 @@
     .end local v2    # "filename":Ljava/lang/String;
     .end local v3    # "manifestJSONObject":Lorg/json/JSONObject;
     .end local v4    # "destination":Ljava/io/File;
-    :cond_4
-    goto :goto_1
+    :cond_c0
+    goto :goto_e4
 
     .line 284
     .end local v1    # "manifestData":[B
-    :pswitch_1
+    :pswitch_c1
     invoke-static {v10}, Lcom/winlator/core/FileUtils;->getName(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -1842,46 +1856,46 @@
 
     move-result v3
 
-    if-eqz v3, :cond_5
+    if-eqz v3, :cond_d7
 
     invoke-static {v2}, Lcom/winlator/core/FileUtils;->delete(Ljava/io/File;)Z
 
     .line 287
-    :cond_5
+    :cond_d7
     invoke-static {v0, v2}, Lcom/winlator/core/FileUtils;->copy(Ljava/io/File;Ljava/io/File;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_6
+    if-eqz v3, :cond_e4
 
     invoke-static {v7, v1}, Lcom/winlator/core/GeneralComponents;->parseDisplayText(Lcom/winlator/core/GeneralComponents$Type;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
     invoke-static {v7, v8, v3, v9}, Lcom/winlator/core/GeneralComponents;->loadSpinner(Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_1
-    .catch Lorg/json/JSONException; {:try_start_1 .. :try_end_1} :catch_0
+    :try_end_e4
+    .catch Lorg/json/JSONException; {:try_start_21 .. :try_end_e4} :catch_34
 
     .line 321
     .end local v0    # "source":Ljava/io/File;
     .end local v1    # "filename":Ljava/lang/String;
     .end local v2    # "destination":Ljava/io/File;
-    :cond_6
-    :goto_1
+    :cond_e4
+    :goto_e4
     nop
 
     .line 322
     return-void
 
-    :pswitch_data_0
+    :pswitch_data_e6
     .packed-switch 0x6
-        :pswitch_1
-        :pswitch_0
+        :pswitch_c1
+        :pswitch_86
     .end packed-switch
 .end method
 
 .method private static synthetic lambda$showDownloadableListDialog$4(Lcom/winlator/core/GeneralComponents$Type;[Ljava/lang/String;Landroid/widget/Spinner;Ljava/lang/String;Ljava/util/ArrayList;)V
-    .locals 1
+    .registers 6
     .param p0, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p1, "filenames"    # [Ljava/lang/String;
     .param p2, "spinner"    # Landroid/widget/Spinner;
@@ -1893,7 +1907,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_16
 
     const/4 v0, 0x0
 
@@ -1912,12 +1926,12 @@
     invoke-static {p0, v0, p2, p3}, Lcom/winlator/core/GeneralComponents;->downloadComponentFile(Lcom/winlator/core/GeneralComponents$Type;Ljava/lang/String;Landroid/widget/Spinner;Ljava/lang/String;)V
 
     .line 349
-    :cond_0
+    :cond_16
     return-void
 .end method
 
 .method private static synthetic lambda$showDownloadableListDialog$5(Lcom/winlator/core/PreloaderDialog;Ljava/lang/String;Landroid/app/Activity;Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 5
+    .registers 11
     .param p0, "preloaderDialog"    # Lcom/winlator/core/PreloaderDialog;
     .param p1, "content"    # Ljava/lang/String;
     .param p2, "activity"    # Landroid/app/Activity;
@@ -1929,14 +1943,14 @@
     invoke-virtual {p0}, Lcom/winlator/core/PreloaderDialog;->close()V
 
     .line 336
-    if-eqz p1, :cond_2
+    if-eqz p1, :cond_53
 
     .line 337
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
     .line 338
     const v0, 0x7f100185
@@ -1947,7 +1961,7 @@
     return-void
 
     .line 341
-    :cond_0
+    :cond_12
     const-string v0, "\n"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -1967,16 +1981,17 @@
     const/4 v2, 0x0
 
     .local v2, "i":I
-    :goto_0
+    :goto_1f
     array-length v3, v1
 
-    if-ge v2, v3, :cond_1
+    if-ge v2, v3, :cond_45
 
     .line 344
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->title()Ljava/lang/String;
     invoke-static {p3}, Lcom/winlator/core/GeneralComponents$Type;->access$500(Lcom/winlator/core/GeneralComponents$Type;)Ljava/lang/String;
 
     move-result-object v4
@@ -2004,9 +2019,9 @@
     .line 343
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_1f
 
-    :cond_1
+    :cond_45
     nop
 
     .line 347
@@ -2024,21 +2039,21 @@
     .line 350
     .end local v0    # "filenames":[Ljava/lang/String;
     .end local v1    # "items":[Ljava/lang/String;
-    goto :goto_1
+    goto :goto_59
 
     .line 351
-    :cond_2
+    :cond_53
     const v0, 0x7f100001
 
     invoke-static {p2, v0}, Lcom/winlator/core/AppUtils;->showToast(Landroid/content/Context;I)Landroid/widget/Toast;
 
     .line 352
-    :goto_1
+    :goto_59
     return-void
 .end method
 
 .method private static synthetic lambda$showDownloadableListDialog$6(Landroid/app/Activity;Lcom/winlator/core/PreloaderDialog;Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 8
+    .registers 14
     .param p0, "activity"    # Landroid/app/Activity;
     .param p1, "preloaderDialog"    # Lcom/winlator/core/PreloaderDialog;
     .param p2, "type"    # Lcom/winlator/core/GeneralComponents$Type;
@@ -2071,7 +2086,7 @@
 .end method
 
 .method private static loadSpinner(Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 4
+    .registers 8
     .param p0, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p1, "spinner"    # Landroid/widget/Spinner;
     .param p2, "selectedItem"    # Ljava/lang/String;
@@ -2095,11 +2110,12 @@
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
 
     .line 409
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->isVersioned()Z
     invoke-static {p0}, Lcom/winlator/core/GeneralComponents$Type;->access$300(Lcom/winlator/core/GeneralComponents$Type;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1d
 
     .line 410
     new-instance v1, Lcom/winlator/core/GeneralComponents$$ExternalSyntheticLambda5;
@@ -2109,7 +2125,7 @@
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->sort(Ljava/util/Comparator;)V
 
     .line 413
-    :cond_0
+    :cond_1d
     new-instance v1, Landroid/widget/ArrayAdapter;
 
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -2123,31 +2139,31 @@
     invoke-virtual {p1, v1}, Landroid/widget/Spinner;->setAdapter(Landroid/widget/SpinnerAdapter;)V
 
     .line 415
-    if-eqz p2, :cond_1
+    if-eqz p2, :cond_3a
 
     invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_3a
 
     invoke-static {p1, p2}, Lcom/winlator/core/AppUtils;->setSpinnerSelectionFromValue(Landroid/widget/Spinner;Ljava/lang/String;)Z
 
     move-result v1
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_3d
 
     .line 416
-    :cond_1
+    :cond_3a
     invoke-static {p1, p3}, Lcom/winlator/core/AppUtils;->setSpinnerSelectionFromValue(Landroid/widget/Spinner;Ljava/lang/String;)Z
 
     .line 418
-    :cond_2
+    :cond_3d
     return-void
 .end method
 
 .method private static openFileForInstall(Lcom/winlator/MainActivity;Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 2
+    .registers 6
     .param p0, "activity"    # Lcom/winlator/MainActivity;
     .param p1, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p2, "spinner"    # Landroid/widget/Spinner;
@@ -2188,7 +2204,7 @@
 .end method
 
 .method private static parseDisplayText(Lcom/winlator/core/GeneralComponents$Type;Ljava/lang/String;)Ljava/lang/String;
-    .locals 3
+    .registers 5
     .param p0, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p1, "filename"    # Ljava/lang/String;
 
@@ -2197,6 +2213,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->lowerName()Ljava/lang/String;
     invoke-static {p0}, Lcom/winlator/core/GeneralComponents$Type;->access$000(Lcom/winlator/core/GeneralComponents$Type;)Ljava/lang/String;
 
     move-result-object v1
@@ -2233,7 +2250,7 @@
 .end method
 
 .method private static showDownloadableListDialog(Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 10
+    .registers 13
     .param p0, "type"    # Lcom/winlator/core/GeneralComponents$Type;
     .param p1, "spinner"    # Landroid/widget/Spinner;
     .param p2, "defaultItem"    # Ljava/lang/String;
@@ -2264,6 +2281,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
+    # invokes: Lcom/winlator/core/GeneralComponents$Type;->lowerName()Ljava/lang/String;
     invoke-static {p0}, Lcom/winlator/core/GeneralComponents$Type;->access$000(Lcom/winlator/core/GeneralComponents$Type;)Ljava/lang/String;
 
     move-result-object v2

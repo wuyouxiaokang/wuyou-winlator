@@ -5,13 +5,13 @@
 
 # direct methods
 .method public static formatClockSpeed(I)Ljava/lang/String;
-    .locals 4
+    .registers 5
     .param p0, "clockSpeed"    # I
 
     .line 74
     const/16 v0, 0x3e8
 
-    if-lt p0, v0, :cond_0
+    if-lt p0, v0, :cond_2a
 
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -43,16 +43,16 @@
 
     const-string v1, " GHz"
 
-    :goto_0
+    :goto_22
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
-    goto :goto_1
+    goto :goto_35
 
-    :cond_0
+    :cond_2a
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -61,14 +61,14 @@
 
     const-string v1, " MHz"
 
-    goto :goto_0
+    goto :goto_22
 
-    :goto_1
+    :goto_35
     return-object v0
 .end method
 
 .method public static getCurrentClockSpeeds()[S
-    .locals 5
+    .registers 5
 
     .line 10
     invoke-static {}, Ljava/lang/Runtime;->getRuntime()Ljava/lang/Runtime;
@@ -88,8 +88,8 @@
     const/4 v2, 0x0
 
     .local v2, "i":I
-    :goto_0
-    if-ge v2, v0, :cond_0
+    :goto_b
+    if-ge v2, v0, :cond_2f
 
     .line 13
     new-instance v3, Ljava/lang/StringBuilder;
@@ -126,9 +126,9 @@
     .end local v3    # "currFreq":I
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_2f
     nop
 
     .line 16
@@ -137,7 +137,7 @@
 .end method
 
 .method public static getMaxClockSpeed(I)S
-    .locals 2
+    .registers 3
     .param p0, "cpuIndex"    # I
 
     .line 20
@@ -173,7 +173,7 @@
 .end method
 
 .method public static getTemperature()I
-    .locals 23
+    .registers 23
 
     .line 25
     const-string v21, "/sys/devices/platform/tegra-tsensor/tsensor_temperature"
@@ -234,8 +234,8 @@
 
     move v4, v3
 
-    :goto_0
-    if-ge v4, v2, :cond_5
+    :goto_34
+    if-ge v4, v2, :cond_9c
 
     aget-object v5, v1, v4
 
@@ -253,64 +253,64 @@
 
     move-result v0
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_99
 
     .line 53
-    :try_start_0
+    :try_start_44
     new-instance v0, Ljava/io/RandomAccessFile;
 
     const-string v7, "r"
 
     invoke-direct {v0, v6, v7}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_1
-    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_4b
+    .catch Ljava/io/IOException; {:try_start_44 .. :try_end_4b} :catch_6e
+    .catch Ljava/lang/NumberFormatException; {:try_start_44 .. :try_end_4b} :catch_6c
 
     move-object v7, v0
 
     .line 54
     .local v7, "reader":Ljava/io/RandomAccessFile;
-    :try_start_1
+    :try_start_4c
     invoke-virtual {v7}, Ljava/io/RandomAccessFile;->readLine()Ljava/lang/String;
 
     move-result-object v0
 
     .line 55
     .local v0, "value":Ljava/lang/String;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_5a
 
     invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result v8
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_56
+    .catchall {:try_start_4c .. :try_end_56} :catchall_57
 
-    goto :goto_1
+    goto :goto_5b
 
     .line 53
     .end local v0    # "value":Ljava/lang/String;
-    :catchall_0
+    :catchall_57
     move-exception v0
 
     move-object v8, v0
 
-    goto :goto_3
+    goto :goto_8f
 
     .line 55
     .restart local v0    # "value":Ljava/lang/String;
-    :cond_0
+    :cond_5a
     move v8, v3
 
     .line 56
     .local v8, "temperature":I
-    :goto_1
+    :goto_5b
     const/16 v9, 0x64
 
     const/16 v10, 0x3e8
 
-    if-le v8, v9, :cond_1
+    if-le v8, v9, :cond_70
 
-    if-gt v8, v10, :cond_1
+    if-gt v8, v10, :cond_70
 
     .line 57
     int-to-float v9, v8
@@ -322,7 +322,7 @@
     float-to-int v9, v9
 
     .line 65
-    :try_start_2
+    :try_start_68
     invoke-virtual {v7}, Ljava/io/RandomAccessFile;->close()V
 
     .line 57
@@ -332,26 +332,26 @@
     .end local v0    # "value":Ljava/lang/String;
     .end local v7    # "reader":Ljava/io/RandomAccessFile;
     .end local v8    # "temperature":I
-    :catch_0
+    :catch_6c
     move-exception v0
 
-    goto :goto_2
+    goto :goto_8e
 
-    :catch_1
+    :catch_6e
     move-exception v0
 
-    goto :goto_2
+    goto :goto_8e
 
     .line 59
     .restart local v0    # "value":Ljava/lang/String;
     .restart local v7    # "reader":Ljava/io/RandomAccessFile;
     .restart local v8    # "temperature":I
-    :cond_1
+    :cond_70
     const/16 v9, 0x2710
 
-    if-le v8, v10, :cond_2
+    if-le v8, v10, :cond_7f
 
-    if-gt v8, v9, :cond_2
+    if-gt v8, v9, :cond_7f
 
     .line 60
     int-to-float v9, v8
@@ -369,8 +369,8 @@
     return v9
 
     .line 62
-    :cond_2
-    if-le v8, v9, :cond_3
+    :cond_7f
+    if-le v8, v9, :cond_8a
 
     .line 63
     int-to-float v9, v8
@@ -388,59 +388,59 @@
     return v9
 
     .line 62
-    :cond_3
+    :cond_8a
     nop
 
     .line 65
     .end local v0    # "value":Ljava/lang/String;
     .end local v8    # "temperature":I
     invoke-virtual {v7}, Ljava/io/RandomAccessFile;->close()V
-    :try_end_2
-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_1
-    .catch Ljava/lang/NumberFormatException; {:try_start_2 .. :try_end_2} :catch_0
+    :try_end_8e
+    .catch Ljava/io/IOException; {:try_start_68 .. :try_end_8e} :catch_6e
+    .catch Ljava/lang/NumberFormatException; {:try_start_68 .. :try_end_8e} :catch_6c
 
     .line 66
     .end local v7    # "reader":Ljava/io/RandomAccessFile;
-    :goto_2
-    goto :goto_5
+    :goto_8e
+    goto :goto_99
 
     .line 53
     .restart local v7    # "reader":Ljava/io/RandomAccessFile;
-    :goto_3
-    :try_start_3
+    :goto_8f
+    :try_start_8f
     invoke-virtual {v7}, Ljava/io/RandomAccessFile;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_92
+    .catchall {:try_start_8f .. :try_end_92} :catchall_93
 
-    goto :goto_4
+    goto :goto_98
 
-    :catchall_1
+    :catchall_93
     move-exception v0
 
     move-object v9, v0
 
-    :try_start_4
+    :try_start_95
     invoke-virtual {v8, v9}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v1    # "sensorFiles":[Ljava/lang/String;
     .end local v5    # "path":Ljava/lang/String;
     .end local v6    # "file":Ljava/io/File;
-    :goto_4
+    :goto_98
     throw v8
-    :try_end_4
-    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_1
-    .catch Ljava/lang/NumberFormatException; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_99
+    .catch Ljava/io/IOException; {:try_start_95 .. :try_end_99} :catch_6e
+    .catch Ljava/lang/NumberFormatException; {:try_start_95 .. :try_end_99} :catch_6c
 
     .line 50
     .end local v7    # "reader":Ljava/io/RandomAccessFile;
     .restart local v1    # "sensorFiles":[Ljava/lang/String;
-    :cond_4
-    :goto_5
+    :cond_99
+    :goto_99
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_0
+    goto :goto_34
 
     .line 70
-    :cond_5
+    :cond_9c
     return v3
 .end method

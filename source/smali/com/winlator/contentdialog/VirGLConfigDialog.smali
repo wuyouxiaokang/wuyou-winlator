@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$V0TS_jJEI5p5EsgHpjat__7mmLI(Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/contentdialog/VirGLConfigDialog;->lambda$new$0(Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/view/View;)V
@@ -14,7 +14,7 @@
 .end method
 
 .method public constructor <init>(Landroid/view/View;)V
-    .locals 6
+    .registers 8
     .param p1, "anchor"    # Landroid/view/View;
 
     .line 20
@@ -124,7 +124,7 @@
 .end method
 
 .method private static synthetic lambda$new$0(Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/view/View;)V
-    .locals 3
+    .registers 6
     .param p0, "sGLVersion"    # Landroid/widget/Spinner;
     .param p1, "cbDisableVertexArrayBGRA"    # Landroid/widget/CheckBox;
     .param p2, "anchor"    # Landroid/view/View;
@@ -153,16 +153,16 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1b
 
     const-string v1, "1"
 
-    goto :goto_0
+    goto :goto_1d
 
-    :cond_0
+    :cond_1b
     const-string v1, "0"
 
-    :goto_0
+    :goto_1d
     const-string v2, "disableVertexArrayBGRA"
 
     invoke-virtual {v0, v2, v1}, Lcom/winlator/core/KeyValueSet;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/KeyValueSet;
@@ -179,7 +179,7 @@
 .end method
 
 .method public static setEnvVars(Lcom/winlator/core/KeyValueSet;Lcom/winlator/core/EnvVars;)V
-    .locals 6
+    .registers 8
     .param p0, "config"    # Lcom/winlator/core/KeyValueSet;
     .param p1, "envVars"    # Lcom/winlator/core/EnvVars;
 
@@ -203,14 +203,14 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_18
 
     const-string v1, "GL_EXT_vertex_array_bgra"
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 45
-    :cond_0
+    :cond_18
     const-string v1, ""
 
     .line 46
@@ -219,12 +219,12 @@
 
     move-result-object v2
 
-    :goto_0
+    :goto_1e
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_4d
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -244,16 +244,16 @@
 
     move-result v5
 
-    if-nez v5, :cond_1
+    if-nez v5, :cond_3b
 
     const-string v5, " "
 
-    goto :goto_1
+    goto :goto_3d
 
-    :cond_1
+    :cond_3b
     const-string v5, ""
 
-    :goto_1
+    :goto_3d
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     const-string v5, "-"
@@ -268,22 +268,22 @@
 
     .line 48
     .end local v3    # "disabledExtension":Ljava/lang/String;
-    goto :goto_0
+    goto :goto_1e
 
     .line 50
-    :cond_2
+    :cond_4d
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
 
-    if-nez v2, :cond_3
+    if-nez v2, :cond_58
 
     const-string v2, "MESA_EXTENSION_OVERRIDE"
 
     invoke-virtual {p1, v2, v1}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
     .line 51
-    :cond_3
+    :cond_58
     const-string v2, "glVersion"
 
     const-string v3, "3.1"

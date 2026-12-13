@@ -26,7 +26,7 @@
 
 # direct methods
 .method public synthetic constructor <init>(Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Lcom/winlator/widget/MultiSelectionComboBox;[Ljava/lang/String;Landroid/view/View;)V
-    .locals 0
+    .registers 9
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -53,7 +53,7 @@
 
 # virtual methods
 .method public final run()V
-    .locals 8
+    .registers 9
 
     .line 0
     iget-object v0, p0, Lcom/winlator/contentdialog/VortekConfigDialog$$ExternalSyntheticLambda0;->f$0:Landroid/widget/Spinner;

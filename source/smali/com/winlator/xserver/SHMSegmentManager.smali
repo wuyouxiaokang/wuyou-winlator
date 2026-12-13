@@ -11,7 +11,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/sysvshm/SysVSharedMemory;)V
-    .locals 1
+    .registers 3
     .param p1, "sysVSharedMemory"    # Lcom/winlator/sysvshm/SysVSharedMemory;
 
     .line 13
@@ -34,7 +34,7 @@
 
 # virtual methods
 .method public attach(II)V
-    .locals 2
+    .registers 5
     .param p1, "xid"    # I
     .param p2, "shmid"    # I
 
@@ -45,12 +45,12 @@
 
     move-result v0
 
-    if-ltz v0, :cond_0
+    if-ltz v0, :cond_b
 
     invoke-virtual {p0, p1}, Lcom/winlator/xserver/SHMSegmentManager;->detach(I)V
 
     .line 19
-    :cond_0
+    :cond_b
     iget-object v0, p0, Lcom/winlator/xserver/SHMSegmentManager;->sysVSharedMemory:Lcom/winlator/sysvshm/SysVSharedMemory;
 
     invoke-virtual {v0, p2}, Lcom/winlator/sysvshm/SysVSharedMemory;->attach(I)Ljava/nio/ByteBuffer;
@@ -59,19 +59,19 @@
 
     .line 20
     .local v0, "data":Ljava/nio/ByteBuffer;
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_18
 
     iget-object v1, p0, Lcom/winlator/xserver/SHMSegmentManager;->shmSegments:Landroid/util/SparseArray;
 
     invoke-virtual {v1, p1, v0}, Landroid/util/SparseArray;->put(ILjava/lang/Object;)V
 
     .line 21
-    :cond_1
+    :cond_18
     return-void
 .end method
 
 .method public detach(I)V
-    .locals 2
+    .registers 4
     .param p1, "xid"    # I
 
     .line 24
@@ -85,7 +85,7 @@
 
     .line 25
     .local v0, "data":Ljava/nio/ByteBuffer;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 26
     iget-object v1, p0, Lcom/winlator/xserver/SHMSegmentManager;->sysVSharedMemory:Lcom/winlator/sysvshm/SysVSharedMemory;
@@ -98,12 +98,12 @@
     invoke-virtual {v1, p1}, Landroid/util/SparseArray;->remove(I)V
 
     .line 29
-    :cond_0
+    :cond_14
     return-void
 .end method
 
 .method public getData(I)Ljava/nio/ByteBuffer;
-    .locals 1
+    .registers 3
     .param p1, "xid"    # I
 
     .line 32

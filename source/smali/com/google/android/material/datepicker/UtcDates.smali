@@ -9,7 +9,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 40
     new-instance v0, Ljava/util/concurrent/atomic/AtomicReference;
@@ -22,7 +22,7 @@
 .end method
 
 .method static canonicalYearMonthDay(J)J
-    .locals 4
+    .registers 6
     .param p0, "rawDate"    # J
 
     .line 130
@@ -49,7 +49,7 @@
 .end method
 
 .method static getAbbrMonthWeekdayDayFormat(Ljava/util/Locale;)Landroid/icu/text/DateFormat;
-    .locals 1
+    .registers 2
     .param p0, "locale"    # Ljava/util/Locale;
 
     .line 192
@@ -63,7 +63,7 @@
 .end method
 
 .method private static getAndroidFormat(Ljava/lang/String;Ljava/util/Locale;)Landroid/icu/text/DateFormat;
-    .locals 2
+    .registers 4
     .param p0, "pattern"    # Ljava/lang/String;
     .param p1, "locale"    # Ljava/util/Locale;
 
@@ -88,7 +88,7 @@
 .end method
 
 .method static getDayCopy(Ljava/util/Calendar;)Ljava/util/Calendar;
-    .locals 5
+    .registers 6
     .param p0, "rawCalendar"    # Ljava/util/Calendar;
 
     .line 113
@@ -135,7 +135,7 @@
 .end method
 
 .method static getTimeSource()Lcom/google/android/material/datepicker/TimeSource;
-    .locals 2
+    .registers 2
 
     .line 47
     sget-object v0, Lcom/google/android/material/datepicker/UtcDates;->timeSourceRef:Ljava/util/concurrent/atomic/AtomicReference;
@@ -148,23 +148,23 @@
 
     .line 48
     .local v0, "timeSource":Lcom/google/android/material/datepicker/TimeSource;
-    if-nez v0, :cond_0
+    if-nez v0, :cond_f
 
     invoke-static {}, Lcom/google/android/material/datepicker/TimeSource;->system()Lcom/google/android/material/datepicker/TimeSource;
 
     move-result-object v1
 
-    goto :goto_0
+    goto :goto_10
 
-    :cond_0
+    :cond_f
     move-object v1, v0
 
-    :goto_0
+    :goto_10
     return-object v1
 .end method
 
 .method private static getTimeZone()Ljava/util/TimeZone;
-    .locals 1
+    .registers 1
 
     .line 54
     const-string v0, "UTC"
@@ -177,7 +177,7 @@
 .end method
 
 .method static getTodayCalendar()Ljava/util/Calendar;
-    .locals 3
+    .registers 3
 
     .line 66
     invoke-static {}, Lcom/google/android/material/datepicker/UtcDates;->getTimeSource()Lcom/google/android/material/datepicker/TimeSource;
@@ -223,7 +223,7 @@
 .end method
 
 .method private static getUtcAndroidTimeZone()Landroid/icu/util/TimeZone;
-    .locals 1
+    .registers 1
 
     .line 59
     const-string v0, "UTC"
@@ -236,7 +236,7 @@
 .end method
 
 .method static getUtcCalendar()Ljava/util/Calendar;
-    .locals 1
+    .registers 1
 
     .line 83
     const/4 v0, 0x0
@@ -249,7 +249,7 @@
 .end method
 
 .method static getUtcCalendarOf(Ljava/util/Calendar;)Ljava/util/Calendar;
-    .locals 3
+    .registers 4
     .param p0, "rawCalendar"    # Ljava/util/Calendar;
 
     .line 95
@@ -263,15 +263,15 @@
 
     .line 96
     .local v0, "utc":Ljava/util/Calendar;
-    if-nez p0, :cond_0
+    if-nez p0, :cond_e
 
     .line 97
     invoke-virtual {v0}, Ljava/util/Calendar;->clear()V
 
-    goto :goto_0
+    goto :goto_15
 
     .line 99
-    :cond_0
+    :cond_e
     invoke-virtual {p0}, Ljava/util/Calendar;->getTimeInMillis()J
 
     move-result-wide v1
@@ -279,12 +279,12 @@
     invoke-virtual {v0, v1, v2}, Ljava/util/Calendar;->setTimeInMillis(J)V
 
     .line 101
-    :goto_0
+    :goto_15
     return-object v0
 .end method
 
 .method static getYearAbbrMonthWeekdayDayFormat(Ljava/util/Locale;)Landroid/icu/text/DateFormat;
-    .locals 1
+    .registers 2
     .param p0, "locale"    # Ljava/util/Locale;
 
     .line 197

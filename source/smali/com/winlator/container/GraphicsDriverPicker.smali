@@ -9,7 +9,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$9WKfGnSxAZ5FGWlJJSt6LPJX1Cw(Lcom/winlator/widget/TaggedSelectionBox;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-static {p0}, Lcom/winlator/container/GraphicsDriverPicker;->lambda$new$0(Lcom/winlator/widget/TaggedSelectionBox;)V
@@ -18,7 +18,7 @@
 .end method
 
 .method public constructor <init>(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 7
+    .registers 11
     .param p1, "container"    # Landroid/widget/LinearLayout;
     .param p2, "selectedGraphicsDriver"    # Ljava/lang/String;
     .param p3, "graphicsDriverConfig"    # Ljava/lang/String;
@@ -64,10 +64,10 @@
     const/4 v4, 0x0
 
     .local v4, "i":I
-    :goto_0
+    :goto_1d
     array-length v5, v3
 
-    if-ge v4, v5, :cond_0
+    if-ge v4, v5, :cond_53
 
     .line 26
     new-instance v5, Lcom/winlator/widget/TaggedSelectionBox;
@@ -121,9 +121,9 @@
     .end local v5    # "taggedSelectionBox":Lcom/winlator/widget/TaggedSelectionBox;
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_0
+    goto :goto_1d
 
-    :cond_0
+    :cond_53
     nop
 
     .line 37
@@ -132,7 +132,7 @@
 .end method
 
 .method private static synthetic lambda$new$0(Lcom/winlator/widget/TaggedSelectionBox;)V
-    .locals 1
+    .registers 2
     .param p0, "taggedSelectionBox"    # Lcom/winlator/widget/TaggedSelectionBox;
 
     .line 32
@@ -153,7 +153,7 @@
 .end method
 
 .method private static showGraphicsDriverConfigDialog(Ljava/lang/String;Landroid/view/View;)V
-    .locals 1
+    .registers 3
     .param p0, "graphicsDriver"    # Ljava/lang/String;
     .param p1, "anchor"    # Landroid/view/View;
 
@@ -162,70 +162,70 @@
 
     move-result v0
 
-    sparse-switch v0, :sswitch_data_0
+    sparse-switch v0, :sswitch_data_48
 
-    :cond_0
-    goto :goto_0
+    :cond_7
+    goto :goto_26
 
-    :sswitch_0
+    :sswitch_8
     const-string v0, "virgl"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     const/4 v0, 0x2
 
-    goto :goto_1
+    goto :goto_27
 
-    :sswitch_1
+    :sswitch_12
     const-string v0, "vortek"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     const/4 v0, 0x1
 
-    goto :goto_1
+    goto :goto_27
 
-    :sswitch_2
+    :sswitch_1c
     const-string v0, "turnip"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_27
 
-    :goto_0
+    :goto_26
     const/4 v0, -0x1
 
-    :goto_1
-    packed-switch v0, :pswitch_data_0
+    :goto_27
+    packed-switch v0, :pswitch_data_56
 
-    goto :goto_2
+    goto :goto_46
 
     .line 68
-    :pswitch_0
+    :pswitch_2b
     new-instance v0, Lcom/winlator/contentdialog/VirGLConfigDialog;
 
     invoke-direct {v0, p1}, Lcom/winlator/contentdialog/VirGLConfigDialog;-><init>(Landroid/view/View;)V
 
     invoke-virtual {v0}, Landroid/app/Dialog;->show()V
 
-    goto :goto_2
+    goto :goto_46
 
     .line 65
-    :pswitch_1
+    :pswitch_34
     new-instance v0, Lcom/winlator/contentdialog/VortekConfigDialog;
 
     invoke-direct {v0, p1}, Lcom/winlator/contentdialog/VortekConfigDialog;-><init>(Landroid/view/View;)V
@@ -233,10 +233,10 @@
     invoke-virtual {v0}, Landroid/app/Dialog;->show()V
 
     .line 66
-    goto :goto_2
+    goto :goto_46
 
     .line 62
-    :pswitch_2
+    :pswitch_3d
     new-instance v0, Lcom/winlator/contentdialog/TurnipConfigDialog;
 
     invoke-direct {v0, p1}, Lcom/winlator/contentdialog/TurnipConfigDialog;-><init>(Landroid/view/View;)V
@@ -247,30 +247,30 @@
     nop
 
     .line 71
-    :goto_2
+    :goto_46
     return-void
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_48
     .sparse-switch
-        -0x33679d9c -> :sswitch_2
-        -0x3052635f -> :sswitch_1
-        0x6b04944 -> :sswitch_0
+        -0x33679d9c -> :sswitch_1c
+        -0x3052635f -> :sswitch_12
+        0x6b04944 -> :sswitch_8
     .end sparse-switch
 
-    :pswitch_data_0
+    :pswitch_data_56
     .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_3d
+        :pswitch_34
+        :pswitch_2b
     .end packed-switch
 .end method
 
 
 # virtual methods
 .method public getGraphicsDriver()Ljava/lang/String;
-    .locals 4
+    .registers 5
 
     .line 40
     new-instance v0, Ljava/lang/StringBuilder;
@@ -282,14 +282,14 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_6
     iget-object v2, p0, Lcom/winlator/container/GraphicsDriverPicker;->container:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_2f
 
     .line 42
     iget-object v2, p0, Lcom/winlator/container/GraphicsDriverPicker;->container:Landroid/widget/LinearLayout;
@@ -306,14 +306,14 @@
 
     move-result v3
 
-    if-lez v3, :cond_0
+    if-lez v3, :cond_21
 
     const/16 v3, 0x2c
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     .line 44
-    :cond_0
+    :cond_21
     invoke-virtual {v2}, Lcom/winlator/widget/TaggedSelectionBox;->getSelectedItem()Ljava/lang/String;
 
     move-result-object v3
@@ -328,9 +328,9 @@
     .end local v2    # "taggedSelectionBox":Lcom/winlator/widget/TaggedSelectionBox;
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_6
 
-    :cond_1
+    :cond_2f
     nop
 
     .line 46
@@ -343,7 +343,7 @@
 .end method
 
 .method public getGraphicsDriverConfig()Ljava/lang/String;
-    .locals 4
+    .registers 5
 
     .line 50
     new-instance v0, Ljava/lang/StringBuilder;
@@ -355,14 +355,14 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_6
     iget-object v2, p0, Lcom/winlator/container/GraphicsDriverPicker;->container:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_2f
 
     .line 52
     iget-object v2, p0, Lcom/winlator/container/GraphicsDriverPicker;->container:Landroid/widget/LinearLayout;
@@ -379,14 +379,14 @@
 
     move-result v3
 
-    if-lez v3, :cond_0
+    if-lez v3, :cond_21
 
     const/16 v3, 0x7c
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     .line 54
-    :cond_0
+    :cond_21
     invoke-virtual {v2}, Landroid/view/View;->getTag()Ljava/lang/Object;
 
     move-result-object v3
@@ -401,9 +401,9 @@
     .end local v2    # "taggedSelectionBox":Lcom/winlator/widget/TaggedSelectionBox;
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_6
 
-    :cond_1
+    :cond_2f
     nop
 
     .line 56

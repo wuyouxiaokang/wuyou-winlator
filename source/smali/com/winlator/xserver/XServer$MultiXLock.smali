@@ -25,7 +25,7 @@
 
 # direct methods
 .method private constructor <init>(Lcom/winlator/xserver/XServer;[Lcom/winlator/xserver/XServer$Lockable;)V
-    .locals 4
+    .registers 7
     .param p2, "lockables"    # [Lcom/winlator/xserver/XServer$Lockable;
 
     .line 118
@@ -41,12 +41,13 @@
 
     const/4 v1, 0x0
 
-    :goto_0
-    if-ge v1, v0, :cond_0
+    :goto_9
+    if-ge v1, v0, :cond_1d
 
     aget-object v2, p2, v1
 
     .local v2, "lockable":Lcom/winlator/xserver/XServer$Lockable;
+    # getter for: Lcom/winlator/xserver/XServer;->locks:Ljava/util/EnumMap;
     invoke-static {p1}, Lcom/winlator/xserver/XServer;->access$000(Lcom/winlator/xserver/XServer;)Ljava/util/EnumMap;
 
     move-result-object v3
@@ -62,15 +63,15 @@
     .end local v2    # "lockable":Lcom/winlator/xserver/XServer$Lockable;
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_9
 
     .line 121
-    :cond_0
+    :cond_1d
     return-void
 .end method
 
 .method synthetic constructor <init>(Lcom/winlator/xserver/XServer;[Lcom/winlator/xserver/XServer$Lockable;Lcom/winlator/xserver/XServer$1;)V
-    .locals 0
+    .registers 4
     .param p1, "x0"    # Lcom/winlator/xserver/XServer;
     .param p2, "x1"    # [Lcom/winlator/xserver/XServer$Lockable;
     .param p3, "x2"    # Lcom/winlator/xserver/XServer$1;
@@ -84,7 +85,7 @@
 
 # virtual methods
 .method public close()V
-    .locals 3
+    .registers 4
 
     .line 125
     iget-object v0, p0, Lcom/winlator/xserver/XServer$MultiXLock;->lockables:[Lcom/winlator/xserver/XServer$Lockable;
@@ -94,12 +95,13 @@
     add-int/lit8 v0, v0, -0x1
 
     .local v0, "i":I
-    :goto_0
-    if-ltz v0, :cond_0
+    :goto_5
+    if-ltz v0, :cond_1d
 
     .line 126
     iget-object v1, p0, Lcom/winlator/xserver/XServer$MultiXLock;->this$0:Lcom/winlator/xserver/XServer;
 
+    # getter for: Lcom/winlator/xserver/XServer;->locks:Ljava/util/EnumMap;
     invoke-static {v1}, Lcom/winlator/xserver/XServer;->access$000(Lcom/winlator/xserver/XServer;)Ljava/util/EnumMap;
 
     move-result-object v1
@@ -119,9 +121,9 @@
     .line 125
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_0
+    goto :goto_5
 
-    :cond_0
+    :cond_1d
     nop
 
     .line 128

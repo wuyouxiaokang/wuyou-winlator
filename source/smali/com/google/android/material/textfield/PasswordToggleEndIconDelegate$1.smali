@@ -20,7 +20,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;
 
     .line 37
@@ -34,7 +34,7 @@
 
 # virtual methods
 .method public beforeTextChanged(Ljava/lang/CharSequence;III)V
-    .locals 2
+    .registers 7
     .param p1, "s"    # Ljava/lang/CharSequence;
     .param p2, "start"    # I
     .param p3, "count"    # I
@@ -47,6 +47,7 @@
 
     iget-object v1, p0, Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate$1;->this$0:Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;
 
+    # invokes: Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;->hasPasswordTransformation()Z
     invoke-static {v1}, Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;->access$000(Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;)Z
 
     move-result v1

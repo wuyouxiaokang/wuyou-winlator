@@ -53,7 +53,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 74
     const-string v0, "MONTHS_VIEW_GROUP_TAG"
@@ -79,7 +79,7 @@
 .end method
 
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 60
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialCalendar;, "Lcom/google/android/material/datepicker/MaterialCalendar<TS;>;"
@@ -89,7 +89,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/google/android/material/datepicker/MaterialCalendar;)Landroidx/recyclerview/widget/RecyclerView;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/datepicker/MaterialCalendar;
 
     .line 60
@@ -99,7 +99,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/google/android/material/datepicker/MaterialCalendar;)Lcom/google/android/material/datepicker/CalendarConstraints;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/datepicker/MaterialCalendar;
 
     .line 60
@@ -109,7 +109,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/google/android/material/datepicker/MaterialCalendar;)Lcom/google/android/material/datepicker/DateSelector;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/datepicker/MaterialCalendar;
 
     .line 60
@@ -121,7 +121,7 @@
 .end method
 
 .method static synthetic access$500(Lcom/google/android/material/datepicker/MaterialCalendar;)Landroid/view/View;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/datepicker/MaterialCalendar;
 
     .line 60
@@ -131,7 +131,7 @@
 .end method
 
 .method static synthetic access$602(Lcom/google/android/material/datepicker/MaterialCalendar;Lcom/google/android/material/datepicker/Month;)Lcom/google/android/material/datepicker/Month;
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/datepicker/MaterialCalendar;
     .param p1, "x1"    # Lcom/google/android/material/datepicker/Month;
 
@@ -142,7 +142,7 @@
 .end method
 
 .method private addActionsToMonthNavigation(Landroid/view/View;Lcom/google/android/material/datepicker/MonthsPagerAdapter;)V
-    .locals 5
+    .registers 8
     .param p1, "root"    # Landroid/view/View;
     .param p2, "monthsPagerAdapter"    # Lcom/google/android/material/datepicker/MonthsPagerAdapter;
 
@@ -270,7 +270,7 @@
 .end method
 
 .method private createItemDecoration()Landroidx/recyclerview/widget/RecyclerView$ItemDecoration;
-    .locals 1
+    .registers 2
 
     .line 232
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialCalendar;, "Lcom/google/android/material/datepicker/MaterialCalendar<TS;>;"
@@ -282,7 +282,7 @@
 .end method
 
 .method static getDayHeight(Landroid/content/Context;)I
-    .locals 2
+    .registers 3
     .param p0, "context"    # Landroid/content/Context;
 
     .line 335
@@ -300,7 +300,7 @@
 .end method
 
 .method public static newInstance(Lcom/google/android/material/datepicker/DateSelector;ILcom/google/android/material/datepicker/CalendarConstraints;)Lcom/google/android/material/datepicker/MaterialCalendar;
-    .locals 4
+    .registers 7
     .param p1, "themeResId"    # I
     .param p2, "calendarConstraints"    # Lcom/google/android/material/datepicker/CalendarConstraints;
 
@@ -349,7 +349,7 @@
 .end method
 
 .method private postSmoothRecyclerViewScroll(I)V
-    .locals 2
+    .registers 4
     .param p1, "position"    # I
 
     .line 450
@@ -369,7 +369,7 @@
 
 # virtual methods
 .method public addOnSelectionChangedListener(Lcom/google/android/material/datepicker/OnSelectionChangedListener;)Z
-    .locals 1
+    .registers 3
 
     .line 466
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialCalendar;, "Lcom/google/android/material/datepicker/MaterialCalendar<TS;>;"
@@ -382,7 +382,7 @@
 .end method
 
 .method getCalendarConstraints()Lcom/google/android/material/datepicker/CalendarConstraints;
-    .locals 1
+    .registers 2
 
     .line 290
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialCalendar;, "Lcom/google/android/material/datepicker/MaterialCalendar<TS;>;"
@@ -392,7 +392,7 @@
 .end method
 
 .method getCalendarStyle()Lcom/google/android/material/datepicker/CalendarStyle;
-    .locals 1
+    .registers 2
 
     .line 324
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialCalendar;, "Lcom/google/android/material/datepicker/MaterialCalendar<TS;>;"
@@ -402,7 +402,7 @@
 .end method
 
 .method getCurrentMonth()Lcom/google/android/material/datepicker/Month;
-    .locals 1
+    .registers 2
 
     .line 284
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialCalendar;, "Lcom/google/android/material/datepicker/MaterialCalendar<TS;>;"
@@ -412,7 +412,7 @@
 .end method
 
 .method public getDateSelector()Lcom/google/android/material/datepicker/DateSelector;
-    .locals 1
+    .registers 2
 
     .line 320
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialCalendar;, "Lcom/google/android/material/datepicker/MaterialCalendar<TS;>;"
@@ -422,7 +422,7 @@
 .end method
 
 .method getLayoutManager()Landroidx/recyclerview/widget/LinearLayoutManager;
-    .locals 1
+    .registers 2
 
     .line 461
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialCalendar;, "Lcom/google/android/material/datepicker/MaterialCalendar<TS;>;"
@@ -438,7 +438,7 @@
 .end method
 
 .method public onCreate(Landroid/os/Bundle;)V
-    .locals 2
+    .registers 4
     .param p1, "bundle"    # Landroid/os/Bundle;
 
     .line 119
@@ -446,20 +446,20 @@
     invoke-super {p0, p1}, Landroidx/fragment/app/Fragment;->onCreate(Landroid/os/Bundle;)V
 
     .line 120
-    if-nez p1, :cond_0
+    if-nez p1, :cond_a
 
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getArguments()Landroid/os/Bundle;
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_a
     move-object v0, p1
 
     .line 121
     .local v0, "activeBundle":Landroid/os/Bundle;
-    :goto_0
+    :goto_b
     const-string v1, "THEME_RES_ID_KEY"
 
     invoke-virtual {v0, v1}, Landroid/os/BaseBundle;->getInt(Ljava/lang/String;)I
@@ -504,7 +504,7 @@
 .end method
 
 .method public onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;
-    .locals 18
+    .registers 22
     .param p1, "layoutInflater"    # Landroid/view/LayoutInflater;
     .param p2, "viewGroup"    # Landroid/view/ViewGroup;
     .param p3, "bundle"    # Landroid/os/Bundle;
@@ -554,7 +554,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_2d
 
     .line 142
     sget v0, Lcom/google/android/material/R$layout;->mtrl_calendar_vertical:I
@@ -568,12 +568,12 @@
     move v12, v1
 
     .local v1, "orientation":I
-    goto :goto_0
+    goto :goto_32
 
     .line 145
     .end local v0    # "layout":I
     .end local v1    # "orientation":I
-    :cond_0
+    :cond_2d
     sget v0, Lcom/google/android/material/R$layout;->mtrl_calendar_horizontal:I
 
     .line 146
@@ -588,7 +588,7 @@
     .end local v0    # "layout":I
     .local v11, "layout":I
     .local v12, "orientation":I
-    :goto_0
+    :goto_32
     const/4 v13, 0x0
 
     move-object/from16 v14, p2
@@ -728,7 +728,7 @@
     .line 211
     iget-object v3, v6, Lcom/google/android/material/datepicker/MaterialCalendar;->yearSelector:Landroidx/recyclerview/widget/RecyclerView;
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_d0
 
     .line 212
     iget-object v3, v6, Lcom/google/android/material/datepicker/MaterialCalendar;->yearSelector:Landroidx/recyclerview/widget/RecyclerView;
@@ -765,25 +765,25 @@
     invoke-virtual {v3, v4}, Landroidx/recyclerview/widget/RecyclerView;->addItemDecoration(Landroidx/recyclerview/widget/RecyclerView$ItemDecoration;)V
 
     .line 219
-    :cond_1
+    :cond_d0
     sget v3, Lcom/google/android/material/R$id;->month_navigation_fragment_toggle:I
 
     invoke-virtual {v15, v3}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_db
 
     .line 220
     invoke-direct {v6, v15, v1}, Lcom/google/android/material/datepicker/MaterialCalendar;->addActionsToMonthNavigation(Landroid/view/View;Lcom/google/android/material/datepicker/MonthsPagerAdapter;)V
 
     .line 223
-    :cond_2
+    :cond_db
     invoke-static {v7}, Lcom/google/android/material/datepicker/MaterialDatePicker;->isFullscreen(Landroid/content/Context;)Z
 
     move-result v3
 
-    if-nez v3, :cond_3
+    if-nez v3, :cond_eb
 
     .line 224
     new-instance v3, Landroidx/recyclerview/widget/PagerSnapHelper;
@@ -795,7 +795,7 @@
     invoke-virtual {v3, v4}, Landroidx/recyclerview/widget/SnapHelper;->attachToRecyclerView(Landroidx/recyclerview/widget/RecyclerView;)V
 
     .line 226
-    :cond_3
+    :cond_eb
     iget-object v3, v6, Lcom/google/android/material/datepicker/MaterialCalendar;->recyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     iget-object v4, v6, Lcom/google/android/material/datepicker/MaterialCalendar;->current:Lcom/google/android/material/datepicker/Month;
@@ -811,7 +811,7 @@
 .end method
 
 .method public onSaveInstanceState(Landroid/os/Bundle;)V
-    .locals 2
+    .registers 4
     .param p1, "bundle"    # Landroid/os/Bundle;
 
     .line 110
@@ -851,7 +851,7 @@
 .end method
 
 .method setCurrentMonth(Lcom/google/android/material/datepicker/Month;)V
-    .locals 7
+    .registers 9
     .param p1, "moveTo"    # Lcom/google/android/material/datepicker/Month;
 
     .line 300
@@ -892,23 +892,23 @@
 
     const/4 v6, 0x1
 
-    if-le v3, v4, :cond_0
+    if-le v3, v4, :cond_1f
 
     move v3, v6
 
-    goto :goto_0
+    goto :goto_20
 
-    :cond_0
+    :cond_1f
     move v3, v5
 
     .line 304
     .local v3, "jump":Z
-    :goto_0
-    if-lez v2, :cond_1
+    :goto_20
+    if-lez v2, :cond_23
 
     move v5, v6
 
-    :cond_1
+    :cond_23
     move v4, v5
 
     .line 305
@@ -916,9 +916,9 @@
     iput-object p1, p0, Lcom/google/android/material/datepicker/MaterialCalendar;->current:Lcom/google/android/material/datepicker/Month;
 
     .line 306
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_35
 
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_35
 
     .line 307
     iget-object v5, p0, Lcom/google/android/material/datepicker/MaterialCalendar;->recyclerView:Landroidx/recyclerview/widget/RecyclerView;
@@ -930,11 +930,11 @@
     .line 308
     invoke-direct {p0, v1}, Lcom/google/android/material/datepicker/MaterialCalendar;->postSmoothRecyclerViewScroll(I)V
 
-    goto :goto_1
+    goto :goto_45
 
     .line 309
-    :cond_2
-    if-eqz v3, :cond_3
+    :cond_35
+    if-eqz v3, :cond_42
 
     .line 310
     iget-object v5, p0, Lcom/google/android/material/datepicker/MaterialCalendar;->recyclerView:Landroidx/recyclerview/widget/RecyclerView;
@@ -946,19 +946,19 @@
     .line 311
     invoke-direct {p0, v1}, Lcom/google/android/material/datepicker/MaterialCalendar;->postSmoothRecyclerViewScroll(I)V
 
-    goto :goto_1
+    goto :goto_45
 
     .line 313
-    :cond_3
+    :cond_42
     invoke-direct {p0, v1}, Lcom/google/android/material/datepicker/MaterialCalendar;->postSmoothRecyclerViewScroll(I)V
 
     .line 315
-    :goto_1
+    :goto_45
     return-void
 .end method
 
 .method setSelector(Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;)V
-    .locals 5
+    .registers 7
     .param p1, "selector"    # Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
 
     .line 339
@@ -972,7 +972,7 @@
 
     const/4 v2, 0x0
 
-    if-ne p1, v0, :cond_0
+    if-ne p1, v0, :cond_2d
 
     .line 341
     iget-object v0, p0, Lcom/google/android/material/datepicker/MaterialCalendar;->yearSelector:Landroidx/recyclerview/widget/RecyclerView;
@@ -1012,13 +1012,13 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    goto :goto_0
+    goto :goto_40
 
     .line 347
-    :cond_0
+    :cond_2d
     sget-object v0, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;->DAY:Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
 
-    if-ne p1, v0, :cond_1
+    if-ne p1, v0, :cond_40
 
     .line 348
     iget-object v0, p0, Lcom/google/android/material/datepicker/MaterialCalendar;->yearFrame:Landroid/view/View;
@@ -1036,13 +1036,13 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/datepicker/MaterialCalendar;->setCurrentMonth(Lcom/google/android/material/datepicker/Month;)V
 
     .line 354
-    :cond_1
-    :goto_0
+    :cond_40
+    :goto_40
     return-void
 .end method
 
 .method toggleVisibleSelector()V
-    .locals 2
+    .registers 3
 
     .line 357
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialCalendar;, "Lcom/google/android/material/datepicker/MaterialCalendar<TS;>;"
@@ -1050,22 +1050,22 @@
 
     sget-object v1, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;->YEAR:Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_c
 
     .line 358
     sget-object v0, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;->DAY:Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
 
     invoke-virtual {p0, v0}, Lcom/google/android/material/datepicker/MaterialCalendar;->setSelector(Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;)V
 
-    goto :goto_0
+    goto :goto_17
 
     .line 359
-    :cond_0
+    :cond_c
     iget-object v0, p0, Lcom/google/android/material/datepicker/MaterialCalendar;->calendarSelector:Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
 
     sget-object v1, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;->DAY:Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_17
 
     .line 360
     sget-object v0, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;->YEAR:Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
@@ -1073,7 +1073,7 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/datepicker/MaterialCalendar;->setSelector(Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;)V
 
     .line 362
-    :cond_1
-    :goto_0
+    :cond_17
+    :goto_17
     return-void
 .end method

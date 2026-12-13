@@ -40,7 +40,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/google/android/material/tabs/TabLayout;Landroid/content/Context;)V
-    .locals 4
+    .registers 7
     .param p1, "this$0"    # Lcom/google/android/material/tabs/TabLayout;
     .param p2, "context"    # Landroid/content/Context;
 
@@ -108,7 +108,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/google/android/material/tabs/TabLayout$TabView;Landroid/content/Context;)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/tabs/TabLayout$TabView;
     .param p1, "x1"    # Landroid/content/Context;
 
@@ -119,7 +119,7 @@
 .end method
 
 .method static synthetic access$1000(Lcom/google/android/material/tabs/TabLayout$TabView;Landroid/view/View;)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/tabs/TabLayout$TabView;
     .param p1, "x1"    # Landroid/view/View;
 
@@ -130,7 +130,7 @@
 .end method
 
 .method static synthetic access$400(Lcom/google/android/material/tabs/TabLayout$TabView;Landroid/graphics/Canvas;)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/tabs/TabLayout$TabView;
     .param p1, "x1"    # Landroid/graphics/Canvas;
 
@@ -141,7 +141,7 @@
 .end method
 
 .method static synthetic access$500(Lcom/google/android/material/tabs/TabLayout$TabView;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/tabs/TabLayout$TabView;
 
     .line 2327
@@ -153,7 +153,7 @@
 .end method
 
 .method static synthetic access$600(Lcom/google/android/material/tabs/TabLayout$TabView;)Lcom/google/android/material/badge/BadgeDrawable;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/tabs/TabLayout$TabView;
 
     .line 2327
@@ -163,17 +163,17 @@
 .end method
 
 .method private addOnLayoutChangeListener(Landroid/view/View;)V
-    .locals 1
+    .registers 3
     .param p1, "view"    # Landroid/view/View;
 
     .line 2718
-    if-nez p1, :cond_0
+    if-nez p1, :cond_3
 
     .line 2719
     return-void
 
     .line 2721
-    :cond_0
+    :cond_3
     new-instance v0, Lcom/google/android/material/tabs/TabLayout$TabView$1;
 
     invoke-direct {v0, p0, p1}, Lcom/google/android/material/tabs/TabLayout$TabView$1;-><init>(Lcom/google/android/material/tabs/TabLayout$TabView;Landroid/view/View;)V
@@ -185,7 +185,7 @@
 .end method
 
 .method private approximateLineWidth(Landroid/text/Layout;IF)F
-    .locals 2
+    .registers 6
     .param p1, "layout"    # Landroid/text/Layout;
     .param p2, "line"    # I
     .param p3, "textSize"    # F
@@ -211,7 +211,7 @@
 .end method
 
 .method private clipViewToPaddingForBadge(Z)V
-    .locals 1
+    .registers 3
     .param p1, "flag"    # Z
 
     .line 2799
@@ -229,7 +229,7 @@
 
     .line 2802
     .local v0, "parent":Landroid/view/ViewGroup;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 2803
     invoke-virtual {v0, p1}, Landroid/view/ViewGroup;->setClipChildren(Z)V
@@ -238,12 +238,12 @@
     invoke-virtual {v0, p1}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
 
     .line 2806
-    :cond_0
+    :cond_14
     return-void
 .end method
 
 .method private createPreApi18BadgeAnchorRoot()Landroid/widget/FrameLayout;
-    .locals 3
+    .registers 4
 
     .line 2678
     new-instance v0, Landroid/widget/FrameLayout;
@@ -271,13 +271,13 @@
 .end method
 
 .method private drawBackground(Landroid/graphics/Canvas;)V
-    .locals 5
+    .registers 7
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 2409
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->baseBackgroundDrawable:Landroid/graphics/drawable/Drawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1e
 
     .line 2410
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->baseBackgroundDrawable:Landroid/graphics/drawable/Drawable;
@@ -306,12 +306,12 @@
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/Drawable;->draw(Landroid/graphics/Canvas;)V
 
     .line 2413
-    :cond_0
+    :cond_1e
     return-void
 .end method
 
 .method private getBadge()Lcom/google/android/material/badge/BadgeDrawable;
-    .locals 1
+    .registers 2
 
     .line 2707
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->badgeDrawable:Lcom/google/android/material/badge/BadgeDrawable;
@@ -320,7 +320,7 @@
 .end method
 
 .method private getCustomParentForBadge(Landroid/view/View;)Landroid/widget/FrameLayout;
-    .locals 2
+    .registers 4
     .param p1, "anchor"    # Landroid/view/View;
 
     .line 2898
@@ -328,20 +328,20 @@
 
     const/4 v1, 0x0
 
-    if-eq p1, v0, :cond_0
+    if-eq p1, v0, :cond_a
 
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
 
-    if-eq p1, v0, :cond_0
+    if-eq p1, v0, :cond_a
 
     .line 2899
     return-object v1
 
     .line 2901
-    :cond_0
+    :cond_a
     sget-boolean v0, Lcom/google/android/material/badge/BadgeUtils;->USE_COMPAT_PARENT:Z
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_15
 
     invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -351,17 +351,17 @@
 
     check-cast v1, Landroid/widget/FrameLayout;
 
-    :cond_1
+    :cond_15
     return-object v1
 .end method
 
 .method private getOrCreateBadge()Lcom/google/android/material/badge/BadgeDrawable;
-    .locals 2
+    .registers 3
 
     .line 2695
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->badgeDrawable:Lcom/google/android/material/badge/BadgeDrawable;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_e
 
     .line 2696
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -375,13 +375,13 @@
     iput-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->badgeDrawable:Lcom/google/android/material/badge/BadgeDrawable;
 
     .line 2698
-    :cond_0
+    :cond_e
     invoke-direct {p0}, Lcom/google/android/material/tabs/TabLayout$TabView;->tryUpdateBadgeAnchor()V
 
     .line 2699
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->badgeDrawable:Lcom/google/android/material/badge/BadgeDrawable;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_18
 
     .line 2702
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->badgeDrawable:Lcom/google/android/material/badge/BadgeDrawable;
@@ -389,7 +389,7 @@
     return-object v0
 
     .line 2700
-    :cond_1
+    :cond_18
     new-instance v0, Ljava/lang/IllegalStateException;
 
     const-string v1, "Unable to create badge"
@@ -400,26 +400,26 @@
 .end method
 
 .method private hasBadgeDrawable()Z
-    .locals 1
+    .registers 2
 
     .line 2893
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->badgeDrawable:Lcom/google/android/material/badge/BadgeDrawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_6
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_7
 
-    :cond_0
+    :cond_6
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_7
     return v0
 .end method
 
 .method private inflateAndAddDefaultIconView()V
-    .locals 4
+    .registers 5
 
     .line 2651
     move-object v0, p0
@@ -430,7 +430,7 @@
 
     const/4 v2, 0x0
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_d
 
     .line 2653
     invoke-direct {p0}, Lcom/google/android/material/tabs/TabLayout$TabView;->createPreApi18BadgeAnchorRoot()Landroid/widget/FrameLayout;
@@ -441,7 +441,7 @@
     invoke-virtual {p0, v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;I)V
 
     .line 2656
-    :cond_0
+    :cond_d
     nop
 
     .line 2658
@@ -474,7 +474,7 @@
 .end method
 
 .method private inflateAndAddDefaultTextView()V
-    .locals 4
+    .registers 5
 
     .line 2664
     move-object v0, p0
@@ -483,7 +483,7 @@
     .local v0, "textViewParent":Landroid/view/ViewGroup;
     sget-boolean v1, Lcom/google/android/material/badge/BadgeUtils;->USE_COMPAT_PARENT:Z
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_c
 
     .line 2666
     invoke-direct {p0}, Lcom/google/android/material/tabs/TabLayout$TabView;->createPreApi18BadgeAnchorRoot()Landroid/widget/FrameLayout;
@@ -494,7 +494,7 @@
     invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 2669
-    :cond_0
+    :cond_c
     nop
 
     .line 2671
@@ -529,7 +529,7 @@
 .end method
 
 .method private tryAttachBadgeToAnchor(Landroid/view/View;)V
-    .locals 2
+    .registers 4
     .param p1, "anchorView"    # Landroid/view/View;
 
     .line 2774
@@ -537,14 +537,14 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_7
 
     .line 2775
     return-void
 
     .line 2777
-    :cond_0
-    if-eqz p1, :cond_1
+    :cond_7
+    if-eqz p1, :cond_18
 
     .line 2778
     const/4 v0, 0x0
@@ -566,25 +566,25 @@
     iput-object p1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->badgeAnchorView:Landroid/view/View;
 
     .line 2783
-    :cond_1
+    :cond_18
     return-void
 .end method
 
 .method private tryRemoveBadgeFromAnchor()V
-    .locals 2
+    .registers 3
 
     .line 2786
     invoke-direct {p0}, Lcom/google/android/material/tabs/TabLayout$TabView;->hasBadgeDrawable()Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_7
 
     .line 2787
     return-void
 
     .line 2789
-    :cond_0
+    :cond_7
     const/4 v0, 0x1
 
     invoke-direct {p0, v0}, Lcom/google/android/material/tabs/TabLayout$TabView;->clipViewToPaddingForBadge(Z)V
@@ -592,7 +592,7 @@
     .line 2790
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->badgeAnchorView:Landroid/view/View;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_19
 
     .line 2791
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->badgeDrawable:Lcom/google/android/material/badge/BadgeDrawable;
@@ -607,43 +607,43 @@
     iput-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->badgeAnchorView:Landroid/view/View;
 
     .line 2794
-    :cond_1
+    :cond_19
     return-void
 .end method
 
 .method private tryUpdateBadgeAnchor()V
-    .locals 2
+    .registers 3
 
     .line 2742
     invoke-direct {p0}, Lcom/google/android/material/tabs/TabLayout$TabView;->hasBadgeDrawable()Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_7
 
     .line 2743
     return-void
 
     .line 2745
-    :cond_0
+    :cond_7
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customView:Landroid/view/View;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_f
 
     .line 2747
     invoke-direct {p0}, Lcom/google/android/material/tabs/TabLayout$TabView;->tryRemoveBadgeFromAnchor()V
 
-    goto :goto_0
+    goto :goto_5d
 
     .line 2749
-    :cond_1
+    :cond_f
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->iconView:Landroid/widget/ImageView;
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_34
 
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->tab:Lcom/google/android/material/tabs/TabLayout$Tab;
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_34
 
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->tab:Lcom/google/android/material/tabs/TabLayout$Tab;
 
@@ -651,14 +651,14 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_34
 
     .line 2750
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->badgeAnchorView:Landroid/view/View;
 
     iget-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->iconView:Landroid/widget/ImageView;
 
-    if-eq v0, v1, :cond_2
+    if-eq v0, v1, :cond_2e
 
     .line 2751
     invoke-direct {p0}, Lcom/google/android/material/tabs/TabLayout$TabView;->tryRemoveBadgeFromAnchor()V
@@ -668,25 +668,25 @@
 
     invoke-direct {p0, v0}, Lcom/google/android/material/tabs/TabLayout$TabView;->tryAttachBadgeToAnchor(Landroid/view/View;)V
 
-    goto :goto_0
+    goto :goto_5d
 
     .line 2755
-    :cond_2
+    :cond_2e
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->iconView:Landroid/widget/ImageView;
 
     invoke-direct {p0, v0}, Lcom/google/android/material/tabs/TabLayout$TabView;->tryUpdateBadgeDrawableBounds(Landroid/view/View;)V
 
-    goto :goto_0
+    goto :goto_5d
 
     .line 2757
-    :cond_3
+    :cond_34
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
 
-    if-eqz v0, :cond_5
+    if-eqz v0, :cond_5a
 
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->tab:Lcom/google/android/material/tabs/TabLayout$Tab;
 
-    if-eqz v0, :cond_5
+    if-eqz v0, :cond_5a
 
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->tab:Lcom/google/android/material/tabs/TabLayout$Tab;
 
@@ -697,14 +697,14 @@
 
     const/4 v1, 0x1
 
-    if-ne v0, v1, :cond_5
+    if-ne v0, v1, :cond_5a
 
     .line 2760
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->badgeAnchorView:Landroid/view/View;
 
     iget-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
 
-    if-eq v0, v1, :cond_4
+    if-eq v0, v1, :cond_54
 
     .line 2761
     invoke-direct {p0}, Lcom/google/android/material/tabs/TabLayout$TabView;->tryRemoveBadgeFromAnchor()V
@@ -714,27 +714,27 @@
 
     invoke-direct {p0, v0}, Lcom/google/android/material/tabs/TabLayout$TabView;->tryAttachBadgeToAnchor(Landroid/view/View;)V
 
-    goto :goto_0
+    goto :goto_5d
 
     .line 2765
-    :cond_4
+    :cond_54
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
 
     invoke-direct {p0, v0}, Lcom/google/android/material/tabs/TabLayout$TabView;->tryUpdateBadgeDrawableBounds(Landroid/view/View;)V
 
-    goto :goto_0
+    goto :goto_5d
 
     .line 2768
-    :cond_5
+    :cond_5a
     invoke-direct {p0}, Lcom/google/android/material/tabs/TabLayout$TabView;->tryRemoveBadgeFromAnchor()V
 
     .line 2771
-    :goto_0
+    :goto_5d
     return-void
 .end method
 
 .method private tryUpdateBadgeDrawableBounds(Landroid/view/View;)V
-    .locals 2
+    .registers 4
     .param p1, "anchor"    # Landroid/view/View;
 
     .line 2887
@@ -742,11 +742,11 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_13
 
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->badgeAnchorView:Landroid/view/View;
 
-    if-ne p1, v0, :cond_0
+    if-ne p1, v0, :cond_13
 
     .line 2888
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->badgeDrawable:Lcom/google/android/material/badge/BadgeDrawable;
@@ -758,12 +758,12 @@
     invoke-static {v0, p1, v1}, Lcom/google/android/material/badge/BadgeUtils;->setBadgeDrawableBounds(Lcom/google/android/material/badge/BadgeDrawable;Landroid/view/View;Landroid/widget/FrameLayout;)V
 
     .line 2890
-    :cond_0
+    :cond_13
     return-void
 .end method
 
 .method private updateBackgroundDrawable(Landroid/content/Context;)V
-    .locals 7
+    .registers 9
     .param p1, "context"    # Landroid/content/Context;
 
     .line 2354
@@ -773,7 +773,7 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_27
 
     .line 2355
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->this$0:Lcom/google/android/material/tabs/TabLayout;
@@ -789,7 +789,7 @@
     .line 2356
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->baseBackgroundDrawable:Landroid/graphics/drawable/Drawable;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_29
 
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->baseBackgroundDrawable:Landroid/graphics/drawable/Drawable;
 
@@ -797,7 +797,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_29
 
     .line 2357
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->baseBackgroundDrawable:Landroid/graphics/drawable/Drawable;
@@ -808,15 +808,15 @@
 
     invoke-virtual {v0, v2}, Landroid/graphics/drawable/Drawable;->setState([I)Z
 
-    goto :goto_0
+    goto :goto_29
 
     .line 2360
-    :cond_0
+    :cond_27
     iput-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->baseBackgroundDrawable:Landroid/graphics/drawable/Drawable;
 
     .line 2364
-    :cond_1
-    :goto_0
+    :cond_29
+    :goto_29
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
@@ -832,7 +832,7 @@
 
     iget-object v2, v2, Lcom/google/android/material/tabs/TabLayout;->tabRippleColorStateList:Landroid/content/res/ColorStateList;
 
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_68
 
     .line 2368
     new-instance v2, Landroid/graphics/drawable/GradientDrawable;
@@ -871,28 +871,28 @@
 
     iget-boolean v5, v5, Lcom/google/android/material/tabs/TabLayout;->unboundedRipple:Z
 
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_5a
 
     move-object v5, v1
 
-    goto :goto_1
+    goto :goto_5b
 
-    :cond_2
+    :cond_5a
     move-object v5, v0
 
-    :goto_1
+    :goto_5b
     iget-object v6, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->this$0:Lcom/google/android/material/tabs/TabLayout;
 
     iget-boolean v6, v6, Lcom/google/android/material/tabs/TabLayout;->unboundedRipple:Z
 
-    if-eqz v6, :cond_3
+    if-eqz v6, :cond_62
 
-    goto :goto_2
+    goto :goto_63
 
-    :cond_3
+    :cond_62
     move-object v1, v2
 
-    :goto_2
+    :goto_63
     invoke-direct {v4, v3, v5, v1}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
     move-object v1, v4
@@ -901,16 +901,16 @@
     .end local v2    # "maskDrawable":Landroid/graphics/drawable/GradientDrawable;
     .end local v3    # "rippleColor":Landroid/content/res/ColorStateList;
     .local v1, "background":Landroid/graphics/drawable/Drawable;
-    goto :goto_3
+    goto :goto_69
 
     .line 2392
     .end local v1    # "background":Landroid/graphics/drawable/Drawable;
-    :cond_4
+    :cond_68
     move-object v1, v0
 
     .line 2394
     .restart local v1    # "background":Landroid/graphics/drawable/Drawable;
-    :goto_3
+    :goto_69
     invoke-static {p0, v1}, Landroidx/core/view/ViewCompat;->setBackground(Landroid/view/View;Landroid/graphics/drawable/Drawable;)V
 
     .line 2395
@@ -923,7 +923,7 @@
 .end method
 
 .method private updateTextAndIcon(Landroid/widget/TextView;Landroid/widget/ImageView;)V
-    .locals 9
+    .registers 12
     .param p1, "textView"    # Landroid/widget/TextView;
     .param p2, "iconView"    # Landroid/widget/ImageView;
 
@@ -934,7 +934,7 @@
 
     nop
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1e
 
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->tab:Lcom/google/android/material/tabs/TabLayout$Tab;
 
@@ -945,7 +945,7 @@
 
     nop
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1e
 
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->tab:Lcom/google/android/material/tabs/TabLayout$Tab;
 
@@ -962,19 +962,19 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_1f
 
-    :cond_0
+    :cond_1e
     move-object v0, v1
 
-    :goto_0
+    :goto_1f
     nop
 
     .line 2823
     .local v0, "icon":Landroid/graphics/drawable/Drawable;
     iget-object v2, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->tab:Lcom/google/android/material/tabs/TabLayout$Tab;
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_2b
 
     iget-object v2, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->tab:Lcom/google/android/material/tabs/TabLayout$Tab;
 
@@ -982,22 +982,22 @@
 
     move-result-object v2
 
-    goto :goto_1
+    goto :goto_2c
 
-    :cond_1
+    :cond_2b
     move-object v2, v1
 
     .line 2825
     .local v2, "text":Ljava/lang/CharSequence;
-    :goto_1
+    :goto_2c
     const/16 v3, 0x8
 
     const/4 v4, 0x0
 
-    if-eqz p2, :cond_3
+    if-eqz p2, :cond_43
 
     .line 2826
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_3d
 
     .line 2827
     invoke-virtual {p2, v0}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
@@ -1008,18 +1008,18 @@
     .line 2829
     invoke-virtual {p0, v4}, Landroid/view/View;->setVisibility(I)V
 
-    goto :goto_2
+    goto :goto_43
 
     .line 2831
-    :cond_2
+    :cond_3d
     invoke-virtual {p2, v3}, Landroid/widget/ImageView;->setVisibility(I)V
 
     .line 2832
     invoke-virtual {p2, v1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 2836
-    :cond_3
-    :goto_2
+    :cond_43
+    :goto_43
     invoke-static {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v5
@@ -1030,10 +1030,10 @@
 
     .line 2837
     .local v5, "hasText":Z
-    if-eqz p1, :cond_6
+    if-eqz p1, :cond_69
 
     .line 2838
-    if-eqz v5, :cond_5
+    if-eqz v5, :cond_63
 
     .line 2839
     invoke-virtual {p1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -1041,38 +1041,39 @@
     .line 2840
     iget-object v7, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->tab:Lcom/google/android/material/tabs/TabLayout$Tab;
 
+    # getter for: Lcom/google/android/material/tabs/TabLayout$Tab;->labelVisibilityMode:I
     invoke-static {v7}, Lcom/google/android/material/tabs/TabLayout$Tab;->access$1100(Lcom/google/android/material/tabs/TabLayout$Tab;)I
 
     move-result v7
 
-    if-ne v7, v6, :cond_4
+    if-ne v7, v6, :cond_5c
 
     .line 2841
     invoke-virtual {p1, v4}, Landroid/view/View;->setVisibility(I)V
 
-    goto :goto_3
+    goto :goto_5f
 
     .line 2843
-    :cond_4
+    :cond_5c
     invoke-virtual {p1, v3}, Landroid/view/View;->setVisibility(I)V
 
     .line 2845
-    :goto_3
+    :goto_5f
     invoke-virtual {p0, v4}, Landroid/view/View;->setVisibility(I)V
 
-    goto :goto_4
+    goto :goto_69
 
     .line 2847
-    :cond_5
+    :cond_63
     invoke-virtual {p1, v3}, Landroid/view/View;->setVisibility(I)V
 
     .line 2848
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 2852
-    :cond_6
-    :goto_4
-    if-eqz p2, :cond_9
+    :cond_69
+    :goto_69
+    if-eqz p2, :cond_aa
 
     .line 2853
     invoke-virtual {p2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -1087,13 +1088,13 @@
 
     .line 2855
     .local v7, "iconMargin":I
-    if-eqz v5, :cond_7
+    if-eqz v5, :cond_83
 
     invoke-virtual {p2}, Landroid/view/View;->getVisibility()I
 
     move-result v8
 
-    if-nez v8, :cond_7
+    if-nez v8, :cond_83
 
     .line 2857
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -1107,19 +1108,19 @@
     float-to-int v7, v3
 
     .line 2859
-    :cond_7
+    :cond_83
     iget-object v3, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->this$0:Lcom/google/android/material/tabs/TabLayout;
 
     iget-boolean v3, v3, Lcom/google/android/material/tabs/TabLayout;->inlineLabel:Z
 
-    if-eqz v3, :cond_8
+    if-eqz v3, :cond_9b
 
     .line 2860
     invoke-static {v6}, Landroidx/core/view/MarginLayoutParamsCompat;->getMarginEnd(Landroid/view/ViewGroup$MarginLayoutParams;)I
 
     move-result v3
 
-    if-eq v7, v3, :cond_9
+    if-eq v7, v3, :cond_aa
 
     .line 2861
     invoke-static {v6, v7}, Landroidx/core/view/MarginLayoutParamsCompat;->setMarginEnd(Landroid/view/ViewGroup$MarginLayoutParams;I)V
@@ -1133,13 +1134,13 @@
     .line 2865
     invoke-virtual {p2}, Landroid/view/View;->requestLayout()V
 
-    goto :goto_5
+    goto :goto_aa
 
     .line 2868
-    :cond_8
+    :cond_9b
     iget v3, v6, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
 
-    if-eq v7, v3, :cond_9
+    if-eq v7, v3, :cond_aa
 
     .line 2869
     iput v7, v6, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
@@ -1156,34 +1157,35 @@
     .line 2878
     .end local v6    # "lp":Landroid/view/ViewGroup$MarginLayoutParams;
     .end local v7    # "iconMargin":I
-    :cond_9
-    :goto_5
+    :cond_aa
+    :goto_aa
     iget-object v3, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->tab:Lcom/google/android/material/tabs/TabLayout$Tab;
 
-    if-eqz v3, :cond_a
+    if-eqz v3, :cond_b4
 
     iget-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->tab:Lcom/google/android/material/tabs/TabLayout$Tab;
 
+    # getter for: Lcom/google/android/material/tabs/TabLayout$Tab;->contentDesc:Ljava/lang/CharSequence;
     invoke-static {v1}, Lcom/google/android/material/tabs/TabLayout$Tab;->access$200(Lcom/google/android/material/tabs/TabLayout$Tab;)Ljava/lang/CharSequence;
 
     move-result-object v1
 
     .line 2880
     .local v1, "contentDesc":Ljava/lang/CharSequence;
-    :cond_a
+    :cond_b4
     nop
 
     .line 2881
-    if-eqz v5, :cond_b
+    if-eqz v5, :cond_b9
 
     move-object v3, v2
 
-    goto :goto_6
+    goto :goto_ba
 
-    :cond_b
+    :cond_b9
     move-object v3, v1
 
-    :goto_6
+    :goto_ba
     invoke-static {p0, v3}, Landroidx/appcompat/widget/TooltipCompat;->setTooltipText(Landroid/view/View;Ljava/lang/CharSequence;)V
 
     .line 2883
@@ -1193,7 +1195,7 @@
 
 # virtual methods
 .method protected drawableStateChanged()V
-    .locals 3
+    .registers 4
 
     .line 2417
     invoke-super {p0}, Landroid/view/View;->drawableStateChanged()V
@@ -1211,7 +1213,7 @@
     .local v1, "state":[I
     iget-object v2, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->baseBackgroundDrawable:Landroid/graphics/drawable/Drawable;
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1b
 
     iget-object v2, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->baseBackgroundDrawable:Landroid/graphics/drawable/Drawable;
 
@@ -1219,7 +1221,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1b
 
     .line 2421
     iget-object v2, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->baseBackgroundDrawable:Landroid/graphics/drawable/Drawable;
@@ -1231,8 +1233,8 @@
     or-int/2addr v0, v2
 
     .line 2424
-    :cond_0
-    if-eqz v0, :cond_1
+    :cond_1b
+    if-eqz v0, :cond_25
 
     .line 2425
     invoke-virtual {p0}, Landroid/view/View;->invalidate()V
@@ -1243,12 +1245,12 @@
     invoke-virtual {v2}, Landroid/view/View;->invalidate()V
 
     .line 2428
-    :cond_1
+    :cond_25
     return-void
 .end method
 
 .method getContentHeight()I
-    .locals 9
+    .registers 10
 
     .line 2933
     const/4 v0, 0x0
@@ -1285,33 +1287,33 @@
 
     aput-object v5, v7, v4
 
-    :goto_0
-    if-ge v8, v6, :cond_3
+    :goto_15
+    if-ge v8, v6, :cond_3a
 
     aget-object v4, v7, v8
 
     .line 2938
     .local v4, "view":Landroid/view/View;
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_38
 
     invoke-virtual {v4}, Landroid/view/View;->getVisibility()I
 
     move-result v5
 
-    if-nez v5, :cond_2
+    if-nez v5, :cond_38
 
     .line 2939
     invoke-virtual {v4}, Landroid/view/View;->getTop()I
 
     move-result v5
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_2b
 
     invoke-static {v1, v5}, Ljava/lang/Math;->min(II)I
 
     move-result v5
 
-    :cond_0
+    :cond_2b
     move v1, v5
 
     .line 2940
@@ -1319,13 +1321,13 @@
 
     move-result v5
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_36
 
     invoke-static {v2, v5}, Ljava/lang/Math;->max(II)I
 
     move-result v5
 
-    :cond_1
+    :cond_36
     move v2, v5
 
     .line 2941
@@ -1333,20 +1335,20 @@
 
     .line 2937
     .end local v4    # "view":Landroid/view/View;
-    :cond_2
+    :cond_38
     add-int/2addr v8, v3
 
-    goto :goto_0
+    goto :goto_15
 
     .line 2945
-    :cond_3
+    :cond_3a
     sub-int v3, v2, v1
 
     return v3
 .end method
 
 .method getContentWidth()I
-    .locals 9
+    .registers 10
 
     .line 2911
     const/4 v0, 0x0
@@ -1383,33 +1385,33 @@
 
     aput-object v5, v7, v4
 
-    :goto_0
-    if-ge v8, v6, :cond_3
+    :goto_15
+    if-ge v8, v6, :cond_3a
 
     aget-object v4, v7, v8
 
     .line 2916
     .local v4, "view":Landroid/view/View;
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_38
 
     invoke-virtual {v4}, Landroid/view/View;->getVisibility()I
 
     move-result v5
 
-    if-nez v5, :cond_2
+    if-nez v5, :cond_38
 
     .line 2917
     invoke-virtual {v4}, Landroid/view/View;->getLeft()I
 
     move-result v5
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_2b
 
     invoke-static {v1, v5}, Ljava/lang/Math;->min(II)I
 
     move-result v5
 
-    :cond_0
+    :cond_2b
     move v1, v5
 
     .line 2918
@@ -1417,13 +1419,13 @@
 
     move-result v5
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_36
 
     invoke-static {v2, v5}, Ljava/lang/Math;->max(II)I
 
     move-result v5
 
-    :cond_1
+    :cond_36
     move v2, v5
 
     .line 2919
@@ -1431,20 +1433,20 @@
 
     .line 2915
     .end local v4    # "view":Landroid/view/View;
-    :cond_2
+    :cond_38
     add-int/2addr v8, v3
 
-    goto :goto_0
+    goto :goto_15
 
     .line 2923
-    :cond_3
+    :cond_3a
     sub-int v3, v2, v1
 
     return v3
 .end method
 
 .method public getTab()Lcom/google/android/material/tabs/TabLayout$Tab;
-    .locals 1
+    .registers 2
 
     .line 2950
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->tab:Lcom/google/android/material/tabs/TabLayout$Tab;
@@ -1453,7 +1455,7 @@
 .end method
 
 .method public onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
-    .locals 8
+    .registers 10
     .param p1, "info"    # Landroid/view/accessibility/AccessibilityNodeInfo;
 
     .line 2471
@@ -1462,7 +1464,7 @@
     .line 2472
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->badgeDrawable:Lcom/google/android/material/badge/BadgeDrawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_30
 
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->badgeDrawable:Lcom/google/android/material/badge/BadgeDrawable;
 
@@ -1470,7 +1472,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_30
 
     .line 2473
     invoke-virtual {p0}, Landroid/view/View;->getContentDescription()Ljava/lang/CharSequence;
@@ -1507,7 +1509,7 @@
 
     .line 2477
     .end local v0    # "customContentDescription":Ljava/lang/CharSequence;
-    :cond_0
+    :cond_30
     invoke-static {p1}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->wrap(Landroid/view/accessibility/AccessibilityNodeInfo;)Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;
 
     move-result-object v0
@@ -1547,7 +1549,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_58
 
     .line 2487
     const/4 v1, 0x0
@@ -1560,7 +1562,7 @@
     invoke-virtual {v0, v1}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->removeAction(Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;)Z
 
     .line 2490
-    :cond_1
+    :cond_58
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -1578,7 +1580,7 @@
 .end method
 
 .method public onMeasure(II)V
-    .locals 17
+    .registers 20
     .param p1, "origWidthMeasureSpec"    # I
     .param p2, "origHeightMeasureSpec"    # I
 
@@ -1609,14 +1611,14 @@
 
     .line 2502
     .local v4, "heightMeasureSpec":I
-    if-lez v3, :cond_1
+    if-lez v3, :cond_23
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_18
 
-    if-le v1, v3, :cond_1
+    if-le v1, v3, :cond_23
 
     .line 2505
-    :cond_0
+    :cond_18
     iget-object v5, v0, Lcom/google/android/material/tabs/TabLayout$TabView;->this$0:Lcom/google/android/material/tabs/TabLayout;
 
     iget v5, v5, Lcom/google/android/material/tabs/TabLayout;->tabMaxWidth:I
@@ -1628,22 +1630,22 @@
     move-result v5
 
     .local v5, "widthMeasureSpec":I
-    goto :goto_0
+    goto :goto_25
 
     .line 2508
     .end local v5    # "widthMeasureSpec":I
-    :cond_1
+    :cond_23
     move/from16 v5, p1
 
     .line 2512
     .restart local v5    # "widthMeasureSpec":I
-    :goto_0
+    :goto_25
     invoke-super {v0, v5, v4}, Landroid/widget/LinearLayout;->onMeasure(II)V
 
     .line 2515
     iget-object v6, v0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
 
-    if-eqz v6, :cond_7
+    if-eqz v6, :cond_ac
 
     .line 2516
     iget-object v6, v0, Lcom/google/android/material/tabs/TabLayout$TabView;->this$0:Lcom/google/android/material/tabs/TabLayout;
@@ -1660,7 +1662,7 @@
 
     const/4 v9, 0x1
 
-    if-eqz v8, :cond_2
+    if-eqz v8, :cond_41
 
     iget-object v8, v0, Lcom/google/android/material/tabs/TabLayout$TabView;->iconView:Landroid/widget/ImageView;
 
@@ -1668,18 +1670,18 @@
 
     move-result v8
 
-    if-nez v8, :cond_2
+    if-nez v8, :cond_41
 
     .line 2521
     const/4 v7, 0x1
 
-    goto :goto_1
+    goto :goto_51
 
     .line 2522
-    :cond_2
+    :cond_41
     iget-object v8, v0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
 
-    if-eqz v8, :cond_3
+    if-eqz v8, :cond_51
 
     iget-object v8, v0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
 
@@ -1687,7 +1689,7 @@
 
     move-result v8
 
-    if-le v8, v9, :cond_3
+    if-le v8, v9, :cond_51
 
     .line 2524
     iget-object v8, v0, Lcom/google/android/material/tabs/TabLayout$TabView;->this$0:Lcom/google/android/material/tabs/TabLayout;
@@ -1695,8 +1697,8 @@
     iget v6, v8, Lcom/google/android/material/tabs/TabLayout;->tabTextMultiLineSize:F
 
     .line 2527
-    :cond_3
-    :goto_1
+    :cond_51
+    :goto_51
     iget-object v8, v0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
 
     invoke-virtual {v8}, Landroid/widget/TextView;->getTextSize()F
@@ -1723,14 +1725,14 @@
     .local v11, "curMaxLines":I
     cmpl-float v12, v6, v8
 
-    if-nez v12, :cond_4
+    if-nez v12, :cond_6b
 
-    if-ltz v11, :cond_7
+    if-ltz v11, :cond_ac
 
-    if-eq v7, v11, :cond_7
+    if-eq v7, v11, :cond_ac
 
     .line 2533
-    :cond_4
+    :cond_6b
     const/4 v12, 0x1
 
     .line 2535
@@ -1741,13 +1743,13 @@
 
     const/4 v14, 0x0
 
-    if-ne v13, v9, :cond_6
+    if-ne v13, v9, :cond_9d
 
     cmpl-float v13, v6, v8
 
-    if-lez v13, :cond_6
+    if-lez v13, :cond_9d
 
-    if-ne v10, v9, :cond_6
+    if-ne v10, v9, :cond_9d
 
     .line 2541
     iget-object v9, v0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
@@ -1762,7 +1764,7 @@
 
     nop
 
-    if-eqz v9, :cond_5
+    if-eqz v9, :cond_9c
 
     .line 2543
     invoke-direct {v0, v9, v14, v6}, Lcom/google/android/material/tabs/TabLayout$TabView;->approximateLineWidth(Landroid/text/Layout;IF)F
@@ -1790,16 +1792,16 @@
 
     cmpl-float v13, v13, v15
 
-    if-lez v13, :cond_6
+    if-lez v13, :cond_9d
 
     .line 2545
-    :cond_5
+    :cond_9c
     const/4 v12, 0x0
 
     .line 2549
     .end local v9    # "layout":Landroid/text/Layout;
-    :cond_6
-    if-eqz v12, :cond_7
+    :cond_9d
+    if-eqz v12, :cond_ac
 
     .line 2550
     iget-object v9, v0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
@@ -1821,12 +1823,12 @@
     .end local v10    # "curLineCount":I
     .end local v11    # "curMaxLines":I
     .end local v12    # "updateTextView":Z
-    :cond_7
+    :cond_ac
     return-void
 .end method
 
 .method public performClick()Z
-    .locals 2
+    .registers 3
 
     .line 2432
     invoke-super {p0}, Landroid/view/View;->performClick()Z
@@ -1837,10 +1839,10 @@
     .local v0, "handled":Z
     iget-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->tab:Lcom/google/android/material/tabs/TabLayout$Tab;
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_15
 
     .line 2435
-    if-nez v0, :cond_0
+    if-nez v0, :cond_e
 
     .line 2436
     const/4 v1, 0x0
@@ -1848,7 +1850,7 @@
     invoke-virtual {p0, v1}, Landroid/view/View;->playSoundEffect(I)V
 
     .line 2438
-    :cond_0
+    :cond_e
     iget-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->tab:Lcom/google/android/material/tabs/TabLayout$Tab;
 
     invoke-virtual {v1}, Lcom/google/android/material/tabs/TabLayout$Tab;->select()V
@@ -1859,12 +1861,12 @@
     return v1
 
     .line 2441
-    :cond_1
+    :cond_15
     return v0
 .end method
 
 .method reset()V
-    .locals 1
+    .registers 2
 
     .line 2566
     const/4 v0, 0x0
@@ -1881,7 +1883,7 @@
 .end method
 
 .method public setSelected(Z)V
-    .locals 2
+    .registers 4
     .param p1, "selected"    # Z
 
     .line 2447
@@ -1889,18 +1891,18 @@
 
     move-result v0
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_8
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_9
 
-    :cond_0
+    :cond_8
     const/4 v0, 0x0
 
     .line 2449
     .local v0, "changed":Z
-    :goto_0
+    :goto_9
     invoke-super {p0, p1}, Landroid/view/View;->setSelected(Z)V
 
     .line 2451
@@ -1909,7 +1911,7 @@
     .line 2458
     iget-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_16
 
     .line 2459
     iget-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
@@ -1917,10 +1919,10 @@
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setSelected(Z)V
 
     .line 2461
-    :cond_1
+    :cond_16
     iget-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->iconView:Landroid/widget/ImageView;
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_1f
 
     .line 2462
     iget-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->iconView:Landroid/widget/ImageView;
@@ -1928,10 +1930,10 @@
     invoke-virtual {v1, p1}, Landroid/widget/ImageView;->setSelected(Z)V
 
     .line 2464
-    :cond_2
+    :cond_1f
     iget-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customView:Landroid/view/View;
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_28
 
     .line 2465
     iget-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customView:Landroid/view/View;
@@ -1939,18 +1941,18 @@
     invoke-virtual {v1, p1}, Landroid/view/View;->setSelected(Z)V
 
     .line 2467
-    :cond_3
+    :cond_28
     return-void
 .end method
 
 .method setTab(Lcom/google/android/material/tabs/TabLayout$Tab;)V
-    .locals 1
+    .registers 3
     .param p1, "tab"    # Lcom/google/android/material/tabs/TabLayout$Tab;
 
     .line 2559
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->tab:Lcom/google/android/material/tabs/TabLayout$Tab;
 
-    if-eq p1, v0, :cond_0
+    if-eq p1, v0, :cond_9
 
     .line 2560
     iput-object p1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->tab:Lcom/google/android/material/tabs/TabLayout$Tab;
@@ -1959,12 +1961,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/tabs/TabLayout$TabView;->update()V
 
     .line 2563
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method final update()V
-    .locals 6
+    .registers 7
 
     .line 2571
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->tab:Lcom/google/android/material/tabs/TabLayout$Tab;
@@ -1973,21 +1975,21 @@
     .local v0, "tab":Lcom/google/android/material/tabs/TabLayout$Tab;
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
     invoke-virtual {v0}, Lcom/google/android/material/tabs/TabLayout$Tab;->getCustomView()Landroid/view/View;
 
     move-result-object v2
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_a
     move-object v2, v1
 
     .line 2573
     .local v2, "custom":Landroid/view/View;
-    :goto_0
-    if-eqz v2, :cond_6
+    :goto_b
+    if-eqz v2, :cond_5c
 
     .line 2574
     invoke-virtual {v2}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
@@ -1996,10 +1998,10 @@
 
     .line 2575
     .local v3, "customParent":Landroid/view/ViewParent;
-    if-eq v3, p0, :cond_2
+    if-eq v3, p0, :cond_1e
 
     .line 2576
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_1b
 
     .line 2577
     move-object v4, v3
@@ -2009,11 +2011,11 @@
     invoke-virtual {v4, v2}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
     .line 2579
-    :cond_1
+    :cond_1b
     invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 2581
-    :cond_2
+    :cond_1e
     iput-object v2, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customView:Landroid/view/View;
 
     .line 2582
@@ -2021,7 +2023,7 @@
 
     const/16 v5, 0x8
 
-    if-eqz v4, :cond_3
+    if-eqz v4, :cond_2b
 
     .line 2583
     iget-object v4, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
@@ -2029,10 +2031,10 @@
     invoke-virtual {v4, v5}, Landroid/view/View;->setVisibility(I)V
 
     .line 2585
-    :cond_3
+    :cond_2b
     iget-object v4, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->iconView:Landroid/widget/ImageView;
 
-    if-eqz v4, :cond_4
+    if-eqz v4, :cond_39
 
     .line 2586
     iget-object v4, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->iconView:Landroid/widget/ImageView;
@@ -2045,7 +2047,7 @@
     invoke-virtual {v4, v1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 2590
-    :cond_4
+    :cond_39
     const v4, 0x1020014
 
     invoke-virtual {v2, v4}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -2059,7 +2061,7 @@
     .line 2591
     iget-object v4, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customTextView:Landroid/widget/TextView;
 
-    if-eqz v4, :cond_5
+    if-eqz v4, :cond_50
 
     .line 2592
     iget-object v4, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customTextView:Landroid/widget/TextView;
@@ -2071,7 +2073,7 @@
     iput v4, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->defaultMaxLines:I
 
     .line 2594
-    :cond_5
+    :cond_50
     const v4, 0x1020006
 
     invoke-virtual {v2, v4}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -2084,13 +2086,13 @@
 
     .line 2595
     .end local v3    # "customParent":Landroid/view/ViewParent;
-    goto :goto_1
+    goto :goto_6b
 
     .line 2597
-    :cond_6
+    :cond_5c
     iget-object v3, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customView:Landroid/view/View;
 
-    if-eqz v3, :cond_7
+    if-eqz v3, :cond_67
 
     .line 2598
     iget-object v3, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customView:Landroid/view/View;
@@ -2101,36 +2103,36 @@
     iput-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customView:Landroid/view/View;
 
     .line 2601
-    :cond_7
+    :cond_67
     iput-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customTextView:Landroid/widget/TextView;
 
     .line 2602
     iput-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customIconView:Landroid/widget/ImageView;
 
     .line 2605
-    :goto_1
+    :goto_6b
     iget-object v3, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customView:Landroid/view/View;
 
-    if-nez v3, :cond_d
+    if-nez v3, :cond_df
 
     .line 2607
     iget-object v3, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->iconView:Landroid/widget/ImageView;
 
-    if-nez v3, :cond_8
+    if-nez v3, :cond_76
 
     .line 2608
     invoke-direct {p0}, Lcom/google/android/material/tabs/TabLayout$TabView;->inflateAndAddDefaultIconView()V
 
     .line 2610
-    :cond_8
-    if-eqz v0, :cond_9
+    :cond_76
+    if-eqz v0, :cond_8b
 
     .line 2611
     invoke-virtual {v0}, Lcom/google/android/material/tabs/TabLayout$Tab;->getIcon()Landroid/graphics/drawable/Drawable;
 
     move-result-object v3
 
-    if-eqz v3, :cond_9
+    if-eqz v3, :cond_8b
 
     .line 2612
     invoke-virtual {v0}, Lcom/google/android/material/tabs/TabLayout$Tab;->getIcon()Landroid/graphics/drawable/Drawable;
@@ -2145,17 +2147,17 @@
 
     move-result-object v1
 
-    goto :goto_2
+    goto :goto_8c
 
-    :cond_9
+    :cond_8b
     nop
 
-    :goto_2
+    :goto_8c
     nop
 
     .line 2614
     .local v1, "icon":Landroid/graphics/drawable/Drawable;
-    if-eqz v1, :cond_a
+    if-eqz v1, :cond_a3
 
     .line 2615
     iget-object v3, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->this$0:Lcom/google/android/material/tabs/TabLayout;
@@ -2169,7 +2171,7 @@
 
     iget-object v3, v3, Lcom/google/android/material/tabs/TabLayout;->tabIconTintMode:Landroid/graphics/PorterDuff$Mode;
 
-    if-eqz v3, :cond_a
+    if-eqz v3, :cond_a3
 
     .line 2617
     iget-object v3, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->this$0:Lcom/google/android/material/tabs/TabLayout;
@@ -2179,10 +2181,10 @@
     invoke-static {v1, v3}, Landroidx/core/graphics/drawable/DrawableCompat;->setTintMode(Landroid/graphics/drawable/Drawable;Landroid/graphics/PorterDuff$Mode;)V
 
     .line 2621
-    :cond_a
+    :cond_a3
     iget-object v3, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
 
-    if-nez v3, :cond_b
+    if-nez v3, :cond_b2
 
     .line 2622
     invoke-direct {p0}, Lcom/google/android/material/tabs/TabLayout$TabView;->inflateAndAddDefaultTextView()V
@@ -2197,7 +2199,7 @@
     iput v3, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->defaultMaxLines:I
 
     .line 2625
-    :cond_b
+    :cond_b2
     iget-object v3, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
 
     iget-object v4, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->this$0:Lcom/google/android/material/tabs/TabLayout;
@@ -2211,7 +2213,7 @@
 
     iget-object v3, v3, Lcom/google/android/material/tabs/TabLayout;->tabTextColors:Landroid/content/res/ColorStateList;
 
-    if-eqz v3, :cond_c
+    if-eqz v3, :cond_ca
 
     .line 2627
     iget-object v3, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
@@ -2223,7 +2225,7 @@
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(Landroid/content/res/ColorStateList;)V
 
     .line 2629
-    :cond_c
+    :cond_ca
     iget-object v3, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
 
     iget-object v4, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->iconView:Landroid/widget/ImageView;
@@ -2245,20 +2247,20 @@
 
     .line 2634
     .end local v1    # "icon":Landroid/graphics/drawable/Drawable;
-    goto :goto_3
+    goto :goto_ee
 
     .line 2636
-    :cond_d
+    :cond_df
     iget-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customTextView:Landroid/widget/TextView;
 
-    if-nez v1, :cond_e
+    if-nez v1, :cond_e7
 
     iget-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customIconView:Landroid/widget/ImageView;
 
-    if-eqz v1, :cond_f
+    if-eqz v1, :cond_ee
 
     .line 2637
-    :cond_e
+    :cond_e7
     iget-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customTextView:Landroid/widget/TextView;
 
     iget-object v3, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customIconView:Landroid/widget/ImageView;
@@ -2266,10 +2268,11 @@
     invoke-direct {p0, v1, v3}, Lcom/google/android/material/tabs/TabLayout$TabView;->updateTextAndIcon(Landroid/widget/TextView;Landroid/widget/ImageView;)V
 
     .line 2641
-    :cond_f
-    :goto_3
-    if-eqz v0, :cond_10
+    :cond_ee
+    :goto_ee
+    if-eqz v0, :cond_101
 
+    # getter for: Lcom/google/android/material/tabs/TabLayout$Tab;->contentDesc:Ljava/lang/CharSequence;
     invoke-static {v0}, Lcom/google/android/material/tabs/TabLayout$Tab;->access$200(Lcom/google/android/material/tabs/TabLayout$Tab;)Ljava/lang/CharSequence;
 
     move-result-object v1
@@ -2278,9 +2281,10 @@
 
     move-result v1
 
-    if-nez v1, :cond_10
+    if-nez v1, :cond_101
 
     .line 2644
+    # getter for: Lcom/google/android/material/tabs/TabLayout$Tab;->contentDesc:Ljava/lang/CharSequence;
     invoke-static {v0}, Lcom/google/android/material/tabs/TabLayout$Tab;->access$200(Lcom/google/android/material/tabs/TabLayout$Tab;)Ljava/lang/CharSequence;
 
     move-result-object v1
@@ -2288,23 +2292,23 @@
     invoke-virtual {p0, v1}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
 
     .line 2647
-    :cond_10
-    if-eqz v0, :cond_11
+    :cond_101
+    if-eqz v0, :cond_10b
 
     invoke-virtual {v0}, Lcom/google/android/material/tabs/TabLayout$Tab;->isSelected()Z
 
     move-result v1
 
-    if-eqz v1, :cond_11
+    if-eqz v1, :cond_10b
 
     const/4 v1, 0x1
 
-    goto :goto_4
+    goto :goto_10c
 
-    :cond_11
+    :cond_10b
     const/4 v1, 0x0
 
-    :goto_4
+    :goto_10c
     invoke-virtual {p0, v1}, Lcom/google/android/material/tabs/TabLayout$TabView;->setSelected(Z)V
 
     .line 2648
@@ -2312,7 +2316,7 @@
 .end method
 
 .method final updateOrientation()V
-    .locals 2
+    .registers 3
 
     .line 2809
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->this$0:Lcom/google/android/material/tabs/TabLayout;
@@ -2326,27 +2330,27 @@
     .line 2810
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customTextView:Landroid/widget/TextView;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_11
 
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customIconView:Landroid/widget/ImageView;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_12
 
-    :cond_0
-    goto :goto_0
+    :cond_11
+    goto :goto_1a
 
     .line 2813
-    :cond_1
+    :cond_12
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->textView:Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->iconView:Landroid/widget/ImageView;
 
     invoke-direct {p0, v0, v1}, Lcom/google/android/material/tabs/TabLayout$TabView;->updateTextAndIcon(Landroid/widget/TextView;Landroid/widget/ImageView;)V
 
-    goto :goto_1
+    goto :goto_21
 
     .line 2811
-    :goto_0
+    :goto_1a
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customTextView:Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/google/android/material/tabs/TabLayout$TabView;->customIconView:Landroid/widget/ImageView;
@@ -2354,6 +2358,6 @@
     invoke-direct {p0, v0, v1}, Lcom/google/android/material/tabs/TabLayout$TabView;->updateTextAndIcon(Landroid/widget/TextView;Landroid/widget/ImageView;)V
 
     .line 2815
-    :goto_1
+    :goto_21
     return-void
 .end method

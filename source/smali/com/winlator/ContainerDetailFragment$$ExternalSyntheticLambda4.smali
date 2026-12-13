@@ -44,7 +44,7 @@
 
 # direct methods
 .method public synthetic constructor <init>(Lcom/winlator/ContainerDetailFragment;Landroid/widget/EditText;Landroid/view/View;Lcom/winlator/widget/EnvVarsView;Lcom/winlator/container/GraphicsDriverPicker;Lcom/winlator/container/DXWrapperPicker;Landroid/view/View;Landroid/widget/Spinner;Landroid/widget/Spinner;Lcom/winlator/widget/CPUListView;Lcom/winlator/widget/CPUListView;Landroid/widget/Spinner;Landroid/widget/Spinner;Ljava/lang/String;Landroid/content/Context;Ljava/util/ArrayList;Landroid/widget/Spinner;)V
-    .locals 2
+    .registers 20
 
     .line 0
     move-object v0, p0
@@ -125,7 +125,7 @@
 
 # virtual methods
 .method public final onClick(Landroid/view/View;)V
-    .locals 19
+    .registers 21
 
     .line 0
     move-object/from16 v0, p0

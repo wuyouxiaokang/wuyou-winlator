@@ -44,7 +44,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 139
     const-class v0, Lcom/google/android/material/button/MaterialButtonToggleGroup;
@@ -64,7 +64,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -78,7 +78,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 7
+    .registers 11
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -207,7 +207,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/google/android/material/button/MaterialButtonToggleGroup;Landroid/view/View;)I
-    .locals 1
+    .registers 3
     .param p0, "x0"    # Lcom/google/android/material/button/MaterialButtonToggleGroup;
     .param p1, "x1"    # Landroid/view/View;
 
@@ -220,7 +220,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/google/android/material/button/MaterialButtonToggleGroup;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/button/MaterialButtonToggleGroup;
 
     .line 122
@@ -230,7 +230,7 @@
 .end method
 
 .method static synthetic access$400(Lcom/google/android/material/button/MaterialButtonToggleGroup;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/button/MaterialButtonToggleGroup;
 
     .line 122
@@ -240,7 +240,7 @@
 .end method
 
 .method static synthetic access$502(Lcom/google/android/material/button/MaterialButtonToggleGroup;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/button/MaterialButtonToggleGroup;
     .param p1, "x1"    # I
 
@@ -251,7 +251,7 @@
 .end method
 
 .method static synthetic access$600(Lcom/google/android/material/button/MaterialButtonToggleGroup;IZ)Z
-    .locals 1
+    .registers 4
     .param p0, "x0"    # Lcom/google/android/material/button/MaterialButtonToggleGroup;
     .param p1, "x1"    # I
     .param p2, "x2"    # Z
@@ -265,7 +265,7 @@
 .end method
 
 .method static synthetic access$700(Lcom/google/android/material/button/MaterialButtonToggleGroup;IZ)V
-    .locals 0
+    .registers 3
     .param p0, "x0"    # Lcom/google/android/material/button/MaterialButtonToggleGroup;
     .param p1, "x1"    # I
     .param p2, "x2"    # Z
@@ -277,7 +277,7 @@
 .end method
 
 .method private adjustChildMarginsAndUpdateLayout()V
-    .locals 8
+    .registers 9
 
     .line 526
     invoke-direct {p0}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->getFirstVisibleChildIndex()I
@@ -288,22 +288,22 @@
     .local v0, "firstVisibleChildIndex":I
     const/4 v1, -0x1
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_8
 
     .line 528
     return-void
 
     .line 531
-    :cond_0
+    :cond_8
     add-int/lit8 v1, v0, 0x1
 
     .local v1, "i":I
-    :goto_0
+    :goto_a
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_2
+    if-ge v1, v2, :cond_4a
 
     .line 533
     invoke-direct {p0, v1}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->getChildButton(I)Lcom/google/android/material/button/MaterialButton;
@@ -349,7 +349,7 @@
 
     const/4 v7, 0x0
 
-    if-nez v6, :cond_1
+    if-nez v6, :cond_3c
 
     .line 542
     invoke-static {v5, v7}, Landroidx/core/view/MarginLayoutParamsCompat;->setMarginEnd(Landroid/view/ViewGroup$MarginLayoutParams;I)V
@@ -362,10 +362,10 @@
     .line 544
     iput v7, v5, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    goto :goto_1
+    goto :goto_44
 
     .line 546
-    :cond_1
+    :cond_3c
     iput v7, v5, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
     .line 547
@@ -377,7 +377,7 @@
     invoke-static {v5, v7}, Landroidx/core/view/MarginLayoutParamsCompat;->setMarginStart(Landroid/view/ViewGroup$MarginLayoutParams;I)V
 
     .line 551
-    :goto_1
+    :goto_44
     invoke-virtual {v2, v5}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 531
@@ -387,9 +387,9 @@
     .end local v5    # "params":Landroid/widget/LinearLayout$LayoutParams;
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_a
 
-    :cond_2
+    :cond_4a
     nop
 
     .line 554
@@ -401,7 +401,7 @@
 .end method
 
 .method private buildLayoutParams(Landroid/view/View;)Landroid/widget/LinearLayout$LayoutParams;
-    .locals 4
+    .registers 6
     .param p1, "child"    # Landroid/view/View;
 
     .line 763
@@ -413,7 +413,7 @@
     .local v0, "layoutParams":Landroid/view/ViewGroup$LayoutParams;
     instance-of v1, v0, Landroid/widget/LinearLayout$LayoutParams;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_c
 
     .line 765
     move-object v1, v0
@@ -423,7 +423,7 @@
     return-object v1
 
     .line 768
-    :cond_0
+    :cond_c
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     iget v2, v0, Landroid/view/ViewGroup$LayoutParams;->width:I
@@ -436,7 +436,7 @@
 .end method
 
 .method private checkForced(IZ)V
-    .locals 1
+    .registers 4
     .param p1, "checkedId"    # I
     .param p2, "checked"    # Z
 
@@ -449,18 +449,18 @@
 
     .line 730
     .local v0, "button":Lcom/google/android/material/button/MaterialButton;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_b
 
     .line 731
     invoke-virtual {v0, p2}, Lcom/google/android/material/button/MaterialButton;->setChecked(Z)V
 
     .line 733
-    :cond_0
+    :cond_b
     return-void
 .end method
 
 .method private dispatchOnButtonChecked(IZ)V
-    .locals 2
+    .registers 5
     .param p1, "buttonId"    # I
     .param p2, "checked"    # Z
 
@@ -471,12 +471,12 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_6
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_16
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -490,15 +490,15 @@
 
     .line 725
     .end local v1    # "listener":Lcom/google/android/material/button/MaterialButtonToggleGroup$OnButtonCheckedListener;
-    goto :goto_0
+    goto :goto_6
 
     .line 726
-    :cond_0
+    :cond_16
     return-void
 .end method
 
 .method private getChildButton(I)Lcom/google/android/material/button/MaterialButton;
-    .locals 1
+    .registers 3
     .param p1, "index"    # I
 
     .line 558
@@ -512,7 +512,7 @@
 .end method
 
 .method private getFirstVisibleChildIndex()I
-    .locals 3
+    .registers 4
 
     .line 601
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
@@ -524,26 +524,26 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
-    if-ge v1, v0, :cond_1
+    :goto_5
+    if-ge v1, v0, :cond_11
 
     .line 603
     invoke-direct {p0, v1}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->isChildVisible(I)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_e
 
     .line 604
     return v1
 
     .line 602
-    :cond_0
+    :cond_e
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_5
 
-    :cond_1
+    :cond_11
     nop
 
     .line 608
@@ -554,7 +554,7 @@
 .end method
 
 .method private getIndexWithinVisibleButtons(Landroid/view/View;)I
-    .locals 4
+    .registers 6
     .param p1, "child"    # Landroid/view/View;
 
     .line 638
@@ -562,13 +562,13 @@
 
     const/4 v1, -0x1
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_6
 
     .line 639
     return v1
 
     .line 641
-    :cond_0
+    :cond_6
     const/4 v0, 0x0
 
     .line 642
@@ -576,49 +576,49 @@
     const/4 v2, 0x0
 
     .local v2, "i":I
-    :goto_0
+    :goto_8
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v3
 
-    if-ge v2, v3, :cond_3
+    if-ge v2, v3, :cond_28
 
     .line 643
     invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v3
 
-    if-ne v3, p1, :cond_1
+    if-ne v3, p1, :cond_15
 
     .line 644
     return v0
 
     .line 646
-    :cond_1
+    :cond_15
     invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v3
 
     instance-of v3, v3, Lcom/google/android/material/button/MaterialButton;
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_25
 
     invoke-direct {p0, v2}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->isChildVisible(I)Z
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_25
 
     .line 647
     add-int/lit8 v0, v0, 0x1
 
     .line 642
-    :cond_2
+    :cond_25
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_3
+    :cond_28
     nop
 
     .line 650
@@ -627,7 +627,7 @@
 .end method
 
 .method private getLastVisibleChildIndex()I
-    .locals 3
+    .registers 4
 
     .line 612
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
@@ -639,26 +639,26 @@
     add-int/lit8 v1, v0, -0x1
 
     .local v1, "i":I
-    :goto_0
-    if-ltz v1, :cond_1
+    :goto_6
+    if-ltz v1, :cond_12
 
     .line 614
     invoke-direct {p0, v1}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->isChildVisible(I)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_f
 
     .line 615
     return v1
 
     .line 613
-    :cond_0
+    :cond_f
     add-int/lit8 v1, v1, -0x1
 
-    goto :goto_0
+    goto :goto_6
 
-    :cond_1
+    :cond_12
     nop
 
     .line 619
@@ -669,7 +669,7 @@
 .end method
 
 .method private getNewCornerData(III)Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;
-    .locals 3
+    .registers 7
     .param p1, "index"    # I
     .param p2, "firstVisibleChildIndex"    # I
     .param p3, "lastVisibleChildIndex"    # I
@@ -685,78 +685,78 @@
 
     .line 659
     .local v0, "cornerData":Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;
-    if-ne p2, p3, :cond_0
+    if-ne p2, p3, :cond_b
 
     .line 660
     return-object v0
 
     .line 663
-    :cond_0
+    :cond_b
     invoke-virtual {p0}, Landroid/widget/LinearLayout;->getOrientation()I
 
     move-result v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_13
 
     const/4 v1, 0x1
 
-    goto :goto_0
+    goto :goto_14
 
-    :cond_1
+    :cond_13
     const/4 v1, 0x0
 
     .line 664
     .local v1, "isHorizontal":Z
-    :goto_0
-    if-ne p1, p2, :cond_3
+    :goto_14
+    if-ne p1, p2, :cond_22
 
     .line 665
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_1d
 
     invoke-static {v0, p0}, Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;->start(Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;Landroid/view/View;)Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;
 
     move-result-object v2
 
-    goto :goto_1
+    goto :goto_21
 
-    :cond_2
+    :cond_1d
     invoke-static {v0}, Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;->top(Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;)Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;
 
     move-result-object v2
 
-    :goto_1
+    :goto_21
     return-object v2
 
     .line 668
-    :cond_3
-    if-ne p1, p3, :cond_5
+    :cond_22
+    if-ne p1, p3, :cond_30
 
     .line 669
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_2b
 
     invoke-static {v0, p0}, Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;->end(Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;Landroid/view/View;)Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;
 
     move-result-object v2
 
-    goto :goto_2
+    goto :goto_2f
 
-    :cond_4
+    :cond_2b
     invoke-static {v0}, Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;->bottom(Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;)Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;
 
     move-result-object v2
 
-    :goto_2
+    :goto_2f
     return-object v2
 
     .line 672
-    :cond_5
+    :cond_30
     const/4 v2, 0x0
 
     return-object v2
 .end method
 
 .method private getVisibleButtonCount()I
-    .locals 3
+    .registers 4
 
     .line 628
     const/4 v0, 0x0
@@ -766,12 +766,12 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_2
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_1b
 
     .line 630
     invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -780,24 +780,24 @@
 
     instance-of v2, v2, Lcom/google/android/material/button/MaterialButton;
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_18
 
     invoke-direct {p0, v1}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->isChildVisible(I)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_18
 
     .line 631
     add-int/lit8 v0, v0, 0x1
 
     .line 629
-    :cond_0
+    :cond_18
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_2
 
-    :cond_1
+    :cond_1b
     nop
 
     .line 634
@@ -806,7 +806,7 @@
 .end method
 
 .method private isChildVisible(I)Z
-    .locals 3
+    .registers 5
     .param p1, "i"    # I
 
     .line 623
@@ -822,21 +822,21 @@
 
     const/16 v2, 0x8
 
-    if-eq v1, v2, :cond_0
+    if-eq v1, v2, :cond_e
 
     const/4 v1, 0x1
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_0
+    :cond_e
     const/4 v1, 0x0
 
-    :goto_0
+    :goto_f
     return v1
 .end method
 
 .method private resetChildMargins(I)V
-    .locals 5
+    .registers 7
     .param p1, "childIndex"    # I
 
     .line 562
@@ -844,17 +844,17 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     const/4 v0, -0x1
 
-    if-ne p1, v0, :cond_1
+    if-ne p1, v0, :cond_a
 
-    :cond_0
-    goto :goto_0
+    :cond_9
+    goto :goto_2c
 
     .line 566
-    :cond_1
+    :cond_a
     invoke-direct {p0, p1}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->getChildButton(I)Lcom/google/android/material/button/MaterialButton;
 
     move-result-object v0
@@ -877,7 +877,7 @@
 
     const/4 v4, 0x0
 
-    if-ne v2, v3, :cond_2
+    if-ne v2, v3, :cond_21
 
     .line 569
     iput v4, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
@@ -889,7 +889,7 @@
     return-void
 
     .line 574
-    :cond_2
+    :cond_21
     invoke-static {v1, v4}, Landroidx/core/view/MarginLayoutParamsCompat;->setMarginEnd(Landroid/view/ViewGroup$MarginLayoutParams;I)V
 
     .line 575
@@ -907,12 +907,12 @@
     .line 563
     .end local v0    # "currentButton":Lcom/google/android/material/button/MaterialButton;
     .end local v1    # "params":Landroid/widget/LinearLayout$LayoutParams;
-    :goto_0
+    :goto_2c
     return-void
 .end method
 
 .method private setCheckedId(I)V
-    .locals 1
+    .registers 3
     .param p1, "checkedId"    # I
 
     .line 509
@@ -928,7 +928,7 @@
 .end method
 
 .method private setCheckedStateForView(IZ)V
-    .locals 2
+    .registers 5
     .param p1, "viewId"    # I
     .param p2, "checked"    # Z
 
@@ -941,7 +941,7 @@
     .local v0, "checkedView":Landroid/view/View;
     instance-of v1, v0, Lcom/google/android/material/button/MaterialButton;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_14
 
     .line 502
     const/4 v1, 0x1
@@ -961,12 +961,12 @@
     iput-boolean v1, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup;->skipCheckedStateTracker:Z
 
     .line 506
-    :cond_0
+    :cond_14
     return-void
 .end method
 
 .method private setGeneratedIdIfNeeded(Lcom/google/android/material/button/MaterialButton;)V
-    .locals 2
+    .registers 4
     .param p1, "materialButton"    # Lcom/google/android/material/button/MaterialButton;
 
     .line 737
@@ -976,7 +976,7 @@
 
     const/4 v1, -0x1
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_e
 
     .line 738
     invoke-static {}, Landroidx/core/view/ViewCompat;->generateViewId()I
@@ -986,12 +986,12 @@
     invoke-virtual {p1, v0}, Landroid/view/View;->setId(I)V
 
     .line 740
-    :cond_0
+    :cond_e
     return-void
 .end method
 
 .method private setupButtonChild(Lcom/google/android/material/button/MaterialButton;)V
-    .locals 2
+    .registers 4
     .param p1, "buttonChild"    # Lcom/google/android/material/button/MaterialButton;
 
     .line 750
@@ -1025,12 +1025,12 @@
 .end method
 
 .method private static updateBuilderWithCornerData(Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;)V
-    .locals 2
+    .registers 4
     .param p0, "shapeAppearanceModelBuilder"    # Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
     .param p1, "cornerData"    # Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;
 
     .line 677
-    if-nez p1, :cond_0
+    if-nez p1, :cond_7
 
     .line 678
     const/4 v0, 0x0
@@ -1041,7 +1041,7 @@
     return-void
 
     .line 682
-    :cond_0
+    :cond_7
     iget-object v0, p1, Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;->topLeft:Lcom/google/android/material/shape/CornerSize;
 
     .line 683
@@ -1073,7 +1073,7 @@
 .end method
 
 .method private updateCheckedStates(IZ)Z
-    .locals 5
+    .registers 8
     .param p1, "childId"    # I
     .param p2, "childIsChecked"    # Z
 
@@ -1090,13 +1090,13 @@
 
     const/4 v3, 0x0
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_16
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_16
 
     .line 706
     invoke-direct {p0, p1, v2}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->setCheckedStateForView(IZ)V
@@ -1108,12 +1108,12 @@
     return v3
 
     .line 712
-    :cond_0
-    if-eqz p2, :cond_1
+    :cond_16
+    if-eqz p2, :cond_3f
 
     iget-boolean v1, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup;->singleSelection:Z
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_3f
 
     .line 713
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -1127,14 +1127,14 @@
 
     move-result-object v1
 
-    :goto_0
+    :goto_27
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v4
 
     nop
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_3f
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1155,15 +1155,15 @@
 
     .line 717
     .end local v4    # "buttonId":I
-    goto :goto_0
+    goto :goto_27
 
     .line 719
-    :cond_1
+    :cond_3f
     return v2
 .end method
 
 .method private updateChildOrder()V
-    .locals 5
+    .registers 6
 
     .line 786
     new-instance v0, Ljava/util/TreeMap;
@@ -1183,8 +1183,8 @@
     const/4 v2, 0x0
 
     .local v2, "i":I
-    :goto_0
-    if-ge v2, v1, :cond_0
+    :goto_c
+    if-ge v2, v1, :cond_1c
 
     .line 789
     invoke-direct {p0, v2}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->getChildButton(I)Lcom/google/android/material/button/MaterialButton;
@@ -1200,9 +1200,9 @@
     .line 788
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_c
 
-    :cond_0
+    :cond_1c
     nop
 
     .line 792
@@ -1230,7 +1230,7 @@
 
 # virtual methods
 .method public addOnButtonCheckedListener(Lcom/google/android/material/button/MaterialButtonToggleGroup$OnButtonCheckedListener;)V
-    .locals 1
+    .registers 3
     .param p1, "listener"    # Lcom/google/android/material/button/MaterialButtonToggleGroup$OnButtonCheckedListener;
 
     .line 426
@@ -1243,7 +1243,7 @@
 .end method
 
 .method public addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
-    .locals 8
+    .registers 12
     .param p1, "child"    # Landroid/view/View;
     .param p2, "index"    # I
     .param p3, "params"    # Landroid/view/ViewGroup$LayoutParams;
@@ -1251,7 +1251,7 @@
     .line 226
     instance-of v0, p1, Lcom/google/android/material/button/MaterialButton;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_c
 
     .line 227
     sget-object v0, Lcom/google/android/material/button/MaterialButtonToggleGroup;->LOG_TAG:Ljava/lang/String;
@@ -1264,7 +1264,7 @@
     return-void
 
     .line 231
-    :cond_0
+    :cond_c
     invoke-super {p0, p1, p2, p3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
     .line 232
@@ -1284,7 +1284,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_2d
 
     .line 239
     invoke-virtual {v0}, Landroid/view/View;->getId()I
@@ -1303,7 +1303,7 @@
     invoke-direct {p0, v1}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->setCheckedId(I)V
 
     .line 244
-    :cond_1
+    :cond_2d
     invoke-virtual {v0}, Lcom/google/android/material/button/MaterialButton;->getShapeAppearanceModel()Lcom/google/android/material/shape/ShapeAppearanceModel;
 
     move-result-object v1
@@ -1351,7 +1351,7 @@
 .end method
 
 .method public clearChecked()V
-    .locals 4
+    .registers 5
 
     .line 360
     const/4 v0, 0x1
@@ -1362,14 +1362,14 @@
     const/4 v0, 0x0
 
     .local v0, "i":I
-    :goto_0
+    :goto_4
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v1
 
     const/4 v2, 0x0
 
-    if-ge v0, v1, :cond_0
+    if-ge v0, v1, :cond_1c
 
     .line 362
     invoke-direct {p0, v0}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->getChildButton(I)Lcom/google/android/material/button/MaterialButton;
@@ -1391,9 +1391,9 @@
     .end local v1    # "child":Lcom/google/android/material/button/MaterialButton;
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_4
 
-    :cond_0
+    :cond_1c
     nop
 
     .line 367
@@ -1410,7 +1410,7 @@
 .end method
 
 .method protected dispatchDraw(Landroid/graphics/Canvas;)V
-    .locals 0
+    .registers 2
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 216
@@ -1424,7 +1424,7 @@
 .end method
 
 .method public getAccessibilityClassName()Ljava/lang/CharSequence;
-    .locals 1
+    .registers 2
 
     .line 300
     const-class v0, Lcom/google/android/material/button/MaterialButtonToggleGroup;
@@ -1437,26 +1437,26 @@
 .end method
 
 .method public getCheckedButtonId()I
-    .locals 1
+    .registers 2
 
     .line 388
     iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup;->singleSelection:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     iget v0, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup;->checkedId:I
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_7
     const/4 v0, -0x1
 
-    :goto_0
+    :goto_8
     return v0
 .end method
 
 .method public getCheckedButtonIds()Ljava/util/List;
-    .locals 4
+    .registers 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",
@@ -1476,12 +1476,12 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_6
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_24
 
     .line 407
     invoke-direct {p0, v1}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->getChildButton(I)Lcom/google/android/material/button/MaterialButton;
@@ -1494,7 +1494,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_21
 
     .line 409
     invoke-virtual {v2}, Landroid/view/View;->getId()I
@@ -1509,12 +1509,12 @@
 
     .line 406
     .end local v2    # "child":Lcom/google/android/material/button/MaterialButton;
-    :cond_0
+    :cond_21
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_6
 
-    :cond_1
+    :cond_24
     nop
 
     .line 413
@@ -1523,26 +1523,26 @@
 .end method
 
 .method protected getChildDrawingOrder(II)I
-    .locals 2
+    .registers 5
     .param p1, "childCount"    # I
     .param p2, "i"    # I
 
     .line 777
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup;->childOrder:[Ljava/lang/Integer;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup;->childOrder:[Ljava/lang/Integer;
 
     array-length v0, v0
 
-    if-lt p2, v0, :cond_1
+    if-lt p2, v0, :cond_a
 
-    :cond_0
-    goto :goto_0
+    :cond_9
+    goto :goto_13
 
     .line 782
-    :cond_1
+    :cond_a
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup;->childOrder:[Ljava/lang/Integer;
 
     aget-object v0, v0, p2
@@ -1554,7 +1554,7 @@
     return v0
 
     .line 778
-    :goto_0
+    :goto_13
     sget-object v0, Lcom/google/android/material/button/MaterialButtonToggleGroup;->LOG_TAG:Ljava/lang/String;
 
     const-string v1, "Child order wasn\'t updated"
@@ -1566,7 +1566,7 @@
 .end method
 
 .method public isSingleSelection()Z
-    .locals 1
+    .registers 2
 
     .line 451
     iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup;->singleSelection:Z
@@ -1575,7 +1575,7 @@
 .end method
 
 .method protected onFinishInflate()V
-    .locals 2
+    .registers 3
 
     .line 206
     invoke-super {p0}, Landroid/view/View;->onFinishInflate()V
@@ -1585,7 +1585,7 @@
 
     const/4 v1, -0x1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_e
 
     .line 210
     iget v0, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup;->checkedId:I
@@ -1595,12 +1595,12 @@
     invoke-direct {p0, v0, v1}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->checkForced(IZ)V
 
     .line 212
-    :cond_0
+    :cond_e
     return-void
 .end method
 
 .method public onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
-    .locals 5
+    .registers 7
     .param p1, "info"    # Landroid/view/accessibility/AccessibilityNodeInfo;
 
     .line 305
@@ -1627,17 +1627,17 @@
 
     const/4 v3, 0x1
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_15
 
     move v2, v3
 
-    goto :goto_0
+    goto :goto_16
 
-    :cond_0
+    :cond_15
     const/4 v2, 0x2
 
     .line 308
-    :goto_0
+    :goto_16
     const/4 v4, 0x0
 
     invoke-static {v3, v1, v4, v2}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$CollectionInfoCompat;->obtain(IIZI)Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$CollectionInfoCompat;
@@ -1652,7 +1652,7 @@
 .end method
 
 .method protected onMeasure(II)V
-    .locals 0
+    .registers 3
     .param p1, "widthMeasureSpec"    # I
     .param p2, "heightMeasureSpec"    # I
 
@@ -1670,7 +1670,7 @@
 .end method
 
 .method public onViewRemoved(Landroid/view/View;)V
-    .locals 2
+    .registers 4
     .param p1, "child"    # Landroid/view/View;
 
     .line 273
@@ -1679,7 +1679,7 @@
     .line 275
     instance-of v0, p1, Lcom/google/android/material/button/MaterialButton;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_16
 
     .line 276
     move-object v0, p1
@@ -1700,14 +1700,14 @@
     invoke-virtual {v0, v1}, Lcom/google/android/material/button/MaterialButton;->setOnPressedChangeListenerInternal(Lcom/google/android/material/button/MaterialButton$OnPressedChangeListener;)V
 
     .line 280
-    :cond_0
+    :cond_16
     invoke-virtual {p0, p1}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
 
     move-result v0
 
     .line 281
     .local v0, "indexOfChild":I
-    if-ltz v0, :cond_1
+    if-ltz v0, :cond_21
 
     .line 282
     iget-object v1, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup;->originalCornerData:Ljava/util/List;
@@ -1715,7 +1715,7 @@
     invoke-interface {v1, v0}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
     .line 285
-    :cond_1
+    :cond_21
     invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->updateChildShapes()V
 
     .line 286
@@ -1726,7 +1726,7 @@
 .end method
 
 .method public setSelectionRequired(Z)V
-    .locals 0
+    .registers 2
     .param p1, "selectionRequired"    # Z
 
     .line 475
@@ -1737,7 +1737,7 @@
 .end method
 
 .method public setSingleSelection(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 496
@@ -1756,13 +1756,13 @@
 .end method
 
 .method public setSingleSelection(Z)V
-    .locals 1
+    .registers 3
     .param p1, "singleSelection"    # Z
 
     .line 463
     iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup;->singleSelection:Z
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_9
 
     .line 464
     iput-boolean p1, p0, Lcom/google/android/material/button/MaterialButtonToggleGroup;->singleSelection:Z
@@ -1771,12 +1771,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->clearChecked()V
 
     .line 467
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method updateChildShapes()V
-    .locals 8
+    .registers 9
 
     .line 583
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
@@ -1800,8 +1800,8 @@
     const/4 v3, 0x0
 
     .local v3, "i":I
-    :goto_0
-    if-ge v3, v0, :cond_1
+    :goto_d
+    if-ge v3, v0, :cond_35
 
     .line 587
     invoke-direct {p0, v3}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->getChildButton(I)Lcom/google/android/material/button/MaterialButton;
@@ -1816,13 +1816,13 @@
 
     const/16 v6, 0x8
 
-    if-ne v5, v6, :cond_0
+    if-ne v5, v6, :cond_1c
 
     .line 589
-    goto :goto_1
+    goto :goto_32
 
     .line 592
-    :cond_0
+    :cond_1c
     invoke-virtual {v4}, Lcom/google/android/material/button/MaterialButton;->getShapeAppearanceModel()Lcom/google/android/material/shape/ShapeAppearanceModel;
 
     move-result-object v5
@@ -1852,12 +1852,12 @@
     .end local v4    # "button":Lcom/google/android/material/button/MaterialButton;
     .end local v5    # "builder":Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;
     .end local v6    # "newCornerData":Lcom/google/android/material/button/MaterialButtonToggleGroup$CornerData;
-    :goto_1
+    :goto_32
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_d
 
-    :cond_1
+    :cond_35
     nop
 
     .line 598

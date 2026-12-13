@@ -21,7 +21,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$7DnUVrdwMIC1J2FxO0V7UQLFdSI(Lcom/winlator/widget/MagnifierView;Landroid/view/View;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/widget/MagnifierView;->lambda$new$3(Landroid/view/View;)V
@@ -30,7 +30,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$NK1WizgZG5dAEKOQoKV0yRNGw78(Lcom/winlator/widget/MagnifierView;Landroid/graphics/PointF;[ZLandroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/winlator/widget/MagnifierView;->lambda$new$0(Landroid/graphics/PointF;[ZLandroid/view/View;Landroid/view/MotionEvent;)Z
@@ -41,7 +41,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$OLTUCGWUF1QBIfP4Ep1siqj4DFA(Lcom/winlator/widget/MagnifierView;Landroid/view/View;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/widget/MagnifierView;->lambda$new$2(Landroid/view/View;)V
@@ -50,7 +50,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$QuXBRhEdTPy5uMX9zl0c4Lym2q0(Lcom/winlator/widget/MagnifierView;Landroid/view/View;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/widget/MagnifierView;->lambda$new$1(Landroid/view/View;)V
@@ -59,7 +59,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;)V
-    .locals 1
+    .registers 3
     .param p1, "context"    # Landroid/content/Context;
 
     .line 32
@@ -72,7 +72,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -86,7 +86,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 1
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -101,7 +101,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
-    .locals 5
+    .registers 10
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -234,7 +234,7 @@
 .end method
 
 .method private synthetic lambda$new$0(Landroid/graphics/PointF;[ZLandroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 5
+    .registers 10
     .param p1, "startPoint"    # Landroid/graphics/PointF;
     .param p2, "isActionDown"    # [Z
     .param p3, "v"    # Landroid/view/View;
@@ -249,15 +249,15 @@
 
     const/4 v2, 0x0
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_74
 
-    goto :goto_0
+    goto :goto_73
 
     .line 60
-    :pswitch_0
+    :pswitch_a
     aget-boolean v0, p2, v2
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_73
 
     .line 61
     invoke-virtual {p0}, Landroid/view/View;->getX()F
@@ -297,21 +297,21 @@
     .line 64
     .end local v0    # "newX":F
     .end local v2    # "newY":F
-    goto :goto_0
+    goto :goto_73
 
     .line 67
-    :pswitch_1
+    :pswitch_2a
     aget-boolean v0, p2, v2
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_5d
 
     iget-short v0, p0, Lcom/winlator/widget/MagnifierView;->lastX:S
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_5d
 
     iget-short v0, p0, Lcom/winlator/widget/MagnifierView;->lastY:S
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_5d
 
     .line 68
     iget-object v0, p0, Lcom/winlator/widget/MagnifierView;->preferences:Landroid/content/SharedPreferences;
@@ -349,7 +349,7 @@
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
     .line 70
-    :cond_0
+    :cond_5d
     iput-short v2, p0, Lcom/winlator/widget/MagnifierView;->lastX:S
 
     .line 71
@@ -358,10 +358,10 @@
     .line 72
     aput-boolean v2, p2, v2
 
-    goto :goto_0
+    goto :goto_73
 
     .line 55
-    :pswitch_2
+    :pswitch_64
     invoke-virtual {p4}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
@@ -382,26 +382,26 @@
     nop
 
     .line 75
-    :cond_1
-    :goto_0
+    :cond_73
+    :goto_73
     return v1
 
-    :pswitch_data_0
+    :pswitch_data_74
     .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_64
+        :pswitch_2a
+        :pswitch_a
     .end packed-switch
 .end method
 
 .method private synthetic lambda$new$1(Landroid/view/View;)V
-    .locals 2
+    .registers 4
     .param p1, "v"    # Landroid/view/View;
 
     .line 79
     iget-object v0, p0, Lcom/winlator/widget/MagnifierView;->zoomButtonCallback:Lcom/winlator/core/Callback;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     iget-object v0, p0, Lcom/winlator/widget/MagnifierView;->zoomButtonCallback:Lcom/winlator/core/Callback;
 
@@ -414,18 +414,18 @@
     invoke-interface {v0, v1}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
 
     .line 80
-    :cond_0
+    :cond_f
     return-void
 .end method
 
 .method private synthetic lambda$new$2(Landroid/view/View;)V
-    .locals 2
+    .registers 4
     .param p1, "v"    # Landroid/view/View;
 
     .line 83
     iget-object v0, p0, Lcom/winlator/widget/MagnifierView;->zoomButtonCallback:Lcom/winlator/core/Callback;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     iget-object v0, p0, Lcom/winlator/widget/MagnifierView;->zoomButtonCallback:Lcom/winlator/core/Callback;
 
@@ -438,30 +438,30 @@
     invoke-interface {v0, v1}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
 
     .line 84
-    :cond_0
+    :cond_f
     return-void
 .end method
 
 .method private synthetic lambda$new$3(Landroid/view/View;)V
-    .locals 1
+    .registers 3
     .param p1, "v"    # Landroid/view/View;
 
     .line 87
     iget-object v0, p0, Lcom/winlator/widget/MagnifierView;->hideButtonCallback:Ljava/lang/Runnable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     iget-object v0, p0, Lcom/winlator/widget/MagnifierView;->hideButtonCallback:Ljava/lang/Runnable;
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
     .line 88
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method private movePanel(FF)V
-    .locals 8
+    .registers 11
     .param p1, "x"    # F
     .param p2, "y"    # F
 
@@ -560,7 +560,7 @@
 
 # virtual methods
 .method public getHideButtonCallback()Ljava/lang/Runnable;
-    .locals 1
+    .registers 2
 
     .line 145
     iget-object v0, p0, Lcom/winlator/widget/MagnifierView;->hideButtonCallback:Ljava/lang/Runnable;
@@ -569,7 +569,7 @@
 .end method
 
 .method public getZoomButtonCallback()Lcom/winlator/core/Callback;
-    .locals 1
+    .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",
@@ -584,7 +584,7 @@
 .end method
 
 .method protected onLayout(ZIIII)V
-    .locals 6
+    .registers 12
     .param p1, "changed"    # Z
     .param p2, "left"    # I
     .param p3, "top"    # I
@@ -597,7 +597,7 @@
     .line 102
     iget-boolean v0, p0, Lcom/winlator/widget/MagnifierView;->restoreSavedPosition:Z
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_36
 
     .line 103
     const v0, 0x49742400    # 1000000.0f
@@ -622,10 +622,10 @@
     .local v2, "config":Ljava/lang/String;
     const/4 v3, 0x0
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_31
 
     .line 109
-    :try_start_0
+    :try_start_19
     const-string v4, "\\|"
 
     invoke-virtual {v2, v4}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -650,24 +650,24 @@
     invoke-static {v5}, Ljava/lang/Short;->parseShort(Ljava/lang/String;)S
 
     move-result v5
-    :try_end_0
-    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_2d
+    .catch Ljava/lang/NumberFormatException; {:try_start_19 .. :try_end_2d} :catch_2f
 
     int-to-float v1, v5
 
     .line 113
     .end local v4    # "parts":[Ljava/lang/String;
-    :goto_0
-    goto :goto_1
+    :goto_2e
+    goto :goto_31
 
-    :catch_0
+    :catch_2f
     move-exception v4
 
-    goto :goto_0
+    goto :goto_2e
 
     .line 116
-    :cond_0
-    :goto_1
+    :cond_31
+    :goto_31
     invoke-direct {p0, v0, v1}, Lcom/winlator/widget/MagnifierView;->movePanel(FF)V
 
     .line 117
@@ -677,12 +677,12 @@
     .end local v0    # "x":F
     .end local v1    # "y":F
     .end local v2    # "config":Ljava/lang/String;
-    :cond_1
+    :cond_36
     return-void
 .end method
 
 .method public setHideButtonCallback(Ljava/lang/Runnable;)V
-    .locals 0
+    .registers 2
     .param p1, "hideButtonCallback"    # Ljava/lang/Runnable;
 
     .line 149
@@ -693,7 +693,7 @@
 .end method
 
 .method public setZoomButtonCallback(Lcom/winlator/core/Callback;)V
-    .locals 0
+    .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -711,7 +711,7 @@
 .end method
 
 .method public setZoomValue(F)V
-    .locals 3
+    .registers 5
     .param p1, "value"    # F
 
     .line 95

@@ -22,7 +22,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/xenvironment/components/NetworkInfoUpdateComponent;Lcom/winlator/core/NetworkHelper;)V
-    .locals 0
+    .registers 3
     .param p1, "this$0"    # Lcom/winlator/xenvironment/components/NetworkInfoUpdateComponent;
 
     .line 26
@@ -38,7 +38,7 @@
 
 # virtual methods
 .method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
-    .locals 2
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "intent"    # Landroid/content/Intent;
 
@@ -51,6 +51,7 @@
 
     move-result-object v1
 
+    # invokes: Lcom/winlator/xenvironment/components/NetworkInfoUpdateComponent;->updateIFAddrsFile(Ljava/util/List;)V
     invoke-static {v0, v1}, Lcom/winlator/xenvironment/components/NetworkInfoUpdateComponent;->access$000(Lcom/winlator/xenvironment/components/NetworkInfoUpdateComponent;Ljava/util/List;)V
 
     .line 30
@@ -62,6 +63,7 @@
 
     move-result-object v1
 
+    # invokes: Lcom/winlator/xenvironment/components/NetworkInfoUpdateComponent;->updateEtcHostsFile(Ljava/lang/String;)V
     invoke-static {v0, v1}, Lcom/winlator/xenvironment/components/NetworkInfoUpdateComponent;->access$100(Lcom/winlator/xenvironment/components/NetworkInfoUpdateComponent;Ljava/lang/String;)V
 
     .line 31

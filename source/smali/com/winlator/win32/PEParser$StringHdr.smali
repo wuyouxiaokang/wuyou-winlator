@@ -28,7 +28,7 @@
 
 # direct methods
 .method private constructor <init>(Ljava/nio/ByteBuffer;)V
-    .locals 5
+    .registers 7
     .param p1, "data"    # Ljava/nio/ByteBuffer;
 
     .line 165
@@ -62,6 +62,7 @@
     iput-short v1, p0, Lcom/winlator/win32/PEParser$StringHdr;->type:S
 
     .line 171
+    # invokes: Lcom/winlator/win32/PEParser;->readUnicodeString(Ljava/nio/ByteBuffer;)Ljava/lang/String;
     invoke-static {p1}, Lcom/winlator/win32/PEParser;->access$600(Ljava/nio/ByteBuffer;)Ljava/lang/String;
 
     move-result-object v1
@@ -79,15 +80,15 @@
     .local v1, "offset":I
     and-int/lit8 v2, v1, 0x3
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2b
 
     invoke-virtual {p1}, Ljava/nio/ByteBuffer;->getShort()S
 
     .line 175
-    :cond_0
+    :cond_2b
     iget-short v2, p0, Lcom/winlator/win32/PEParser$StringHdr;->valueLength:S
 
-    if-lez v2, :cond_1
+    if-lez v2, :cond_4b
 
     .line 176
     iget-short v2, p0, Lcom/winlator/win32/PEParser$StringHdr;->valueLength:S
@@ -115,6 +116,7 @@
 
     move-result-object v3
 
+    # invokes: Lcom/winlator/win32/PEParser;->readUnicodeString(Ljava/nio/ByteBuffer;)Ljava/lang/String;
     invoke-static {v3}, Lcom/winlator/win32/PEParser;->access$600(Ljava/nio/ByteBuffer;)Ljava/lang/String;
 
     move-result-object v3
@@ -123,31 +125,31 @@
 
     .line 179
     .end local v2    # "bytes":[B
-    goto :goto_0
+    goto :goto_4e
 
     .line 180
-    :cond_1
+    :cond_4b
     const/4 v2, 0x0
 
     iput-object v2, p0, Lcom/winlator/win32/PEParser$StringHdr;->value:Ljava/lang/String;
 
     .line 181
-    :goto_0
+    :goto_4e
     iget-short v2, p0, Lcom/winlator/win32/PEParser$StringHdr;->length:S
 
     and-int/lit8 v2, v2, 0x3
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_57
 
     invoke-virtual {p1}, Ljava/nio/ByteBuffer;->getShort()S
 
     .line 182
-    :cond_2
+    :cond_57
     return-void
 .end method
 
 .method synthetic constructor <init>(Ljava/nio/ByteBuffer;Lcom/winlator/win32/PEParser$1;)V
-    .locals 0
+    .registers 3
     .param p1, "x0"    # Ljava/nio/ByteBuffer;
     .param p2, "x1"    # Lcom/winlator/win32/PEParser$1;
 
@@ -158,7 +160,7 @@
 .end method
 
 .method static synthetic access$2300(Lcom/winlator/win32/PEParser$StringHdr;)Ljava/lang/String;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/win32/PEParser$StringHdr;
 
     .line 158
@@ -168,7 +170,7 @@
 .end method
 
 .method static synthetic access$2400(Lcom/winlator/win32/PEParser$StringHdr;)Ljava/lang/String;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/win32/PEParser$StringHdr;
 
     .line 158
@@ -178,7 +180,7 @@
 .end method
 
 .method static synthetic access$800(Lcom/winlator/win32/PEParser$StringHdr;)S
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/win32/PEParser$StringHdr;
 
     .line 158

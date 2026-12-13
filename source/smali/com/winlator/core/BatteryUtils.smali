@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static computePower(IF)F
-    .locals 2
+    .registers 4
     .param p0, "currentMicroamperes"    # I
     .param p1, "voltage"    # F
 
@@ -22,7 +22,7 @@
 .end method
 
 .method public static getCapacity(Landroid/content/Context;)I
-    .locals 6
+    .registers 7
     .param p0, "context"    # Landroid/content/Context;
 
     .line 9
@@ -34,7 +34,7 @@
     .local v1, "POWER_PROFILE_CLASS":Ljava/lang/String;
     const/4 v2, 0x0
 
-    :try_start_0
+    :try_start_5
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v3
@@ -88,35 +88,35 @@
 
     .line 20
     .local v0, "capacity":Ljava/lang/Double;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_39
 
     invoke-virtual {v0}, Ljava/lang/Double;->intValue()I
 
     move-result v2
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_36
+    .catch Ljava/lang/Exception; {:try_start_5 .. :try_end_36} :catch_37
 
-    goto :goto_0
+    goto :goto_39
 
     .line 22
     .end local v0    # "capacity":Ljava/lang/Double;
     .end local v3    # "powerProfile":Ljava/lang/Object;
-    :catch_0
+    :catch_37
     move-exception v0
 
-    goto :goto_1
+    goto :goto_3a
 
     .line 20
     .restart local v0    # "capacity":Ljava/lang/Double;
     .restart local v3    # "powerProfile":Ljava/lang/Object;
-    :cond_0
-    :goto_0
+    :cond_39
+    :goto_39
     return v2
 
     .line 22
     .end local v0    # "capacity":Ljava/lang/Double;
     .end local v3    # "powerProfile":Ljava/lang/Object;
-    :goto_1
+    :goto_3a
     nop
 
     .line 23
@@ -125,7 +125,7 @@
 .end method
 
 .method public static getCurrentMicroamperes(Landroid/app/Activity;)I
-    .locals 3
+    .registers 4
     .param p0, "activity"    # Landroid/app/Activity;
 
     .line 28
@@ -147,32 +147,32 @@
 
     .line 30
     .local v1, "currentMicroamperes":I
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_18
 
     const/high16 v2, -0x80000000
 
-    if-eq v1, v2, :cond_0
+    if-eq v1, v2, :cond_18
 
     invoke-static {v1}, Ljava/lang/Math;->abs(I)I
 
     move-result v2
 
-    goto :goto_0
+    goto :goto_19
 
-    :cond_0
+    :cond_18
     const/4 v2, 0x0
 
-    :goto_0
+    :goto_19
     move v1, v2
 
     .line 31
     const/16 v2, 0x3e8
 
-    if-gt v1, v2, :cond_1
+    if-gt v1, v2, :cond_20
 
     mul-int/lit16 v1, v1, 0x3e8
 
     .line 32
-    :cond_1
+    :cond_20
     return v1
 .end method

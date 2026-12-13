@@ -27,7 +27,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/contentdialog/SoundFontTestDialog;Lcom/winlator/winhandler/MIDIHandler;[I)V
-    .locals 0
+    .registers 4
     .param p1, "this$0"    # Lcom/winlator/contentdialog/SoundFontTestDialog;
 
     .line 52
@@ -45,7 +45,7 @@
 
 # virtual methods
 .method public onKeyDown(I)V
-    .locals 4
+    .registers 6
     .param p1, "index"    # I
 
     .line 55
@@ -68,7 +68,7 @@
 .end method
 
 .method public onKeyUp(I)V
-    .locals 3
+    .registers 5
     .param p1, "index"    # I
 
     .line 60

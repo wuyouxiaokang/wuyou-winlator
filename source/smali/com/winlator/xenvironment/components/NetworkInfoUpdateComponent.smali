@@ -9,7 +9,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 16
     invoke-direct {p0}, Lcom/winlator/xenvironment/EnvironmentComponent;-><init>()V
@@ -18,7 +18,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/winlator/xenvironment/components/NetworkInfoUpdateComponent;Ljava/util/List;)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/xenvironment/components/NetworkInfoUpdateComponent;
     .param p1, "x1"    # Ljava/util/List;
 
@@ -29,7 +29,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/winlator/xenvironment/components/NetworkInfoUpdateComponent;Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/xenvironment/components/NetworkInfoUpdateComponent;
     .param p1, "x1"    # Ljava/lang/String;
 
@@ -40,22 +40,22 @@
 .end method
 
 .method private updateEtcHostsFile(Ljava/lang/String;)V
-    .locals 4
+    .registers 6
     .param p1, "ipAddress"    # Ljava/lang/String;
 
     .line 62
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_4
 
     move-object v0, p1
 
-    goto :goto_0
+    goto :goto_6
 
-    :cond_0
+    :cond_4
     const-string v0, "127.0.0.1"
 
     .line 63
     .local v0, "ip":Ljava/lang/String;
-    :goto_0
+    :goto_6
     new-instance v1, Ljava/io/File;
 
     iget-object v2, p0, Lcom/winlator/xenvironment/EnvironmentComponent;->environment:Lcom/winlator/xenvironment/XEnvironment;
@@ -95,7 +95,7 @@
 .end method
 
 .method private updateIFAddrsFile(Ljava/util/List;)V
-    .locals 6
+    .registers 8
 
     .line 48
     .local p1, "ifAddresses":Ljava/util/List;, "Ljava/util/List<Lcom/winlator/core/NetworkHelper$IFAddress;>;"
@@ -125,19 +125,19 @@
 
     move-result v2
 
-    if-nez v2, :cond_2
+    if-nez v2, :cond_4c
 
     .line 52
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
 
-    :goto_0
+    :goto_1d
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_4b
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -157,16 +157,16 @@
 
     move-result v5
 
-    if-nez v5, :cond_0
+    if-nez v5, :cond_3a
 
     const-string v5, "\n"
 
-    goto :goto_1
+    goto :goto_3c
 
-    :cond_0
+    :cond_3a
     const-string v5, ""
 
-    :goto_1
+    :goto_3c
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v3}, Lcom/winlator/core/NetworkHelper$IFAddress;->toString()Ljava/lang/String;
@@ -181,13 +181,13 @@
 
     .line 54
     .end local v3    # "ifAddress":Lcom/winlator/core/NetworkHelper$IFAddress;
-    goto :goto_0
+    goto :goto_1d
 
-    :cond_1
-    goto :goto_2
+    :cond_4b
+    goto :goto_55
 
     .line 56
-    :cond_2
+    :cond_4c
     new-instance v2, Lcom/winlator/core/NetworkHelper$IFAddress;
 
     invoke-direct {v2}, Lcom/winlator/core/NetworkHelper$IFAddress;-><init>()V
@@ -197,7 +197,7 @@
     move-result-object v1
 
     .line 58
-    :goto_2
+    :goto_55
     invoke-static {v0, v1}, Lcom/winlator/core/FileUtils;->writeString(Ljava/io/File;Ljava/lang/String;)Z
 
     .line 59
@@ -207,7 +207,7 @@
 
 # virtual methods
 .method public start()V
-    .locals 4
+    .registers 5
 
     .line 21
     iget-object v0, p0, Lcom/winlator/xenvironment/EnvironmentComponent;->environment:Lcom/winlator/xenvironment/XEnvironment;
@@ -265,12 +265,12 @@
 .end method
 
 .method public stop()V
-    .locals 2
+    .registers 3
 
     .line 41
     iget-object v0, p0, Lcom/winlator/xenvironment/components/NetworkInfoUpdateComponent;->broadcastReceiver:Landroid/content/BroadcastReceiver;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
     .line 42
     iget-object v0, p0, Lcom/winlator/xenvironment/EnvironmentComponent;->environment:Lcom/winlator/xenvironment/XEnvironment;
@@ -289,6 +289,6 @@
     iput-object v0, p0, Lcom/winlator/xenvironment/components/NetworkInfoUpdateComponent;->broadcastReceiver:Landroid/content/BroadcastReceiver;
 
     .line 45
-    :cond_0
+    :cond_12
     return-void
 .end method

@@ -24,7 +24,7 @@
 
 # direct methods
 .method private constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 50
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -33,7 +33,7 @@
 .end method
 
 .method synthetic constructor <init>(Lcom/winlator/winhandler/TaskManagerDialog$1;)V
-    .locals 0
+    .registers 2
     .param p1, "x0"    # Lcom/winlator/winhandler/TaskManagerDialog$1;
 
     .line 50
@@ -43,7 +43,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;)F
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;
 
     .line 50
@@ -53,7 +53,7 @@
 .end method
 
 .method static synthetic access$202(Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;F)F
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;
     .param p1, "x1"    # F
 
@@ -64,7 +64,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;
 
     .line 50
@@ -74,7 +74,7 @@
 .end method
 
 .method static synthetic access$302(Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;
     .param p1, "x1"    # I
 
@@ -85,7 +85,7 @@
 .end method
 
 .method static synthetic access$400(Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;
 
     .line 50
@@ -95,7 +95,7 @@
 .end method
 
 .method static synthetic access$402(Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;
     .param p1, "x1"    # I
 

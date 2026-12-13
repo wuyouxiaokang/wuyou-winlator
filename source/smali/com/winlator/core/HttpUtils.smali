@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$0QGtg9TtN-KIxCijFwnh6SA_A8g(Lcom/winlator/core/DownloadProgressDialog;Ljava/lang/Integer;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/core/HttpUtils;->lambda$download$2(Lcom/winlator/core/DownloadProgressDialog;Ljava/lang/Integer;)V
@@ -14,7 +14,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$6-zeayN10nr6-T1wjFnEHo7-yBY(Ljava/lang/String;Ljava/io/File;Ljava/util/concurrent/atomic/AtomicBoolean;Landroid/app/Activity;Lcom/winlator/core/DownloadProgressDialog;Lcom/winlator/core/Callback;)V
-    .locals 0
+    .registers 6
 
     .line 0
     invoke-static/range {p0 .. p5}, Lcom/winlator/core/HttpUtils;->lambda$download$6(Ljava/lang/String;Ljava/io/File;Ljava/util/concurrent/atomic/AtomicBoolean;Landroid/app/Activity;Lcom/winlator/core/DownloadProgressDialog;Lcom/winlator/core/Callback;)V
@@ -23,7 +23,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$CWJrjjIn6sx9JS72yxi1QOZ65vs(Ljava/io/File;Landroid/app/Activity;Lcom/winlator/core/DownloadProgressDialog;Lcom/winlator/core/Callback;Ljava/lang/Boolean;)V
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-static {p0, p1, p2, p3, p4}, Lcom/winlator/core/HttpUtils;->lambda$download$5(Ljava/io/File;Landroid/app/Activity;Lcom/winlator/core/DownloadProgressDialog;Lcom/winlator/core/Callback;Ljava/lang/Boolean;)V
@@ -32,7 +32,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$JI-AKc5eHwLpgc5kc2sJmuZWKM4(Landroid/app/Activity;Lcom/winlator/core/DownloadProgressDialog;Ljava/lang/Integer;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/core/HttpUtils;->lambda$download$3(Landroid/app/Activity;Lcom/winlator/core/DownloadProgressDialog;Ljava/lang/Integer;)V
@@ -41,7 +41,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$KzUbijlzhg31vjZCOesfxYHPpPI(Lcom/winlator/core/DownloadProgressDialog;Lcom/winlator/core/Callback;Ljava/lang/Boolean;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/core/HttpUtils;->lambda$download$4(Lcom/winlator/core/DownloadProgressDialog;Lcom/winlator/core/Callback;Ljava/lang/Boolean;)V
@@ -50,7 +50,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$WEGMjSGwzr9Vt-Y0tNPmtLF4_FY(Ljava/util/concurrent/atomic/AtomicBoolean;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-static {p0}, Lcom/winlator/core/HttpUtils;->lambda$download$1(Ljava/util/concurrent/atomic/AtomicBoolean;)V
@@ -59,7 +59,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$wMi5z-859Cg89ZPwO_hIrGuadVI(Ljava/lang/String;Lcom/winlator/core/Callback;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/core/HttpUtils;->lambda$download$0(Ljava/lang/String;Lcom/winlator/core/Callback;)V
@@ -68,7 +68,7 @@
 .end method
 
 .method public static download(Landroid/app/Activity;Ljava/lang/String;Ljava/io/File;Lcom/winlator/core/Callback;)V
-    .locals 11
+    .registers 15
     .param p0, "activity"    # Landroid/app/Activity;
     .param p1, "url"    # Ljava/lang/String;
     .param p2, "destination"    # Ljava/io/File;
@@ -125,7 +125,7 @@
 .end method
 
 .method public static download(Ljava/lang/String;Lcom/winlator/core/Callback;)V
-    .locals 2
+    .registers 4
     .param p0, "url"    # Ljava/lang/String;
 
     .line 37
@@ -145,14 +145,14 @@
 .end method
 
 .method private static downloadAsync(Ljava/lang/String;Lcom/winlator/core/Callback;)V
-    .locals 5
+    .registers 7
     .param p0, "url"    # Ljava/lang/String;
 
     .line 19
     .local p1, "onDownloadComplete":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Ljava/lang/String;>;"
     const/4 v0, 0x0
 
-    :try_start_0
+    :try_start_1
     new-instance v1, Ljava/net/URL;
 
     invoke-direct {v1, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
@@ -171,7 +171,7 @@
 
     const/16 v3, 0xc8
 
-    if-eq v2, v3, :cond_0
+    if-eq v2, v3, :cond_1a
 
     .line 21
     invoke-interface {p1, v0}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
@@ -181,39 +181,39 @@
 
     .line 31
     .end local v1    # "connection":Ljava/net/HttpURLConnection;
-    :catch_0
+    :catch_18
     move-exception v1
 
-    goto :goto_1
+    goto :goto_3f
 
     .line 26
     .restart local v1    # "connection":Ljava/net/HttpURLConnection;
-    :cond_0
+    :cond_1a
     invoke-virtual {v1}, Ljava/net/URLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v2
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_1e
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1e} :catch_18
 
     .line 27
     .local v2, "inStream":Ljava/io/InputStream;
-    :try_start_1
+    :try_start_1e
     invoke-static {v2}, Lcom/winlator/core/StreamUtils;->copyToByteArray(Ljava/io/InputStream;)[B
 
     move-result-object v3
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_22
+    .catchall {:try_start_1e .. :try_end_22} :catchall_32
 
     .line 28
     .local v3, "bytes":[B
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_27
 
-    :try_start_2
+    :try_start_24
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
 
     .line 29
     .end local v2    # "inStream":Ljava/io/InputStream;
-    :cond_1
+    :cond_27
     new-instance v2, Ljava/lang/String;
 
     sget-object v4, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
@@ -221,51 +221,51 @@
     invoke-direct {v2, v3, v4}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
 
     invoke-interface {p1, v2}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
-    :try_end_2
-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
+    :try_end_31
+    .catch Ljava/lang/Exception; {:try_start_24 .. :try_end_31} :catch_18
 
     .line 33
     .end local v1    # "connection":Ljava/net/HttpURLConnection;
     .end local v3    # "bytes":[B
-    goto :goto_2
+    goto :goto_43
 
     .line 26
     .restart local v1    # "connection":Ljava/net/HttpURLConnection;
     .restart local v2    # "inStream":Ljava/io/InputStream;
-    :catchall_0
+    :catchall_32
     move-exception v3
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_3d
 
-    :try_start_3
+    :try_start_35
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_38
+    .catchall {:try_start_35 .. :try_end_38} :catchall_39
 
-    goto :goto_0
+    goto :goto_3d
 
-    :catchall_1
+    :catchall_39
     move-exception v4
 
-    :try_start_4
+    :try_start_3a
     invoke-virtual {v3, v4}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_2
-    :goto_0
+    :cond_3d
+    :goto_3d
     nop
 
     .end local p0    # "url":Ljava/lang/String;
     .end local p1    # "onDownloadComplete":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Ljava/lang/String;>;"
     throw v3
-    :try_end_4
-    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_3f
+    .catch Ljava/lang/Exception; {:try_start_3a .. :try_end_3f} :catch_18
 
     .line 31
     .end local v1    # "connection":Ljava/net/HttpURLConnection;
     .end local v2    # "inStream":Ljava/io/InputStream;
     .restart local p0    # "url":Ljava/lang/String;
     .restart local p1    # "onDownloadComplete":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Ljava/lang/String;>;"
-    :goto_1
+    :goto_3f
     nop
 
     .line 32
@@ -274,12 +274,12 @@
 
     .line 34
     .end local v1    # "e":Ljava/lang/Exception;
-    :goto_2
+    :goto_43
     return-void
 .end method
 
 .method private static downloadAsync(Ljava/lang/String;Ljava/io/File;Ljava/util/concurrent/atomic/AtomicBoolean;Lcom/winlator/core/Callback;Lcom/winlator/core/Callback;)V
-    .locals 10
+    .registers 15
     .param p0, "url"    # Ljava/lang/String;
     .param p1, "destination"    # Ljava/io/File;
     .param p2, "interruptRef"    # Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -289,7 +289,7 @@
     .local p4, "onDownloadComplete":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Ljava/lang/Boolean;>;"
     const/4 v0, 0x0
 
-    :try_start_0
+    :try_start_1
     invoke-virtual {p2, v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 
     .line 43
@@ -311,7 +311,7 @@
 
     const/16 v3, 0xc8
 
-    if-eq v2, v3, :cond_0
+    if-eq v2, v3, :cond_22
 
     .line 45
     invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
@@ -325,14 +325,14 @@
 
     .line 69
     .end local v1    # "connection":Ljava/net/HttpURLConnection;
-    :catch_0
+    :catch_1f
     move-exception v1
 
-    goto/16 :goto_7
+    goto/16 :goto_8c
 
     .line 49
     .restart local v1    # "connection":Ljava/net/HttpURLConnection;
-    :cond_0
+    :cond_22
     invoke-virtual {v1}, Ljava/net/URLConnection;->getContentLength()I
 
     move-result v2
@@ -348,23 +348,23 @@
     const/high16 v5, 0x10000
 
     invoke-direct {v3, v4, v5}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;I)V
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_31
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_31} :catch_1f
 
     .line 51
     .local v3, "inStream":Ljava/io/InputStream;
-    :try_start_1
+    :try_start_31
     new-instance v4, Ljava/io/FileOutputStream;
 
     invoke-direct {v4, p1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_36
+    .catchall {:try_start_31 .. :try_end_36} :catchall_78
 
     .line 53
     .local v4, "outStream":Ljava/io/OutputStream;
     const/16 v5, 0x400
 
-    :try_start_2
+    :try_start_38
     new-array v5, v5, [B
 
     .line 54
@@ -373,7 +373,7 @@
 
     .line 56
     .local v6, "totalSize":I
-    :goto_0
+    :goto_3b
     invoke-virtual {v3, v5}, Ljava/io/InputStream;->read([B)I
 
     move-result v7
@@ -383,19 +383,19 @@
     .local v8, "bytesRead":I
     const/4 v9, -0x1
 
-    if-eq v7, v9, :cond_2
+    if-eq v7, v9, :cond_61
 
     invoke-virtual {p2}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
 
     move-result v7
 
-    if-nez v7, :cond_2
+    if-nez v7, :cond_61
 
     .line 57
     add-int/2addr v6, v8
 
     .line 58
-    if-eqz p3, :cond_1
+    if-eqz p3, :cond_5d
 
     .line 59
     int-to-float v7, v6
@@ -418,42 +418,42 @@
 
     invoke-interface {p3, v9}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
 
-    goto :goto_1
+    goto :goto_5d
 
     .line 50
     .end local v5    # "buffer":[B
     .end local v6    # "totalSize":I
     .end local v7    # "progress":I
     .end local v8    # "bytesRead":I
-    :catchall_0
+    :catchall_5b
     move-exception v5
 
-    goto :goto_3
+    goto :goto_7a
 
     .line 62
     .restart local v5    # "buffer":[B
     .restart local v6    # "totalSize":I
     .restart local v8    # "bytesRead":I
-    :cond_1
-    :goto_1
+    :cond_5d
+    :goto_5d
     invoke-virtual {v4, v5, v0, v8}, Ljava/io/OutputStream;->write([BII)V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    :try_end_60
+    .catchall {:try_start_38 .. :try_end_60} :catchall_5b
 
-    goto :goto_0
+    goto :goto_3b
 
     .line 65
     .end local v5    # "buffer":[B
     .end local v6    # "totalSize":I
     .end local v8    # "bytesRead":I
-    :cond_2
-    :try_start_3
+    :cond_61
+    :try_start_61
     invoke-virtual {v4}, Ljava/io/OutputStream;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_64
+    .catchall {:try_start_61 .. :try_end_64} :catchall_78
 
     .end local v4    # "outStream":Ljava/io/OutputStream;
-    :try_start_4
+    :try_start_64
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
 
     .line 67
@@ -462,51 +462,51 @@
 
     move-result v3
 
-    if-nez v3, :cond_3
+    if-nez v3, :cond_6f
 
     const/4 v3, 0x1
 
-    goto :goto_2
+    goto :goto_70
 
-    :cond_3
+    :cond_6f
     move v3, v0
 
-    :goto_2
+    :goto_70
     invoke-static {v3}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object v3
 
     invoke-interface {p4, v3}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
-    :try_end_4
-    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_77
+    .catch Ljava/lang/Exception; {:try_start_64 .. :try_end_77} :catch_1f
 
     .line 71
     .end local v1    # "connection":Ljava/net/HttpURLConnection;
     .end local v2    # "contentLength":I
-    goto :goto_8
+    goto :goto_94
 
     .line 50
     .restart local v1    # "connection":Ljava/net/HttpURLConnection;
     .restart local v2    # "contentLength":I
     .restart local v3    # "inStream":Ljava/io/InputStream;
-    :catchall_1
+    :catchall_78
     move-exception v4
 
-    goto :goto_5
+    goto :goto_83
 
     .restart local v4    # "outStream":Ljava/io/OutputStream;
-    :goto_3
-    :try_start_5
+    :goto_7a
+    :try_start_7a
     invoke-virtual {v4}, Ljava/io/OutputStream;->close()V
-    :try_end_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_2
+    :try_end_7d
+    .catchall {:try_start_7a .. :try_end_7d} :catchall_7e
 
-    goto :goto_4
+    goto :goto_82
 
-    :catchall_2
+    :catchall_7e
     move-exception v6
 
-    :try_start_6
+    :try_start_7f
     invoke-virtual {v5, v6}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v1    # "connection":Ljava/net/HttpURLConnection;
@@ -517,10 +517,10 @@
     .end local p2    # "interruptRef":Ljava/util/concurrent/atomic/AtomicBoolean;
     .end local p3    # "onPublishProgress":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Ljava/lang/Integer;>;"
     .end local p4    # "onDownloadComplete":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Ljava/lang/Boolean;>;"
-    :goto_4
+    :goto_82
     throw v5
-    :try_end_6
-    .catchall {:try_start_6 .. :try_end_6} :catchall_1
+    :try_end_83
+    .catchall {:try_start_7f .. :try_end_83} :catchall_78
 
     .end local v4    # "outStream":Ljava/io/OutputStream;
     .restart local v1    # "connection":Ljava/net/HttpURLConnection;
@@ -531,18 +531,18 @@
     .restart local p2    # "interruptRef":Ljava/util/concurrent/atomic/AtomicBoolean;
     .restart local p3    # "onPublishProgress":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Ljava/lang/Integer;>;"
     .restart local p4    # "onDownloadComplete":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Ljava/lang/Boolean;>;"
-    :goto_5
-    :try_start_7
+    :goto_83
+    :try_start_83
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
-    :try_end_7
-    .catchall {:try_start_7 .. :try_end_7} :catchall_3
+    :try_end_86
+    .catchall {:try_start_83 .. :try_end_86} :catchall_87
 
-    goto :goto_6
+    goto :goto_8b
 
-    :catchall_3
+    :catchall_87
     move-exception v5
 
-    :try_start_8
+    :try_start_88
     invoke-virtual {v4, v5}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local p0    # "url":Ljava/lang/String;
@@ -550,10 +550,10 @@
     .end local p2    # "interruptRef":Ljava/util/concurrent/atomic/AtomicBoolean;
     .end local p3    # "onPublishProgress":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Ljava/lang/Integer;>;"
     .end local p4    # "onDownloadComplete":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Ljava/lang/Boolean;>;"
-    :goto_6
+    :goto_8b
     throw v4
-    :try_end_8
-    .catch Ljava/lang/Exception; {:try_start_8 .. :try_end_8} :catch_0
+    :try_end_8c
+    .catch Ljava/lang/Exception; {:try_start_88 .. :try_end_8c} :catch_1f
 
     .line 69
     .end local v1    # "connection":Ljava/net/HttpURLConnection;
@@ -564,7 +564,7 @@
     .restart local p2    # "interruptRef":Ljava/util/concurrent/atomic/AtomicBoolean;
     .restart local p3    # "onPublishProgress":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Ljava/lang/Integer;>;"
     .restart local p4    # "onDownloadComplete":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Ljava/lang/Boolean;>;"
-    :goto_7
+    :goto_8c
     nop
 
     .line 70
@@ -577,12 +577,12 @@
 
     .line 72
     .end local v1    # "e":Ljava/lang/Exception;
-    :goto_8
+    :goto_94
     return-void
 .end method
 
 .method private static synthetic lambda$download$0(Ljava/lang/String;Lcom/winlator/core/Callback;)V
-    .locals 0
+    .registers 2
     .param p0, "url"    # Ljava/lang/String;
     .param p1, "onDownloadComplete"    # Lcom/winlator/core/Callback;
 
@@ -593,7 +593,7 @@
 .end method
 
 .method private static synthetic lambda$download$1(Ljava/util/concurrent/atomic/AtomicBoolean;)V
-    .locals 1
+    .registers 2
     .param p0, "interruptRef"    # Ljava/util/concurrent/atomic/AtomicBoolean;
 
     .line 77
@@ -605,7 +605,7 @@
 .end method
 
 .method private static synthetic lambda$download$2(Lcom/winlator/core/DownloadProgressDialog;Ljava/lang/Integer;)V
-    .locals 1
+    .registers 3
     .param p0, "dialog"    # Lcom/winlator/core/DownloadProgressDialog;
     .param p1, "progress"    # Ljava/lang/Integer;
 
@@ -621,7 +621,7 @@
 .end method
 
 .method private static synthetic lambda$download$3(Landroid/app/Activity;Lcom/winlator/core/DownloadProgressDialog;Ljava/lang/Integer;)V
-    .locals 1
+    .registers 4
     .param p0, "activity"    # Landroid/app/Activity;
     .param p1, "dialog"    # Lcom/winlator/core/DownloadProgressDialog;
     .param p2, "progress"    # Ljava/lang/Integer;
@@ -638,7 +638,7 @@
 .end method
 
 .method private static synthetic lambda$download$4(Lcom/winlator/core/DownloadProgressDialog;Lcom/winlator/core/Callback;Ljava/lang/Boolean;)V
-    .locals 0
+    .registers 3
     .param p0, "dialog"    # Lcom/winlator/core/DownloadProgressDialog;
     .param p1, "onDownloadComplete"    # Lcom/winlator/core/Callback;
     .param p2, "success"    # Ljava/lang/Boolean;
@@ -654,7 +654,7 @@
 .end method
 
 .method private static synthetic lambda$download$5(Ljava/io/File;Landroid/app/Activity;Lcom/winlator/core/DownloadProgressDialog;Lcom/winlator/core/Callback;Ljava/lang/Boolean;)V
-    .locals 1
+    .registers 6
     .param p0, "destination"    # Ljava/io/File;
     .param p1, "activity"    # Landroid/app/Activity;
     .param p2, "dialog"    # Lcom/winlator/core/DownloadProgressDialog;
@@ -666,18 +666,18 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_f
 
     invoke-virtual {p0}, Ljava/io/File;->isFile()Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     invoke-virtual {p0}, Ljava/io/File;->delete()Z
 
     .line 85
-    :cond_0
+    :cond_f
     new-instance v0, Lcom/winlator/core/HttpUtils$$ExternalSyntheticLambda1;
 
     invoke-direct {v0, p2, p3, p4}, Lcom/winlator/core/HttpUtils$$ExternalSyntheticLambda1;-><init>(Lcom/winlator/core/DownloadProgressDialog;Lcom/winlator/core/Callback;Ljava/lang/Boolean;)V
@@ -689,7 +689,7 @@
 .end method
 
 .method private static synthetic lambda$download$6(Ljava/lang/String;Ljava/io/File;Ljava/util/concurrent/atomic/AtomicBoolean;Landroid/app/Activity;Lcom/winlator/core/DownloadProgressDialog;Lcom/winlator/core/Callback;)V
-    .locals 2
+    .registers 8
     .param p0, "url"    # Ljava/lang/String;
     .param p1, "destination"    # Ljava/io/File;
     .param p2, "interruptRef"    # Ljava/util/concurrent/atomic/AtomicBoolean;

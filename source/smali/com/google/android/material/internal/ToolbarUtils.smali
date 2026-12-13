@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static getSubtitleTextView(Landroidx/appcompat/widget/Toolbar;)Landroid/widget/TextView;
-    .locals 1
+    .registers 2
     .param p0, "toolbar"    # Landroidx/appcompat/widget/Toolbar;
 
     .line 52
@@ -21,7 +21,7 @@
 .end method
 
 .method private static getTextView(Landroidx/appcompat/widget/Toolbar;Ljava/lang/CharSequence;)Landroid/widget/TextView;
-    .locals 4
+    .registers 6
     .param p0, "toolbar"    # Landroidx/appcompat/widget/Toolbar;
     .param p1, "text"    # Ljava/lang/CharSequence;
 
@@ -29,12 +29,12 @@
     const/4 v0, 0x0
 
     .local v0, "i":I
-    :goto_0
+    :goto_1
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v1
 
-    if-ge v0, v1, :cond_1
+    if-ge v0, v1, :cond_20
 
     .line 58
     invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -45,7 +45,7 @@
     .local v1, "child":Landroid/view/View;
     instance-of v2, v1, Landroid/widget/TextView;
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1d
 
     .line 60
     move-object v2, v1
@@ -62,7 +62,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_1d
 
     .line 62
     return-object v2
@@ -70,12 +70,12 @@
     .line 57
     .end local v1    # "child":Landroid/view/View;
     .end local v2    # "textView":Landroid/widget/TextView;
-    :cond_0
+    :cond_1d
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_1
 
-    :cond_1
+    :cond_20
     nop
 
     .line 66
@@ -86,7 +86,7 @@
 .end method
 
 .method public static getTitleTextView(Landroidx/appcompat/widget/Toolbar;)Landroid/widget/TextView;
-    .locals 1
+    .registers 2
     .param p0, "toolbar"    # Landroidx/appcompat/widget/Toolbar;
 
     .line 47

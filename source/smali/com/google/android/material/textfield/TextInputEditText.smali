@@ -11,7 +11,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -25,7 +25,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 8
+    .registers 12
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -84,7 +84,7 @@
 .end method
 
 .method private getHintFromLayout()Ljava/lang/CharSequence;
-    .locals 2
+    .registers 3
 
     .line 133
     invoke-direct {p0}, Lcom/google/android/material/textfield/TextInputEditText;->getTextInputLayout()Lcom/google/android/material/textfield/TextInputLayout;
@@ -93,23 +93,23 @@
 
     .line 134
     .local v0, "layout":Lcom/google/android/material/textfield/TextInputLayout;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_b
 
     invoke-virtual {v0}, Lcom/google/android/material/textfield/TextInputLayout;->getHint()Ljava/lang/CharSequence;
 
     move-result-object v1
 
-    goto :goto_0
+    goto :goto_c
 
-    :cond_0
+    :cond_b
     const/4 v1, 0x0
 
-    :goto_0
+    :goto_c
     return-object v1
 .end method
 
 .method private getTextInputLayout()Lcom/google/android/material/textfield/TextInputLayout;
-    .locals 2
+    .registers 3
 
     .line 121
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
@@ -118,15 +118,15 @@
 
     .line 122
     .local v0, "parent":Landroid/view/ViewParent;
-    :goto_0
+    :goto_4
     instance-of v1, v0, Landroid/view/View;
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_15
 
     .line 123
     instance-of v1, v0, Lcom/google/android/material/textfield/TextInputLayout;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_10
 
     .line 124
     move-object v1, v0
@@ -136,15 +136,15 @@
     return-object v1
 
     .line 126
-    :cond_0
+    :cond_10
     invoke-interface {v0}, Landroid/view/ViewParent;->getParent()Landroid/view/ViewParent;
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_4
 
     .line 128
-    :cond_1
+    :cond_15
     const/4 v1, 0x0
 
     return-object v1
@@ -153,7 +153,7 @@
 
 # virtual methods
 .method public getFocusedRect(Landroid/graphics/Rect;)V
-    .locals 2
+    .registers 4
     .param p1, "r"    # Landroid/graphics/Rect;
 
     .line 153
@@ -166,13 +166,13 @@
 
     .line 155
     .local v0, "textInputLayout":Lcom/google/android/material/textfield/TextInputLayout;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1a
 
     iget-boolean v1, p0, Lcom/google/android/material/textfield/TextInputEditText;->textInputLayoutFocusedRectEnabled:Z
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1a
 
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_1a
 
     .line 158
     iget-object v1, p0, Lcom/google/android/material/textfield/TextInputEditText;->parentRect:Landroid/graphics/Rect;
@@ -187,12 +187,12 @@
     iput v1, p1, Landroid/graphics/Rect;->bottom:I
 
     .line 161
-    :cond_0
+    :cond_1a
     return-void
 .end method
 
 .method public getGlobalVisibleRect(Landroid/graphics/Rect;Landroid/graphics/Point;)Z
-    .locals 3
+    .registers 6
     .param p1, "r"    # Landroid/graphics/Rect;
     .param p2, "globalOffset"    # Landroid/graphics/Point;
 
@@ -209,13 +209,13 @@
 
     .line 167
     .local v1, "textInputLayout":Lcom/google/android/material/textfield/TextInputLayout;
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1b
 
     iget-boolean v2, p0, Lcom/google/android/material/textfield/TextInputEditText;->textInputLayoutFocusedRectEnabled:Z
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1b
 
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_1b
 
     .line 170
     iget-object v2, p0, Lcom/google/android/material/textfield/TextInputEditText;->parentRect:Landroid/graphics/Rect;
@@ -230,12 +230,12 @@
     iput v2, p1, Landroid/graphics/Rect;->bottom:I
 
     .line 173
-    :cond_0
+    :cond_1b
     return v0
 .end method
 
 .method public getHint()Ljava/lang/CharSequence;
-    .locals 2
+    .registers 3
 
     .line 100
     invoke-direct {p0}, Lcom/google/android/material/textfield/TextInputEditText;->getTextInputLayout()Lcom/google/android/material/textfield/TextInputLayout;
@@ -244,13 +244,13 @@
 
     .line 101
     .local v0, "layout":Lcom/google/android/material/textfield/TextInputLayout;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_11
 
     invoke-virtual {v0}, Lcom/google/android/material/textfield/TextInputLayout;->isProvidingHint()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_11
 
     .line 102
     invoke-virtual {v0}, Lcom/google/android/material/textfield/TextInputLayout;->getHint()Ljava/lang/CharSequence;
@@ -260,7 +260,7 @@
     return-object v1
 
     .line 104
-    :cond_0
+    :cond_11
     invoke-super {p0}, Landroid/widget/TextView;->getHint()Ljava/lang/CharSequence;
 
     move-result-object v1
@@ -269,7 +269,7 @@
 .end method
 
 .method protected onAttachedToWindow()V
-    .locals 2
+    .registers 3
 
     .line 81
     invoke-super {p0}, Landroid/view/View;->onAttachedToWindow()V
@@ -281,28 +281,28 @@
 
     .line 87
     .local v0, "layout":Lcom/google/android/material/textfield/TextInputLayout;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_20
 
     .line 88
     invoke-virtual {v0}, Lcom/google/android/material/textfield/TextInputLayout;->isProvidingHint()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_20
 
     .line 89
     invoke-super {p0}, Landroid/widget/TextView;->getHint()Ljava/lang/CharSequence;
 
     move-result-object v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_20
 
     .line 90
     invoke-static {}, Lcom/google/android/material/internal/ManufacturerUtils;->isMeizuDevice()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_20
 
     .line 91
     const-string v1, ""
@@ -310,12 +310,12 @@
     invoke-virtual {p0, v1}, Landroid/widget/TextView;->setHint(Ljava/lang/CharSequence;)V
 
     .line 93
-    :cond_0
+    :cond_20
     return-void
 .end method
 
 .method public onCreateInputConnection(Landroid/view/inputmethod/EditorInfo;)Landroid/view/inputmethod/InputConnection;
-    .locals 2
+    .registers 4
     .param p1, "outAttrs"    # Landroid/view/inputmethod/EditorInfo;
 
     .line 110
@@ -325,11 +325,11 @@
 
     .line 111
     .local v0, "ic":Landroid/view/inputmethod/InputConnection;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_10
 
     iget-object v1, p1, Landroid/view/inputmethod/EditorInfo;->hintText:Ljava/lang/CharSequence;
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_10
 
     .line 114
     invoke-direct {p0}, Lcom/google/android/material/textfield/TextInputEditText;->getHintFromLayout()Ljava/lang/CharSequence;
@@ -339,12 +339,12 @@
     iput-object v1, p1, Landroid/view/inputmethod/EditorInfo;->hintText:Ljava/lang/CharSequence;
 
     .line 116
-    :cond_0
+    :cond_10
     return-object v0
 .end method
 
 .method public onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
-    .locals 1
+    .registers 3
     .param p1, "info"    # Landroid/view/accessibility/AccessibilityNodeInfo;
 
     .line 194
@@ -364,7 +364,7 @@
 .end method
 
 .method public requestRectangleOnScreen(Landroid/graphics/Rect;)Z
-    .locals 7
+    .registers 9
     .param p1, "rectangle"    # Landroid/graphics/Rect;
 
     .line 178
@@ -380,11 +380,11 @@
 
     .line 180
     .local v1, "textInputLayout":Lcom/google/android/material/textfield/TextInputLayout;
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_31
 
     iget-boolean v2, p0, Lcom/google/android/material/textfield/TextInputEditText;->textInputLayoutFocusedRectEnabled:Z
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_31
 
     .line 181
     iget-object v2, p0, Lcom/google/android/material/textfield/TextInputEditText;->parentRect:Landroid/graphics/Rect;
@@ -430,12 +430,12 @@
     invoke-virtual {v1, v2, v3}, Landroid/view/View;->requestRectangleOnScreen(Landroid/graphics/Rect;Z)Z
 
     .line 189
-    :cond_0
+    :cond_31
     return v0
 .end method
 
 .method public setTextInputLayoutFocusedRectEnabled(Z)V
-    .locals 0
+    .registers 2
     .param p1, "textInputLayoutFocusedRectEnabled"    # Z
 
     .line 141

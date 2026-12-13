@@ -28,7 +28,7 @@
 
 # direct methods
 .method private static synthetic $values()[Lcom/winlator/xserver/extensions/XInputExtension$DeviceID;
-    .locals 4
+    .registers 4
 
     .line 31
     sget-object v0, Lcom/winlator/xserver/extensions/XInputExtension$DeviceID;->ALL_DEVICES:Lcom/winlator/xserver/extensions/XInputExtension$DeviceID;
@@ -47,7 +47,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 3
+    .registers 3
 
     .line 31
     new-instance v0, Lcom/winlator/xserver/extensions/XInputExtension$DeviceID;
@@ -100,7 +100,7 @@
 .end method
 
 .method private constructor <init>(Ljava/lang/String;I)V
-    .locals 0
+    .registers 3
 
     .line 31
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
@@ -109,7 +109,7 @@
 .end method
 
 .method public static valueOf(Ljava/lang/String;)Lcom/winlator/xserver/extensions/XInputExtension$DeviceID;
-    .locals 1
+    .registers 2
     .param p0, "name"    # Ljava/lang/String;
 
     .line 31
@@ -125,7 +125,7 @@
 .end method
 
 .method public static values()[Lcom/winlator/xserver/extensions/XInputExtension$DeviceID;
-    .locals 1
+    .registers 1
 
     .line 31
     sget-object v0, Lcom/winlator/xserver/extensions/XInputExtension$DeviceID;->$VALUES:[Lcom/winlator/xserver/extensions/XInputExtension$DeviceID;

@@ -11,7 +11,7 @@
 
 # direct methods
 .method constructor <init>(Landroid/content/Context;Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;Lcom/google/android/material/progressindicator/DrawingDelegate;Lcom/google/android/material/progressindicator/IndeterminateAnimatorDelegate;)V
-    .locals 0
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "baseSpec"    # Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;
 
@@ -32,7 +32,7 @@
 .end method
 
 .method public static createCircularDrawable(Landroid/content/Context;Lcom/google/android/material/progressindicator/CircularProgressIndicatorSpec;)Lcom/google/android/material/progressindicator/IndeterminateDrawable;
-    .locals 3
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "spec"    # Lcom/google/android/material/progressindicator/CircularProgressIndicatorSpec;
 
@@ -55,7 +55,7 @@
 
 # virtual methods
 .method public draw(Landroid/graphics/Canvas;)V
-    .locals 9
+    .registers 11
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 132
@@ -74,25 +74,25 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_1b
 
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->isVisible()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1b
 
     invoke-virtual {p1, v0}, Landroid/graphics/Canvas;->getClipBounds(Landroid/graphics/Rect;)Z
 
     move-result v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_1c
 
-    :cond_0
-    goto :goto_1
+    :cond_1b
+    goto :goto_5f
 
     .line 139
-    :cond_1
+    :cond_1c
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
     .line 140
@@ -116,14 +116,14 @@
 
     .line 146
     .local v1, "segmentIndex":I
-    :goto_0
+    :goto_30
     iget-object v2, p0, Lcom/google/android/material/progressindicator/IndeterminateDrawable;->animatorDelegate:Lcom/google/android/material/progressindicator/IndeterminateAnimatorDelegate;
 
     iget-object v2, v2, Lcom/google/android/material/progressindicator/IndeterminateAnimatorDelegate;->segmentColors:[I
 
     array-length v2, v2
 
-    if-ge v1, v2, :cond_2
+    if-ge v1, v2, :cond_5a
 
     .line 148
     iget-object v3, p0, Lcom/google/android/material/progressindicator/IndeterminateDrawable;->drawingDelegate:Lcom/google/android/material/progressindicator/DrawingDelegate;
@@ -161,10 +161,10 @@
     .line 147
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_30
 
     .line 146
-    :cond_2
+    :cond_5a
     nop
 
     .line 155
@@ -175,12 +175,12 @@
     return-void
 
     .line 136
-    :goto_1
+    :goto_5f
     return-void
 .end method
 
 .method public bridge synthetic getAlpha()I
-    .locals 1
+    .registers 2
 
     .line 27
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -192,7 +192,7 @@
 .end method
 
 .method getAnimatorDelegate()Lcom/google/android/material/progressindicator/IndeterminateAnimatorDelegate;
-    .locals 1
+    .registers 2
 
     .line 162
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -202,7 +202,7 @@
 .end method
 
 .method getDrawingDelegate()Lcom/google/android/material/progressindicator/DrawingDelegate;
-    .locals 1
+    .registers 2
 
     .line 173
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -212,7 +212,7 @@
 .end method
 
 .method public getIntrinsicHeight()I
-    .locals 1
+    .registers 2
 
     .line 124
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -226,7 +226,7 @@
 .end method
 
 .method public getIntrinsicWidth()I
-    .locals 1
+    .registers 2
 
     .line 119
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -240,7 +240,7 @@
 .end method
 
 .method public bridge synthetic getOpacity()I
-    .locals 1
+    .registers 2
 
     .line 27
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -252,7 +252,7 @@
 .end method
 
 .method public bridge synthetic hideNow()Z
-    .locals 1
+    .registers 2
 
     .line 27
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -264,7 +264,7 @@
 .end method
 
 .method public bridge synthetic isHiding()Z
-    .locals 1
+    .registers 2
 
     .line 27
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -276,7 +276,7 @@
 .end method
 
 .method public bridge synthetic isRunning()Z
-    .locals 1
+    .registers 2
 
     .line 27
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -288,7 +288,7 @@
 .end method
 
 .method public bridge synthetic isShowing()Z
-    .locals 1
+    .registers 2
 
     .line 27
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -300,7 +300,7 @@
 .end method
 
 .method public bridge synthetic registerAnimationCallback(Landroidx/vectordrawable/graphics/drawable/Animatable2Compat$AnimationCallback;)V
-    .locals 0
+    .registers 2
 
     .line 27
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -310,7 +310,7 @@
 .end method
 
 .method public bridge synthetic setAlpha(I)V
-    .locals 0
+    .registers 2
 
     .line 27
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -320,7 +320,7 @@
 .end method
 
 .method setAnimatorDelegate(Lcom/google/android/material/progressindicator/IndeterminateAnimatorDelegate;)V
-    .locals 0
+    .registers 2
 
     .line 167
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -335,7 +335,7 @@
 .end method
 
 .method public bridge synthetic setColorFilter(Landroid/graphics/ColorFilter;)V
-    .locals 0
+    .registers 2
 
     .line 27
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -345,7 +345,7 @@
 .end method
 
 .method setDrawingDelegate(Lcom/google/android/material/progressindicator/DrawingDelegate;)V
-    .locals 0
+    .registers 2
 
     .line 177
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -360,7 +360,7 @@
 .end method
 
 .method public bridge synthetic setVisible(ZZ)Z
-    .locals 0
+    .registers 3
 
     .line 27
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -372,7 +372,7 @@
 .end method
 
 .method public bridge synthetic setVisible(ZZZ)Z
-    .locals 0
+    .registers 4
 
     .line 27
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -384,7 +384,7 @@
 .end method
 
 .method setVisibleInternal(ZZZ)Z
-    .locals 3
+    .registers 7
     .param p1, "visible"    # Z
     .param p2, "restart"    # Z
     .param p3, "animate"    # Z
@@ -401,7 +401,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_f
 
     .line 103
     iget-object v1, p0, Lcom/google/android/material/progressindicator/IndeterminateDrawable;->animatorDelegate:Lcom/google/android/material/progressindicator/IndeterminateAnimatorDelegate;
@@ -409,7 +409,7 @@
     invoke-virtual {v1}, Lcom/google/android/material/progressindicator/IndeterminateAnimatorDelegate;->cancelAnimatorImmediately()V
 
     .line 106
-    :cond_0
+    :cond_f
     iget-object v1, p0, Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;->animatorDurationScaleProvider:Lcom/google/android/material/progressindicator/AnimatorDurationScaleProvider;
 
     iget-object v2, p0, Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;->context:Landroid/content/Context;
@@ -425,26 +425,26 @@
 
     .line 108
     .local v1, "systemAnimatorDurationScale":F
-    if-eqz p1, :cond_1
+    if-eqz p1, :cond_1f
 
-    if-nez p3, :cond_2
+    if-nez p3, :cond_20
 
-    :cond_1
-    goto :goto_0
+    :cond_1f
+    goto :goto_25
 
     .line 111
-    :cond_2
+    :cond_20
     iget-object v2, p0, Lcom/google/android/material/progressindicator/IndeterminateDrawable;->animatorDelegate:Lcom/google/android/material/progressindicator/IndeterminateAnimatorDelegate;
 
     invoke-virtual {v2}, Lcom/google/android/material/progressindicator/IndeterminateAnimatorDelegate;->startAnimator()V
 
     .line 114
-    :goto_0
+    :goto_25
     return v0
 .end method
 
 .method public bridge synthetic start()V
-    .locals 0
+    .registers 1
 
     .line 27
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -454,7 +454,7 @@
 .end method
 
 .method public bridge synthetic stop()V
-    .locals 0
+    .registers 1
 
     .line 27
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"
@@ -464,7 +464,7 @@
 .end method
 
 .method public bridge synthetic unregisterAnimationCallback(Landroidx/vectordrawable/graphics/drawable/Animatable2Compat$AnimationCallback;)Z
-    .locals 0
+    .registers 2
 
     .line 27
     .local p0, "this":Lcom/google/android/material/progressindicator/IndeterminateDrawable;, "Lcom/google/android/material/progressindicator/IndeterminateDrawable<TS;>;"

@@ -5,7 +5,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;)V
-    .locals 7
+    .registers 9
     .param p1, "context"    # Landroid/content/Context;
 
     .line 15
@@ -27,7 +27,7 @@
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
     .line 19
-    :try_start_0
+    :try_start_13
     invoke-virtual {p1}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v1
@@ -177,23 +177,23 @@
     move-result-object v0
 
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setMovementMethod(Landroid/text/method/MovementMethod;)V
-    :try_end_0
-    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_a3
+    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_13 .. :try_end_a3} :catch_a4
 
     .line 41
     .end local v1    # "pInfo":Landroid/content/pm/PackageInfo;
     .end local v2    # "tvWebpage":Landroid/widget/TextView;
     .end local v3    # "creditsAndThirdPartyAppsHTML":Ljava/lang/String;
     .end local v4    # "tvCreditsAndThirdPartyApps":Landroid/widget/TextView;
-    :goto_0
-    goto :goto_1
+    :goto_a3
+    goto :goto_a6
 
-    :catch_0
+    :catch_a4
     move-exception v0
 
-    goto :goto_0
+    goto :goto_a3
 
     .line 42
-    :goto_1
+    :goto_a6
     return-void
 .end method

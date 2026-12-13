@@ -16,7 +16,7 @@
 
 # direct methods
 .method public synthetic constructor <init>(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;Lcom/winlator/container/Shortcut;Landroid/content/Context;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -33,7 +33,7 @@
 
 # virtual methods
 .method public final onMenuItemClick(Landroid/view/MenuItem;)Z
-    .locals 3
+    .registers 5
 
     .line 0
     iget-object v0, p0, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$$ExternalSyntheticLambda3;->f$0:Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;

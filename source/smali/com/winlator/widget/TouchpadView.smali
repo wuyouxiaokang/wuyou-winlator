@@ -1,16 +1,3 @@
-# ============================================================================
-# 已修改 (MODIFIED) - 无忧win虚拟机 / Wuyou Winlator Mod
-# 修改者: wuyouxiaokang  <3266636647@qq.com>
-# 修改日期: 2026-11-25
-# 本项目: https://github.com/wuyouxiaokang/wuyou-winlator
-#
-# 本文件源自 Winlator (https://github.com/brunodev85/winlator)
-# 原始版权: Copyright (c) BrunoSX / brunodev85
-# 原始许可证: GNU Lesser General Public License v2.1 (见 LICENSE)
-#
-# 修改内容: 见仓库 CHANGES.md 中对应条目。主要涉及虚拟键盘接入、中文适配、
-#           UI 增强等，均以 LGPL-2.1 同样条款开放。
-# ============================================================================
 .class public Lcom/winlator/widget/TouchpadView;
 .super Landroid/view/View;
 .source "TouchpadView.java"
@@ -58,9 +45,9 @@
 
 .field private sensitivity:F
 
-.field private twoFingersTapCallback:Ljava/lang/Runnable;
-
 .field private threeFingersTapCallback:Ljava/lang/Runnable;
+
+.field private twoFingersTapCallback:Ljava/lang/Runnable;
 
 .field private final xServer:Lcom/winlator/xserver/XServer;
 
@@ -69,7 +56,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$9ccwxMmUQJ0jV0j62l-6RyF3BCo(Lcom/winlator/widget/TouchpadView;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Lcom/winlator/widget/TouchpadView;->lambda$releasePointerButtonRight$2()V
@@ -78,7 +65,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$SvCOs_k45KP_T_FmCap1hhgRurw(Lcom/winlator/widget/TouchpadView;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Lcom/winlator/widget/TouchpadView;->lambda$releasePointerButtonLeft$1()V
@@ -87,7 +74,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$tSn8p2VSC3dS0jrEHMlxvJKlmeM(Lcom/winlator/widget/TouchpadView;Landroid/view/View;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/widget/TouchpadView;->lambda$new$0(Landroid/view/View;)V
@@ -96,7 +83,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Lcom/winlator/xserver/XServer;Z)V
-    .locals 4
+    .registers 8
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "xServer"    # Lcom/winlator/xserver/XServer;
     .param p3, "capturePointerOnExternalMouse"    # Z
@@ -202,7 +189,7 @@
     invoke-direct {p0, v0, v1, v2, v3}, Lcom/winlator/widget/TouchpadView;->updateXform(IIII)V
 
     .line 54
-    if-eqz p3, :cond_0
+    if-eqz p3, :cond_61
 
     .line 55
     invoke-virtual {p0, p0}, Landroid/view/View;->setOnCapturedPointerListener(Landroid/view/View$OnCapturedPointerListener;)V
@@ -215,12 +202,12 @@
     invoke-virtual {p0, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 58
-    :cond_0
+    :cond_61
     return-void
 .end method
 
 .method static synthetic access$000(Lcom/winlator/widget/TouchpadView;)[F
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/widget/TouchpadView;
 
     .line 22
@@ -230,7 +217,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/winlator/widget/TouchpadView;)F
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/widget/TouchpadView;
 
     .line 22
@@ -240,7 +227,7 @@
 .end method
 
 .method private static createTransparentBackground()Landroid/graphics/drawable/StateListDrawable;
-    .locals 5
+    .registers 5
 
     .line 61
     new-instance v0, Landroid/graphics/drawable/StateListDrawable;
@@ -281,30 +268,30 @@
 .end method
 
 .method private findSecondFinger(Lcom/winlator/widget/TouchpadView$Finger;)Lcom/winlator/widget/TouchpadView$Finger;
-    .locals 2
+    .registers 4
     .param p1, "finger"    # Lcom/winlator/widget/TouchpadView$Finger;
 
     .line 286
     const/4 v0, 0x0
 
     .local v0, "i":B
-    :goto_0
+    :goto_1
     const/4 v1, 0x4
 
-    if-ge v0, v1, :cond_1
+    if-ge v0, v1, :cond_19
 
     .line 287
     iget-object v1, p0, Lcom/winlator/widget/TouchpadView;->fingers:[Lcom/winlator/widget/TouchpadView$Finger;
 
     aget-object v1, v1, v0
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_15
 
     iget-object v1, p0, Lcom/winlator/widget/TouchpadView;->fingers:[Lcom/winlator/widget/TouchpadView$Finger;
 
     aget-object v1, v1, v0
 
-    if-eq v1, p1, :cond_0
+    if-eq v1, p1, :cond_15
 
     iget-object v1, p0, Lcom/winlator/widget/TouchpadView;->fingers:[Lcom/winlator/widget/TouchpadView$Finger;
 
@@ -313,14 +300,14 @@
     return-object v1
 
     .line 286
-    :cond_0
+    :cond_15
     add-int/lit8 v1, v0, 0x1
 
     int-to-byte v0, v1
 
-    goto :goto_0
+    goto :goto_1
 
-    :cond_1
+    :cond_19
     nop
 
     .line 289
@@ -331,7 +318,7 @@
 .end method
 
 .method private handleFingerMove(Lcom/winlator/widget/TouchpadView$Finger;)V
-    .locals 11
+    .registers 13
     .param p1, "finger1"    # Lcom/winlator/widget/TouchpadView$Finger;
 
     .line 220
@@ -339,12 +326,12 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_7
 
     return-void
 
     .line 221
-    :cond_0
+    :cond_7
     const/4 v0, 0x0
 
     .line 223
@@ -353,23 +340,23 @@
 
     const/4 v2, 0x2
 
-    if-ne v1, v2, :cond_1
+    if-ne v1, v2, :cond_12
 
     invoke-direct {p0, p1}, Lcom/winlator/widget/TouchpadView;->findSecondFinger(Lcom/winlator/widget/TouchpadView$Finger;)Lcom/winlator/widget/TouchpadView$Finger;
 
     move-result-object v1
 
-    goto :goto_0
+    goto :goto_13
 
-    :cond_1
+    :cond_12
     const/4 v1, 0x0
 
     .line 224
     .local v1, "finger2":Lcom/winlator/widget/TouchpadView$Finger;
-    :goto_0
+    :goto_13
     const/4 v3, 0x1
 
-    if-eqz v1, :cond_5
+    if-eqz v1, :cond_bb
 
     .line 225
     iget-object v4, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
@@ -396,10 +383,12 @@
 
     .line 226
     .local v5, "resolutionScale":F
+    # getter for: Lcom/winlator/widget/TouchpadView$Finger;->x:I
     invoke-static {p1}, Lcom/winlator/widget/TouchpadView$Finger;->access$300(Lcom/winlator/widget/TouchpadView$Finger;)I
 
     move-result v4
 
+    # getter for: Lcom/winlator/widget/TouchpadView$Finger;->x:I
     invoke-static {v1}, Lcom/winlator/widget/TouchpadView$Finger;->access$300(Lcom/winlator/widget/TouchpadView$Finger;)I
 
     move-result v6
@@ -408,10 +397,12 @@
 
     int-to-double v6, v4
 
+    # getter for: Lcom/winlator/widget/TouchpadView$Finger;->y:I
     invoke-static {p1}, Lcom/winlator/widget/TouchpadView$Finger;->access$400(Lcom/winlator/widget/TouchpadView$Finger;)I
 
     move-result v4
 
+    # getter for: Lcom/winlator/widget/TouchpadView$Finger;->y:I
     invoke-static {v1}, Lcom/winlator/widget/TouchpadView$Finger;->access$400(Lcom/winlator/widget/TouchpadView$Finger;)I
 
     move-result v8
@@ -434,15 +425,17 @@
 
     cmpg-float v7, v4, v6
 
-    if-gez v7, :cond_4
+    if-gez v7, :cond_9d
 
     .line 229
     iget v6, p0, Lcom/winlator/widget/TouchpadView;->scrollAccumY:F
 
+    # getter for: Lcom/winlator/widget/TouchpadView$Finger;->y:I
     invoke-static {p1}, Lcom/winlator/widget/TouchpadView$Finger;->access$400(Lcom/winlator/widget/TouchpadView$Finger;)I
 
     move-result v7
 
+    # getter for: Lcom/winlator/widget/TouchpadView$Finger;->y:I
     invoke-static {v1}, Lcom/winlator/widget/TouchpadView$Finger;->access$400(Lcom/winlator/widget/TouchpadView$Finger;)I
 
     move-result v8
@@ -455,10 +448,12 @@
 
     mul-float/2addr v7, v8
 
+    # getter for: Lcom/winlator/widget/TouchpadView$Finger;->lastY:I
     invoke-static {p1}, Lcom/winlator/widget/TouchpadView$Finger;->access$500(Lcom/winlator/widget/TouchpadView$Finger;)I
 
     move-result v9
 
+    # getter for: Lcom/winlator/widget/TouchpadView$Finger;->lastY:I
     invoke-static {v1}, Lcom/winlator/widget/TouchpadView$Finger;->access$500(Lcom/winlator/widget/TouchpadView$Finger;)I
 
     move-result v10
@@ -484,7 +479,7 @@
 
     const/4 v7, 0x0
 
-    if-gez v6, :cond_2
+    if-gez v6, :cond_82
 
     .line 232
     iget-object v6, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
@@ -503,17 +498,17 @@
     .line 234
     iput v7, p0, Lcom/winlator/widget/TouchpadView;->scrollAccumY:F
 
-    goto :goto_1
+    goto :goto_9a
 
     .line 236
-    :cond_2
+    :cond_82
     iget v6, p0, Lcom/winlator/widget/TouchpadView;->scrollAccumY:F
 
     const/high16 v8, 0x42c80000    # 100.0f
 
     cmpl-float v6, v6, v8
 
-    if-lez v6, :cond_3
+    if-lez v6, :cond_9a
 
     .line 237
     iget-object v6, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
@@ -533,17 +528,17 @@
     iput v7, p0, Lcom/winlator/widget/TouchpadView;->scrollAccumY:F
 
     .line 241
-    :cond_3
-    :goto_1
+    :cond_9a
+    :goto_9a
     iput-boolean v3, p0, Lcom/winlator/widget/TouchpadView;->scrolling:Z
 
-    goto :goto_2
+    goto :goto_bb
 
     .line 243
-    :cond_4
+    :cond_9d
     cmpl-float v6, v4, v6
 
-    if-ltz v6, :cond_5
+    if-ltz v6, :cond_bb
 
     iget-object v6, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
 
@@ -555,9 +550,10 @@
 
     move-result v6
 
-    if-nez v6, :cond_5
+    if-nez v6, :cond_bb
 
     .line 244
+    # invokes: Lcom/winlator/widget/TouchpadView$Finger;->travelDistance()F
     invoke-static {v1}, Lcom/winlator/widget/TouchpadView$Finger;->access$600(Lcom/winlator/widget/TouchpadView$Finger;)F
 
     move-result v6
@@ -566,7 +562,7 @@
 
     cmpg-float v6, v6, v7
 
-    if-gez v6, :cond_5
+    if-gez v6, :cond_bb
 
     .line 245
     invoke-direct {p0, p1}, Lcom/winlator/widget/TouchpadView;->pressPointerButtonLeft(Lcom/winlator/widget/TouchpadView$Finger;)V
@@ -577,50 +573,54 @@
     .line 250
     .end local v4    # "currDistance":F
     .end local v5    # "resolutionScale":F
-    :cond_5
-    :goto_2
+    :cond_bb
+    :goto_bb
     iget-boolean v4, p0, Lcom/winlator/widget/TouchpadView;->scrolling:Z
 
-    if-nez v4, :cond_8
+    if-nez v4, :cond_fb
 
     iget-byte v4, p0, Lcom/winlator/widget/TouchpadView;->numFingers:B
 
-    if-gt v4, v2, :cond_8
+    if-gt v4, v2, :cond_fb
 
-    if-nez v0, :cond_8
+    if-nez v0, :cond_fb
 
     .line 251
     iget-boolean v2, p0, Lcom/winlator/widget/TouchpadView;->moveCursorToTouchpoint:Z
 
-    if-eqz v2, :cond_6
+    if-eqz v2, :cond_db
 
     iget-byte v2, p0, Lcom/winlator/widget/TouchpadView;->numFingers:B
 
-    if-ne v2, v3, :cond_6
+    if-ne v2, v3, :cond_db
 
     .line 252
     iget-object v2, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
 
+    # getter for: Lcom/winlator/widget/TouchpadView$Finger;->x:I
     invoke-static {p1}, Lcom/winlator/widget/TouchpadView$Finger;->access$300(Lcom/winlator/widget/TouchpadView$Finger;)I
 
     move-result v3
 
+    # getter for: Lcom/winlator/widget/TouchpadView$Finger;->y:I
     invoke-static {p1}, Lcom/winlator/widget/TouchpadView$Finger;->access$400(Lcom/winlator/widget/TouchpadView$Finger;)I
 
     move-result v4
 
     invoke-virtual {v2, v3, v4}, Lcom/winlator/xserver/XServer;->injectPointerMove(II)V
 
-    goto :goto_3
+    goto :goto_fb
 
     .line 255
-    :cond_6
+    :cond_db
+    # invokes: Lcom/winlator/widget/TouchpadView$Finger;->deltaX()I
     invoke-static {p1}, Lcom/winlator/widget/TouchpadView$Finger;->access$700(Lcom/winlator/widget/TouchpadView$Finger;)I
 
     move-result v2
 
     .line 256
     .local v2, "dx":I
+    # invokes: Lcom/winlator/widget/TouchpadView$Finger;->deltaY()I
     invoke-static {p1}, Lcom/winlator/widget/TouchpadView$Finger;->access$800(Lcom/winlator/widget/TouchpadView$Finger;)I
 
     move-result v4
@@ -641,17 +641,17 @@
 
     move-result v6
 
-    if-eqz v6, :cond_7
+    if-eqz v6, :cond_f6
 
     .line 260
     const/4 v6, 0x0
 
     invoke-virtual {v5, v3, v2, v4, v6}, Lcom/winlator/winhandler/WinHandler;->mouseEvent(IIII)V
 
-    goto :goto_3
+    goto :goto_fb
 
     .line 262
-    :cond_7
+    :cond_f6
     iget-object v3, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
 
     invoke-virtual {v3, v2, v4}, Lcom/winlator/xserver/XServer;->injectPointerMoveDelta(II)V
@@ -660,8 +660,8 @@
     .end local v2    # "dx":I
     .end local v4    # "dy":I
     .end local v5    # "winHandler":Lcom/winlator/winhandler/WinHandler;
-    :cond_8
-    :goto_3
+    :cond_fb
+    :goto_fb
     return-void
 .end method
 
@@ -672,16 +672,15 @@
     .line 194
     iget-byte v0, p0, Lcom/winlator/widget/TouchpadView;->numFingers:B
 
-    packed-switch v0, :pswitch_data_5e
+    packed-switch v0, :pswitch_data_60
 
-    :pswitch_5
-    goto :goto_57
+    goto :goto_58
 
     .line 206
     :pswitch_6
     iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->fourFingersTapCallback:Ljava/lang/Runnable;
 
-    if-eqz v0, :cond_57
+    if-eqz v0, :cond_58
 
     .line 207
     const/4 v0, 0x0
@@ -703,6 +702,7 @@
 
     aget-object v1, v1, v0
 
+    # invokes: Lcom/winlator/widget/TouchpadView$Finger;->isTap()Z
     invoke-static {v1}, Lcom/winlator/widget/TouchpadView$Finger;->access$200(Lcom/winlator/widget/TouchpadView$Finger;)Z
 
     move-result v1
@@ -728,7 +728,7 @@
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
-    goto :goto_57
+    goto :goto_58
 
     .line 202
     :pswitch_2a
@@ -738,44 +738,48 @@
 
     .line 203
     .local v0, "finger2":Lcom/winlator/widget/TouchpadView$Finger;
-    if-eqz v0, :cond_57
+    if-eqz v0, :cond_58
 
+    # invokes: Lcom/winlator/widget/TouchpadView$Finger;->isTap()Z
     invoke-static {p1}, Lcom/winlator/widget/TouchpadView$Finger;->access$200(Lcom/winlator/widget/TouchpadView$Finger;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_57
+    if-eqz v1, :cond_58
 
     invoke-direct {p0, p1}, Lcom/winlator/widget/TouchpadView;->pressPointerButtonRight(Lcom/winlator/widget/TouchpadView$Finger;)V
 
-    goto :goto_57
+    goto :goto_58
 
     .line 200
-    :pswitch_three
+    :pswitch_3a
     invoke-direct {p0}, Lcom/winlator/widget/TouchpadView;->wlThreeFingerTap()V
 
-    goto :goto_57
+    goto :goto_58
 
     .line 196
     .end local v0    # "finger2":Lcom/winlator/widget/TouchpadView$Finger;
-    :pswitch_3d
+    :pswitch_3e
+    # invokes: Lcom/winlator/widget/TouchpadView$Finger;->isTap()Z
     invoke-static {p1}, Lcom/winlator/widget/TouchpadView$Finger;->access$200(Lcom/winlator/widget/TouchpadView$Finger;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_57
+    if-eqz v0, :cond_58
 
     .line 197
     iget-boolean v0, p0, Lcom/winlator/widget/TouchpadView;->moveCursorToTouchpoint:Z
 
-    if-eqz v0, :cond_54
+    if-eqz v0, :cond_55
 
     iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
 
+    # getter for: Lcom/winlator/widget/TouchpadView$Finger;->x:I
     invoke-static {p1}, Lcom/winlator/widget/TouchpadView$Finger;->access$300(Lcom/winlator/widget/TouchpadView$Finger;)I
 
     move-result v1
 
+    # getter for: Lcom/winlator/widget/TouchpadView$Finger;->y:I
     invoke-static {p1}, Lcom/winlator/widget/TouchpadView$Finger;->access$400(Lcom/winlator/widget/TouchpadView$Finger;)I
 
     move-result v2
@@ -783,12 +787,12 @@
     invoke-virtual {v0, v1, v2}, Lcom/winlator/xserver/XServer;->injectPointerMove(II)V
 
     .line 198
-    :cond_54
+    :cond_55
     invoke-direct {p0, p1}, Lcom/winlator/widget/TouchpadView;->pressPointerButtonLeft(Lcom/winlator/widget/TouchpadView$Finger;)V
 
     .line 215
-    :cond_57
-    :goto_57
+    :cond_58
+    :goto_58
     invoke-direct {p0, p1}, Lcom/winlator/widget/TouchpadView;->releasePointerButtonLeft(Lcom/winlator/widget/TouchpadView$Finger;)V
 
     .line 216
@@ -797,17 +801,19 @@
     .line 217
     return-void
 
-    :pswitch_data_5e
+    nop
+
+    :pswitch_data_60
     .packed-switch 0x1
-        :pswitch_3d
+        :pswitch_3e
         :pswitch_2a
-        :pswitch_three
+        :pswitch_3a
         :pswitch_6
     .end packed-switch
 .end method
 
 .method private synthetic lambda$new$0(Landroid/view/View;)V
-    .locals 0
+    .registers 2
     .param p1, "view"    # Landroid/view/View;
 
     .line 56
@@ -817,7 +823,7 @@
 .end method
 
 .method private synthetic lambda$releasePointerButtonLeft$1()V
-    .locals 2
+    .registers 3
 
     .line 309
     iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
@@ -836,7 +842,7 @@
 .end method
 
 .method private synthetic lambda$releasePointerButtonRight$2()V
-    .locals 2
+    .registers 3
 
     .line 318
     iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
@@ -855,7 +861,7 @@
 .end method
 
 .method private pressPointerButtonLeft(Lcom/winlator/widget/TouchpadView$Finger;)V
-    .locals 2
+    .registers 4
     .param p1, "finger"    # Lcom/winlator/widget/TouchpadView$Finger;
 
     .line 293
@@ -863,11 +869,11 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1f
 
     iget-boolean v0, p0, Lcom/winlator/widget/TouchpadView;->pointerButtonLeftEnabled:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1f
 
     iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
 
@@ -879,7 +885,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_1f
 
     .line 294
     iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
@@ -892,12 +898,12 @@
     iput-object p1, p0, Lcom/winlator/widget/TouchpadView;->fingerPointerButtonLeft:Lcom/winlator/widget/TouchpadView$Finger;
 
     .line 297
-    :cond_0
+    :cond_1f
     return-void
 .end method
 
 .method private pressPointerButtonRight(Lcom/winlator/widget/TouchpadView$Finger;)V
-    .locals 2
+    .registers 4
     .param p1, "finger"    # Lcom/winlator/widget/TouchpadView$Finger;
 
     .line 300
@@ -905,11 +911,11 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1f
 
     iget-boolean v0, p0, Lcom/winlator/widget/TouchpadView;->pointerButtonRightEnabled:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1f
 
     iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
 
@@ -921,7 +927,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_1f
 
     .line 301
     iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
@@ -934,12 +940,12 @@
     iput-object p1, p0, Lcom/winlator/widget/TouchpadView;->fingerPointerButtonRight:Lcom/winlator/widget/TouchpadView$Finger;
 
     .line 304
-    :cond_0
+    :cond_1f
     return-void
 .end method
 
 .method private releasePointerButtonLeft(Lcom/winlator/widget/TouchpadView$Finger;)V
-    .locals 3
+    .registers 5
     .param p1, "finger"    # Lcom/winlator/widget/TouchpadView$Finger;
 
     .line 307
@@ -947,15 +953,15 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_24
 
     iget-boolean v0, p0, Lcom/winlator/widget/TouchpadView;->pointerButtonLeftEnabled:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_24
 
     iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->fingerPointerButtonLeft:Lcom/winlator/widget/TouchpadView$Finger;
 
-    if-ne p1, v0, :cond_0
+    if-ne p1, v0, :cond_24
 
     iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
 
@@ -967,7 +973,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_24
 
     .line 308
     new-instance v0, Lcom/winlator/widget/TouchpadView$$ExternalSyntheticLambda2;
@@ -979,12 +985,12 @@
     invoke-virtual {p0, v0, v1, v2}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
     .line 313
-    :cond_0
+    :cond_24
     return-void
 .end method
 
 .method private releasePointerButtonRight(Lcom/winlator/widget/TouchpadView$Finger;)V
-    .locals 3
+    .registers 5
     .param p1, "finger"    # Lcom/winlator/widget/TouchpadView$Finger;
 
     .line 316
@@ -992,15 +998,15 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_24
 
     iget-boolean v0, p0, Lcom/winlator/widget/TouchpadView;->pointerButtonRightEnabled:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_24
 
     iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->fingerPointerButtonRight:Lcom/winlator/widget/TouchpadView$Finger;
 
-    if-ne p1, v0, :cond_0
+    if-ne p1, v0, :cond_24
 
     iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
 
@@ -1012,7 +1018,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_24
 
     .line 317
     new-instance v0, Lcom/winlator/widget/TouchpadView$$ExternalSyntheticLambda1;
@@ -1024,12 +1030,12 @@
     invoke-virtual {p0, v0, v1, v2}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
     .line 322
-    :cond_0
+    :cond_24
     return-void
 .end method
 
 .method private updateXform(IIII)V
-    .locals 5
+    .registers 10
     .param p1, "outerWidth"    # I
     .param p2, "outerHeight"    # I
     .param p3, "innerWidth"    # I
@@ -1063,7 +1069,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_2c
 
     .line 82
     iget-object v2, p0, Lcom/winlator/widget/TouchpadView;->xform:[F
@@ -1087,37 +1093,129 @@
 
     invoke-static {v2, v1, v1}, Lcom/winlator/math/XForm;->scale([FFF)[F
 
-    goto :goto_0
+    goto :goto_31
 
     .line 85
-    :cond_0
+    :cond_2c
     iget-object v2, p0, Lcom/winlator/widget/TouchpadView;->xform:[F
 
     invoke-static {v2, v1, v1}, Lcom/winlator/math/XForm;->makeScale([FFF)[F
 
     .line 86
-    :goto_0
+    :goto_31
+    return-void
+.end method
+
+.method public static wlCheckTextInput()V
+    .registers 4
+
+    :try_start_0
+    sget-object v0, Lcom/winlator/widget/TouchpadView;->wlTouchpad:Lcom/winlator/widget/TouchpadView;
+
+    if-nez v0, :cond_5
+
+    return-void
+
+    :cond_5
+    iget-object v1, v0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
+
+    if-nez v1, :cond_a
+
+    return-void
+
+    :cond_a
+    iget-object v1, v1, Lcom/winlator/xserver/XServer;->inputDeviceManager:Lcom/winlator/xserver/InputDeviceManager;
+
+    invoke-virtual {v1}, Lcom/winlator/xserver/InputDeviceManager;->getPointWindow()Lcom/winlator/xserver/Window;
+
+    move-result-object v1
+
+    if-nez v1, :cond_17
+
+    const/4 v1, 0x0
+
+    invoke-static {v1}, Lcom/winlator/renderer/GLRenderer;->wlOnCursorChanged(Z)V
+
+    return-void
+
+    :cond_17
+    iget-object v2, v1, Lcom/winlator/xserver/Window;->attributes:Lcom/winlator/xserver/WindowAttributes;
+
+    invoke-virtual {v2}, Lcom/winlator/xserver/WindowAttributes;->getCursor()Lcom/winlator/xserver/Cursor;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_23
+
+    iget-object v3, v2, Lcom/winlator/xserver/Cursor;->cursorImage:Lcom/winlator/xserver/Drawable;
+
+    if-nez v3, :cond_28
+
+    :cond_23
+    const/4 v2, 0x0
+
+    invoke-static {v2}, Lcom/winlator/renderer/GLRenderer;->wlOnCursorChanged(Z)V
+
+    return-void
+
+    :cond_28
+    iget-short v2, v3, Lcom/winlator/xserver/Drawable;->width:S
+
+    iget-short v3, v3, Lcom/winlator/xserver/Drawable;->height:S
+
+    const/16 v0, 0xc
+
+    if-lt v3, v0, :cond_3a
+
+    if-lez v2, :cond_3a
+
+    mul-int/lit8 v0, v2, 0x5
+
+    mul-int/lit8 v1, v3, 0x2
+
+    if-ge v0, v1, :cond_3a
+
+    const/4 v2, 0x1
+
+    goto :goto_3b
+
+    :cond_3a
+    const/4 v2, 0x0
+
+    :goto_3b
+    invoke-static {v2}, Lcom/winlator/renderer/GLRenderer;->wlOnCursorChanged(Z)V
+    :try_end_3e
+    .catchall {:try_start_0 .. :try_end_3e} :catchall_3f
+
+    goto :goto_40
+
+    :catchall_3f
+    move-exception v0
+
+    :goto_40
     return-void
 .end method
 
 .method private wlDirectTap(Lcom/winlator/widget/TouchpadView$Finger;)V
-    .locals 4
+    .registers 6
 
     sget-boolean v0, Lcom/winlator/widget/TouchpadView;->wlTouchDirect:Z
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_1b
 
     iget-byte v0, p0, Lcom/winlator/widget/TouchpadView;->numFingers:B
 
     const/4 v1, 0x1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_1b
 
-    :try_start_0
+    :try_start_9
+    # getter for: Lcom/winlator/widget/TouchpadView$Finger;->x:I
     invoke-static {p1}, Lcom/winlator/widget/TouchpadView$Finger;->access$300(Lcom/winlator/widget/TouchpadView$Finger;)I
 
     move-result v2
 
+    # getter for: Lcom/winlator/widget/TouchpadView$Finger;->y:I
     invoke-static {p1}, Lcom/winlator/widget/TouchpadView$Finger;->access$400(Lcom/winlator/widget/TouchpadView$Finger;)I
 
     move-result v3
@@ -1127,25 +1225,25 @@
     invoke-virtual {v0, v2, v3}, Lcom/winlator/xserver/XServer;->injectPointerMove(II)V
 
     invoke-direct {p0, p1}, Lcom/winlator/widget/TouchpadView;->pressPointerButtonLeft(Lcom/winlator/widget/TouchpadView$Finger;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_19
+    .catchall {:try_start_9 .. :try_end_19} :catchall_1a
 
-    goto :goto_0
+    goto :goto_1b
 
-    :catchall_0
+    :catchall_1a
     move-exception v0
 
-    :cond_0
-    :goto_0
+    :cond_1b
+    :goto_1b
     return-void
 .end method
 
 .method private wlDirectTapEvent(Landroid/view/MotionEvent;)V
-    .locals 6
+    .registers 8
 
     sget-boolean v0, Lcom/winlator/widget/TouchpadView;->wlTouchDirect:Z
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_2d
 
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getPointerCount()I
 
@@ -1153,9 +1251,9 @@
 
     const/4 v1, 0x1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_2d
 
-    :try_start_0
+    :try_start_b
     iget-object v2, p0, Lcom/winlator/widget/TouchpadView;->xform:[F
 
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
@@ -1189,80 +1287,106 @@
     sget-object v0, Lcom/winlator/xserver/Pointer$Button;->BUTTON_LEFT:Lcom/winlator/xserver/Pointer$Button;
 
     invoke-virtual {v5, v0}, Lcom/winlator/xserver/XServer;->injectPointerButtonPress(Lcom/winlator/xserver/Pointer$Button;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_2b
+    .catchall {:try_start_b .. :try_end_2b} :catchall_2c
 
-    goto :goto_0
+    goto :goto_2d
 
-    :catchall_0
+    :catchall_2c
     move-exception v0
 
-    :cond_0
-    :goto_0
+    :cond_2d
+    :goto_2d
+    return-void
+.end method
+
+.method private wlThreeFingerTap()V
+    .registers 4
+
+    :try_start_0
+    iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->threeFingersTapCallback:Ljava/lang/Runnable;
+
+    if-nez v0, :cond_5
+
+    return-void
+
+    :cond_5
+    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
+    :try_end_8
+    .catchall {:try_start_0 .. :try_end_8} :catchall_9
+
+    goto :goto_a
+
+    :catchall_9
+    move-exception v0
+
+    :goto_a
     return-void
 .end method
 
 .method private wlTwoFingerTap(Lcom/winlator/widget/TouchpadView$Finger;)V
-    .locals 4
+    .registers 6
 
     :try_start_0
     iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->twoFingersTapCallback:Ljava/lang/Runnable;
 
-    if-nez v0, :cond_3
+    if-nez v0, :cond_25
 
     iget-byte v1, p0, Lcom/winlator/widget/TouchpadView;->numFingers:B
 
     const/4 v2, 0x2
 
-    if-ne v1, v2, :cond_3
+    if-ne v1, v2, :cond_25
 
+    # invokes: Lcom/winlator/widget/TouchpadView$Finger;->isTap()Z
     invoke-static {p1}, Lcom/winlator/widget/TouchpadView$Finger;->access$200(Lcom/winlator/widget/TouchpadView$Finger;)Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_10
 
     return-void
 
-    :cond_0
+    :cond_10
     invoke-direct {p0, p1}, Lcom/winlator/widget/TouchpadView;->findSecondFinger(Lcom/winlator/widget/TouchpadView$Finger;)Lcom/winlator/widget/TouchpadView$Finger;
 
     move-result-object v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_17
 
     return-void
 
-    :cond_1
+    :cond_17
+    # invokes: Lcom/winlator/widget/TouchpadView$Finger;->isTap()Z
     invoke-static {v0}, Lcom/winlator/widget/TouchpadView$Finger;->access$200(Lcom/winlator/widget/TouchpadView$Finger;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_1e
 
     return-void
 
-    :cond_2
+    :cond_1e
     iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->twoFingersTapCallback:Ljava/lang/Runnable;
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_23
+    .catchall {:try_start_0 .. :try_end_23} :catchall_24
 
-    goto :goto_0
+    goto :goto_25
 
-    :catchall_0
+    :catchall_24
     move-exception v0
 
-    :cond_3
-    :goto_0
+    :cond_25
+    :goto_25
     return-void
 .end method
 
 
 # virtual methods
 .method public computeDeltaPoint(FFFF)[F
-    .locals 4
+    .registers 9
     .param p1, "lastX"    # F
     .param p2, "lastY"    # F
     .param p3, "x"    # F
@@ -1273,7 +1397,7 @@
 
     new-array v0, v0, [F
 
-    fill-array-data v0, :array_0
+    fill-array-data v0, :array_24
 
     .line 404
     .local v0, "result":[F
@@ -1317,7 +1441,7 @@
 
     nop
 
-    :array_0
+    :array_24
     .array-data 4
         0x0
         0x0
@@ -1325,21 +1449,21 @@
 .end method
 
 .method public mouseMove(FFI)V
-    .locals 1
+    .registers 5
     .param p1, "x"    # F
     .param p2, "y"    # F
     .param p3, "action"    # I
 
     .line 268
-    packed-switch p3, :pswitch_data_0
+    packed-switch p3, :pswitch_data_20
 
-    goto :goto_0
+    goto :goto_1f
 
     .line 273
-    :pswitch_0
+    :pswitch_4
     iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->mouseMoveFinger:Lcom/winlator/widget/TouchpadView$Finger;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1f
 
     .line 274
     iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->mouseMoveFinger:Lcom/winlator/widget/TouchpadView$Finger;
@@ -1351,18 +1475,18 @@
 
     invoke-direct {p0, v0}, Lcom/winlator/widget/TouchpadView;->handleFingerMove(Lcom/winlator/widget/TouchpadView$Finger;)V
 
-    goto :goto_0
+    goto :goto_1f
 
     .line 280
-    :pswitch_1
+    :pswitch_13
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/winlator/widget/TouchpadView;->mouseMoveFinger:Lcom/winlator/widget/TouchpadView$Finger;
 
-    goto :goto_0
+    goto :goto_1f
 
     .line 270
-    :pswitch_2
+    :pswitch_17
     new-instance v0, Lcom/winlator/widget/TouchpadView$Finger;
 
     invoke-direct {v0, p0, p1, p2}, Lcom/winlator/widget/TouchpadView$Finger;-><init>(Lcom/winlator/widget/TouchpadView;FF)V
@@ -1373,21 +1497,21 @@
     nop
 
     .line 283
-    :cond_0
-    :goto_0
+    :cond_1f
+    :goto_1f
     return-void
 
-    :pswitch_data_0
+    :pswitch_data_20
     .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-        :pswitch_1
+        :pswitch_17
+        :pswitch_13
+        :pswitch_4
+        :pswitch_13
     .end packed-switch
 .end method
 
 .method public onCapturedPointer(Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 5
+    .registers 8
     .param p1, "view"    # Landroid/view/View;
     .param p2, "event"    # Landroid/view/MotionEvent;
 
@@ -1398,7 +1522,7 @@
 
     const/4 v1, 0x2
 
-    if-ne v0, v1, :cond_2
+    if-ne v0, v1, :cond_3a
 
     .line 420
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
@@ -1421,12 +1545,12 @@
 
     const/high16 v3, 0x3fc00000    # 1.5f
 
-    if-lez v1, :cond_0
+    if-lez v1, :cond_1b
 
     mul-float/2addr v0, v3
 
     .line 423
-    :cond_0
+    :cond_1b
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
 
     move-result v1
@@ -1443,12 +1567,12 @@
 
     cmpl-float v2, v4, v2
 
-    if-lez v2, :cond_1
+    if-lez v2, :cond_2b
 
     mul-float/2addr v1, v3
 
     .line 426
-    :cond_1
+    :cond_2b
     iget-object v2, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
 
     invoke-static {v0}, Lcom/winlator/math/Mathf;->roundPoint(F)I
@@ -1469,7 +1593,7 @@
     .line 430
     .end local v0    # "dx":F
     .end local v1    # "dy":F
-    :cond_2
+    :cond_3a
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getSource()I
 
     move-result v0
@@ -1487,7 +1611,7 @@
 .end method
 
 .method public onExternalMouseEvent(Landroid/view/MotionEvent;)Z
-    .locals 6
+    .registers 8
     .param p1, "event"    # Landroid/view/MotionEvent;
 
     .line 357
@@ -1499,7 +1623,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_6
+    if-eqz v1, :cond_95
 
     const/16 v1, 0x2002
 
@@ -1507,7 +1631,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_6
+    if-eqz v1, :cond_95
 
     .line 359
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionButton()I
@@ -1524,14 +1648,14 @@
 
     const/4 v4, 0x1
 
-    packed-switch v2, :pswitch_data_0
+    packed-switch v2, :pswitch_data_96
 
-    :pswitch_0
-    goto/16 :goto_3
+    :pswitch_1c
+    goto/16 :goto_95
 
     .line 371
-    :pswitch_1
-    if-ne v1, v4, :cond_0
+    :pswitch_1e
+    if-ne v1, v4, :cond_28
 
     .line 372
     iget-object v2, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
@@ -1540,11 +1664,11 @@
 
     invoke-virtual {v2, v3}, Lcom/winlator/xserver/XServer;->injectPointerButtonRelease(Lcom/winlator/xserver/Pointer$Button;)V
 
-    goto :goto_0
+    goto :goto_31
 
     .line 374
-    :cond_0
-    if-ne v1, v3, :cond_1
+    :cond_28
+    if-ne v1, v3, :cond_31
 
     .line 375
     iget-object v2, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
@@ -1554,16 +1678,16 @@
     invoke-virtual {v2, v3}, Lcom/winlator/xserver/XServer;->injectPointerButtonRelease(Lcom/winlator/xserver/Pointer$Button;)V
 
     .line 377
-    :cond_1
-    :goto_0
+    :cond_31
+    :goto_31
     const/4 v0, 0x1
 
     .line 378
-    goto :goto_3
+    goto :goto_95
 
     .line 362
-    :pswitch_2
-    if-ne v1, v4, :cond_2
+    :pswitch_33
+    if-ne v1, v4, :cond_3d
 
     .line 363
     iget-object v2, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
@@ -1572,11 +1696,11 @@
 
     invoke-virtual {v2, v3}, Lcom/winlator/xserver/XServer;->injectPointerButtonPress(Lcom/winlator/xserver/Pointer$Button;)V
 
-    goto :goto_1
+    goto :goto_46
 
     .line 365
-    :cond_2
-    if-ne v1, v3, :cond_3
+    :cond_3d
+    if-ne v1, v3, :cond_46
 
     .line 366
     iget-object v2, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
@@ -1586,15 +1710,15 @@
     invoke-virtual {v2, v3}, Lcom/winlator/xserver/XServer;->injectPointerButtonPress(Lcom/winlator/xserver/Pointer$Button;)V
 
     .line 368
-    :cond_3
-    :goto_1
+    :cond_46
+    :goto_46
     const/4 v0, 0x1
 
     .line 369
-    goto :goto_3
+    goto :goto_95
 
     .line 385
-    :pswitch_3
+    :pswitch_48
     const/16 v2, 0x9
 
     invoke-virtual {p1, v2}, Landroid/view/MotionEvent;->getAxisValue(I)F
@@ -1607,7 +1731,7 @@
 
     cmpg-float v3, v2, v3
 
-    if-gtz v3, :cond_4
+    if-gtz v3, :cond_63
 
     .line 387
     iget-object v3, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
@@ -1623,15 +1747,15 @@
 
     invoke-virtual {v3, v4}, Lcom/winlator/xserver/XServer;->injectPointerButtonRelease(Lcom/winlator/xserver/Pointer$Button;)V
 
-    goto :goto_2
+    goto :goto_77
 
     .line 390
-    :cond_4
+    :cond_63
     const/high16 v3, 0x3f800000    # 1.0f
 
     cmpl-float v3, v2, v3
 
-    if-ltz v3, :cond_5
+    if-ltz v3, :cond_77
 
     .line 391
     iget-object v3, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
@@ -1648,15 +1772,15 @@
     invoke-virtual {v3, v4}, Lcom/winlator/xserver/XServer;->injectPointerButtonRelease(Lcom/winlator/xserver/Pointer$Button;)V
 
     .line 394
-    :cond_5
-    :goto_2
+    :cond_77
+    :goto_77
     const/4 v0, 0x1
 
-    goto :goto_3
+    goto :goto_95
 
     .line 380
     .end local v2    # "scrollY":F
-    :pswitch_4
+    :pswitch_79
     iget-object v2, p0, Lcom/winlator/widget/TouchpadView;->xform:[F
 
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
@@ -1696,23 +1820,23 @@
     .line 398
     .end local v1    # "actionButton":I
     .end local v2    # "transformedPoint":[F
-    :cond_6
-    :goto_3
+    :cond_95
+    :goto_95
     return v0
 
-    :pswitch_data_0
+    :pswitch_data_96
     .packed-switch 0x7
-        :pswitch_4
-        :pswitch_3
-        :pswitch_0
-        :pswitch_0
-        :pswitch_2
-        :pswitch_1
+        :pswitch_79
+        :pswitch_48
+        :pswitch_1c
+        :pswitch_1c
+        :pswitch_33
+        :pswitch_1e
     .end packed-switch
 .end method
 
 .method protected onSizeChanged(IIII)V
-    .locals 2
+    .registers 7
     .param p1, "w"    # I
     .param p2, "h"    # I
     .param p3, "oldw"    # I
@@ -1741,7 +1865,7 @@
 .end method
 
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
-    .locals 11
+    .registers 13
     .param p1, "event"    # Landroid/view/MotionEvent;
 
     invoke-static {}, Lcom/winlator/widget/TouchpadView;->wlCheckTextInput()V
@@ -1769,30 +1893,30 @@
 
     const/4 v4, 0x4
 
-    if-lt v1, v4, :cond_0
+    if-lt v1, v4, :cond_14
 
     return v3
 
     .line 144
-    :cond_0
+    :cond_14
     const/16 v5, 0x2002
 
     const/4 v6, 0x0
 
     const/4 v7, 0x0
 
-    packed-switch v2, :pswitch_data_0
+    packed-switch v2, :pswitch_data_e0
 
-    :pswitch_0
-    goto/16 :goto_3
+    :pswitch_1b
+    goto/16 :goto_de
 
     .line 185
-    :pswitch_1
+    :pswitch_1d
     const/4 v5, 0x0
 
     .local v5, "i":B
-    :goto_0
-    if-ge v5, v4, :cond_1
+    :goto_1e
+    if-ge v5, v4, :cond_28
 
     iget-object v8, p0, Lcom/winlator/widget/TouchpadView;->fingers:[Lcom/winlator/widget/TouchpadView$Finger;
 
@@ -1802,24 +1926,24 @@
 
     int-to-byte v5, v8
 
-    goto :goto_0
+    goto :goto_1e
 
     .line 186
     .end local v5    # "i":B
-    :cond_1
+    :cond_28
     iput-byte v6, p0, Lcom/winlator/widget/TouchpadView;->numFingers:B
 
-    goto/16 :goto_3
+    goto/16 :goto_de
 
     .line 154
-    :pswitch_2
+    :pswitch_2c
     invoke-direct {p0, p1}, Lcom/winlator/widget/TouchpadView;->wlDirectTapEvent(Landroid/view/MotionEvent;)V
 
     invoke-virtual {p1, v5}, Landroid/view/InputEvent;->isFromSource(I)Z
 
     move-result v5
 
-    if-eqz v5, :cond_3
+    if-eqz v5, :cond_56
 
     .line 155
     iget-object v4, p0, Lcom/winlator/widget/TouchpadView;->xform:[F
@@ -1842,7 +1966,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_54
 
     iget-object v5, p0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
 
@@ -1858,23 +1982,23 @@
 
     .line 157
     .end local v4    # "transformedPoint":[F
-    :cond_2
-    goto/16 :goto_3
+    :cond_54
+    goto/16 :goto_de
 
     .line 159
-    :cond_3
+    :cond_56
     const/4 v5, 0x0
 
     .restart local v5    # "i":B
-    :goto_1
-    if-ge v5, v4, :cond_6
+    :goto_57
+    if-ge v5, v4, :cond_91
 
     .line 160
     iget-object v6, p0, Lcom/winlator/widget/TouchpadView;->fingers:[Lcom/winlator/widget/TouchpadView$Finger;
 
     aget-object v6, v6, v5
 
-    if-eqz v6, :cond_5
+    if-eqz v6, :cond_8d
 
     .line 161
     invoke-virtual {p1, v5}, Landroid/view/MotionEvent;->findPointerIndex(I)I
@@ -1883,7 +2007,7 @@
 
     .line 162
     .local v6, "pointerIndex":I
-    if-ltz v6, :cond_4
+    if-ltz v6, :cond_7c
 
     .line 163
     iget-object v8, p0, Lcom/winlator/widget/TouchpadView;->fingers:[Lcom/winlator/widget/TouchpadView$Finger;
@@ -1907,10 +2031,10 @@
 
     invoke-direct {p0, v8}, Lcom/winlator/widget/TouchpadView;->handleFingerMove(Lcom/winlator/widget/TouchpadView$Finger;)V
 
-    goto :goto_2
+    goto :goto_8d
 
     .line 167
-    :cond_4
+    :cond_7c
     iget-object v8, p0, Lcom/winlator/widget/TouchpadView;->fingers:[Lcom/winlator/widget/TouchpadView$Finger;
 
     aget-object v8, v8, v5
@@ -1933,28 +2057,28 @@
 
     .line 159
     .end local v6    # "pointerIndex":I
-    :cond_5
-    :goto_2
+    :cond_8d
+    :goto_8d
     add-int/lit8 v6, v5, 0x1
 
     int-to-byte v5, v6
 
-    goto :goto_1
+    goto :goto_57
 
-    :cond_6
+    :cond_91
     nop
 
     .line 174
     .end local v5    # "i":B
-    goto :goto_3
+    goto :goto_de
 
     .line 177
-    :pswitch_3
+    :pswitch_93
     iget-object v4, p0, Lcom/winlator/widget/TouchpadView;->fingers:[Lcom/winlator/widget/TouchpadView$Finger;
 
     aget-object v4, v4, v1
 
-    if-eqz v4, :cond_8
+    if-eqz v4, :cond_de
 
     .line 178
     iget-object v4, p0, Lcom/winlator/widget/TouchpadView;->fingers:[Lcom/winlator/widget/TouchpadView$Finger;
@@ -1992,20 +2116,20 @@
 
     iput-byte v4, p0, Lcom/winlator/widget/TouchpadView;->numFingers:B
 
-    goto :goto_3
+    goto :goto_de
 
     .line 147
-    :pswitch_4
+    :pswitch_ba
     invoke-virtual {p1, v5}, Landroid/view/InputEvent;->isFromSource(I)Z
 
     move-result v4
 
-    if-eqz v4, :cond_7
+    if-eqz v4, :cond_c1
 
     return v3
 
     .line 148
-    :cond_7
+    :cond_c1
     const/4 v4, 0x0
 
     iput v4, p0, Lcom/winlator/widget/TouchpadView;->scrollAccumY:F
@@ -2043,24 +2167,26 @@
     nop
 
     .line 190
-    :cond_8
-    :goto_3
+    :cond_de
+    :goto_de
     return v3
 
-    :pswitch_data_0
+    nop
+
+    :pswitch_data_e0
     .packed-switch 0x0
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-        :pswitch_4
-        :pswitch_3
+        :pswitch_ba
+        :pswitch_93
+        :pswitch_2c
+        :pswitch_1d
+        :pswitch_1b
+        :pswitch_ba
+        :pswitch_93
     .end packed-switch
 .end method
 
 .method public setFourFingersTapCallback(Ljava/lang/Runnable;)V
-    .locals 0
+    .registers 2
     .param p1, "fourFingersTapCallback"    # Ljava/lang/Runnable;
 
     .line 345
@@ -2071,7 +2197,7 @@
 .end method
 
 .method public setMoveCursorToTouchpoint(Z)V
-    .locals 0
+    .registers 2
     .param p1, "moveCursorToTouchpoint"    # Z
 
     .line 353
@@ -2082,7 +2208,7 @@
 .end method
 
 .method public setPointerButtonLeftEnabled(Z)V
-    .locals 0
+    .registers 2
     .param p1, "pointerButtonLeftEnabled"    # Z
 
     .line 333
@@ -2093,7 +2219,7 @@
 .end method
 
 .method public setPointerButtonRightEnabled(Z)V
-    .locals 0
+    .registers 2
     .param p1, "pointerButtonRightEnabled"    # Z
 
     .line 341
@@ -2104,7 +2230,7 @@
 .end method
 
 .method public setSensitivity(F)V
-    .locals 0
+    .registers 2
     .param p1, "sensitivity"    # F
 
     .line 325
@@ -2114,122 +2240,8 @@
     return-void
 .end method
 
-.method private wlThreeFingerTap()V
-    .locals 3
-
-    :try_start_0
-    iget-object v0, p0, Lcom/winlator/widget/TouchpadView;->threeFingersTapCallback:Ljava/lang/Runnable;
-
-    if-nez v0, :cond_0
-
-    return-void
-
-    :cond_0
-    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception v0
-
-    :goto_0
-    return-void
-.end method
-
-.method public static wlCheckTextInput()V
-    .locals 4
-
-    :try_start_0
-    sget-object v0, Lcom/winlator/widget/TouchpadView;->wlTouchpad:Lcom/winlator/widget/TouchpadView;
-
-    if-nez v0, :cond_0
-
-    return-void
-
-    :cond_0
-    iget-object v1, v0, Lcom/winlator/widget/TouchpadView;->xServer:Lcom/winlator/xserver/XServer;
-
-    if-nez v1, :cond_1
-
-    return-void
-
-    :cond_1
-    iget-object v1, v1, Lcom/winlator/xserver/XServer;->inputDeviceManager:Lcom/winlator/xserver/InputDeviceManager;
-
-    invoke-virtual {v1}, Lcom/winlator/xserver/InputDeviceManager;->getPointWindow()Lcom/winlator/xserver/Window;
-
-    move-result-object v1
-
-    if-nez v1, :cond_2
-
-    const/4 v1, 0x0
-
-    invoke-static {v1}, Lcom/winlator/renderer/GLRenderer;->wlOnCursorChanged(Z)V
-
-    return-void
-
-    :cond_2
-    iget-object v2, v1, Lcom/winlator/xserver/Window;->attributes:Lcom/winlator/xserver/WindowAttributes;
-
-    invoke-virtual {v2}, Lcom/winlator/xserver/WindowAttributes;->getCursor()Lcom/winlator/xserver/Cursor;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_3
-
-    iget-object v3, v2, Lcom/winlator/xserver/Cursor;->cursorImage:Lcom/winlator/xserver/Drawable;
-
-    if-nez v3, :cond_4
-
-    :cond_3
-    const/4 v2, 0x0
-
-    invoke-static {v2}, Lcom/winlator/renderer/GLRenderer;->wlOnCursorChanged(Z)V
-
-    return-void
-
-    :cond_4
-    iget-short v2, v3, Lcom/winlator/xserver/Drawable;->width:S
-
-    iget-short v3, v3, Lcom/winlator/xserver/Drawable;->height:S
-
-    const/16 v0, 0xc
-
-    if-lt v3, v0, :cond_5
-
-    if-lez v2, :cond_5
-
-    mul-int/lit8 v0, v2, 0x5
-
-    mul-int/lit8 v1, v3, 0x2
-
-    if-ge v0, v1, :cond_5
-
-    const/4 v2, 0x1
-
-    goto :goto_0
-
-    :cond_5
-    const/4 v2, 0x0
-
-    :goto_0
-    invoke-static {v2}, Lcom/winlator/renderer/GLRenderer;->wlOnCursorChanged(Z)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    goto :goto_1
-
-    :catchall_0
-    move-exception v0
-
-    :goto_1
-    return-void
-.end method
-
 .method public setThreeFingersTapCallback(Ljava/lang/Runnable;)V
-    .locals 0
+    .registers 2
     .param p1, "threeFingersTapCallback"    # Ljava/lang/Runnable;
 
     iput-object p1, p0, Lcom/winlator/widget/TouchpadView;->threeFingersTapCallback:Ljava/lang/Runnable;
@@ -2238,7 +2250,7 @@
 .end method
 
 .method public setTwoFingersTapCallback(Ljava/lang/Runnable;)V
-    .locals 0
+    .registers 2
 
     iput-object p1, p0, Lcom/winlator/widget/TouchpadView;->twoFingersTapCallback:Ljava/lang/Runnable;
 

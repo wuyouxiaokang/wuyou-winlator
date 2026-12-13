@@ -37,7 +37,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$1dUg4yKot2ywinYjP0Us3-pcNDQ(Lcom/winlator/winhandler/TaskManagerDialog;Lcom/winlator/XServerDisplayActivity;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/winhandler/TaskManagerDialog;->lambda$new$1(Lcom/winlator/XServerDisplayActivity;Landroid/view/View;)V
@@ -46,7 +46,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$4aiJ4niGlT8p9JM7_oae0ibzzPA(Lcom/winlator/winhandler/TaskManagerDialog;Lcom/winlator/winhandler/ProcessInfo;Lcom/winlator/widget/CPUListView;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/winhandler/TaskManagerDialog;->lambda$showProcessorAffinityDialog$5(Lcom/winlator/winhandler/ProcessInfo;Lcom/winlator/widget/CPUListView;)V
@@ -55,7 +55,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$8JBwrjn27ohiGqJaIsPQmdKx7Vk(Lcom/winlator/winhandler/TaskManagerDialog;Lcom/winlator/XServerDisplayActivity;Landroid/content/DialogInterface;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/winhandler/TaskManagerDialog;->lambda$new$2(Lcom/winlator/XServerDisplayActivity;Landroid/content/DialogInterface;)V
@@ -64,7 +64,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$Az-lFdmNEEpx45D6eCMBFpbWYQ4(Lcom/winlator/XServerDisplayActivity;Ljava/lang/String;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/winhandler/TaskManagerDialog;->lambda$new$0(Lcom/winlator/XServerDisplayActivity;Ljava/lang/String;)V
@@ -73,7 +73,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$E1IN21XgNuZHZqcuTmrlzoYaG4A(Lcom/winlator/winhandler/WinHandler;Lcom/winlator/winhandler/ProcessInfo;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/winhandler/TaskManagerDialog;->lambda$showListItemMenu$3(Lcom/winlator/winhandler/WinHandler;Lcom/winlator/winhandler/ProcessInfo;)V
@@ -82,7 +82,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$K9E9x6Opu8PoQAAGK1A72kA8ueI(Lcom/winlator/winhandler/TaskManagerDialog;Lcom/winlator/winhandler/ProcessInfo;Landroid/view/MenuItem;)Z
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/winhandler/TaskManagerDialog;->lambda$showListItemMenu$4(Lcom/winlator/winhandler/ProcessInfo;Landroid/view/MenuItem;)Z
@@ -93,7 +93,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$ZpJOdmhOh-WnJNEbgTcHdRRpj_k(Lcom/winlator/winhandler/TaskManagerDialog;Lcom/winlator/winhandler/ProcessInfo;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/winhandler/TaskManagerDialog;->lambda$onGetProcessInfo$6(Lcom/winlator/winhandler/ProcessInfo;Landroid/view/View;)V
@@ -102,7 +102,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$uT2E4m_pNKG46vFKxr_-ewng-Ks(Lcom/winlator/winhandler/TaskManagerDialog;IILcom/winlator/winhandler/ProcessInfo;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/winhandler/TaskManagerDialog;->lambda$onGetProcessInfo$7(IILcom/winlator/winhandler/ProcessInfo;)V
@@ -111,7 +111,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/XServerDisplayActivity;)V
-    .locals 8
+    .registers 10
     .param p1, "activity"    # Lcom/winlator/XServerDisplayActivity;
 
     .line 88
@@ -226,6 +226,7 @@
 
     const v5, 0x7f08009d
 
+    # invokes: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->setIconAt(II)V
     invoke-static {v4, v0, v5}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$500(Lcom/winlator/winhandler/TaskManagerDialog$Panel;II)V
 
     .line 137
@@ -235,6 +236,7 @@
 
     const v6, 0x7f0800d2
 
+    # invokes: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->setIconAt(II)V
     invoke-static {v4, v5, v6}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$500(Lcom/winlator/winhandler/TaskManagerDialog$Panel;II)V
 
     .line 139
@@ -249,6 +251,7 @@
 
     const v7, 0x7f0800b1
 
+    # invokes: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->setIconAt(II)V
     invoke-static {v4, v0, v7}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$500(Lcom/winlator/winhandler/TaskManagerDialog$Panel;II)V
 
     .line 142
@@ -263,11 +266,13 @@
 
     const v4, 0x7f0800c9
 
+    # invokes: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->setIconAt(II)V
     invoke-static {v3, v0, v4}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$500(Lcom/winlator/winhandler/TaskManagerDialog$Panel;II)V
 
     .line 144
     iget-object v0, p0, Lcom/winlator/winhandler/TaskManagerDialog;->batteryPanel:Lcom/winlator/winhandler/TaskManagerDialog$Panel;
 
+    # invokes: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->setIconAt(II)V
     invoke-static {v0, v5, v6}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$500(Lcom/winlator/winhandler/TaskManagerDialog$Panel;II)V
 
     .line 145
@@ -275,7 +280,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/winlator/winhandler/TaskManagerDialog;)Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/winhandler/TaskManagerDialog;
 
     .line 39
@@ -285,7 +290,7 @@
 .end method
 
 .method static synthetic access$1000(Lcom/winlator/winhandler/TaskManagerDialog;)V
-    .locals 0
+    .registers 1
     .param p0, "x0"    # Lcom/winlator/winhandler/TaskManagerDialog;
 
     .line 39
@@ -295,7 +300,7 @@
 .end method
 
 .method static synthetic access$900(Lcom/winlator/winhandler/TaskManagerDialog;)Lcom/winlator/XServerDisplayActivity;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/winhandler/TaskManagerDialog;
 
     .line 39
@@ -305,7 +310,7 @@
 .end method
 
 .method private createPanel(I)Lcom/winlator/winhandler/TaskManagerDialog$Panel;
-    .locals 9
+    .registers 11
     .param p1, "numItems"    # I
 
     .line 148
@@ -345,7 +350,7 @@
 
     move-result v4
 
-    if-lez v4, :cond_0
+    if-lez v4, :cond_2a
 
     const/high16 v4, 0x40c00000    # 6.0f
 
@@ -358,7 +363,7 @@
     invoke-virtual {v2, v3, v4, v3, v3}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
 
     .line 154
-    :cond_0
+    :cond_2a
     invoke-virtual {v1, v2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 155
@@ -383,19 +388,21 @@
 
     .line 160
     .local v5, "panel":Lcom/winlator/winhandler/TaskManagerDialog$Panel;
+    # setter for: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->view:Landroid/view/View;
     invoke-static {v5, v1}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$702(Lcom/winlator/winhandler/TaskManagerDialog$Panel;Landroid/view/View;)Landroid/view/View;
 
     .line 161
     new-array v6, p1, [Landroid/view/View;
 
+    # setter for: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->itemViews:[Landroid/view/View;
     invoke-static {v5, v6}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$802(Lcom/winlator/winhandler/TaskManagerDialog$Panel;[Landroid/view/View;)[Landroid/view/View;
 
     .line 163
     const/4 v6, 0x0
 
     .local v6, "i":I
-    :goto_0
-    if-ge v6, p1, :cond_1
+    :goto_48
+    if-ge v6, p1, :cond_5f
 
     .line 164
     iget-object v7, p0, Lcom/winlator/winhandler/TaskManagerDialog;->inflater:Landroid/view/LayoutInflater;
@@ -408,6 +415,7 @@
 
     .line 165
     .local v7, "itemView":Landroid/view/View;
+    # getter for: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->itemViews:[Landroid/view/View;
     invoke-static {v5}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$800(Lcom/winlator/winhandler/TaskManagerDialog$Panel;)[Landroid/view/View;
 
     move-result-object v8
@@ -421,9 +429,9 @@
     .end local v7    # "itemView":Landroid/view/View;
     add-int/lit8 v6, v6, 0x1
 
-    goto :goto_0
+    goto :goto_48
 
-    :cond_1
+    :cond_5f
     nop
 
     .line 169
@@ -432,7 +440,7 @@
 .end method
 
 .method private static synthetic lambda$new$0(Lcom/winlator/XServerDisplayActivity;Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p0, "activity"    # Lcom/winlator/XServerDisplayActivity;
     .param p1, "command"    # Ljava/lang/String;
 
@@ -447,7 +455,7 @@
 .end method
 
 .method private synthetic lambda$new$1(Lcom/winlator/XServerDisplayActivity;Landroid/view/View;)V
-    .locals 3
+    .registers 6
     .param p1, "activity"    # Lcom/winlator/XServerDisplayActivity;
     .param p2, "v"    # Landroid/view/View;
 
@@ -470,26 +478,26 @@
 .end method
 
 .method private synthetic lambda$new$2(Lcom/winlator/XServerDisplayActivity;Landroid/content/DialogInterface;)V
-    .locals 2
+    .registers 5
     .param p1, "activity"    # Lcom/winlator/XServerDisplayActivity;
     .param p2, "dialog"    # Landroid/content/DialogInterface;
 
     .line 102
     iget-object v0, p0, Lcom/winlator/winhandler/TaskManagerDialog;->batteryReceiver:Landroid/content/BroadcastReceiver;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     iget-object v0, p0, Lcom/winlator/winhandler/TaskManagerDialog;->batteryReceiver:Landroid/content/BroadcastReceiver;
 
     invoke-virtual {p1, v0}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
 
     .line 104
-    :cond_0
+    :cond_9
     iget-object v0, p0, Lcom/winlator/winhandler/TaskManagerDialog;->timer:Ljava/util/Timer;
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_15
 
     .line 105
     iget-object v0, p0, Lcom/winlator/winhandler/TaskManagerDialog;->timer:Ljava/util/Timer;
@@ -500,7 +508,7 @@
     iput-object v1, p0, Lcom/winlator/winhandler/TaskManagerDialog;->timer:Ljava/util/Timer;
 
     .line 109
-    :cond_1
+    :cond_15
     invoke-virtual {p1}, Lcom/winlator/XServerDisplayActivity;->getWinHandler()Lcom/winlator/winhandler/WinHandler;
 
     move-result-object v0
@@ -512,7 +520,7 @@
 .end method
 
 .method private synthetic lambda$onGetProcessInfo$6(Lcom/winlator/winhandler/ProcessInfo;Landroid/view/View;)V
-    .locals 0
+    .registers 3
     .param p1, "processInfo"    # Lcom/winlator/winhandler/ProcessInfo;
     .param p2, "v"    # Landroid/view/View;
 
@@ -523,7 +531,7 @@
 .end method
 
 .method private synthetic lambda$onGetProcessInfo$7(IILcom/winlator/winhandler/ProcessInfo;)V
-    .locals 8
+    .registers 12
     .param p1, "numProcesses"    # I
     .param p2, "index"    # I
     .param p3, "processInfo"    # Lcom/winlator/winhandler/ProcessInfo;
@@ -536,7 +544,7 @@
     .line 245
     const v1, 0x7f09007d
 
-    :try_start_0
+    :try_start_6
     invoke-virtual {p0, v1}, Landroid/app/Dialog;->findViewById(I)Landroid/view/View;
 
     move-result-object v1
@@ -576,7 +584,7 @@
 
     const v3, 0x7f0900eb
 
-    if-nez p1, :cond_0
+    if-nez p1, :cond_41
 
     .line 249
     invoke-virtual {v1}, Landroid/view/ViewGroup;->removeAllViews()V
@@ -595,14 +603,14 @@
 
     .line 282
     .end local v1    # "container":Landroid/widget/LinearLayout;
-    :catchall_0
+    :catchall_3e
     move-exception v1
 
-    goto/16 :goto_4
+    goto/16 :goto_112
 
     .line 254
     .restart local v1    # "container":Landroid/widget/LinearLayout;
-    :cond_0
+    :cond_41
     invoke-virtual {p0, v3}, Landroid/app/Dialog;->findViewById(I)Landroid/view/View;
 
     move-result-object v3
@@ -622,15 +630,15 @@
 
     nop
 
-    if-ge p2, v3, :cond_1
+    if-ge p2, v3, :cond_57
 
     invoke-virtual {v1, p2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
-    goto :goto_0
+    goto :goto_60
 
-    :cond_1
+    :cond_57
     iget-object v4, p0, Lcom/winlator/winhandler/TaskManagerDialog;->inflater:Landroid/view/LayoutInflater;
 
     const v5, 0x7f0c009b
@@ -639,7 +647,7 @@
 
     move-result-object v2
 
-    :goto_0
+    :goto_60
     nop
 
     .line 258
@@ -664,16 +672,16 @@
 
     nop
 
-    if-eqz v6, :cond_2
+    if-eqz v6, :cond_7c
 
     const-string v6, " *32"
 
-    goto :goto_1
+    goto :goto_7e
 
-    :cond_2
+    :cond_7c
     const-string v6, ""
 
-    :goto_1
+    :goto_7e
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
@@ -741,12 +749,12 @@
     invoke-virtual {v4, v5}, Lcom/winlator/xserver/XServer;->lock(Lcom/winlator/xserver/XServer$Lockable;)Lcom/winlator/xserver/XLock;
 
     move-result-object v5
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_c5
+    .catchall {:try_start_6 .. :try_end_c5} :catchall_3e
 
     .line 267
     .local v5, "xlock":Lcom/winlator/xserver/XLock;
-    :try_start_1
+    :try_start_c5
     iget-object v6, v4, Lcom/winlator/xserver/XServer;->windowManager:Lcom/winlator/xserver/WindowManager;
 
     iget v7, p3, Lcom/winlator/winhandler/ProcessInfo;->pid:I
@@ -754,19 +762,19 @@
     invoke-virtual {v6, v7}, Lcom/winlator/xserver/WindowManager;->findWindowWithProcessId(I)Lcom/winlator/xserver/Window;
 
     move-result-object v6
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_cd
+    .catchall {:try_start_c5 .. :try_end_cd} :catchall_105
 
     .line 268
     .local v6, "window":Lcom/winlator/xserver/Window;
-    if-eqz v5, :cond_3
+    if-eqz v5, :cond_d2
 
-    :try_start_2
+    :try_start_cf
     invoke-interface {v5}, Lcom/winlator/xserver/XLock;->close()V
 
     .line 270
     .end local v5    # "xlock":Lcom/winlator/xserver/XLock;
-    :cond_3
+    :cond_d2
     const v5, 0x7f090065
 
     invoke-virtual {v2, v5}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -782,7 +790,7 @@
     invoke-virtual {v5, v7}, Landroid/widget/ImageView;->setImageResource(I)V
 
     .line 272
-    if-eqz v6, :cond_4
+    if-eqz v6, :cond_ee
 
     .line 273
     iget-object v7, v4, Lcom/winlator/xserver/XServer;->pixmapManager:Lcom/winlator/xserver/PixmapManager;
@@ -793,37 +801,37 @@
 
     .line 274
     .local v7, "icon":Landroid/graphics/Bitmap;
-    if-eqz v7, :cond_4
+    if-eqz v7, :cond_ee
 
     invoke-virtual {v5, v7}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
     .line 277
     .end local v7    # "icon":Landroid/graphics/Bitmap;
-    :cond_4
-    if-lt p2, v3, :cond_5
+    :cond_ee
+    if-lt p2, v3, :cond_f3
 
     invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 279
-    :cond_5
+    :cond_f3
     add-int/lit8 v7, p1, -0x1
 
-    if-ne p2, v7, :cond_6
+    if-ne p2, v7, :cond_103
 
-    if-le v3, p1, :cond_6
+    if-le v3, p1, :cond_103
 
     .line 280
     add-int/lit8 v7, v3, -0x1
 
     .local v7, "i":I
-    :goto_2
-    if-lt v7, p1, :cond_6
+    :goto_fb
+    if-lt v7, p1, :cond_103
 
     invoke-virtual {v1, v7}, Landroid/view/ViewGroup;->removeViewAt(I)V
 
     add-int/lit8 v7, v7, -0x1
 
-    goto :goto_2
+    goto :goto_fb
 
     .line 282
     .end local v1    # "container":Landroid/widget/LinearLayout;
@@ -833,10 +841,10 @@
     .end local v5    # "ivIcon":Landroid/widget/ImageView;
     .end local v6    # "window":Lcom/winlator/xserver/Window;
     .end local v7    # "i":I
-    :cond_6
+    :cond_103
     monitor-exit v0
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    :try_end_104
+    .catchall {:try_start_cf .. :try_end_104} :catchall_3e
 
     .line 283
     return-void
@@ -847,26 +855,26 @@
     .restart local v3    # "childCount":I
     .restart local v4    # "xServer":Lcom/winlator/xserver/XServer;
     .local v5, "xlock":Lcom/winlator/xserver/XLock;
-    :catchall_1
+    :catchall_105
     move-exception v6
 
-    if-eqz v5, :cond_7
+    if-eqz v5, :cond_110
 
-    :try_start_3
+    :try_start_108
     invoke-interface {v5}, Lcom/winlator/xserver/XLock;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_2
+    :try_end_10b
+    .catchall {:try_start_108 .. :try_end_10b} :catchall_10c
 
-    goto :goto_3
+    goto :goto_110
 
-    :catchall_2
+    :catchall_10c
     move-exception v7
 
-    :try_start_4
+    :try_start_10d
     invoke-virtual {v6, v7}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_7
-    :goto_3
+    :cond_110
+    :goto_110
     nop
 
     .end local p1    # "numProcesses":I
@@ -883,16 +891,16 @@
     .restart local p1    # "numProcesses":I
     .restart local p2    # "index":I
     .restart local p3    # "processInfo":Lcom/winlator/winhandler/ProcessInfo;
-    :goto_4
+    :goto_112
     monitor-exit v0
-    :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_0
+    :try_end_113
+    .catchall {:try_start_10d .. :try_end_113} :catchall_3e
 
     throw v1
 .end method
 
 .method private static synthetic lambda$showListItemMenu$3(Lcom/winlator/winhandler/WinHandler;Lcom/winlator/winhandler/ProcessInfo;)V
-    .locals 2
+    .registers 4
     .param p0, "winHandler"    # Lcom/winlator/winhandler/WinHandler;
     .param p1, "processInfo"    # Lcom/winlator/winhandler/ProcessInfo;
 
@@ -908,7 +916,7 @@
 .end method
 
 .method private synthetic lambda$showListItemMenu$4(Lcom/winlator/winhandler/ProcessInfo;Landroid/view/MenuItem;)Z
-    .locals 5
+    .registers 8
     .param p1, "processInfo"    # Lcom/winlator/winhandler/ProcessInfo;
     .param p2, "menuItem"    # Landroid/view/MenuItem;
 
@@ -927,19 +935,19 @@
 
     .line 193
     .local v1, "winHandler":Lcom/winlator/winhandler/WinHandler;
-    sparse-switch v0, :sswitch_data_0
+    sparse-switch v0, :sswitch_data_2c
 
-    goto :goto_0
+    goto :goto_29
 
     .line 195
-    :sswitch_0
+    :sswitch_e
     invoke-direct {p0, p1}, Lcom/winlator/winhandler/TaskManagerDialog;->showProcessorAffinityDialog(Lcom/winlator/winhandler/ProcessInfo;)V
 
     .line 196
-    goto :goto_0
+    goto :goto_29
 
     .line 202
-    :sswitch_1
+    :sswitch_12
     iget-object v2, p0, Lcom/winlator/winhandler/TaskManagerDialog;->activity:Lcom/winlator/XServerDisplayActivity;
 
     new-instance v3, Lcom/winlator/winhandler/TaskManagerDialog$$ExternalSyntheticLambda6;
@@ -950,10 +958,10 @@
 
     invoke-static {v2, v4, v3}, Lcom/winlator/contentdialog/ContentDialog;->confirm(Landroid/content/Context;ILjava/lang/Runnable;)V
 
-    goto :goto_0
+    goto :goto_29
 
     .line 198
-    :sswitch_2
+    :sswitch_20
     iget-object v2, p1, Lcom/winlator/winhandler/ProcessInfo;->name:Ljava/lang/String;
 
     invoke-virtual {v1, v2}, Lcom/winlator/winhandler/WinHandler;->bringToFront(Ljava/lang/String;)V
@@ -965,23 +973,23 @@
     nop
 
     .line 207
-    :goto_0
+    :goto_29
     const/4 v2, 0x1
 
     return v2
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_2c
     .sparse-switch
-        0x7f0901d9 -> :sswitch_2
-        0x7f0901e1 -> :sswitch_1
-        0x7f0901f0 -> :sswitch_0
+        0x7f0901d9 -> :sswitch_20
+        0x7f0901e1 -> :sswitch_12
+        0x7f0901f0 -> :sswitch_e
     .end sparse-switch
 .end method
 
 .method private synthetic lambda$showProcessorAffinityDialog$5(Lcom/winlator/winhandler/ProcessInfo;Lcom/winlator/widget/CPUListView;)V
-    .locals 3
+    .registers 6
     .param p1, "processInfo"    # Lcom/winlator/winhandler/ProcessInfo;
     .param p2, "cpuListView"    # Lcom/winlator/widget/CPUListView;
 
@@ -1014,7 +1022,7 @@
 .end method
 
 .method private showListItemMenu(Landroid/view/View;Lcom/winlator/winhandler/ProcessInfo;)V
-    .locals 3
+    .registers 6
     .param p1, "anchorView"    # Landroid/view/View;
     .param p2, "processInfo"    # Lcom/winlator/winhandler/ProcessInfo;
 
@@ -1031,14 +1039,14 @@
 
     const/16 v2, 0x1d
 
-    if-lt v1, v2, :cond_0
+    if-lt v1, v2, :cond_11
 
     const/4 v1, 0x1
 
     invoke-static {v0, v1}, Lcom/winlator/ContainerDetailFragment$$ExternalSyntheticApiModelOutline0;->m(Landroid/widget/PopupMenu;Z)V
 
     .line 189
-    :cond_0
+    :cond_11
     const v1, 0x7f0d0008
 
     invoke-virtual {v0, v1}, Landroid/widget/PopupMenu;->inflate(I)V
@@ -1058,7 +1066,7 @@
 .end method
 
 .method private showProcessorAffinityDialog(Lcom/winlator/winhandler/ProcessInfo;)V
-    .locals 3
+    .registers 5
     .param p1, "processInfo"    # Lcom/winlator/winhandler/ProcessInfo;
 
     .line 213
@@ -1113,7 +1121,7 @@
 .end method
 
 .method private update()V
-    .locals 4
+    .registers 5
 
     .line 173
     iget-object v0, p0, Lcom/winlator/winhandler/TaskManagerDialog;->lock:Ljava/lang/Object;
@@ -1121,7 +1129,7 @@
     monitor-enter v0
 
     .line 174
-    :try_start_0
+    :try_start_3
     iget-object v1, p0, Lcom/winlator/winhandler/TaskManagerDialog;->activity:Lcom/winlator/XServerDisplayActivity;
 
     invoke-virtual {v1}, Lcom/winlator/XServerDisplayActivity;->getWinHandler()Lcom/winlator/winhandler/WinHandler;
@@ -1145,7 +1153,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_29
 
     const v2, 0x7f0900eb
 
@@ -1157,20 +1165,20 @@
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
-    goto :goto_0
+    goto :goto_29
 
     .line 178
     .end local v1    # "container":Landroid/widget/LinearLayout;
-    :catchall_0
+    :catchall_27
     move-exception v1
 
-    goto :goto_1
+    goto :goto_34
 
-    :cond_0
-    :goto_0
+    :cond_29
+    :goto_29
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_2a
+    .catchall {:try_start_3 .. :try_end_2a} :catchall_27
 
     .line 180
     invoke-direct {p0}, Lcom/winlator/winhandler/TaskManagerDialog;->updateCPUPanel()V
@@ -1185,17 +1193,17 @@
     return-void
 
     .line 178
-    :goto_1
-    :try_start_1
+    :goto_34
+    :try_start_34
     monitor-exit v0
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_35
+    .catchall {:try_start_34 .. :try_end_35} :catchall_27
 
     throw v1
 .end method
 
 .method private updateBatteryPanel()V
-    .locals 7
+    .registers 8
 
     .line 324
     iget-object v0, p0, Lcom/winlator/winhandler/TaskManagerDialog;->activity:Lcom/winlator/XServerDisplayActivity;
@@ -1228,6 +1236,7 @@
 
     iget-object v3, p0, Lcom/winlator/winhandler/TaskManagerDialog;->batteryInfo:Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;
 
+    # getter for: Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;->level:I
     invoke-static {v3}, Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;->access$400(Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;)I
 
     move-result v3
@@ -1242,6 +1251,7 @@
 
     move-result-object v2
 
+    # invokes: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->setTitle(Ljava/lang/String;)V
     invoke-static {v1, v2}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$1100(Lcom/winlator/winhandler/TaskManagerDialog$Panel;Ljava/lang/String;)V
 
     .line 327
@@ -1255,6 +1265,7 @@
 
     iget-object v4, p0, Lcom/winlator/winhandler/TaskManagerDialog;->batteryInfo:Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;
 
+    # getter for: Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;->voltage:F
     invoke-static {v4}, Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;->access$200(Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;)F
 
     move-result v4
@@ -1289,6 +1300,7 @@
 
     const/4 v3, 0x0
 
+    # invokes: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->setTextAt(ILjava/lang/String;)V
     invoke-static {v1, v3, v2}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$1200(Lcom/winlator/winhandler/TaskManagerDialog$Panel;ILjava/lang/String;)V
 
     .line 328
@@ -1300,6 +1312,7 @@
 
     iget-object v3, p0, Lcom/winlator/winhandler/TaskManagerDialog;->batteryInfo:Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;
 
+    # getter for: Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;->temperature:I
     invoke-static {v3}, Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;->access$300(Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;)I
 
     move-result v3
@@ -1316,6 +1329,7 @@
 
     const/4 v3, 0x1
 
+    # invokes: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->setTextAt(ILjava/lang/String;)V
     invoke-static {v1, v3, v2}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$1200(Lcom/winlator/winhandler/TaskManagerDialog$Panel;ILjava/lang/String;)V
 
     .line 330
@@ -1347,6 +1361,7 @@
 
     iget-object v6, p0, Lcom/winlator/winhandler/TaskManagerDialog;->batteryInfo:Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;
 
+    # getter for: Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;->voltage:F
     invoke-static {v6}, Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;->access$200(Lcom/winlator/winhandler/TaskManagerDialog$BatteryInfo;)F
 
     move-result v6
@@ -1415,7 +1430,7 @@
 
     .line 335
     .local v2, "capacity":I
-    if-lez v2, :cond_0
+    if-lez v2, :cond_10f
 
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -1446,9 +1461,10 @@
     invoke-virtual {v1, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 337
-    :cond_0
+    :cond_10f
     iget-object v3, p0, Lcom/winlator/winhandler/TaskManagerDialog;->batteryPanel:Lcom/winlator/winhandler/TaskManagerDialog$Panel;
 
+    # invokes: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->setPopupMenuItems(Ljava/util/ArrayList;)V
     invoke-static {v3, v1}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$1300(Lcom/winlator/winhandler/TaskManagerDialog$Panel;Ljava/util/ArrayList;)V
 
     .line 338
@@ -1456,7 +1472,7 @@
 .end method
 
 .method private updateCPUPanel()V
-    .locals 10
+    .registers 11
 
     .line 287
     invoke-static {}, Lcom/winlator/core/CPUStatus;->getCurrentClockSpeeds()[S
@@ -1486,10 +1502,10 @@
     const/4 v5, 0x0
 
     .local v5, "i":I
-    :goto_0
+    :goto_d
     array-length v6, v0
 
-    if-ge v5, v6, :cond_0
+    if-ge v5, v6, :cond_53
 
     .line 295
     aget-short v6, v0, v5
@@ -1559,9 +1575,9 @@
     .end local v6    # "currentMaxClockSpeed":I
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_0
+    goto :goto_d
 
-    :cond_0
+    :cond_53
     nop
 
     .line 303
@@ -1608,6 +1624,7 @@
 
     move-result-object v8
 
+    # invokes: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->setTitle(Ljava/lang/String;)V
     invoke-static {v7, v8}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$1100(Lcom/winlator/winhandler/TaskManagerDialog$Panel;Ljava/lang/String;)V
 
     .line 307
@@ -1619,6 +1636,7 @@
 
     move-result-object v9
 
+    # invokes: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->setTextAt(ILjava/lang/String;)V
     invoke-static {v7, v8, v9}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$1200(Lcom/winlator/winhandler/TaskManagerDialog$Panel;ILjava/lang/String;)V
 
     .line 308
@@ -1644,11 +1662,13 @@
 
     const/4 v9, 0x1
 
+    # invokes: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->setTextAt(ILjava/lang/String;)V
     invoke-static {v7, v9, v8}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$1200(Lcom/winlator/winhandler/TaskManagerDialog$Panel;ILjava/lang/String;)V
 
     .line 309
     iget-object v7, p0, Lcom/winlator/winhandler/TaskManagerDialog;->cpuPanel:Lcom/winlator/winhandler/TaskManagerDialog$Panel;
 
+    # invokes: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->setPopupMenuItems(Ljava/util/ArrayList;)V
     invoke-static {v7, v4}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$1300(Lcom/winlator/winhandler/TaskManagerDialog$Panel;Ljava/util/ArrayList;)V
 
     .line 310
@@ -1656,7 +1676,7 @@
 .end method
 
 .method private updateMemoryPanel()V
-    .locals 10
+    .registers 11
 
     .line 313
     iget-object v0, p0, Lcom/winlator/winhandler/TaskManagerDialog;->activity:Lcom/winlator/XServerDisplayActivity;
@@ -1736,6 +1756,7 @@
 
     move-result-object v6
 
+    # invokes: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->setTitle(Ljava/lang/String;)V
     invoke-static {v5, v6}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$1100(Lcom/winlator/winhandler/TaskManagerDialog$Panel;Ljava/lang/String;)V
 
     .line 320
@@ -1769,6 +1790,7 @@
 
     move-result-object v6
 
+    # invokes: Lcom/winlator/winhandler/TaskManagerDialog$Panel;->setTextAt(ILjava/lang/String;)V
     invoke-static {v5, v7, v6}, Lcom/winlator/winhandler/TaskManagerDialog$Panel;->access$1200(Lcom/winlator/winhandler/TaskManagerDialog$Panel;ILjava/lang/String;)V
 
     .line 321
@@ -1778,7 +1800,7 @@
 
 # virtual methods
 .method public onGetProcessInfo(IILcom/winlator/winhandler/ProcessInfo;)V
-    .locals 2
+    .registers 6
     .param p1, "index"    # I
     .param p2, "numProcesses"    # I
     .param p3, "processInfo"    # Lcom/winlator/winhandler/ProcessInfo;
@@ -1797,7 +1819,7 @@
 .end method
 
 .method public show()V
-    .locals 7
+    .registers 8
 
     .line 228
     invoke-direct {p0}, Lcom/winlator/winhandler/TaskManagerDialog;->update()V

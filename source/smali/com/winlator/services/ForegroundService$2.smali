@@ -20,7 +20,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/services/ForegroundService;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/winlator/services/ForegroundService;
 
     .line 229
@@ -34,7 +34,7 @@
 
 # virtual methods
 .method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
-    .locals 5
+    .registers 8
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "intent"    # Landroid/content/Intent;
 
@@ -55,9 +55,10 @@
 
     const/4 v3, 0x1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1d
 
     .line 234
+    # setter for: Lcom/winlator/services/ForegroundService;->isScreenLocked:Z
     invoke-static {v3}, Lcom/winlator/services/ForegroundService;->access$202(Z)Z
 
     .line 235
@@ -68,12 +69,13 @@
     .line 236
     iget-object v1, p0, Lcom/winlator/services/ForegroundService$2;->this$0:Lcom/winlator/services/ForegroundService;
 
+    # invokes: Lcom/winlator/services/ForegroundService;->acquireWakeLock()V
     invoke-static {v1}, Lcom/winlator/services/ForegroundService;->access$300(Lcom/winlator/services/ForegroundService;)V
 
-    goto :goto_1
+    goto :goto_53
 
     .line 237
-    :cond_0
+    :cond_1d
     const-string v1, "android.intent.action.USER_PRESENT"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -82,9 +84,10 @@
 
     const/4 v4, 0x0
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_34
 
     .line 238
+    # setter for: Lcom/winlator/services/ForegroundService;->isScreenLocked:Z
     invoke-static {v4}, Lcom/winlator/services/ForegroundService;->access$202(Z)Z
 
     .line 239
@@ -95,19 +98,20 @@
     .line 240
     iget-object v1, p0, Lcom/winlator/services/ForegroundService$2;->this$0:Lcom/winlator/services/ForegroundService;
 
+    # invokes: Lcom/winlator/services/ForegroundService;->releaseWakeLock()V
     invoke-static {v1}, Lcom/winlator/services/ForegroundService;->access$400(Lcom/winlator/services/ForegroundService;)V
 
-    goto :goto_1
+    goto :goto_53
 
     .line 241
-    :cond_1
+    :cond_34
     const-string v1, "android.intent.action.SCREEN_ON"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_53
 
     .line 243
     iget-object v1, p0, Lcom/winlator/services/ForegroundService$2;->this$0:Lcom/winlator/services/ForegroundService;
@@ -122,26 +126,28 @@
 
     .line 244
     .local v1, "km":Landroid/app/KeyguardManager;
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_4f
 
     invoke-virtual {v1}, Landroid/app/KeyguardManager;->isKeyguardLocked()Z
 
     move-result v2
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_4f
 
-    goto :goto_0
+    goto :goto_50
 
-    :cond_2
+    :cond_4f
     move v3, v4
 
-    :goto_0
+    :goto_50
+    # setter for: Lcom/winlator/services/ForegroundService;->isScreenLocked:Z
     invoke-static {v3}, Lcom/winlator/services/ForegroundService;->access$202(Z)Z
 
     .line 246
     .end local v1    # "km":Landroid/app/KeyguardManager;
-    :cond_3
-    :goto_1
+    :cond_53
+    :goto_53
+    # invokes: Lcom/winlator/services/ForegroundService;->updateForegroundState(Landroid/content/Context;)V
     invoke-static {p1}, Lcom/winlator/services/ForegroundService;->access$100(Landroid/content/Context;)V
 
     .line 247

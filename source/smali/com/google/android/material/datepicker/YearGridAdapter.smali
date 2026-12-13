@@ -17,7 +17,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/datepicker/MaterialCalendar;)V
-    .locals 0
+    .registers 2
 
     .line 45
     .local p1, "materialCalendar":Lcom/google/android/material/datepicker/MaterialCalendar;, "Lcom/google/android/material/datepicker/MaterialCalendar<*>;"
@@ -33,7 +33,7 @@
 
 # virtual methods
 .method public getItemCount()I
-    .locals 1
+    .registers 2
 
     .line 98
     iget-object v0, p0, Lcom/google/android/material/datepicker/YearGridAdapter;->materialCalendar:Lcom/google/android/material/datepicker/MaterialCalendar;
@@ -50,7 +50,7 @@
 .end method
 
 .method getPositionForYear(I)I
-    .locals 1
+    .registers 3
     .param p1, "year"    # I
 
     .line 102
@@ -72,7 +72,7 @@
 .end method
 
 .method getYearForPosition(I)I
-    .locals 1
+    .registers 3
     .param p1, "position"    # I
 
     .line 106
@@ -94,7 +94,7 @@
 .end method
 
 .method public bridge synthetic onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V
-    .locals 0
+    .registers 3
 
     .line 31
     check-cast p1, Lcom/google/android/material/datepicker/YearGridAdapter$ViewHolder;
@@ -105,7 +105,7 @@
 .end method
 
 .method public onBindViewHolder(Lcom/google/android/material/datepicker/YearGridAdapter$ViewHolder;I)V
-    .locals 5
+    .registers 8
     .param p1, "viewHolder"    # Lcom/google/android/material/datepicker/YearGridAdapter$ViewHolder;
     .param p2, "position"    # I
 
@@ -195,20 +195,20 @@
     move-result v0
 
     .end local v0    # "calendar":Ljava/util/Calendar;
-    if-ne v0, p2, :cond_0
+    if-ne v0, p2, :cond_4c
 
     .end local p0    # "this":Lcom/google/android/material/datepicker/YearGridAdapter;
     .end local p1    # "styles":Lcom/google/android/material/datepicker/CalendarStyle;
     .end local p2    # "year":I
     iget-object p1, p1, Lcom/google/android/material/datepicker/CalendarStyle;->todayYear:Lcom/google/android/material/datepicker/CalendarItemStyle;
 
-    goto :goto_0
+    goto :goto_4e
 
-    :cond_0
+    :cond_4c
     iget-object p1, p1, Lcom/google/android/material/datepicker/CalendarStyle;->year:Lcom/google/android/material/datepicker/CalendarItemStyle;
 
     .line 72
-    :goto_0
+    :goto_4e
     iget-object p1, p0, Lcom/google/android/material/datepicker/YearGridAdapter;->materialCalendar:Lcom/google/android/material/datepicker/MaterialCalendar;
 
     invoke-virtual {p1}, Lcom/google/android/material/datepicker/MaterialCalendar;->getDateSelector()Lcom/google/android/material/datepicker/DateSelector;
@@ -221,7 +221,7 @@
 .end method
 
 .method public bridge synthetic onCreateViewHolder(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;
-    .locals 0
+    .registers 3
 
     .line 31
     invoke-virtual {p0, p1, p2}, Lcom/google/android/material/datepicker/YearGridAdapter;->onCreateViewHolder(Landroid/view/ViewGroup;I)Lcom/google/android/material/datepicker/YearGridAdapter$ViewHolder;
@@ -232,7 +232,7 @@
 .end method
 
 .method public onCreateViewHolder(Landroid/view/ViewGroup;I)Lcom/google/android/material/datepicker/YearGridAdapter$ViewHolder;
-    .locals 3
+    .registers 6
     .param p1, "viewGroup"    # Landroid/view/ViewGroup;
     .param p2, "viewType"    # I
 

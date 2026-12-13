@@ -17,7 +17,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 49
     const/4 v0, 0x4
@@ -28,7 +28,7 @@
 .end method
 
 .method public constructor <init>()V
-    .locals 2
+    .registers 3
 
     .line 52
     invoke-direct {p0}, Landroid/widget/BaseAdapter;-><init>()V
@@ -65,7 +65,7 @@
 .end method
 
 .method private positionToDayOfWeek(I)I
-    .locals 2
+    .registers 4
     .param p1, "position"    # I
 
     .line 101
@@ -77,7 +77,7 @@
     .local v0, "dayConstant":I
     iget v1, p0, Lcom/google/android/material/datepicker/DaysOfWeekAdapter;->daysInWeek:I
 
-    if-le v0, v1, :cond_0
+    if-le v0, v1, :cond_a
 
     .line 103
     iget v1, p0, Lcom/google/android/material/datepicker/DaysOfWeekAdapter;->daysInWeek:I
@@ -85,14 +85,14 @@
     sub-int/2addr v0, v1
 
     .line 105
-    :cond_0
+    :cond_a
     return v0
 .end method
 
 
 # virtual methods
 .method public getCount()I
-    .locals 1
+    .registers 2
 
     .line 75
     iget v0, p0, Lcom/google/android/material/datepicker/DaysOfWeekAdapter;->daysInWeek:I
@@ -101,13 +101,13 @@
 .end method
 
 .method public getItem(I)Ljava/lang/Integer;
-    .locals 1
+    .registers 3
     .param p1, "position"    # I
 
     .line 61
     iget v0, p0, Lcom/google/android/material/datepicker/DaysOfWeekAdapter;->daysInWeek:I
 
-    if-lt p1, v0, :cond_0
+    if-lt p1, v0, :cond_6
 
     .line 62
     const/4 v0, 0x0
@@ -115,7 +115,7 @@
     return-object v0
 
     .line 64
-    :cond_0
+    :cond_6
     invoke-direct {p0, p1}, Lcom/google/android/material/datepicker/DaysOfWeekAdapter;->positionToDayOfWeek(I)I
 
     move-result v0
@@ -128,7 +128,7 @@
 .end method
 
 .method public bridge synthetic getItem(I)Ljava/lang/Object;
-    .locals 0
+    .registers 2
 
     .line 41
     invoke-virtual {p0, p1}, Lcom/google/android/material/datepicker/DaysOfWeekAdapter;->getItem(I)Ljava/lang/Integer;
@@ -139,7 +139,7 @@
 .end method
 
 .method public getItemId(I)J
-    .locals 2
+    .registers 4
     .param p1, "position"    # I
 
     .line 70
@@ -149,7 +149,7 @@
 .end method
 
 .method public getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
-    .locals 7
+    .registers 11
     .param p1, "position"    # I
     .param p2, "convertView"    # Landroid/view/View;
     .param p3, "parent"    # Landroid/view/ViewGroup;
@@ -161,7 +161,7 @@
 
     .line 83
     .local v0, "dayOfWeek":Landroid/widget/TextView;
-    if-nez p2, :cond_0
+    if-nez p2, :cond_17
 
     .line 84
     invoke-virtual {p3}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -189,7 +189,7 @@
 
     .line 88
     .end local v1    # "layoutInflater":Landroid/view/LayoutInflater;
-    :cond_0
+    :cond_17
     iget-object v1, p0, Lcom/google/android/material/datepicker/DaysOfWeekAdapter;->calendar:Ljava/util/Calendar;
 
     invoke-direct {p0, p1}, Lcom/google/android/material/datepicker/DaysOfWeekAdapter;->positionToDayOfWeek(I)I

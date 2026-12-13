@@ -27,7 +27,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$WjozeK6p8AiXNqcU5J3Qxw7BrDg(Lcom/winlator/inputcontrols/RangeScroller;Lcom/winlator/inputcontrols/Binding;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/inputcontrols/RangeScroller;->lambda$handleTouchUp$0(Lcom/winlator/inputcontrols/Binding;)V
@@ -36,7 +36,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/widget/InputControlsView;Lcom/winlator/inputcontrols/ControlElement;)V
-    .locals 1
+    .registers 4
     .param p1, "inputControlsView"    # Lcom/winlator/widget/InputControlsView;
     .param p2, "element"    # Lcom/winlator/inputcontrols/ControlElement;
 
@@ -67,7 +67,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/winlator/inputcontrols/RangeScroller;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/inputcontrols/RangeScroller;
 
     .line 11
@@ -77,7 +77,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/winlator/inputcontrols/RangeScroller;)Lcom/winlator/widget/InputControlsView;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/inputcontrols/RangeScroller;
 
     .line 11
@@ -87,7 +87,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/winlator/inputcontrols/RangeScroller;)Lcom/winlator/inputcontrols/Binding;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/inputcontrols/RangeScroller;
 
     .line 11
@@ -97,12 +97,12 @@
 .end method
 
 .method private destroyTimer()V
-    .locals 1
+    .registers 2
 
     .line 83
     iget-object v0, p0, Lcom/winlator/inputcontrols/RangeScroller;->timer:Ljava/util/Timer;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     .line 84
     iget-object v0, p0, Lcom/winlator/inputcontrols/RangeScroller;->timer:Ljava/util/Timer;
@@ -115,12 +115,12 @@
     iput-object v0, p0, Lcom/winlator/inputcontrols/RangeScroller;->timer:Ljava/util/Timer;
 
     .line 87
-    :cond_0
+    :cond_c
     return-void
 .end method
 
 .method private getBindingByPosition(FF)Lcom/winlator/inputcontrols/Binding;
-    .locals 6
+    .registers 9
     .param p1, "x"    # F
     .param p2, "y"    # F
 
@@ -147,7 +147,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_1d
 
     iget v2, v0, Landroid/graphics/Rect;->left:I
 
@@ -155,25 +155,25 @@
 
     sub-float v2, p1, v2
 
-    :goto_0
+    :goto_19
     iget v3, p0, Lcom/winlator/inputcontrols/RangeScroller;->currentOffset:F
 
     sub-float/2addr v2, v3
 
-    goto :goto_1
+    goto :goto_23
 
-    :cond_0
+    :cond_1d
     iget v2, v0, Landroid/graphics/Rect;->top:I
 
     int-to-float v2, v2
 
     sub-float v2, p2, v2
 
-    goto :goto_0
+    goto :goto_19
 
     .line 61
     .local v2, "offset":F
-    :goto_1
+    :goto_23
     invoke-virtual {p0}, Lcom/winlator/inputcontrols/RangeScroller;->getElementSize()F
 
     move-result v3
@@ -196,14 +196,14 @@
 
     .line 62
     .local v3, "index":I
-    if-gez v3, :cond_1
+    if-gez v3, :cond_38
 
     iget-byte v4, v1, Lcom/winlator/inputcontrols/ControlElement$Range;->max:B
 
     add-int/2addr v3, v4
 
     .line 64
-    :cond_1
+    :cond_38
     sget-object v4, Lcom/winlator/inputcontrols/RangeScroller$2;->$SwitchMap$com$winlator$inputcontrols$ControlElement$Range:[I
 
     invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
@@ -214,7 +214,7 @@
 
     const-string v5, "KEY_"
 
-    packed-switch v4, :pswitch_data_0
+    packed-switch v4, :pswitch_data_aa
 
     .line 74
     sget-object v4, Lcom/winlator/inputcontrols/Binding;->NONE:Lcom/winlator/inputcontrols/Binding;
@@ -222,7 +222,7 @@
     return-object v4
 
     .line 72
-    :pswitch_0
+    :pswitch_48
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -248,7 +248,7 @@
     return-object v4
 
     .line 70
-    :pswitch_1
+    :pswitch_62
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -272,7 +272,7 @@
     return-object v4
 
     .line 68
-    :pswitch_2
+    :pswitch_7a
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -296,7 +296,7 @@
     return-object v4
 
     .line 66
-    :pswitch_3
+    :pswitch_92
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -321,17 +321,17 @@
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_aa
     .packed-switch 0x1
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_92
+        :pswitch_7a
+        :pswitch_62
+        :pswitch_48
     .end packed-switch
 .end method
 
 .method private isTap()Z
-    .locals 4
+    .registers 5
 
     .line 79
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -346,21 +346,21 @@
 
     cmp-long v0, v0, v2
 
-    if-gez v0, :cond_0
+    if-gez v0, :cond_f
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_10
 
-    :cond_0
+    :cond_f
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_10
     return v0
 .end method
 
 .method private synthetic lambda$handleTouchUp$0(Lcom/winlator/inputcontrols/Binding;)V
-    .locals 2
+    .registers 4
     .param p1, "finalBinding"    # Lcom/winlator/inputcontrols/Binding;
 
     .line 136
@@ -376,7 +376,7 @@
 
 # virtual methods
 .method public getBinding()Lcom/winlator/inputcontrols/Binding;
-    .locals 1
+    .registers 2
 
     .line 42
     iget-object v0, p0, Lcom/winlator/inputcontrols/RangeScroller;->binding:Lcom/winlator/inputcontrols/Binding;
@@ -385,7 +385,7 @@
 .end method
 
 .method public getElementSize()F
-    .locals 3
+    .registers 4
 
     .line 29
     iget-object v0, p0, Lcom/winlator/inputcontrols/RangeScroller;->element:Lcom/winlator/inputcontrols/ControlElement;
@@ -424,7 +424,7 @@
 .end method
 
 .method public getRangeIndex()[B
-    .locals 6
+    .registers 7
 
     .line 50
     const/4 v0, 0x1
@@ -463,7 +463,7 @@
 
     .line 52
     .local v2, "from":B
-    if-gez v2, :cond_0
+    if-gez v2, :cond_1f
 
     iget-byte v3, v1, Lcom/winlator/inputcontrols/ControlElement$Range;->max:B
 
@@ -472,7 +472,7 @@
     int-to-byte v2, v3
 
     .line 53
-    :cond_0
+    :cond_1f
     iget-object v3, p0, Lcom/winlator/inputcontrols/RangeScroller;->element:Lcom/winlator/inputcontrols/ControlElement;
 
     invoke-virtual {v3}, Lcom/winlator/inputcontrols/ControlElement;->getBindingCount()B
@@ -501,7 +501,7 @@
 .end method
 
 .method public getScrollOffset()F
-    .locals 1
+    .registers 2
 
     .line 38
     iget v0, p0, Lcom/winlator/inputcontrols/RangeScroller;->scrollOffset:F
@@ -510,7 +510,7 @@
 .end method
 
 .method public getScrollSize()F
-    .locals 2
+    .registers 3
 
     .line 34
     invoke-virtual {p0}, Lcom/winlator/inputcontrols/RangeScroller;->getElementSize()F
@@ -533,7 +533,7 @@
 .end method
 
 .method public handleTouchDown(FF)V
-    .locals 4
+    .registers 7
     .param p1, "x"    # F
     .param p2, "y"    # F
 
@@ -571,16 +571,16 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_1f
 
     move v1, p1
 
-    goto :goto_0
+    goto :goto_20
 
-    :cond_0
+    :cond_1f
     move v1, p2
 
-    :goto_0
+    :goto_20
     iput v1, p0, Lcom/winlator/inputcontrols/RangeScroller;->lastPosition:F
 
     .line 97
@@ -613,14 +613,14 @@
 .end method
 
 .method public handleTouchMove(FF)V
-    .locals 5
+    .registers 8
     .param p1, "x"    # F
     .param p2, "y"    # F
 
     .line 109
     iget-boolean v0, p0, Lcom/winlator/inputcontrols/RangeScroller;->isActionDown:Z
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_44
 
     .line 110
     iget-object v0, p0, Lcom/winlator/inputcontrols/RangeScroller;->element:Lcom/winlator/inputcontrols/ControlElement;
@@ -629,18 +629,18 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_e
 
     move v0, p1
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_0
+    :cond_e
     move v0, p2
 
     .line 111
     .local v0, "position":F
-    :goto_0
+    :goto_f
     iget v1, p0, Lcom/winlator/inputcontrols/RangeScroller;->lastPosition:F
 
     sub-float v1, v0, v1
@@ -655,7 +655,7 @@
 
     cmpl-float v2, v2, v3
 
-    if-ltz v2, :cond_1
+    if-ltz v2, :cond_23
 
     .line 114
     const/4 v2, 0x1
@@ -666,10 +666,10 @@
     invoke-direct {p0}, Lcom/winlator/inputcontrols/RangeScroller;->destroyTimer()V
 
     .line 118
-    :cond_1
+    :cond_23
     iget-boolean v2, p0, Lcom/winlator/inputcontrols/RangeScroller;->scrolling:Z
 
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_44
 
     .line 119
     iget v2, p0, Lcom/winlator/inputcontrols/RangeScroller;->currentOffset:F
@@ -700,7 +700,7 @@
 
     cmpg-float v3, v3, v4
 
-    if-gez v3, :cond_2
+    if-gez v3, :cond_42
 
     iget v3, p0, Lcom/winlator/inputcontrols/RangeScroller;->scrollOffset:F
 
@@ -709,26 +709,26 @@
     iput v3, p0, Lcom/winlator/inputcontrols/RangeScroller;->scrollOffset:F
 
     .line 125
-    :cond_2
+    :cond_42
     iput v0, p0, Lcom/winlator/inputcontrols/RangeScroller;->lastPosition:F
 
     .line 128
     .end local v0    # "position":F
     .end local v1    # "deltaPosition":F
     .end local v2    # "scrollSize":F
-    :cond_3
+    :cond_44
     return-void
 .end method
 
 .method public handleTouchUp()V
-    .locals 6
+    .registers 7
 
     .line 131
     iget-boolean v0, p0, Lcom/winlator/inputcontrols/RangeScroller;->isActionDown:Z
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_30
 
     .line 132
     invoke-direct {p0}, Lcom/winlator/inputcontrols/RangeScroller;->destroyTimer()V
@@ -738,11 +738,11 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_29
 
     iget-boolean v0, p0, Lcom/winlator/inputcontrols/RangeScroller;->scrolling:Z
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_29
 
     .line 134
     iget-object v0, p0, Lcom/winlator/inputcontrols/RangeScroller;->inputControlsView:Lcom/winlator/widget/InputControlsView;
@@ -770,10 +770,10 @@
 
     .line 137
     .end local v0    # "finalBinding":Lcom/winlator/inputcontrols/Binding;
-    goto :goto_0
+    goto :goto_30
 
     .line 138
-    :cond_0
+    :cond_29
     iget-object v0, p0, Lcom/winlator/inputcontrols/RangeScroller;->inputControlsView:Lcom/winlator/widget/InputControlsView;
 
     iget-object v2, p0, Lcom/winlator/inputcontrols/RangeScroller;->binding:Lcom/winlator/inputcontrols/Binding;
@@ -781,8 +781,8 @@
     invoke-virtual {v0, v2, v1}, Lcom/winlator/widget/InputControlsView;->handleInputEvent(Lcom/winlator/inputcontrols/Binding;Z)V
 
     .line 140
-    :cond_1
-    :goto_0
+    :cond_30
+    :goto_30
     iput-boolean v1, p0, Lcom/winlator/inputcontrols/RangeScroller;->isActionDown:Z
 
     .line 141
@@ -790,7 +790,7 @@
 .end method
 
 .method public isScrolling()Z
-    .locals 1
+    .registers 2
 
     .line 46
     iget-boolean v0, p0, Lcom/winlator/inputcontrols/RangeScroller;->scrolling:Z

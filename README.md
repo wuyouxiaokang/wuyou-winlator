@@ -17,14 +17,20 @@
 | 本项目许可证 | **LGPL-2.1**（与上游一致，见 [LICENSE](LICENSE)） |
 | 原始版权 | Copyright (c) BrunoSX / brunodev85 及其贡献者 |
 | 修改者 | wuyouxiaokang &lt;3266636647@qq.com&gt; |
-| 包名 | `com.winlator`（暂与上游一致；独立包名的迁移因 native 层硬编码问题暂缓） |
-| 修改日期 | 2026-11-25 起 |
+| 包名 | `com.wuyou.wl`（12 字符，与上游 `com.winlator` 等长，native 层路径可原位替换） |
+| 修改日期 | 2026-11-25 起（最近更新 2026-12-13） |
 
 ### 我们履行的 LGPL-2.1 义务
 
 1. **修改过的原有源文件**：全部以 LGPL-2.1 公开，文件头部附有「已修改」声明与日期
 2. **完整对应源代码（Corresponding Source）**：见本仓库 `source/` 目录，
-   包含构建本分发二进制所需的全部源码；随每个 Release 另附源码压缩包
+   包含构建本分发二进制所需的全部源码与二进制资源：
+   `smali/`（3226 类）、`java-new/`（Java 源码）、`res/`（全部资源）、
+   `assets/`（Wine/Box64/Mesa/DXVK 等 25 个运行时压缩包，290MB）、
+   `lib/`（35 个预编译 .so，14MB）、`kotlin/`（元数据）。
+   > `source/assets/rootfs_patches.tzst`（126MB）因 GitHub 单文件 100MB 上限，
+   > 拆为 `.part00`/`.part01`；构建前运行 `source/tools/join_assets.sh` 即可无损拼回
+   > （拼接后 md5 与原始一致，已验证）。
 3. **构建环境与脚本**：见 [BUILDING.md](BUILDING.md)，说明所需工具链与复现步骤
 4. **原 LICENSE 全文**：原样保留于 [LICENSE](LICENSE)，未作任何修改
 5. **第三方组件**：汇总见 [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md)

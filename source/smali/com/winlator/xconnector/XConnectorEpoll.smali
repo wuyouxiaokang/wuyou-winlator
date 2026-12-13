@@ -23,7 +23,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 23
     const-string v0, "winlator"
@@ -35,7 +35,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/xconnector/UnixSocketConfig;Lcom/winlator/xconnector/ConnectionHandler;Lcom/winlator/xconnector/RequestHandler;)V
-    .locals 4
+    .registers 8
     .param p1, "socketConfig"    # Lcom/winlator/xconnector/UnixSocketConfig;
     .param p2, "connectionHandler"    # Lcom/winlator/xconnector/ConnectionHandler;
     .param p3, "requestHandler"    # Lcom/winlator/xconnector/RequestHandler;
@@ -88,13 +88,13 @@
 
     cmp-long v0, v0, v2
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_2a
 
     .line 32
     return-void
 
     .line 31
-    :cond_0
+    :cond_2a
     new-instance v0, Ljava/lang/RuntimeException;
 
     const-string v1, "Failed to allocate XConnectorEpoll."
@@ -113,10 +113,8 @@
 .end method
 
 .method private handleConnectionShutdown(Ljava/lang/Object;)V
-    .locals 3
+    .registers 5
     .param p1, "tag"    # Ljava/lang/Object;
-    .annotation build Landroidx/annotation/Keep;
-    .end annotation
 
     .line 48
     move-object v0, p1
@@ -138,7 +136,7 @@
     monitor-enter v1
 
     .line 53
-    :try_start_0
+    :try_start_e
     iget-object v2, p0, Lcom/winlator/xconnector/XConnectorEpoll;->connectedClients:Ljava/util/ArrayList;
 
     invoke-virtual {v2, v0}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
@@ -150,21 +148,19 @@
     return-void
 
     .line 54
-    :catchall_0
+    :catchall_15
     move-exception v2
 
     monitor-exit v1
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_17
+    .catchall {:try_start_e .. :try_end_17} :catchall_15
 
     throw v2
 .end method
 
 .method private handleExistingConnection(Ljava/lang/Object;)V
-    .locals 4
+    .registers 6
     .param p1, "tag"    # Ljava/lang/Object;
-    .annotation build Landroidx/annotation/Keep;
-    .end annotation
 
     .line 72
     move-object v0, p1
@@ -179,31 +175,31 @@
 
     .line 76
     .local v1, "inputStream":Lcom/winlator/xconnector/XInputStream;
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_2a
 
     .line 77
-    :try_start_0
+    :try_start_9
     iget-boolean v2, p0, Lcom/winlator/xconnector/XConnectorEpoll;->canReceiveAncillaryMessages:Z
 
     invoke-virtual {v1, v2}, Lcom/winlator/xconnector/XInputStream;->readMoreData(Z)I
 
     move-result v2
 
-    if-lez v2, :cond_1
+    if-lez v2, :cond_26
 
     .line 78
     const/4 v2, 0x0
 
     .line 79
     .local v2, "activePosition":I
-    :goto_0
+    :goto_12
     iget-object v3, p0, Lcom/winlator/xconnector/XConnectorEpoll;->requestHandler:Lcom/winlator/xconnector/RequestHandler;
 
     invoke-interface {v3, v0}, Lcom/winlator/xconnector/RequestHandler;->handleRequest(Lcom/winlator/xconnector/ConnectedClient;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_22
 
     invoke-virtual {v1}, Lcom/winlator/xconnector/XInputStream;->getActivePosition()I
 
@@ -211,44 +207,44 @@
 
     move v2, v3
 
-    goto :goto_0
+    goto :goto_12
 
     .line 86
     .end local v2    # "activePosition":I
-    :catch_0
+    :catch_20
     move-exception v2
 
-    goto :goto_2
+    goto :goto_30
 
     .line 80
     .restart local v2    # "activePosition":I
-    :cond_0
+    :cond_22
     invoke-virtual {v1, v2}, Lcom/winlator/xconnector/XInputStream;->setActivePosition(I)V
 
     .line 81
     .end local v2    # "activePosition":I
-    goto :goto_1
+    goto :goto_2f
 
     .line 82
-    :cond_1
+    :cond_26
     invoke-virtual {p0, v0}, Lcom/winlator/xconnector/XConnectorEpoll;->killConnection(Lcom/winlator/xconnector/ConnectedClient;)V
 
-    goto :goto_1
+    goto :goto_2f
 
     .line 84
-    :cond_2
+    :cond_2a
     iget-object v2, p0, Lcom/winlator/xconnector/XConnectorEpoll;->requestHandler:Lcom/winlator/xconnector/RequestHandler;
 
     invoke-interface {v2, v0}, Lcom/winlator/xconnector/RequestHandler;->handleRequest(Lcom/winlator/xconnector/ConnectedClient;)Z
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_2f
+    .catch Ljava/io/IOException; {:try_start_9 .. :try_end_2f} :catch_20
 
     .line 88
-    :goto_1
-    goto :goto_3
+    :goto_2f
+    goto :goto_34
 
     .line 86
-    :goto_2
+    :goto_30
     nop
 
     .line 87
@@ -257,16 +253,14 @@
 
     .line 89
     .end local v2    # "e":Ljava/io/IOException;
-    :goto_3
+    :goto_34
     return-void
 .end method
 
 .method private handleNewConnection(JI)Ljava/lang/Object;
-    .locals 3
+    .registers 7
     .param p1, "clientPtr"    # J
     .param p3, "fd"    # I
-    .annotation build Landroidx/annotation/Keep;
-    .end annotation
 
     .line 59
     iget-object v0, p0, Lcom/winlator/xconnector/XConnectorEpoll;->connectionHandler:Lcom/winlator/xconnector/ConnectionHandler;
@@ -297,7 +291,7 @@
     monitor-enter v1
 
     .line 65
-    :try_start_0
+    :try_start_18
     iget-object v2, p0, Lcom/winlator/xconnector/XConnectorEpoll;->connectedClients:Ljava/util/ArrayList;
 
     invoke-virtual {v2, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
@@ -309,32 +303,30 @@
     return-object v0
 
     .line 66
-    :catchall_0
+    :catchall_1f
     move-exception v2
 
     monitor-exit v1
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_21
+    .catchall {:try_start_18 .. :try_end_21} :catchall_1f
 
     throw v2
 .end method
 
 .method private killAllConnections()V
-    .locals 2
-    .annotation build Landroidx/annotation/Keep;
-    .end annotation
+    .registers 3
 
     .line 93
     nop
 
-    :goto_0
+    :goto_1
     iget-object v0, p0, Lcom/winlator/xconnector/XConnectorEpoll;->connectedClients:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_16
 
     iget-object v0, p0, Lcom/winlator/xconnector/XConnectorEpoll;->connectedClients:Ljava/util/ArrayList;
 
@@ -348,10 +340,10 @@
 
     invoke-virtual {p0, v0}, Lcom/winlator/xconnector/XConnectorEpoll;->killConnection(Lcom/winlator/xconnector/ConnectedClient;)V
 
-    goto :goto_0
+    goto :goto_1
 
     .line 94
-    :cond_0
+    :cond_16
     return-void
 .end method
 
@@ -370,7 +362,7 @@
 
 # virtual methods
 .method public destroy()V
-    .locals 4
+    .registers 5
 
     .line 39
     iget-wide v0, p0, Lcom/winlator/xconnector/XConnectorEpoll;->nativePtr:J
@@ -379,7 +371,7 @@
 
     cmp-long v0, v0, v2
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 40
     iget-wide v0, p0, Lcom/winlator/xconnector/XConnectorEpoll;->nativePtr:J
@@ -395,12 +387,12 @@
     iput-wide v2, p0, Lcom/winlator/xconnector/XConnectorEpoll;->nativePtr:J
 
     .line 44
-    :cond_0
+    :cond_14
     return-void
 .end method
 
 .method public getClientWidthFd(I)Lcom/winlator/xconnector/ConnectedClient;
-    .locals 4
+    .registers 6
     .param p1, "fd"    # I
 
     .line 101
@@ -409,19 +401,19 @@
     monitor-enter v0
 
     .line 102
-    :try_start_0
+    :try_start_3
     iget-object v1, p0, Lcom/winlator/xconnector/XConnectorEpoll;->connectedClients:Ljava/util/ArrayList;
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
 
-    :goto_0
+    :goto_9
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_1f
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -433,7 +425,7 @@
     .local v2, "client":Lcom/winlator/xconnector/ConnectedClient;
     iget v3, v2, Lcom/winlator/xconnector/ConnectedClient;->fd:I
 
-    if-ne v3, p1, :cond_0
+    if-ne v3, p1, :cond_1d
 
     monitor-exit v0
 
@@ -441,22 +433,22 @@
 
     .line 105
     .end local v2    # "client":Lcom/winlator/xconnector/ConnectedClient;
-    :catchall_0
+    :catchall_1b
     move-exception v1
 
-    goto :goto_1
+    goto :goto_22
 
     .line 103
     .restart local v2    # "client":Lcom/winlator/xconnector/ConnectedClient;
-    :cond_0
+    :cond_1d
     nop
 
     .line 104
     .end local v2    # "client":Lcom/winlator/xconnector/ConnectedClient;
-    goto :goto_0
+    goto :goto_9
 
     .line 105
-    :cond_1
+    :cond_1f
     monitor-exit v0
 
     .line 106
@@ -465,16 +457,16 @@
     return-object v0
 
     .line 105
-    :goto_1
+    :goto_22
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_23
+    .catchall {:try_start_3 .. :try_end_23} :catchall_1b
 
     throw v1
 .end method
 
 .method public killConnection(Lcom/winlator/xconnector/ConnectedClient;)V
-    .locals 4
+    .registers 6
     .param p1, "client"    # Lcom/winlator/xconnector/ConnectedClient;
 
     .line 110
@@ -484,7 +476,7 @@
 
     cmp-long v0, v0, v2
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     iget-wide v0, p0, Lcom/winlator/xconnector/XConnectorEpoll;->nativePtr:J
 
@@ -493,12 +485,12 @@
     invoke-static {v0, v1, v2, v3}, Lcom/winlator/xconnector/XConnectorEpoll;->killConnection(JJ)V
 
     .line 111
-    :cond_0
+    :cond_f
     return-void
 .end method
 
 .method public setCanReceiveAncillaryMessages(Z)V
-    .locals 0
+    .registers 2
     .param p1, "canReceiveAncillaryMessages"    # Z
 
     .line 118
@@ -509,7 +501,7 @@
 .end method
 
 .method public setInitialInputBufferCapacity(I)V
-    .locals 0
+    .registers 2
     .param p1, "initialInputBufferCapacity"    # I
 
     .line 126
@@ -520,7 +512,7 @@
 .end method
 
 .method public setInitialOutputBufferCapacity(I)V
-    .locals 0
+    .registers 2
     .param p1, "initialOutputBufferCapacity"    # I
 
     .line 134
@@ -531,7 +523,7 @@
 .end method
 
 .method public setMultithreadedClients(Z)V
-    .locals 0
+    .registers 2
     .param p1, "multithreadedClients"    # Z
 
     .line 142
@@ -542,7 +534,7 @@
 .end method
 
 .method public start()V
-    .locals 4
+    .registers 5
 
     .line 35
     iget-wide v0, p0, Lcom/winlator/xconnector/XConnectorEpoll;->nativePtr:J
@@ -551,7 +543,7 @@
 
     cmp-long v0, v0, v2
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     iget-wide v0, p0, Lcom/winlator/xconnector/XConnectorEpoll;->nativePtr:J
 
@@ -560,6 +552,6 @@
     invoke-static {v0, v1, v2}, Lcom/winlator/xconnector/XConnectorEpoll;->startEpollThread(JZ)V
 
     .line 36
-    :cond_0
+    :cond_f
     return-void
 .end method

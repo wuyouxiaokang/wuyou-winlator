@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static extractBinVersion(Landroid/content/Context;)Ljava/lang/String;
-    .locals 12
+    .registers 13
     .param p0, "context"    # Landroid/content/Context;
 
     .line 16
@@ -31,7 +31,7 @@
 
     .line 17
     .local v3, "binFile":Ljava/io/File;
-    :try_start_0
+    :try_start_14
     new-instance v4, Ljava/io/BufferedInputStream;
 
     new-instance v5, Ljava/io/FileInputStream;
@@ -41,14 +41,14 @@
     const/high16 v6, 0x10000
 
     invoke-direct {v4, v5, v6}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;I)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_20
+    .catch Ljava/io/IOException; {:try_start_14 .. :try_end_20} :catch_55
 
     .line 19
     .local v4, "inStream":Ljava/io/BufferedInputStream;
     const/16 v5, 0x1000
 
-    :try_start_1
+    :try_start_22
     new-array v5, v5, [B
 
     .line 20
@@ -57,11 +57,11 @@
 
     new-array v6, v6, [B
 
-    fill-array-data v6, :array_0
+    fill-array-data v6, :array_68
 
     .line 21
     .local v6, "str":[B
-    :goto_0
+    :goto_2b
     invoke-virtual {v4, v5}, Ljava/io/InputStream;->read([B)I
 
     move-result v7
@@ -71,7 +71,7 @@
     .local v8, "bytesRead":I
     const/4 v9, -0x1
 
-    if-eq v7, v9, :cond_2
+    if-eq v7, v9, :cond_59
 
     .line 22
     invoke-static {v5, v0, v8, v6}, Lcom/winlator/core/ArrayUtils;->indexOf([BII[B)I
@@ -80,7 +80,7 @@
 
     .line 23
     .local v7, "index":I
-    if-eq v7, v9, :cond_1
+    if-eq v7, v9, :cond_57
 
     .line 24
     array-length v10, v6
@@ -101,17 +101,17 @@
 
     .line 26
     .local v0, "end":I
-    if-eq v0, v9, :cond_0
+    if-eq v0, v9, :cond_50
 
     new-instance v1, Ljava/lang/String;
 
     sub-int v9, v0, v10
 
     invoke-direct {v1, v5, v10, v9}, Ljava/lang/String;-><init>([BII)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_4d
+    .catchall {:try_start_22 .. :try_end_4d} :catchall_4e
 
-    goto :goto_1
+    goto :goto_51
 
     .line 17
     .end local v0    # "end":I
@@ -120,10 +120,10 @@
     .end local v7    # "index":I
     .end local v8    # "bytesRead":I
     .end local v10    # "start":I
-    :catchall_0
+    :catchall_4e
     move-exception v0
 
-    goto :goto_3
+    goto :goto_5e
 
     .line 26
     .restart local v0    # "end":I
@@ -132,12 +132,12 @@
     .restart local v7    # "index":I
     .restart local v8    # "bytesRead":I
     .restart local v10    # "start":I
-    :cond_0
+    :cond_50
     move-object v1, v2
 
     .line 29
-    :goto_1
-    :try_start_2
+    :goto_51
+    :try_start_51
     invoke-virtual {v4}, Ljava/io/BufferedInputStream;->close()V
 
     .line 26
@@ -151,10 +151,10 @@
     .end local v7    # "index":I
     .end local v8    # "bytesRead":I
     .end local v10    # "start":I
-    :catch_0
+    :catch_55
     move-exception v0
 
-    goto :goto_2
+    goto :goto_5d
 
     .line 23
     .restart local v4    # "inStream":Ljava/io/BufferedInputStream;
@@ -162,15 +162,15 @@
     .restart local v6    # "str":[B
     .restart local v7    # "index":I
     .restart local v8    # "bytesRead":I
-    :cond_1
+    :cond_57
     nop
 
     .line 28
     .end local v7    # "index":I
-    goto :goto_0
+    goto :goto_2b
 
     .line 21
-    :cond_2
+    :cond_59
     nop
 
     .line 29
@@ -178,45 +178,45 @@
     .end local v6    # "str":[B
     .end local v8    # "bytesRead":I
     invoke-virtual {v4}, Ljava/io/BufferedInputStream;->close()V
-    :try_end_2
-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
+    :try_end_5d
+    .catch Ljava/io/IOException; {:try_start_51 .. :try_end_5d} :catch_55
 
     .line 30
     .end local v4    # "inStream":Ljava/io/BufferedInputStream;
-    :goto_2
-    goto :goto_5
+    :goto_5d
+    goto :goto_67
 
     .line 17
     .restart local v4    # "inStream":Ljava/io/BufferedInputStream;
-    :goto_3
-    :try_start_3
+    :goto_5e
+    :try_start_5e
     invoke-virtual {v4}, Ljava/io/BufferedInputStream;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_61
+    .catchall {:try_start_5e .. :try_end_61} :catchall_62
 
-    goto :goto_4
+    goto :goto_66
 
-    :catchall_1
+    :catchall_62
     move-exception v1
 
-    :try_start_4
+    :try_start_63
     invoke-virtual {v0, v1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v3    # "binFile":Ljava/io/File;
     .end local p0    # "context":Landroid/content/Context;
-    :goto_4
+    :goto_66
     throw v0
-    :try_end_4
-    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_67
+    .catch Ljava/io/IOException; {:try_start_63 .. :try_end_67} :catch_55
 
     .line 31
     .end local v4    # "inStream":Ljava/io/BufferedInputStream;
     .restart local v3    # "binFile":Ljava/io/File;
     .restart local p0    # "context":Landroid/content/Context;
-    :goto_5
+    :goto_67
     return-object v2
 
-    :array_0
+    :array_68
     .array-data 1
         0x42t
         0x6ft

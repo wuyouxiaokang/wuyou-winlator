@@ -5,7 +5,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -13,23 +13,23 @@
 .end method
 
 .method public static create(Landroid/content/Context;Lcom/winlator/container/Container;)V
-    .locals 4
+    .registers 6
 
-    if-nez p1, :cond_0
+    if-nez p1, :cond_3
 
     return-void
 
-    :cond_0
-    :try_start_0
+    :cond_3
+    :try_start_3
     invoke-virtual {p1}, Lcom/winlator/container/Container;->getRootDir()Ljava/io/File;
 
     move-result-object v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_a
 
     return-void
 
-    :cond_1
+    :cond_a
     new-instance v1, Ljava/io/File;
 
     const-string v2, ".wine/drive_c/users/xuser/Desktop"
@@ -53,37 +53,37 @@
     invoke-direct {v1, v0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
     invoke-static {v1}, Lcom/wuyou/WlDesktop;->fill(Ljava/io/File;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_28
+    .catchall {:try_start_3 .. :try_end_28} :catchall_29
 
-    goto :goto_0
+    goto :goto_2d
 
-    :catchall_0
+    :catchall_29
     move-exception v0
 
     invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
 
-    :goto_0
+    :goto_2d
     return-void
 .end method
 
 .method private static fill(Ljava/io/File;)V
-    .locals 4
+    .registers 5
 
-    if-nez p0, :cond_0
+    if-nez p0, :cond_3
 
     return-void
 
-    :cond_0
+    :cond_3
     invoke-virtual {p0}, Ljava/io/File;->isDirectory()Z
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_c
 
     invoke-virtual {p0}, Ljava/io/File;->mkdirs()Z
 
-    :cond_1
+    :cond_c
     const-string v0, "\u6d4f\u89c8\u5668"
 
     const-string v1, "Z:/opt/apps/Supermium/chrome.exe"
@@ -134,22 +134,22 @@
 .end method
 
 .method private static link(Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 3
+    .registers 7
 
-    if-nez p0, :cond_0
+    if-nez p0, :cond_3
 
     return-void
 
-    :cond_0
+    :cond_3
     invoke-virtual {p0}, Ljava/io/File;->isDirectory()Z
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_c
 
     invoke-virtual {p0}, Ljava/io/File;->mkdirs()Z
 
-    :cond_1
+    :cond_c
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V

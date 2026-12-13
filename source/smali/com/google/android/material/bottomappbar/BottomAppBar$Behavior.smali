@@ -34,7 +34,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 1072
     invoke-direct {p0}, Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;-><init>()V
@@ -58,7 +58,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -84,7 +84,7 @@
 .end method
 
 .method static synthetic access$2400(Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;)Ljava/lang/ref/WeakReference;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;
 
     .line 1001
@@ -94,7 +94,7 @@
 .end method
 
 .method static synthetic access$2500(Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;)Landroid/graphics/Rect;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;
 
     .line 1001
@@ -104,7 +104,7 @@
 .end method
 
 .method static synthetic access$2600(Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;
 
     .line 1001
@@ -116,7 +116,7 @@
 
 # virtual methods
 .method public bridge synthetic onLayoutChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)Z
-    .locals 0
+    .registers 4
 
     .line 1001
     invoke-static {p2}, Landroidx/appcompat/app/ToolbarActionBar$$ExternalSyntheticThrowCCEIfNotNull0;->m(Ljava/lang/Object;)V
@@ -131,7 +131,7 @@
 .end method
 
 .method public onLayoutChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/bottomappbar/BottomAppBar;I)Z
-    .locals 4
+    .registers 8
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p2, "child"    # Lcom/google/android/material/bottomappbar/BottomAppBar;
     .param p3, "layoutDirection"    # I
@@ -144,19 +144,20 @@
     iput-object v0, p0, Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;->viewRef:Ljava/lang/ref/WeakReference;
 
     .line 1086
+    # invokes: Lcom/google/android/material/bottomappbar/BottomAppBar;->findDependentView()Landroid/view/View;
     invoke-static {p2}, Lcom/google/android/material/bottomappbar/BottomAppBar;->access$3100(Lcom/google/android/material/bottomappbar/BottomAppBar;)Landroid/view/View;
 
     move-result-object v0
 
     .line 1087
     .local v0, "dependentView":Landroid/view/View;
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_34
 
     invoke-static {v0}, Landroidx/core/view/ViewCompat;->isLaidOut(Landroid/view/View;)Z
 
     move-result v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_34
 
     .line 1090
     nop
@@ -182,7 +183,7 @@
     .line 1098
     instance-of v2, v0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_31
 
     .line 1099
     move-object v2, v0
@@ -196,16 +197,18 @@
     invoke-virtual {v2, v3}, Landroid/view/View;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
     .line 1105
+    # invokes: Lcom/google/android/material/bottomappbar/BottomAppBar;->addFabAnimationListeners(Lcom/google/android/material/floatingactionbutton/FloatingActionButton;)V
     invoke-static {p2, v2}, Lcom/google/android/material/bottomappbar/BottomAppBar;->access$3200(Lcom/google/android/material/bottomappbar/BottomAppBar;Lcom/google/android/material/floatingactionbutton/FloatingActionButton;)V
 
     .line 1109
     .end local v2    # "fab":Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
-    :cond_0
+    :cond_31
+    # invokes: Lcom/google/android/material/bottomappbar/BottomAppBar;->setCutoutState()V
     invoke-static {p2}, Lcom/google/android/material/bottomappbar/BottomAppBar;->access$1300(Lcom/google/android/material/bottomappbar/BottomAppBar;)V
 
     .line 1113
     .end local v1    # "fabLayoutParams":Landroidx/coordinatorlayout/widget/CoordinatorLayout$LayoutParams;
-    :cond_1
+    :cond_34
     invoke-virtual {p1, p2, p3}, Landroidx/coordinatorlayout/widget/CoordinatorLayout;->onLayoutChild(Landroid/view/View;I)V
 
     .line 1114
@@ -217,7 +220,7 @@
 .end method
 
 .method public bridge synthetic onStartNestedScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;Landroid/view/View;II)Z
-    .locals 7
+    .registers 14
 
     .line 1001
     invoke-static {p2}, Landroidx/appcompat/app/ToolbarActionBar$$ExternalSyntheticThrowCCEIfNotNull0;->m(Ljava/lang/Object;)V
@@ -244,7 +247,7 @@
 .end method
 
 .method public onStartNestedScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/bottomappbar/BottomAppBar;Landroid/view/View;Landroid/view/View;II)Z
-    .locals 1
+    .registers 8
     .param p1, "coordinatorLayout"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p2, "child"    # Lcom/google/android/material/bottomappbar/BottomAppBar;
     .param p3, "directTargetChild"    # Landroid/view/View;
@@ -257,23 +260,23 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     .line 1127
     invoke-super/range {p0 .. p6}, Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;->onStartNestedScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;Landroid/view/View;II)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_0
+    :cond_e
     const/4 v0, 0x0
 
     .line 1126
-    :goto_0
+    :goto_f
     return v0
 .end method

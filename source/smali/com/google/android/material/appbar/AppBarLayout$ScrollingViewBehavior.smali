@@ -16,7 +16,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 2005
     invoke-direct {p0}, Lcom/google/android/material/appbar/HeaderScrollingViewBehavior;-><init>()V
@@ -25,7 +25,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 3
+    .registers 6
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -62,7 +62,7 @@
 .end method
 
 .method private offsetChildAsNeeded(Landroid/view/View;Landroid/view/View;)V
-    .locals 4
+    .registers 7
     .param p1, "child"    # Landroid/view/View;
     .param p2, "dependency"    # Landroid/view/View;
 
@@ -84,7 +84,7 @@
     .local v0, "behavior":Landroidx/coordinatorlayout/widget/CoordinatorLayout$Behavior;
     instance-of v1, v0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_2e
 
     .line 2070
     move-object v1, v0
@@ -107,6 +107,7 @@
     sub-int/2addr v2, v3
 
     .line 2074
+    # getter for: Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->offsetDelta:I
     invoke-static {v1}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->access$000(Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;)I
 
     move-result v3
@@ -132,12 +133,12 @@
 
     .line 2078
     .end local v1    # "ablBehavior":Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;
-    :cond_0
+    :cond_2e
     return-void
 .end method
 
 .method private updateLiftedStateIfNeeded(Landroid/view/View;Landroid/view/View;)V
-    .locals 0
+    .registers 3
     .param p1, "child"    # Landroid/view/View;
     .param p2, "dependency"    # Landroid/view/View;
 
@@ -151,7 +152,7 @@
 
 # virtual methods
 .method bridge synthetic findFirstDependency(Ljava/util/List;)Landroid/view/View;
-    .locals 0
+    .registers 2
 
     .line 2003
     invoke-virtual {p0, p1}, Lcom/google/android/material/appbar/AppBarLayout$ScrollingViewBehavior;->findFirstDependency(Ljava/util/List;)Lcom/google/android/material/appbar/AppBarLayout;
@@ -162,7 +163,7 @@
 .end method
 
 .method findFirstDependency(Ljava/util/List;)Lcom/google/android/material/appbar/AppBarLayout;
-    .locals 3
+    .registers 5
 
     .line 2114
     .local p1, "views":Ljava/util/List;, "Ljava/util/List<Landroid/view/View;>;"
@@ -174,8 +175,8 @@
     move-result v1
 
     .local v1, "z":I
-    :goto_0
-    if-ge v0, v1, :cond_0
+    :goto_5
+    if-ge v0, v1, :cond_11
 
     .line 2115
     invoke-interface {p1, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -192,9 +193,9 @@
     .end local v2    # "view":Landroid/view/View;
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_5
 
-    :cond_0
+    :cond_11
     nop
 
     .line 2120
@@ -206,7 +207,7 @@
 .end method
 
 .method getOverlapRatioForOffset(Landroid/view/View;)F
-    .locals 1
+    .registers 3
     .param p1, "header"    # Landroid/view/View;
 
     .line 2082
@@ -219,7 +220,7 @@
 .end method
 
 .method getScrollRange(Landroid/view/View;)I
-    .locals 1
+    .registers 3
     .param p1, "v"    # Landroid/view/View;
 
     .line 2125
@@ -234,7 +235,7 @@
 .end method
 
 .method public layoutDependsOn(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;)Z
-    .locals 1
+    .registers 5
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "dependency"    # Landroid/view/View;
@@ -246,7 +247,7 @@
 .end method
 
 .method public onDependentViewChanged(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;)Z
-    .locals 1
+    .registers 5
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "dependency"    # Landroid/view/View;
@@ -264,7 +265,7 @@
 .end method
 
 .method public onDependentViewRemoved(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;)V
-    .locals 0
+    .registers 4
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "dependency"    # Landroid/view/View;
@@ -277,7 +278,7 @@
 .end method
 
 .method public bridge synthetic onLayoutChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)Z
-    .locals 0
+    .registers 4
 
     .line 2003
     invoke-super {p0, p1, p2, p3}, Lcom/google/android/material/appbar/ViewOffsetBehavior;->onLayoutChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)Z
@@ -288,7 +289,7 @@
 .end method
 
 .method public bridge synthetic onMeasureChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;IIII)Z
-    .locals 0
+    .registers 7
 
     .line 2003
     invoke-super/range {p0 .. p6}, Lcom/google/android/material/appbar/HeaderScrollingViewBehavior;->onMeasureChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;IIII)Z
@@ -299,7 +300,7 @@
 .end method
 
 .method public onRequestChildRectangleOnScreen(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/graphics/Rect;Z)Z
-    .locals 5
+    .registers 10
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "rectangle"    # Landroid/graphics/Rect;
@@ -318,7 +319,7 @@
     .local v0, "header":Lcom/google/android/material/appbar/AppBarLayout;
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_30
 
     .line 2049
     invoke-virtual {p2}, Landroid/view/View;->getLeft()I
@@ -351,7 +352,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_30
 
     .line 2057
     xor-int/lit8 v3, p4, 0x1
@@ -365,6 +366,6 @@
 
     .line 2061
     .end local v2    # "parentRect":Landroid/graphics/Rect;
-    :cond_0
+    :cond_30
     return v1
 .end method

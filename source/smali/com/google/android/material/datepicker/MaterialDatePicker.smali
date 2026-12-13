@@ -58,7 +58,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 71
     const-string v0, "CONFIRM_BUTTON_TAG"
@@ -79,7 +79,7 @@
 .end method
 
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 62
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialDatePicker;, "Lcom/google/android/material/datepicker/MaterialDatePicker<TS;>;"
@@ -117,7 +117,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/google/android/material/datepicker/MaterialDatePicker;)Lcom/google/android/material/datepicker/DateSelector;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/datepicker/MaterialDatePicker;
 
     .line 62
@@ -129,7 +129,7 @@
 .end method
 
 .method static synthetic access$400(Lcom/google/android/material/datepicker/MaterialDatePicker;)Landroid/widget/Button;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/datepicker/MaterialDatePicker;
 
     .line 62
@@ -139,7 +139,7 @@
 .end method
 
 .method private static createHeaderToggleDrawable(Landroid/content/Context;)Landroid/graphics/drawable/Drawable;
-    .locals 3
+    .registers 4
     .param p0, "context"    # Landroid/content/Context;
 
     .line 395
@@ -185,7 +185,7 @@
 .end method
 
 .method private static getDialogPickerHeight(Landroid/content/Context;)I
-    .locals 6
+    .registers 7
     .param p0, "context"    # Landroid/content/Context;
 
     .line 425
@@ -277,7 +277,7 @@
 .end method
 
 .method private static getPaddedPickerWidth(Landroid/content/Context;)I
-    .locals 7
+    .registers 8
     .param p0, "context"    # Landroid/content/Context;
 
     .line 442
@@ -336,14 +336,14 @@
 .end method
 
 .method private getThemeResId(Landroid/content/Context;)I
-    .locals 1
+    .registers 3
     .param p1, "context"    # Landroid/content/Context;
 
     .line 175
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialDatePicker;, "Lcom/google/android/material/datepicker/MaterialDatePicker<TS;>;"
     iget v0, p0, Lcom/google/android/material/datepicker/MaterialDatePicker;->overrideThemeResId:I
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     .line 176
     iget v0, p0, Lcom/google/android/material/datepicker/MaterialDatePicker;->overrideThemeResId:I
@@ -353,7 +353,7 @@
     .line 178
     .end local p0    # "this":Lcom/google/android/material/datepicker/MaterialDatePicker;, "Lcom/google/android/material/datepicker/MaterialDatePicker<TS;>;"
     .end local p1    # "context":Landroid/content/Context;
-    :cond_0
+    :cond_7
     const/4 v0, 0x0
 
     invoke-interface {v0, p1}, Lcom/google/android/material/datepicker/DateSelector;->getDefaultThemeResId(Landroid/content/Context;)I
@@ -362,7 +362,7 @@
 .end method
 
 .method private initHeaderToggle(Landroid/content/Context;)V
-    .locals 2
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
 
     .line 362
@@ -387,16 +387,16 @@
 
     iget v1, p0, Lcom/google/android/material/datepicker/MaterialDatePicker;->inputMode:I
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_18
 
     const/4 v1, 0x1
 
-    goto :goto_0
+    goto :goto_19
 
-    :cond_0
+    :cond_18
     const/4 v1, 0x0
 
-    :goto_0
+    :goto_19
     invoke-virtual {v0, v1}, Lcom/google/android/material/internal/CheckableImageButton;->setChecked(Z)V
 
     .line 368
@@ -425,7 +425,7 @@
 .end method
 
 .method static isFullscreen(Landroid/content/Context;)Z
-    .locals 1
+    .registers 2
     .param p0, "context"    # Landroid/content/Context;
 
     .line 406
@@ -439,7 +439,7 @@
 .end method
 
 .method static isNestedScrollable(Landroid/content/Context;)Z
-    .locals 1
+    .registers 2
     .param p0, "context"    # Landroid/content/Context;
 
     .line 410
@@ -453,7 +453,7 @@
 .end method
 
 .method static readMaterialCalendarStyleBoolean(Landroid/content/Context;I)Z
-    .locals 4
+    .registers 6
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "attributeResId"    # I
 
@@ -501,7 +501,7 @@
 .end method
 
 .method private startPickerFragment()V
-    .locals 4
+    .registers 5
 
     .line 334
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialDatePicker;, "Lcom/google/android/material/datepicker/MaterialDatePicker<TS;>;"
@@ -533,7 +533,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_20
 
     iget-object v1, p0, Lcom/google/android/material/datepicker/MaterialDatePicker;->calendarConstraints:Lcom/google/android/material/datepicker/CalendarConstraints;
 
@@ -542,12 +542,12 @@
 
     move-result-object v1
 
-    goto :goto_0
+    goto :goto_22
 
-    :cond_0
+    :cond_20
     iget-object v1, p0, Lcom/google/android/material/datepicker/MaterialDatePicker;->calendar:Lcom/google/android/material/datepicker/MaterialCalendar;
 
-    :goto_0
+    :goto_22
     iput-object v1, p0, Lcom/google/android/material/datepicker/MaterialDatePicker;->pickerFragment:Lcom/google/android/material/datepicker/PickerFragment;
 
     .line 340
@@ -587,7 +587,7 @@
 .end method
 
 .method private updateHeader()V
-    .locals 4
+    .registers 5
 
     .line 327
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialDatePicker;, "Lcom/google/android/material/datepicker/MaterialDatePicker<TS;>;"
@@ -627,7 +627,7 @@
 .end method
 
 .method private updateToggleContentDescription(Lcom/google/android/material/internal/CheckableImageButton;)V
-    .locals 2
+    .registers 4
     .param p1, "toggle"    # Lcom/google/android/material/internal/CheckableImageButton;
 
     .line 385
@@ -639,7 +639,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_13
 
     .line 387
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -652,10 +652,10 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_1d
 
     .line 388
-    :cond_0
+    :cond_13
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -666,7 +666,7 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_1d
     nop
 
     .line 389
@@ -682,7 +682,7 @@
 
 # virtual methods
 .method public getHeaderText()Ljava/lang/String;
-    .locals 2
+    .registers 3
 
     .line 105
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialDatePicker;, "Lcom/google/android/material/datepicker/MaterialDatePicker<TS;>;"
@@ -698,7 +698,7 @@
 .end method
 
 .method public final onCancel(Landroid/content/DialogInterface;)V
-    .locals 2
+    .registers 4
     .param p1, "dialogInterface"    # Landroid/content/DialogInterface;
 
     .line 299
@@ -709,12 +709,12 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_6
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_16
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -728,10 +728,10 @@
 
     .line 301
     .end local v1    # "listener":Landroid/content/DialogInterface$OnCancelListener;
-    goto :goto_0
+    goto :goto_6
 
     .line 302
-    :cond_0
+    :cond_16
     invoke-super {p0, p1}, Landroidx/fragment/app/DialogFragment;->onCancel(Landroid/content/DialogInterface;)V
 
     .line 303
@@ -739,7 +739,7 @@
 .end method
 
 .method public final onCreate(Landroid/os/Bundle;)V
-    .locals 2
+    .registers 4
     .param p1, "bundle"    # Landroid/os/Bundle;
 
     .line 164
@@ -747,20 +747,20 @@
     invoke-super {p0, p1}, Landroidx/fragment/app/DialogFragment;->onCreate(Landroid/os/Bundle;)V
 
     .line 165
-    if-nez p1, :cond_0
+    if-nez p1, :cond_a
 
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getArguments()Landroid/os/Bundle;
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_a
     move-object v0, p1
 
     .line 166
     .local v0, "activeBundle":Landroid/os/Bundle;
-    :goto_0
+    :goto_b
     const-string v1, "OVERRIDE_THEME_RES_ID"
 
     invoke-virtual {v0, v1}, Landroid/os/BaseBundle;->getInt(Ljava/lang/String;)I
@@ -821,7 +821,7 @@
 .end method
 
 .method public final onCreateDialog(Landroid/os/Bundle;)Landroid/app/Dialog;
-    .locals 7
+    .registers 9
     .param p1, "bundle"    # Landroid/os/Bundle;
 
     .line 184
@@ -921,7 +921,7 @@
 .end method
 
 .method public final onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;
-    .locals 4
+    .registers 8
     .param p1, "layoutInflater"    # Landroid/view/LayoutInflater;
     .param p2, "viewGroup"    # Landroid/view/ViewGroup;
     .param p3, "bundle"    # Landroid/os/Bundle;
@@ -930,21 +930,21 @@
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialDatePicker;, "Lcom/google/android/material/datepicker/MaterialDatePicker<TS;>;"
     iget-boolean p3, p0, Lcom/google/android/material/datepicker/MaterialDatePicker;->fullscreen:Z
 
-    if-eqz p3, :cond_0
+    if-eqz p3, :cond_7
 
     .end local p0    # "this":Lcom/google/android/material/datepicker/MaterialDatePicker;, "Lcom/google/android/material/datepicker/MaterialDatePicker<TS;>;"
     .end local p1    # "layoutInflater":Landroid/view/LayoutInflater;
     .end local p2    # "viewGroup":Landroid/view/ViewGroup;
     sget p3, Lcom/google/android/material/R$layout;->mtrl_picker_fullscreen:I
 
-    goto :goto_0
+    goto :goto_9
 
-    :cond_0
+    :cond_7
     sget p3, Lcom/google/android/material/R$layout;->mtrl_picker_dialog:I
 
     .line 209
     .local p3, "layout":I
-    :goto_0
+    :goto_9
     invoke-virtual {p1, p3, p2}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;)Landroid/view/View;
 
     move-result-object p1
@@ -960,7 +960,7 @@
     .local p2, "context":Landroid/content/Context;
     iget-boolean p3, p0, Lcom/google/android/material/datepicker/MaterialDatePicker;->fullscreen:Z
 
-    if-eqz p3, :cond_1
+    if-eqz p3, :cond_29
 
     .line 213
     .end local p1    # "root":Landroid/view/View;
@@ -989,10 +989,10 @@
 
     .line 216
     .end local p3    # "frame":Landroid/view/View;
-    goto :goto_1
+    goto :goto_4d
 
     .line 217
-    :cond_1
+    :cond_29
     sget p3, Lcom/google/android/material/R$id;->mtrl_calendar_main_pane:I
 
     invoke-virtual {p1, p3}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -1037,7 +1037,7 @@
     .line 224
     .end local v0    # "frame":Landroid/view/View;
     .end local p3    # "pane":Landroid/view/View;
-    :goto_1
+    :goto_4d
     sget p3, Lcom/google/android/material/R$id;->mtrl_picker_header_selection_text:I
 
     invoke-virtual {p1, p3}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -1079,7 +1079,7 @@
     .local p3, "titleTextView":Landroid/widget/TextView;
     iget-object v0, p0, Lcom/google/android/material/datepicker/MaterialDatePicker;->titleText:Ljava/lang/CharSequence;
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_79
 
     .line 230
     .end local p3    # "titleTextView":Landroid/widget/TextView;
@@ -1087,16 +1087,16 @@
 
     invoke-virtual {p3, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    goto :goto_2
+    goto :goto_7e
 
     .line 232
-    :cond_2
+    :cond_79
     iget v0, p0, Lcom/google/android/material/datepicker/MaterialDatePicker;->titleTextResId:I
 
     invoke-virtual {p3, v0}, Landroid/widget/TextView;->setText(I)V
 
     .line 234
-    :goto_2
+    :goto_7e
     invoke-direct {p0, p2}, Lcom/google/android/material/datepicker/MaterialDatePicker;->initHeaderToggle(Landroid/content/Context;)V
 
     .line 236
@@ -1119,7 +1119,7 @@
 .end method
 
 .method public final onDismiss(Landroid/content/DialogInterface;)V
-    .locals 2
+    .registers 4
     .param p1, "dialogInterface"    # Landroid/content/DialogInterface;
 
     .line 307
@@ -1130,12 +1130,12 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_6
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_16
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1149,10 +1149,10 @@
 
     .line 309
     .end local v1    # "listener":Landroid/content/DialogInterface$OnDismissListener;
-    goto :goto_0
+    goto :goto_6
 
     .line 310
-    :cond_0
+    :cond_16
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;
 
     move-result-object v0
@@ -1161,13 +1161,13 @@
 
     .line 311
     .local v0, "viewGroup":Landroid/view/ViewGroup;
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_21
 
     .line 312
     invoke-virtual {v0}, Landroid/view/ViewGroup;->removeAllViews()V
 
     .line 314
-    :cond_1
+    :cond_21
     invoke-super {p0, p1}, Landroidx/fragment/app/DialogFragment;->onDismiss(Landroid/content/DialogInterface;)V
 
     .line 315
@@ -1175,7 +1175,7 @@
 .end method
 
 .method public final onSaveInstanceState(Landroid/os/Bundle;)V
-    .locals 3
+    .registers 5
     .param p1, "bundle"    # Landroid/os/Bundle;
 
     .line 148
@@ -1211,7 +1211,7 @@
 
     move-result-object v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_2a
 
     .line 155
     iget-object v1, p0, Lcom/google/android/material/datepicker/MaterialDatePicker;->calendar:Lcom/google/android/material/datepicker/MaterialCalendar;
@@ -1225,7 +1225,7 @@
     invoke-virtual {v0, v1, v2}, Lcom/google/android/material/datepicker/CalendarConstraints$Builder;->setOpenAt(J)Lcom/google/android/material/datepicker/CalendarConstraints$Builder;
 
     .line 157
-    :cond_0
+    :cond_2a
     const-string v1, "CALENDAR_CONSTRAINTS_KEY"
 
     invoke-virtual {v0}, Lcom/google/android/material/datepicker/CalendarConstraints$Builder;->build()Lcom/google/android/material/datepicker/CalendarConstraints;
@@ -1253,7 +1253,7 @@
 .end method
 
 .method public onStart()V
-    .locals 10
+    .registers 11
 
     .line 272
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialDatePicker;, "Lcom/google/android/material/datepicker/MaterialDatePicker<TS;>;"
@@ -1272,7 +1272,7 @@
     .local v0, "window":Landroid/view/Window;
     iget-boolean v1, p0, Lcom/google/android/material/datepicker/MaterialDatePicker;->fullscreen:Z
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_19
 
     .line 276
     const/4 v1, -0x1
@@ -1284,10 +1284,10 @@
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    goto :goto_0
+    goto :goto_4d
 
     .line 279
-    :cond_0
+    :cond_19
     const/4 v1, -0x2
 
     invoke-virtual {v0, v1, v1}, Landroid/view/Window;->setLayout(II)V
@@ -1354,7 +1354,7 @@
     .line 288
     .end local v1    # "inset":I
     .end local v2    # "insets":Landroid/graphics/Rect;
-    :goto_0
+    :goto_4d
     invoke-direct {p0}, Lcom/google/android/material/datepicker/MaterialDatePicker;->startPickerFragment()V
 
     .line 289
@@ -1362,7 +1362,7 @@
 .end method
 
 .method public onStop()V
-    .locals 1
+    .registers 2
 
     .line 293
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialDatePicker;, "Lcom/google/android/material/datepicker/MaterialDatePicker<TS;>;"

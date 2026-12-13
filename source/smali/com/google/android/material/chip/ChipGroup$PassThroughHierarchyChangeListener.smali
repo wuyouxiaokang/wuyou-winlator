@@ -25,7 +25,7 @@
 
 # direct methods
 .method private constructor <init>(Lcom/google/android/material/chip/ChipGroup;)V
-    .locals 0
+    .registers 2
 
     .line 558
     iput-object p1, p0, Lcom/google/android/material/chip/ChipGroup$PassThroughHierarchyChangeListener;->this$0:Lcom/google/android/material/chip/ChipGroup;
@@ -36,7 +36,7 @@
 .end method
 
 .method synthetic constructor <init>(Lcom/google/android/material/chip/ChipGroup;Lcom/google/android/material/chip/ChipGroup$1;)V
-    .locals 0
+    .registers 3
     .param p1, "x0"    # Lcom/google/android/material/chip/ChipGroup;
     .param p2, "x1"    # Lcom/google/android/material/chip/ChipGroup$1;
 
@@ -47,7 +47,7 @@
 .end method
 
 .method static synthetic access$202(Lcom/google/android/material/chip/ChipGroup$PassThroughHierarchyChangeListener;Landroid/view/ViewGroup$OnHierarchyChangeListener;)Landroid/view/ViewGroup$OnHierarchyChangeListener;
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/chip/ChipGroup$PassThroughHierarchyChangeListener;
     .param p1, "x1"    # Landroid/view/ViewGroup$OnHierarchyChangeListener;
 
@@ -60,18 +60,18 @@
 
 # virtual methods
 .method public onChildViewAdded(Landroid/view/View;Landroid/view/View;)V
-    .locals 4
+    .registers 7
     .param p1, "parent"    # Landroid/view/View;
     .param p2, "child"    # Landroid/view/View;
 
     .line 563
     iget-object v0, p0, Lcom/google/android/material/chip/ChipGroup$PassThroughHierarchyChangeListener;->this$0:Lcom/google/android/material/chip/ChipGroup;
 
-    if-ne p1, v0, :cond_2
+    if-ne p1, v0, :cond_32
 
     instance-of v0, p2, Lcom/google/android/material/chip/Chip;
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_32
 
     .line 564
     invoke-virtual {p2}, Landroid/view/View;->getId()I
@@ -82,7 +82,7 @@
     .local v0, "id":I
     const/4 v1, -0x1
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_16
 
     .line 567
     invoke-static {}, Landroidx/core/view/ViewCompat;->generateViewId()I
@@ -93,7 +93,7 @@
     invoke-virtual {p2, v0}, Landroid/view/View;->setId(I)V
 
     .line 570
-    :cond_0
+    :cond_16
     move-object v1, p2
 
     check-cast v1, Lcom/google/android/material/chip/Chip;
@@ -104,7 +104,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_29
 
     .line 572
     move-object v2, p1
@@ -118,9 +118,10 @@
     invoke-virtual {v2, v3}, Lcom/google/android/material/chip/ChipGroup;->check(I)V
 
     .line 574
-    :cond_1
+    :cond_29
     iget-object v2, p0, Lcom/google/android/material/chip/ChipGroup$PassThroughHierarchyChangeListener;->this$0:Lcom/google/android/material/chip/ChipGroup;
 
+    # getter for: Lcom/google/android/material/chip/ChipGroup;->checkedStateTracker:Lcom/google/android/material/chip/ChipGroup$CheckedStateTracker;
     invoke-static {v2}, Lcom/google/android/material/chip/ChipGroup;->access$1000(Lcom/google/android/material/chip/ChipGroup;)Lcom/google/android/material/chip/ChipGroup$CheckedStateTracker;
 
     move-result-object v2
@@ -130,10 +131,10 @@
     .line 577
     .end local v0    # "id":I
     .end local v1    # "chip":Lcom/google/android/material/chip/Chip;
-    :cond_2
+    :cond_32
     iget-object v0, p0, Lcom/google/android/material/chip/ChipGroup$PassThroughHierarchyChangeListener;->onHierarchyChangeListener:Landroid/view/ViewGroup$OnHierarchyChangeListener;
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_3b
 
     .line 578
     iget-object v0, p0, Lcom/google/android/material/chip/ChipGroup$PassThroughHierarchyChangeListener;->onHierarchyChangeListener:Landroid/view/ViewGroup$OnHierarchyChangeListener;
@@ -141,23 +142,23 @@
     invoke-interface {v0, p1, p2}, Landroid/view/ViewGroup$OnHierarchyChangeListener;->onChildViewAdded(Landroid/view/View;Landroid/view/View;)V
 
     .line 580
-    :cond_3
+    :cond_3b
     return-void
 .end method
 
 .method public onChildViewRemoved(Landroid/view/View;Landroid/view/View;)V
-    .locals 2
+    .registers 5
     .param p1, "parent"    # Landroid/view/View;
     .param p2, "child"    # Landroid/view/View;
 
     .line 584
     iget-object v0, p0, Lcom/google/android/material/chip/ChipGroup$PassThroughHierarchyChangeListener;->this$0:Lcom/google/android/material/chip/ChipGroup;
 
-    if-ne p1, v0, :cond_0
+    if-ne p1, v0, :cond_f
 
     instance-of v0, p2, Lcom/google/android/material/chip/Chip;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     .line 585
     move-object v0, p2
@@ -169,10 +170,10 @@
     invoke-virtual {v0, v1}, Lcom/google/android/material/chip/Chip;->setOnCheckedChangeListenerInternal(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
 
     .line 588
-    :cond_0
+    :cond_f
     iget-object v0, p0, Lcom/google/android/material/chip/ChipGroup$PassThroughHierarchyChangeListener;->onHierarchyChangeListener:Landroid/view/ViewGroup$OnHierarchyChangeListener;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_18
 
     .line 589
     iget-object v0, p0, Lcom/google/android/material/chip/ChipGroup$PassThroughHierarchyChangeListener;->onHierarchyChangeListener:Landroid/view/ViewGroup$OnHierarchyChangeListener;
@@ -180,6 +181,6 @@
     invoke-interface {v0, p1, p2}, Landroid/view/ViewGroup$OnHierarchyChangeListener;->onChildViewRemoved(Landroid/view/View;Landroid/view/View;)V
 
     .line 591
-    :cond_1
+    :cond_18
     return-void
 .end method

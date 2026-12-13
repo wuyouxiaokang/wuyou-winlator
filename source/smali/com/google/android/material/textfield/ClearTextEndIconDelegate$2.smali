@@ -23,7 +23,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/textfield/ClearTextEndIconDelegate;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/google/android/material/textfield/ClearTextEndIconDelegate;
 
     .line 63
@@ -37,7 +37,7 @@
 
 # virtual methods
 .method public onFocusChange(Landroid/view/View;Z)V
-    .locals 3
+    .registers 6
     .param p1, "v"    # Landroid/view/View;
     .param p2, "hasFocus"    # Z
 
@@ -62,16 +62,17 @@
     .local v0, "hasText":Z
     iget-object v2, p0, Lcom/google/android/material/textfield/ClearTextEndIconDelegate$2;->this$0:Lcom/google/android/material/textfield/ClearTextEndIconDelegate;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_14
 
-    goto :goto_0
+    goto :goto_15
 
-    :cond_0
+    :cond_14
     const/4 v1, 0x0
 
-    :goto_0
+    :goto_15
+    # invokes: Lcom/google/android/material/textfield/ClearTextEndIconDelegate;->animateIcon(Z)V
     invoke-static {v2, v1}, Lcom/google/android/material/textfield/ClearTextEndIconDelegate;->access$100(Lcom/google/android/material/textfield/ClearTextEndIconDelegate;Z)V
 
     .line 68

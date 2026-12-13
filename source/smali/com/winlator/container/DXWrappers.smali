@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static getName(Ljava/lang/String;)Ljava/lang/String;
-    .locals 1
+    .registers 2
     .param p0, "identifier"    # Ljava/lang/String;
 
     .line 13
@@ -13,81 +13,81 @@
 
     move-result v0
 
-    sparse-switch v0, :sswitch_data_0
+    sparse-switch v0, :sswitch_data_50
 
-    :cond_0
-    goto :goto_0
+    :cond_7
+    goto :goto_3a
 
-    :sswitch_0
+    :sswitch_8
     const-string v0, "wined3d"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_3b
 
-    :sswitch_1
+    :sswitch_12
     const-string v0, "vkd3d"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     const/4 v0, 0x2
 
-    goto :goto_1
+    goto :goto_3b
 
-    :sswitch_2
+    :sswitch_1c
     const-string v0, "dxvk"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     const/4 v0, 0x1
 
-    goto :goto_1
+    goto :goto_3b
 
-    :sswitch_3
+    :sswitch_26
     const-string v0, "d7vk"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     const/4 v0, 0x4
 
-    goto :goto_1
+    goto :goto_3b
 
-    :sswitch_4
+    :sswitch_30
     const-string v0, "cnc-ddraw"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     const/4 v0, 0x3
 
-    goto :goto_1
+    goto :goto_3b
 
-    :goto_0
+    :goto_3a
     const/4 v0, -0x1
 
-    :goto_1
-    packed-switch v0, :pswitch_data_0
+    :goto_3b
+    packed-switch v0, :pswitch_data_66
 
     .line 19
     const-string v0, "None"
@@ -95,73 +95,73 @@
     return-object v0
 
     .line 18
-    :pswitch_0
+    :pswitch_41
     const-string v0, "D7VK"
 
     return-object v0
 
     .line 17
-    :pswitch_1
+    :pswitch_44
     const-string v0, "CNC DDraw"
 
     return-object v0
 
     .line 16
-    :pswitch_2
+    :pswitch_47
     const-string v0, "VKD3D"
 
     return-object v0
 
     .line 15
-    :pswitch_3
+    :pswitch_4a
     const-string v0, "DXVK"
 
     return-object v0
 
     .line 14
-    :pswitch_4
+    :pswitch_4d
     const-string v0, "WineD3D"
 
     return-object v0
 
-    :sswitch_data_0
+    :sswitch_data_50
     .sparse-switch
-        -0x3f44710d -> :sswitch_4
-        0x2e5248 -> :sswitch_3
-        0x2f4649 -> :sswitch_2
-        0x6b0f720 -> :sswitch_1
-        0x506fe54c -> :sswitch_0
+        -0x3f44710d -> :sswitch_30
+        0x2e5248 -> :sswitch_26
+        0x2f4649 -> :sswitch_1c
+        0x6b0f720 -> :sswitch_12
+        0x506fe54c -> :sswitch_8
     .end sparse-switch
 
-    :pswitch_data_0
+    :pswitch_data_66
     .packed-switch 0x0
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_4d
+        :pswitch_4a
+        :pswitch_47
+        :pswitch_44
+        :pswitch_41
     .end packed-switch
 .end method
 
 .method public static parseConfigs(Ljava/lang/String;Ljava/lang/String;)[Lcom/winlator/core/KeyValueSet;
-    .locals 5
+    .registers 7
     .param p0, "dxwrapper"    # Ljava/lang/String;
     .param p1, "dxwrapperConfig"    # Ljava/lang/String;
 
     .line 29
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_8
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_9
 
-    :cond_0
-    goto :goto_1
+    :cond_8
+    goto :goto_74
 
     .line 30
-    :cond_1
+    :cond_9
     const-string v0, "|"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
@@ -172,7 +172,7 @@
     .local v0, "separator":I
     const/4 v1, -0x1
 
-    if-eq v0, v1, :cond_2
+    if-eq v0, v1, :cond_2c
 
     .line 32
     const/4 v1, 0x0
@@ -208,8 +208,8 @@
     .line 36
     .end local v1    # "first":Ljava/lang/String;
     .end local v2    # "second":Ljava/lang/String;
-    :cond_2
-    if-eqz p0, :cond_5
+    :cond_2c
+    if-eqz p0, :cond_65
 
     .line 37
     const-string v1, "wined3d"
@@ -218,7 +218,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_3
+    if-nez v1, :cond_3e
 
     const-string v1, "dxvk"
 
@@ -226,20 +226,20 @@
 
     move-result v1
 
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_3f
 
-    :cond_3
-    goto :goto_0
+    :cond_3e
+    goto :goto_56
 
     .line 40
-    :cond_4
+    :cond_3f
     const-string v1, "vkd3d"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_5
+    if-eqz v1, :cond_65
 
     .line 41
     new-instance v1, Lcom/winlator/core/KeyValueSet;
@@ -257,7 +257,7 @@
     return-object v1
 
     .line 38
-    :goto_0
+    :goto_56
     new-instance v1, Lcom/winlator/core/KeyValueSet;
 
     invoke-direct {v1, p1}, Lcom/winlator/core/KeyValueSet;-><init>(Ljava/lang/String;)V
@@ -273,7 +273,7 @@
     return-object v1
 
     .line 44
-    :cond_5
+    :cond_65
     new-instance v1, Lcom/winlator/core/KeyValueSet;
 
     invoke-direct {v1}, Lcom/winlator/core/KeyValueSet;-><init>()V
@@ -290,7 +290,7 @@
 
     .line 29
     .end local v0    # "separator":I
-    :goto_1
+    :goto_74
     new-instance v0, Lcom/winlator/core/KeyValueSet;
 
     invoke-direct {v0}, Lcom/winlator/core/KeyValueSet;-><init>()V
@@ -307,46 +307,46 @@
 .end method
 
 .method public static parseIdentifier(Ljava/lang/String;)Ljava/lang/String;
-    .locals 2
+    .registers 3
     .param p0, "dxwrapper"    # Ljava/lang/String;
 
     .line 24
     const-string v0, "dxvk"
 
-    if-eqz p0, :cond_0
+    if-eqz p0, :cond_a
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_b
 
-    :cond_0
-    goto :goto_0
+    :cond_a
+    goto :goto_1b
 
     .line 25
-    :cond_1
+    :cond_b
     const-string v1, "wined3d"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_19
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_1a
 
-    :cond_2
+    :cond_19
     move-object v0, p0
 
-    :cond_3
+    :cond_1a
     return-object v0
 
     .line 24
-    :goto_0
+    :goto_1b
     return-object v0
 .end method

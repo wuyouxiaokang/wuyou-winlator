@@ -30,7 +30,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -44,7 +44,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 4
+    .registers 8
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -109,7 +109,7 @@
     invoke-virtual {v2, p0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     .line 43
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_66
 
     .line 44
     sget-object v2, Lcom/winlator/R$styleable;->NumberPicker:[I
@@ -165,21 +165,21 @@
     .line 51
     .end local v0    # "value":I
     .end local v2    # "ta":Landroid/content/res/TypedArray;
-    goto :goto_0
+    goto :goto_6b
 
     .line 52
-    :cond_0
+    :cond_66
     iget v0, p0, Lcom/winlator/widget/NumberPicker;->step:I
 
     invoke-virtual {p0, v0}, Lcom/winlator/widget/NumberPicker;->setStep(I)V
 
     .line 53
-    :goto_0
+    :goto_6b
     return-void
 .end method
 
 .method private onButtonClick(Landroid/view/View;)V
-    .locals 3
+    .registers 5
     .param p1, "v"    # Landroid/view/View;
 
     .line 105
@@ -187,12 +187,12 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_7
 
     return-void
 
     .line 107
-    :cond_0
+    :cond_7
     invoke-virtual {p1}, Landroid/view/View;->getId()I
 
     move-result v0
@@ -201,28 +201,28 @@
     .local v0, "id":I
     const v1, 0x7f09001d
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_14
 
     .line 109
     invoke-virtual {p0}, Lcom/winlator/widget/NumberPicker;->increment()V
 
-    goto :goto_0
+    goto :goto_1c
 
     .line 111
-    :cond_1
+    :cond_14
     const v1, 0x7f090010
 
-    if-ne v0, v1, :cond_2
+    if-ne v0, v1, :cond_1c
 
     .line 112
     invoke-virtual {p0}, Lcom/winlator/widget/NumberPicker;->decrement()V
 
     .line 114
-    :cond_2
-    :goto_0
+    :cond_1c
+    :goto_1c
     iget-object v1, p0, Lcom/winlator/widget/NumberPicker;->onValueChangeListener:Lcom/winlator/widget/NumberPicker$OnValueChangeListener;
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_27
 
     .line 115
     iget-object v1, p0, Lcom/winlator/widget/NumberPicker;->onValueChangeListener:Lcom/winlator/widget/NumberPicker$OnValueChangeListener;
@@ -232,14 +232,14 @@
     invoke-interface {v1, p0, v2}, Lcom/winlator/widget/NumberPicker$OnValueChangeListener;->onValueChange(Lcom/winlator/widget/NumberPicker;I)V
 
     .line 117
-    :cond_3
+    :cond_27
     return-void
 .end method
 
 
 # virtual methods
 .method public decrement()V
-    .locals 2
+    .registers 3
 
     .line 85
     iget v0, p0, Lcom/winlator/widget/NumberPicker;->value:I
@@ -255,7 +255,7 @@
 .end method
 
 .method public getMaxValue()I
-    .locals 1
+    .registers 2
 
     .line 73
     iget v0, p0, Lcom/winlator/widget/NumberPicker;->maxValue:I
@@ -264,7 +264,7 @@
 .end method
 
 .method public getMinValue()I
-    .locals 1
+    .registers 2
 
     .line 65
     iget v0, p0, Lcom/winlator/widget/NumberPicker;->minValue:I
@@ -273,7 +273,7 @@
 .end method
 
 .method public getOnValueChangeListener()Lcom/winlator/widget/NumberPicker$OnValueChangeListener;
-    .locals 1
+    .registers 2
 
     .line 97
     iget-object v0, p0, Lcom/winlator/widget/NumberPicker;->onValueChangeListener:Lcom/winlator/widget/NumberPicker$OnValueChangeListener;
@@ -282,7 +282,7 @@
 .end method
 
 .method public getStep()I
-    .locals 1
+    .registers 2
 
     .line 89
     iget v0, p0, Lcom/winlator/widget/NumberPicker;->step:I
@@ -291,7 +291,7 @@
 .end method
 
 .method public getValue()I
-    .locals 1
+    .registers 2
 
     .line 61
     iget v0, p0, Lcom/winlator/widget/NumberPicker;->value:I
@@ -300,7 +300,7 @@
 .end method
 
 .method public increment()V
-    .locals 2
+    .registers 3
 
     .line 81
     iget v0, p0, Lcom/winlator/widget/NumberPicker;->value:I
@@ -316,7 +316,7 @@
 .end method
 
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 3
+    .registers 6
     .param p1, "v"    # Landroid/view/View;
     .param p2, "event"    # Landroid/view/MotionEvent;
 
@@ -329,23 +329,23 @@
     .local v0, "action":I
     const/4 v1, 0x1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_a
 
     const/4 v2, 0x3
 
-    if-ne v0, v2, :cond_1
+    if-ne v0, v2, :cond_d
 
     .line 123
-    :cond_0
+    :cond_a
     invoke-direct {p0, p1}, Lcom/winlator/widget/NumberPicker;->onButtonClick(Landroid/view/View;)V
 
     .line 125
-    :cond_1
+    :cond_d
     return v1
 .end method
 
 .method public setMaxValue(I)V
-    .locals 0
+    .registers 2
     .param p1, "maxValue"    # I
 
     .line 77
@@ -356,7 +356,7 @@
 .end method
 
 .method public setMinValue(I)V
-    .locals 0
+    .registers 2
     .param p1, "minValue"    # I
 
     .line 69
@@ -367,7 +367,7 @@
 .end method
 
 .method public setOnValueChangeListener(Lcom/winlator/widget/NumberPicker$OnValueChangeListener;)V
-    .locals 0
+    .registers 2
     .param p1, "onValueChangeListener"    # Lcom/winlator/widget/NumberPicker$OnValueChangeListener;
 
     .line 101
@@ -378,7 +378,7 @@
 .end method
 
 .method public setStep(I)V
-    .locals 0
+    .registers 2
     .param p1, "step"    # I
 
     .line 93
@@ -389,7 +389,7 @@
 .end method
 
 .method public setValue(I)V
-    .locals 2
+    .registers 4
     .param p1, "value"    # I
 
     .line 56

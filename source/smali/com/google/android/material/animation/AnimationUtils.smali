@@ -17,7 +17,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 37
     new-instance v0, Landroid/view/animation/LinearInterpolator;
@@ -58,7 +58,7 @@
 .end method
 
 .method public static lerp(FFF)F
-    .locals 1
+    .registers 4
     .param p0, "startValue"    # F
     .param p1, "endValue"    # F
     .param p2, "fraction"    # F
@@ -74,7 +74,7 @@
 .end method
 
 .method public static lerp(FFFFF)F
-    .locals 2
+    .registers 7
     .param p0, "startValue"    # F
     .param p1, "endValue"    # F
     .param p2, "startFraction"    # F
@@ -84,22 +84,22 @@
     .line 66
     cmpg-float v0, p4, p2
 
-    if-gez v0, :cond_0
+    if-gez v0, :cond_5
 
     .line 67
     return p0
 
     .line 69
-    :cond_0
+    :cond_5
     cmpl-float v0, p4, p3
 
-    if-lez v0, :cond_1
+    if-lez v0, :cond_a
 
     .line 70
     return p1
 
     .line 73
-    :cond_1
+    :cond_a
     sub-float v0, p4, p2
 
     sub-float v1, p3, p2
@@ -114,7 +114,7 @@
 .end method
 
 .method public static lerp(IIF)I
-    .locals 1
+    .registers 4
     .param p0, "startValue"    # I
     .param p1, "endValue"    # I
     .param p2, "fraction"    # F

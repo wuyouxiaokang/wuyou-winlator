@@ -11,7 +11,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 6
+    .registers 6
 
     .line 13
     const-string v0, "pt_BR"
@@ -40,7 +40,7 @@
 .end method
 
 .method public static getLocaleIndex(Landroid/content/Context;)I
-    .locals 7
+    .registers 8
     .param p0, "context"    # Landroid/content/Context;
 
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -63,13 +63,13 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_16
 
     const-string v2, ""
 
-    goto :goto_0
+    goto :goto_1e
 
-    :cond_0
+    :cond_16
     invoke-virtual {v1, v3}, Landroid/os/LocaleList;->get(I)Ljava/util/Locale;
 
     move-result-object v2
@@ -79,14 +79,14 @@
     move-result-object v2
 
     .local v2, "locale":Ljava/lang/String;
-    :goto_0
+    :goto_1e
     const-string v5, "zh"
 
     invoke-virtual {v2, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_42
 
     const-string v5, "zh_TW"
 
@@ -94,7 +94,7 @@
 
     move-result v5
 
-    if-nez v5, :cond_1
+    if-nez v5, :cond_40
 
     const-string v5, "zh_HK"
 
@@ -102,7 +102,7 @@
 
     move-result v5
 
-    if-nez v5, :cond_1
+    if-nez v5, :cond_40
 
     const-string v5, "zh_Hant"
 
@@ -110,27 +110,27 @@
 
     move-result v5
 
-    if-nez v5, :cond_1
+    if-nez v5, :cond_40
 
     const/4 v5, 0x3
 
     return v5
 
-    :cond_1
+    :cond_40
     const/4 v5, 0x4
 
     return v5
 
-    :cond_2
+    :cond_42
     const/4 v4, 0x0
 
     .local v4, "i":I
-    :goto_1
+    :goto_43
     sget-object v5, Lcom/winlator/core/LocaleHelper;->appLocales:[Ljava/lang/String;
 
     array-length v5, v5
 
-    if-ge v4, v5, :cond_4
+    if-ge v4, v5, :cond_5b
 
     sget-object v5, Lcom/winlator/core/LocaleHelper;->appLocales:[Ljava/lang/String;
 
@@ -146,21 +146,21 @@
 
     move-result v5
 
-    if-eqz v5, :cond_3
+    if-eqz v5, :cond_58
 
     return v4
 
-    :cond_3
+    :cond_58
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_1
+    goto :goto_43
 
-    :cond_4
+    :cond_5b
     return v3
 .end method
 
 .method public static setEnvVars(Lcom/winlator/core/EnvVars;)V
-    .locals 9
+    .registers 10
     .param p0, "envVars"    # Lcom/winlator/core/EnvVars;
 
     .line 41
@@ -178,10 +178,10 @@
 
     move v4, v3
 
-    :goto_0
+    :goto_9
     const-string v5, "LC_ALL"
 
-    if-ge v4, v2, :cond_1
+    if-ge v4, v2, :cond_37
 
     aget-object v6, v1, v4
 
@@ -201,7 +201,7 @@
 
     move-result v7
 
-    if-eqz v7, :cond_0
+    if-eqz v7, :cond_33
 
     .line 44
     new-instance v1, Ljava/lang/StringBuilder;
@@ -224,17 +224,17 @@
     return-void
 
     .line 43
-    :cond_0
+    :cond_33
     nop
 
     .line 42
     .end local v6    # "name":Ljava/lang/String;
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_0
+    goto :goto_9
 
     .line 49
-    :cond_1
+    :cond_37
     const-string v1, "en_US.UTF-8"
 
     invoke-virtual {p0, v5, v1}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
@@ -249,7 +249,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_68
 
     invoke-virtual {v0}, Ljava/util/Locale;->getCountry()Ljava/lang/String;
 
@@ -261,7 +261,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_63
 
     invoke-virtual {v0}, Ljava/util/Locale;->getCountry()Ljava/lang/String;
 
@@ -273,25 +273,25 @@
 
     move-result v1
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_63
 
     const-string v1, "zh_CN.UTF-8"
 
-    goto :goto_1
+    goto :goto_65
 
-    :cond_2
+    :cond_63
     const-string v1, "zh_TW.UTF-8"
 
-    :goto_1
+    :goto_65
     invoke-virtual {p0, v5, v1}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
     .line 50
-    :cond_3
+    :cond_68
     return-void
 .end method
 
 .method public static setSystemLocale(Landroid/content/Context;)Landroid/content/Context;
-    .locals 6
+    .registers 7
     .param p0, "context"    # Landroid/content/Context;
 
     .line 27
@@ -311,19 +311,19 @@
 
     .line 30
     .local v1, "index":I
-    if-ltz v1, :cond_0
+    if-ltz v1, :cond_12
 
     sget-object v2, Lcom/winlator/core/LocaleHelper;->appLocales:[Ljava/lang/String;
 
     array-length v2, v2
 
-    if-lt v1, v2, :cond_1
+    if-lt v1, v2, :cond_13
 
-    :cond_0
-    goto :goto_0
+    :cond_12
+    goto :goto_3d
 
     .line 31
-    :cond_1
+    :cond_13
     new-instance v2, Ljava/util/Locale;
 
     sget-object v3, Lcom/winlator/core/LocaleHelper;->appLocales:[Ljava/lang/String;
@@ -376,6 +376,6 @@
     .line 30
     .end local v2    # "locale":Ljava/util/Locale;
     .end local v3    # "configuration":Landroid/content/res/Configuration;
-    :goto_0
+    :goto_3d
     return-object p0
 .end method

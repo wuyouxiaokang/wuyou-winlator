@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$lTv5qc9XgyPaxh6mrIEBpMU-MT0([I[Ljava/lang/String;Ljava/lang/String;)Ljava/util/Iterator;
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/box64/Box64PresetManager;->lambda$customPresetsIterator$0([I[Ljava/lang/String;Ljava/lang/String;)Ljava/util/Iterator;
@@ -16,7 +16,7 @@
 .end method
 
 .method private static customPresetsIterator(Landroid/content/Context;)Ljava/lang/Iterable;
-    .locals 5
+    .registers 6
     .param p0, "context"    # Landroid/content/Context;
 
     .line 101
@@ -60,7 +60,7 @@
 .end method
 
 .method public static duplicatePreset(Landroid/content/Context;Ljava/lang/String;)V
-    .locals 8
+    .registers 10
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "id"    # Ljava/lang/String;
 
@@ -79,14 +79,14 @@
 
     move-result-object v2
 
-    :goto_0
+    :goto_9
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
     nop
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_22
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -102,36 +102,36 @@
 
     move-result v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_20
 
     .line 154
     move-object v1, v3
 
     .line 155
-    goto :goto_1
+    goto :goto_22
 
     .line 153
-    :cond_0
+    :cond_20
     nop
 
     .line 157
     .end local v3    # "preset":Lcom/winlator/box64/Box64Preset;
-    goto :goto_0
+    goto :goto_9
 
     .line 158
-    :cond_1
-    :goto_1
-    if-nez v1, :cond_2
+    :cond_22
+    :goto_22
+    if-nez v1, :cond_25
 
     return-void
 
     .line 161
-    :cond_2
+    :cond_25
     const/4 v2, 0x1
 
     .line 162
     .local v2, "i":I
-    :goto_2
+    :goto_26
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -164,14 +164,14 @@
 
     move-result-object v5
 
-    :goto_3
+    :goto_46
     invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v6
 
     nop
 
-    if-eqz v6, :cond_4
+    if-eqz v6, :cond_5f
 
     invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -187,30 +187,30 @@
 
     move-result v7
 
-    if-eqz v7, :cond_3
+    if-eqz v7, :cond_5d
 
     .line 166
     const/4 v4, 0x1
 
     .line 167
-    goto :goto_4
+    goto :goto_5f
 
     .line 165
-    :cond_3
+    :cond_5d
     nop
 
     .line 169
     .end local v6    # "preset":Lcom/winlator/box64/Box64Preset;
-    goto :goto_3
+    goto :goto_46
 
     .line 170
-    :cond_4
-    :goto_4
+    :cond_5f
+    :goto_5f
     nop
 
     nop
 
-    if-nez v4, :cond_5
+    if-nez v4, :cond_6e
 
     .line 173
     .end local v2    # "i":I
@@ -230,14 +230,14 @@
 
     .line 161
     .restart local v2    # "i":I
-    :cond_5
+    :cond_6e
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_2
+    goto :goto_26
 .end method
 
 .method public static editPreset(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/winlator/core/EnvVars;)V
-    .locals 10
+    .registers 14
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "id"    # Ljava/lang/String;
     .param p2, "name"    # Ljava/lang/String;
@@ -268,7 +268,7 @@
 
     const-string v6, "|"
 
-    if-eqz p1, :cond_2
+    if-eqz p1, :cond_55
 
     .line 132
     invoke-virtual {v4, v5}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -280,10 +280,10 @@
     const/4 v7, 0x0
 
     .local v7, "i":I
-    :goto_0
+    :goto_19
     array-length v8, v3
 
-    if-ge v7, v8, :cond_1
+    if-ge v7, v8, :cond_50
 
     .line 134
     aget-object v8, v3, v7
@@ -304,7 +304,7 @@
 
     move-result v9
 
-    if-eqz v9, :cond_0
+    if-eqz v9, :cond_4c
 
     .line 136
     new-instance v9, Ljava/lang/StringBuilder;
@@ -332,22 +332,22 @@
     aput-object v6, v3, v7
 
     .line 137
-    goto :goto_1
+    goto :goto_50
 
     .line 135
-    :cond_0
+    :cond_4c
     nop
 
     .line 133
     .end local v8    # "preset":[Ljava/lang/String;
     add-int/lit8 v7, v7, 0x1
 
-    goto :goto_0
+    goto :goto_19
 
     .line 140
     .end local v7    # "i":I
-    :cond_1
-    :goto_1
+    :cond_50
+    :goto_50
     invoke-static {v5, v3}, Ljava/lang/String;->join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object v3
@@ -355,12 +355,12 @@
     .line 141
     .end local v4    # "customPresetsStr":Ljava/lang/String;
     .local v3, "customPresetsStr":Ljava/lang/String;
-    goto :goto_2
+    goto :goto_93
 
     .line 143
     .end local v3    # "customPresetsStr":Ljava/lang/String;
     .restart local v4    # "customPresetsStr":Ljava/lang/String;
-    :cond_2
+    :cond_55
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
@@ -403,11 +403,11 @@
 
     move-result v8
 
-    if-nez v8, :cond_3
+    if-nez v8, :cond_89
 
     move-object v3, v5
 
-    :cond_3
+    :cond_89
     invoke-virtual {v7, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v7, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -420,7 +420,7 @@
     .end local v4    # "customPresetsStr":Ljava/lang/String;
     .end local v6    # "preset":Ljava/lang/String;
     .restart local v3    # "customPresetsStr":Ljava/lang/String;
-    :goto_2
+    :goto_93
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v4
@@ -436,7 +436,7 @@
 .end method
 
 .method public static getEnvVars(Landroid/content/Context;Ljava/lang/String;)Lcom/winlator/core/EnvVars;
-    .locals 20
+    .registers 22
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "id"    # Ljava/lang/String;
 
@@ -487,7 +487,7 @@
 
     const-string v4, "0"
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_56
 
     .line 22
     invoke-virtual {v1, v14, v15}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
@@ -526,10 +526,10 @@
 
     move-object/from16 v2, p1
 
-    goto/16 :goto_1
+    goto/16 :goto_12a
 
     .line 34
-    :cond_0
+    :cond_56
     move-object/from16 v2, v16
 
     move-object/from16 v16, v0
@@ -550,7 +550,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_93
 
     .line 35
     invoke-virtual {v1, v14, v15}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
@@ -589,10 +589,10 @@
 
     invoke-virtual {v1, v0, v5}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
-    goto/16 :goto_1
+    goto/16 :goto_12a
 
     .line 47
-    :cond_1
+    :cond_93
     move-object/from16 v0, v16
 
     move-object/from16 v18, v17
@@ -603,7 +603,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_c5
 
     .line 48
     invoke-virtual {v1, v14, v15}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
@@ -642,10 +642,10 @@
 
     invoke-virtual {v1, v3, v15}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
-    goto :goto_1
+    goto :goto_12a
 
     .line 60
-    :cond_2
+    :cond_c5
     move-object/from16 v0, v16
 
     move-object/from16 v3, v18
@@ -658,7 +658,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_fb
 
     .line 61
     invoke-virtual {v1, v14, v5}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
@@ -699,17 +699,17 @@
 
     invoke-virtual {v1, v0, v15}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
-    goto :goto_1
+    goto :goto_12a
 
     .line 73
-    :cond_3
+    :cond_fb
     const-string v0, "CUSTOM"
 
     invoke-virtual {v2, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_5
+    if-eqz v0, :cond_12a
 
     .line 74
     invoke-static/range {p0 .. p0}, Lcom/winlator/box64/Box64PresetManager;->customPresetsIterator(Landroid/content/Context;)Ljava/lang/Iterable;
@@ -720,14 +720,14 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_10b
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
     nop
 
-    if-eqz v3, :cond_5
+    if-eqz v3, :cond_12a
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -745,7 +745,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_4
+    if-eqz v4, :cond_128
 
     .line 76
     const/4 v0, 0x2
@@ -755,24 +755,24 @@
     invoke-virtual {v1, v0}, Lcom/winlator/core/EnvVars;->putAll(Ljava/lang/String;)V
 
     .line 77
-    goto :goto_1
+    goto :goto_12a
 
     .line 75
-    :cond_4
+    :cond_128
     nop
 
     .line 79
     .end local v3    # "preset":[Ljava/lang/String;
-    goto :goto_0
+    goto :goto_10b
 
     .line 82
-    :cond_5
-    :goto_1
+    :cond_12a
+    :goto_12a
     return-object v1
 .end method
 
 .method public static getNextPresetId(Landroid/content/Context;)I
-    .locals 6
+    .registers 7
     .param p0, "context"    # Landroid/content/Context;
 
     .line 119
@@ -788,12 +788,12 @@
 
     move-result-object v1
 
-    :goto_0
+    :goto_9
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_29
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -825,17 +825,17 @@
 
     .line 122
     .end local v2    # "preset":[Ljava/lang/String;
-    goto :goto_0
+    goto :goto_9
 
     .line 123
-    :cond_0
+    :cond_29
     add-int/lit8 v1, v0, 0x1
 
     return v1
 .end method
 
 .method public static getPreset(Landroid/content/Context;Ljava/lang/String;)Lcom/winlator/box64/Box64Preset;
-    .locals 3
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "id"    # Ljava/lang/String;
 
@@ -848,12 +848,12 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_8
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1e
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -868,23 +868,23 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1d
 
     return-object v1
 
     .end local v1    # "preset":Lcom/winlator/box64/Box64Preset;
-    :cond_0
-    goto :goto_0
+    :cond_1d
+    goto :goto_8
 
     .line 97
-    :cond_1
+    :cond_1e
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method public static getPresets(Landroid/content/Context;)Ljava/util/ArrayList;
-    .locals 6
+    .registers 7
     .param p0, "context"    # Landroid/content/Context;
 
     .line 86
@@ -962,12 +962,12 @@
 
     move-result-object v1
 
-    :goto_0
+    :goto_51
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_6c
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -990,16 +990,16 @@
 
     invoke-virtual {v0, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    goto :goto_0
+    goto :goto_51
 
     .line 92
     .end local v2    # "preset":[Ljava/lang/String;
-    :cond_0
+    :cond_6c
     return-object v0
 .end method
 
 .method public static getSpinnerSelectedId(Landroid/widget/Spinner;)Ljava/lang/String;
-    .locals 3
+    .registers 4
     .param p0, "spinner"    # Landroid/widget/Spinner;
 
     .line 208
@@ -1015,15 +1015,15 @@
 
     .line 210
     .local v1, "selectedPosition":I
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1b
 
     invoke-interface {v0}, Landroid/widget/Adapter;->getCount()I
 
     move-result v2
 
-    if-lez v2, :cond_0
+    if-lez v2, :cond_1b
 
-    if-ltz v1, :cond_0
+    if-ltz v1, :cond_1b
 
     .line 211
     invoke-interface {v0, v1}, Landroid/widget/Adapter;->getItem(I)Ljava/lang/Object;
@@ -1037,14 +1037,14 @@
     return-object v2
 
     .line 213
-    :cond_0
+    :cond_1b
     const-string v2, "PERFORMANCE"
 
     return-object v2
 .end method
 
 .method private static synthetic lambda$customPresetsIterator$0([I[Ljava/lang/String;Ljava/lang/String;)Ljava/util/Iterator;
-    .locals 1
+    .registers 4
     .param p0, "index"    # [I
     .param p1, "customPresets"    # [Ljava/lang/String;
     .param p2, "customPresetsStr"    # Ljava/lang/String;
@@ -1058,7 +1058,7 @@
 .end method
 
 .method public static loadSpinner(Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 5
+    .registers 7
     .param p0, "spinner"    # Landroid/widget/Spinner;
     .param p1, "selectedId"    # Ljava/lang/String;
 
@@ -1082,12 +1082,12 @@
     const/4 v3, 0x0
 
     .local v3, "i":I
-    :goto_0
+    :goto_a
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
     move-result v4
 
-    if-ge v3, v4, :cond_1
+    if-ge v3, v4, :cond_23
 
     .line 197
     invoke-virtual {v1, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -1102,24 +1102,24 @@
 
     move-result v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_20
 
     .line 198
     move v2, v3
 
     .line 199
-    goto :goto_1
+    goto :goto_23
 
     .line 196
-    :cond_0
+    :cond_20
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_a
 
     .line 203
     .end local v3    # "i":I
-    :cond_1
-    :goto_1
+    :cond_23
+    :goto_23
     new-instance v3, Landroid/widget/ArrayAdapter;
 
     const v4, 0x1090009
@@ -1136,7 +1136,7 @@
 .end method
 
 .method public static removePreset(Landroid/content/Context;Ljava/lang/String;)V
-    .locals 12
+    .registers 14
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "id"    # Ljava/lang/String;
 
@@ -1176,10 +1176,10 @@
     const/4 v8, 0x0
 
     .local v8, "i":I
-    :goto_0
+    :goto_17
     array-length v9, v7
 
-    if-ge v8, v9, :cond_2
+    if-ge v8, v9, :cond_4b
 
     .line 184
     aget-object v9, v7, v8
@@ -1200,7 +1200,7 @@
 
     move-result v10
 
-    if-nez v10, :cond_1
+    if-nez v10, :cond_48
 
     new-instance v10, Ljava/lang/StringBuilder;
 
@@ -1212,16 +1212,16 @@
 
     move-result v11
 
-    if-nez v11, :cond_0
+    if-nez v11, :cond_3b
 
     move-object v11, v6
 
-    goto :goto_1
+    goto :goto_3c
 
-    :cond_0
+    :cond_3b
     move-object v11, v3
 
-    :goto_1
+    :goto_3c
     invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     aget-object v11, v7, v8
@@ -1234,12 +1234,12 @@
 
     .line 183
     .end local v9    # "preset":[Ljava/lang/String;
-    :cond_1
+    :cond_48
     add-int/lit8 v8, v8, 0x1
 
-    goto :goto_0
+    goto :goto_17
 
-    :cond_2
+    :cond_4b
     nop
 
     .line 188

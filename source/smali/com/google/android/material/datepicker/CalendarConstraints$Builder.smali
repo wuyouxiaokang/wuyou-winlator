@@ -32,7 +32,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 2
+    .registers 2
 
     .line 203
     nop
@@ -79,7 +79,7 @@
 .end method
 
 .method constructor <init>(Lcom/google/android/material/datepicker/CalendarConstraints;)V
-    .locals 2
+    .registers 4
     .param p1, "clone"    # Lcom/google/android/material/datepicker/CalendarConstraints;
 
     .line 221
@@ -105,6 +105,7 @@
     iput-object v0, p0, Lcom/google/android/material/datepicker/CalendarConstraints$Builder;->validator:Lcom/google/android/material/datepicker/CalendarConstraints$DateValidator;
 
     .line 222
+    # getter for: Lcom/google/android/material/datepicker/CalendarConstraints;->start:Lcom/google/android/material/datepicker/Month;
     invoke-static {p1}, Lcom/google/android/material/datepicker/CalendarConstraints;->access$100(Lcom/google/android/material/datepicker/CalendarConstraints;)Lcom/google/android/material/datepicker/Month;
 
     move-result-object v0
@@ -114,6 +115,7 @@
     iput-wide v0, p0, Lcom/google/android/material/datepicker/CalendarConstraints$Builder;->start:J
 
     .line 223
+    # getter for: Lcom/google/android/material/datepicker/CalendarConstraints;->end:Lcom/google/android/material/datepicker/Month;
     invoke-static {p1}, Lcom/google/android/material/datepicker/CalendarConstraints;->access$200(Lcom/google/android/material/datepicker/CalendarConstraints;)Lcom/google/android/material/datepicker/Month;
 
     move-result-object v0
@@ -123,6 +125,7 @@
     iput-wide v0, p0, Lcom/google/android/material/datepicker/CalendarConstraints$Builder;->end:J
 
     .line 224
+    # getter for: Lcom/google/android/material/datepicker/CalendarConstraints;->openAt:Lcom/google/android/material/datepicker/Month;
     invoke-static {p1}, Lcom/google/android/material/datepicker/CalendarConstraints;->access$300(Lcom/google/android/material/datepicker/CalendarConstraints;)Lcom/google/android/material/datepicker/Month;
 
     move-result-object v0
@@ -136,6 +139,7 @@
     iput-object v0, p0, Lcom/google/android/material/datepicker/CalendarConstraints$Builder;->openAt:Ljava/lang/Long;
 
     .line 225
+    # getter for: Lcom/google/android/material/datepicker/CalendarConstraints;->validator:Lcom/google/android/material/datepicker/CalendarConstraints$DateValidator;
     invoke-static {p1}, Lcom/google/android/material/datepicker/CalendarConstraints;->access$400(Lcom/google/android/material/datepicker/CalendarConstraints;)Lcom/google/android/material/datepicker/CalendarConstraints$DateValidator;
 
     move-result-object v0
@@ -149,7 +153,7 @@
 
 # virtual methods
 .method public build()Lcom/google/android/material/datepicker/CalendarConstraints;
-    .locals 9
+    .registers 10
 
     .line 322
     new-instance v0, Landroid/os/Bundle;
@@ -192,15 +196,15 @@
 
     iget-object v2, p0, Lcom/google/android/material/datepicker/CalendarConstraints$Builder;->openAt:Ljava/lang/Long;
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_28
 
     const/4 v2, 0x0
 
     move-object v7, v2
 
-    goto :goto_0
+    goto :goto_33
 
-    :cond_0
+    :cond_28
     iget-object v2, p0, Lcom/google/android/material/datepicker/CalendarConstraints$Builder;->openAt:Ljava/lang/Long;
 
     .line 328
@@ -214,7 +218,7 @@
 
     move-object v7, v2
 
-    :goto_0
+    :goto_33
     const/4 v8, 0x0
 
     move-object v3, v1
@@ -226,7 +230,7 @@
 .end method
 
 .method public setOpenAt(J)Lcom/google/android/material/datepicker/CalendarConstraints$Builder;
-    .locals 1
+    .registers 4
     .param p1, "month"    # J
 
     .line 305

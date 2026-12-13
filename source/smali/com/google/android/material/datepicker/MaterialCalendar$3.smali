@@ -23,7 +23,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/datepicker/MaterialCalendar;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/google/android/material/datepicker/MaterialCalendar;
 
     .line 189
@@ -38,13 +38,14 @@
 
 # virtual methods
 .method public onDayClick(J)V
-    .locals 1
+    .registers 4
     .param p1, "day"    # J
 
     .line 193
     .local p0, "this":Lcom/google/android/material/datepicker/MaterialCalendar$3;, "Lcom/google/android/material/datepicker/MaterialCalendar$3;"
     iget-object v0, p0, Lcom/google/android/material/datepicker/MaterialCalendar$3;->this$0:Lcom/google/android/material/datepicker/MaterialCalendar;
 
+    # getter for: Lcom/google/android/material/datepicker/MaterialCalendar;->calendarConstraints:Lcom/google/android/material/datepicker/CalendarConstraints;
     invoke-static {v0}, Lcom/google/android/material/datepicker/MaterialCalendar;->access$100(Lcom/google/android/material/datepicker/MaterialCalendar;)Lcom/google/android/material/datepicker/CalendarConstraints;
 
     move-result-object v0
@@ -57,7 +58,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_11
 
     .line 204
     return-void
@@ -65,7 +66,7 @@
     .line 194
     .end local p0    # "this":Lcom/google/android/material/datepicker/MaterialCalendar$3;, "Lcom/google/android/material/datepicker/MaterialCalendar$3;"
     .end local p1    # "day":J
-    :cond_0
+    :cond_11
     iget-object v0, p0, Lcom/google/android/material/datepicker/MaterialCalendar$3;->this$0:Lcom/google/android/material/datepicker/MaterialCalendar;
 
     invoke-static {v0}, Lcom/google/android/material/datepicker/MaterialCalendar;->access$200(Lcom/google/android/material/datepicker/MaterialCalendar;)Lcom/google/android/material/datepicker/DateSelector;

@@ -14,7 +14,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/XServer;)V
-    .locals 1
+    .registers 3
     .param p1, "xServer"    # Lcom/winlator/xserver/XServer;
 
     .line 12
@@ -42,7 +42,7 @@
 
 # virtual methods
 .method public createDrawable(ISSB)Lcom/winlator/xserver/Drawable;
-    .locals 1
+    .registers 6
     .param p1, "id"    # I
     .param p2, "width"    # S
     .param p3, "height"    # S
@@ -65,14 +65,14 @@
 .end method
 
 .method public createDrawable(ISSLcom/winlator/xserver/Visual;)Lcom/winlator/xserver/Drawable;
-    .locals 2
+    .registers 7
     .param p1, "id"    # I
     .param p2, "width"    # S
     .param p3, "height"    # S
     .param p4, "visual"    # Lcom/winlator/xserver/Visual;
 
     .line 26
-    if-nez p1, :cond_0
+    if-nez p1, :cond_8
 
     new-instance v0, Lcom/winlator/xserver/Drawable;
 
@@ -81,21 +81,21 @@
     return-object v0
 
     .line 27
-    :cond_0
+    :cond_8
     iget-object v0, p0, Lcom/winlator/xserver/DrawableManager;->drawables:Landroid/util/SparseArray;
 
     invoke-virtual {v0, p1}, Landroid/util/SparseArray;->indexOfKey(I)I
 
     move-result v0
 
-    if-ltz v0, :cond_1
+    if-ltz v0, :cond_12
 
     const/4 v0, 0x0
 
     return-object v0
 
     .line 28
-    :cond_1
+    :cond_12
     new-instance v0, Lcom/winlator/xserver/Drawable;
 
     invoke-direct {v0, p1, p2, p3, p4}, Lcom/winlator/xserver/Drawable;-><init>(IIILcom/winlator/xserver/Visual;)V
@@ -111,7 +111,7 @@
 .end method
 
 .method public getDrawable(I)Lcom/winlator/xserver/Drawable;
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 18
@@ -127,7 +127,7 @@
 .end method
 
 .method public getVisual()Lcom/winlator/xserver/Visual;
-    .locals 1
+    .registers 2
 
     .line 55
     iget-object v0, p0, Lcom/winlator/xserver/DrawableManager;->xServer:Lcom/winlator/xserver/XServer;
@@ -140,13 +140,13 @@
 .end method
 
 .method public onFreeResource(Lcom/winlator/xserver/XResource;)V
-    .locals 1
+    .registers 3
     .param p1, "resource"    # Lcom/winlator/xserver/XResource;
 
     .line 51
     instance-of v0, p1, Lcom/winlator/xserver/Pixmap;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     move-object v0, p1
 
@@ -159,12 +159,12 @@
     invoke-virtual {p0, v0}, Lcom/winlator/xserver/DrawableManager;->removeDrawable(I)V
 
     .line 52
-    :cond_0
+    :cond_e
     return-void
 .end method
 
 .method public removeDrawable(I)V
-    .locals 5
+    .registers 7
     .param p1, "id"    # I
 
     .line 34
@@ -186,19 +186,19 @@
     .local v1, "texture":Lcom/winlator/renderer/Texture;
     const/4 v2, 0x0
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_2b
 
     .line 38
     invoke-virtual {v1}, Lcom/winlator/renderer/Texture;->getOwner()Lcom/winlator/xserver/Drawable;
 
     move-result-object v3
 
-    if-ne v3, v0, :cond_0
+    if-ne v3, v0, :cond_18
 
     invoke-virtual {v1, v2}, Lcom/winlator/renderer/Texture;->setOwner(Lcom/winlator/xserver/Drawable;)V
 
     .line 39
-    :cond_0
+    :cond_18
     iget-object v3, p0, Lcom/winlator/xserver/DrawableManager;->xServer:Lcom/winlator/xserver/XServer;
 
     invoke-virtual {v3}, Lcom/winlator/xserver/XServer;->getRenderer()Lcom/winlator/renderer/GLRenderer;
@@ -216,19 +216,19 @@
     invoke-virtual {v3, v4}, Landroid/opengl/GLSurfaceView;->queueEvent(Ljava/lang/Runnable;)V
 
     .line 42
-    :cond_1
+    :cond_2b
     invoke-virtual {v0}, Lcom/winlator/xserver/Drawable;->getOnDestroyListener()Lcom/winlator/core/Callback;
 
     move-result-object v3
 
     .line 43
     .local v3, "onDestroyListener":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Lcom/winlator/xserver/Drawable;>;"
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_34
 
     invoke-interface {v3, v0}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
 
     .line 45
-    :cond_2
+    :cond_34
     invoke-virtual {v0, v2}, Lcom/winlator/xserver/Drawable;->setOnDrawListener(Ljava/lang/Runnable;)V
 
     .line 46

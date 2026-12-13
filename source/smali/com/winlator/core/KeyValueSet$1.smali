@@ -29,7 +29,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/core/KeyValueSet;[I[I[Ljava/lang/String;)V
-    .locals 0
+    .registers 5
     .param p1, "this$0"    # Lcom/winlator/core/KeyValueSet;
 
     .line 112
@@ -49,7 +49,7 @@
 
 # virtual methods
 .method public hasNext()Z
-    .locals 3
+    .registers 4
 
     .line 115
     iget-object v0, p0, Lcom/winlator/core/KeyValueSet$1;->val$start:[I
@@ -62,16 +62,16 @@
 
     aget v2, v2, v1
 
-    if-ge v0, v2, :cond_0
+    if-ge v0, v2, :cond_c
 
     const/4 v1, 0x1
 
-    :cond_0
+    :cond_c
     return v1
 .end method
 
 .method public bridge synthetic next()Ljava/lang/Object;
-    .locals 1
+    .registers 2
 
     .line 112
     invoke-virtual {p0}, Lcom/winlator/core/KeyValueSet$1;->next()[Ljava/lang/String;
@@ -82,11 +82,12 @@
 .end method
 
 .method public next()[Ljava/lang/String;
-    .locals 6
+    .registers 7
 
     .line 120
     iget-object v0, p0, Lcom/winlator/core/KeyValueSet$1;->this$0:Lcom/winlator/core/KeyValueSet;
 
+    # getter for: Lcom/winlator/core/KeyValueSet;->data:Ljava/lang/String;
     invoke-static {v0}, Lcom/winlator/core/KeyValueSet;->access$000(Lcom/winlator/core/KeyValueSet;)Ljava/lang/String;
 
     move-result-object v0
@@ -109,6 +110,7 @@
 
     iget-object v3, p0, Lcom/winlator/core/KeyValueSet$1;->this$0:Lcom/winlator/core/KeyValueSet;
 
+    # getter for: Lcom/winlator/core/KeyValueSet;->data:Ljava/lang/String;
     invoke-static {v3}, Lcom/winlator/core/KeyValueSet;->access$000(Lcom/winlator/core/KeyValueSet;)Ljava/lang/String;
 
     move-result-object v3
@@ -128,6 +130,7 @@
 
     iget-object v3, p0, Lcom/winlator/core/KeyValueSet$1;->this$0:Lcom/winlator/core/KeyValueSet;
 
+    # getter for: Lcom/winlator/core/KeyValueSet;->data:Ljava/lang/String;
     invoke-static {v3}, Lcom/winlator/core/KeyValueSet;->access$000(Lcom/winlator/core/KeyValueSet;)Ljava/lang/String;
 
     move-result-object v3
@@ -162,6 +165,7 @@
 
     iget-object v3, p0, Lcom/winlator/core/KeyValueSet$1;->this$0:Lcom/winlator/core/KeyValueSet;
 
+    # getter for: Lcom/winlator/core/KeyValueSet;->data:Ljava/lang/String;
     invoke-static {v3}, Lcom/winlator/core/KeyValueSet;->access$000(Lcom/winlator/core/KeyValueSet;)Ljava/lang/String;
 
     move-result-object v3
@@ -185,12 +189,13 @@
 
     const/4 v3, -0x1
 
-    if-ne v1, v3, :cond_0
+    if-ne v1, v3, :cond_6a
 
     iget-object v1, p0, Lcom/winlator/core/KeyValueSet$1;->val$end:[I
 
     iget-object v3, p0, Lcom/winlator/core/KeyValueSet$1;->this$0:Lcom/winlator/core/KeyValueSet;
 
+    # getter for: Lcom/winlator/core/KeyValueSet;->data:Ljava/lang/String;
     invoke-static {v3}, Lcom/winlator/core/KeyValueSet;->access$000(Lcom/winlator/core/KeyValueSet;)Ljava/lang/String;
 
     move-result-object v3
@@ -202,7 +207,7 @@
     aput v3, v1, v2
 
     .line 126
-    :cond_0
+    :cond_6a
     iget-object v1, p0, Lcom/winlator/core/KeyValueSet$1;->val$item:[Ljava/lang/String;
 
     return-object v1

@@ -53,7 +53,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$da_2FUWR3be11v4DHLPZMHuzzY0([ILjava/lang/String;)Ljava/util/Iterator;
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/container/Container;->lambda$drivesIterator$0([ILjava/lang/String;)Ljava/util/Iterator;
@@ -64,7 +64,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 2
+    .registers 2
 
     .line 26
     new-instance v0, Ljava/lang/StringBuilder;
@@ -83,7 +83,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "/data/data/com.winlator/storage"
+    const-string v1, "/data/data/com.wuyou.wl/storage"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -97,7 +97,7 @@
 .end method
 
 .method public constructor <init>(I)V
-    .locals 2
+    .registers 4
     .param p1, "id"    # I
 
     .line 53
@@ -114,7 +114,7 @@
     iput-object v0, p0, Lcom/winlator/container/Container;->envVars:Ljava/lang/String;
 
     .line 35
-    const-string v0, "vortek,gladio"
+    const-string v0, "turnip,gladio"
 
     iput-object v0, p0, Lcom/winlator/container/Container;->graphicsDriver:Ljava/lang/String;
 
@@ -209,7 +209,7 @@
 .end method
 
 .method public static checkObsoleteOrMissingProperties(Lorg/json/JSONObject;)V
-    .locals 14
+    .registers 15
     .param p0, "data"    # Lorg/json/JSONObject;
 
     .line 394
@@ -221,12 +221,12 @@
 
     const-string v3, "envVars"
 
-    :try_start_0
+    :try_start_8
     invoke-virtual {p0, v2}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_60
 
     .line 395
     invoke-virtual {p0, v2}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
@@ -251,13 +251,13 @@
     .local v4, "appVersion":I
     const/16 v5, 0x10
 
-    if-ge v4, v5, :cond_2
+    if-ge v4, v5, :cond_60
 
     invoke-virtual {p0, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_60
 
     .line 399
     new-instance v5, Lcom/winlator/core/EnvVars;
@@ -282,13 +282,13 @@
 
     move-result-object v7
 
-    :cond_0
-    :goto_0
+    :cond_3c
+    :goto_3c
     invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v8
 
-    if-eqz v8, :cond_1
+    if-eqz v8, :cond_59
 
     invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -301,7 +301,7 @@
 
     move-result v9
 
-    if-nez v9, :cond_0
+    if-nez v9, :cond_3c
 
     invoke-virtual {v5, v8}, Lcom/winlator/core/EnvVars;->get(Ljava/lang/String;)Ljava/lang/String;
 
@@ -309,7 +309,7 @@
 
     invoke-virtual {v6, v8, v9}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
-    goto :goto_0
+    goto :goto_3c
 
     .line 425
     .end local v2    # "extraData":Lorg/json/JSONObject;
@@ -317,17 +317,17 @@
     .end local v5    # "defaultEnvVars":Lcom/winlator/core/EnvVars;
     .end local v6    # "envVars":Lcom/winlator/core/EnvVars;
     .end local v8    # "name":Ljava/lang/String;
-    :catch_0
+    :catch_56
     move-exception v0
 
-    goto/16 :goto_5
+    goto/16 :goto_d1
 
     .line 402
     .restart local v2    # "extraData":Lorg/json/JSONObject;
     .restart local v4    # "appVersion":I
     .restart local v5    # "defaultEnvVars":Lcom/winlator/core/EnvVars;
     .restart local v6    # "envVars":Lcom/winlator/core/EnvVars;
-    :cond_1
+    :cond_59
     invoke-virtual {v6}, Lcom/winlator/core/EnvVars;->toString()Ljava/lang/String;
 
     move-result-object v7
@@ -339,7 +339,7 @@
     .end local v4    # "appVersion":I
     .end local v5    # "defaultEnvVars":Lcom/winlator/core/EnvVars;
     .end local v6    # "envVars":Lcom/winlator/core/EnvVars;
-    :cond_2
+    :cond_60
     new-instance v2, Lcom/winlator/core/KeyValueSet;
 
     const-string v3, "direct3d=1,directsound=1,directmusic=1,directshow=0,directplay=0,xaudio=1,vcrun2005=0,vcrun2010=1,wmdecoder=1"
@@ -366,12 +366,12 @@
 
     move-result-object v5
 
-    :goto_1
+    :goto_75
     invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v6
 
-    if-eqz v6, :cond_6
+    if-eqz v6, :cond_cd
 
     invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -391,14 +391,14 @@
 
     move-result-object v9
 
-    :goto_2
+    :goto_88
     invoke-interface {v9}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v10
 
     const/4 v11, 0x0
 
-    if-eqz v10, :cond_4
+    if-eqz v10, :cond_a5
 
     invoke-interface {v9}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -416,7 +416,7 @@
 
     move-result v12
 
-    if-eqz v12, :cond_3
+    if-eqz v12, :cond_a3
 
     .line 415
     aget-object v7, v10, v7
@@ -424,19 +424,19 @@
     move-object v8, v7
 
     .line 416
-    goto :goto_3
+    goto :goto_a5
 
     .line 414
-    :cond_3
+    :cond_a3
     nop
 
     .line 418
     .end local v10    # "wincomponent2":[Ljava/lang/String;
-    goto :goto_2
+    goto :goto_88
 
     .line 420
-    :cond_4
-    :goto_3
+    :cond_a5
+    :goto_a5
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
@@ -447,16 +447,16 @@
 
     move-result v9
 
-    if-nez v9, :cond_5
+    if-nez v9, :cond_b6
 
     const-string v9, ","
 
-    goto :goto_4
+    goto :goto_b7
 
-    :cond_5
+    :cond_b6
     move-object v9, v0
 
-    :goto_4
+    :goto_b7
     invoke-virtual {v7, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     aget-object v9, v6, v11
@@ -478,13 +478,13 @@
     .line 421
     .end local v6    # "wincomponent1":[Ljava/lang/String;
     .end local v8    # "value":Ljava/lang/String;
-    goto :goto_1
+    goto :goto_75
 
     .line 423
-    :cond_6
+    :cond_cd
     invoke-virtual {p0, v1, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_d0
+    .catch Lorg/json/JSONException; {:try_start_8 .. :try_end_d0} :catch_56
 
     .line 425
     nop
@@ -493,12 +493,12 @@
     .end local v2    # "wincomponents1":Lcom/winlator/core/KeyValueSet;
     .end local v3    # "wincomponents2":Lcom/winlator/core/KeyValueSet;
     .end local v4    # "result":Ljava/lang/String;
-    :goto_5
+    :goto_d1
     return-void
 .end method
 
 .method public static drivesIterator(Ljava/lang/String;)Ljava/lang/Iterable;
-    .locals 2
+    .registers 3
     .param p0, "drives"    # Ljava/lang/String;
 
     .line 267
@@ -522,7 +522,7 @@
 .end method
 
 .method public static getFallbackCPUList()Ljava/lang/String;
-    .locals 5
+    .registers 5
 
     .line 429
     const-string v0, ""
@@ -542,8 +542,8 @@
     const/4 v2, 0x0
 
     .local v2, "i":I
-    :goto_0
-    if-ge v2, v1, :cond_1
+    :goto_b
+    if-ge v2, v1, :cond_2d
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -555,16 +555,16 @@
 
     move-result v4
 
-    if-nez v4, :cond_0
+    if-nez v4, :cond_1e
 
     const-string v4, ","
 
-    goto :goto_1
+    goto :goto_20
 
-    :cond_0
+    :cond_1e
     const-string v4, ""
 
-    :goto_1
+    :goto_20
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
@@ -575,16 +575,16 @@
 
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_b
 
     .line 432
     .end local v2    # "i":I
-    :cond_1
+    :cond_2d
     return-object v0
 .end method
 
 .method private static synthetic lambda$drivesIterator$0([ILjava/lang/String;)Ljava/util/Iterator;
-    .locals 1
+    .registers 3
     .param p0, "index"    # [I
     .param p1, "drives"    # Ljava/lang/String;
 
@@ -599,7 +599,7 @@
 
 # virtual methods
 .method public drivesIterator()Ljava/lang/Iterable;
-    .locals 1
+    .registers 2
 
     .line 263
     iget-object v0, p0, Lcom/winlator/container/Container;->drives:Ljava/lang/String;
@@ -612,7 +612,7 @@
 .end method
 
 .method public getAudioDriver()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 123
     iget-object v0, p0, Lcom/winlator/container/Container;->audioDriver:Ljava/lang/String;
@@ -621,7 +621,7 @@
 .end method
 
 .method public getAudioDriverConfig()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 115
     iget-object v0, p0, Lcom/winlator/container/Container;->audioDriverConfig:Ljava/lang/String;
@@ -630,7 +630,7 @@
 .end method
 
 .method public getBox64Preset()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 187
     iget-object v0, p0, Lcom/winlator/container/Container;->box64Preset:Ljava/lang/String;
@@ -639,7 +639,7 @@
 .end method
 
 .method public getCPUList()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 163
     const/4 v0, 0x0
@@ -652,36 +652,36 @@
 .end method
 
 .method public getCPUList(Z)Ljava/lang/String;
-    .locals 1
+    .registers 3
     .param p1, "allowFallback"    # Z
 
     .line 167
     iget-object v0, p0, Lcom/winlator/container/Container;->cpuList:Ljava/lang/String;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     iget-object v0, p0, Lcom/winlator/container/Container;->cpuList:Ljava/lang/String;
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_0
-    if-eqz p1, :cond_1
+    :cond_7
+    if-eqz p1, :cond_e
 
     invoke-static {}, Lcom/winlator/container/Container;->getFallbackCPUList()Ljava/lang/String;
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_1
+    :cond_e
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_f
     return-object v0
 .end method
 
 .method public getCPUListWoW64()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 175
     const/4 v0, 0x0
@@ -694,36 +694,36 @@
 .end method
 
 .method public getCPUListWoW64(Z)Ljava/lang/String;
-    .locals 1
+    .registers 3
     .param p1, "allowFallback"    # Z
 
     .line 179
     iget-object v0, p0, Lcom/winlator/container/Container;->cpuListWoW64:Ljava/lang/String;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     iget-object v0, p0, Lcom/winlator/container/Container;->cpuListWoW64:Ljava/lang/String;
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_0
-    if-eqz p1, :cond_1
+    :cond_7
+    if-eqz p1, :cond_e
 
     invoke-static {}, Lcom/winlator/container/Container;->getFallbackCPUList()Ljava/lang/String;
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_1
+    :cond_e
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_f
     return-object v0
 .end method
 
 .method public getConfigFile()Ljava/io/File;
-    .locals 3
+    .registers 4
 
     .line 239
     new-instance v0, Ljava/io/File;
@@ -738,7 +738,7 @@
 .end method
 
 .method public getDXWrapper()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 91
     iget-object v0, p0, Lcom/winlator/container/Container;->dxwrapper:Ljava/lang/String;
@@ -747,7 +747,7 @@
 .end method
 
 .method public getDXWrapperConfig()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 107
     iget-object v0, p0, Lcom/winlator/container/Container;->dxwrapperConfig:Ljava/lang/String;
@@ -756,7 +756,7 @@
 .end method
 
 .method public getDesktopTheme()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 255
     iget-object v0, p0, Lcom/winlator/container/Container;->desktopTheme:Ljava/lang/String;
@@ -765,7 +765,7 @@
 .end method
 
 .method public getDrives()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 139
     iget-object v0, p0, Lcom/winlator/container/Container;->drives:Ljava/lang/String;
@@ -774,7 +774,7 @@
 .end method
 
 .method public getEnvVars()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 75
     iget-object v0, p0, Lcom/winlator/container/Container;->envVars:Ljava/lang/String;
@@ -783,7 +783,7 @@
 .end method
 
 .method public getExtra(Ljava/lang/String;)Ljava/lang/String;
-    .locals 1
+    .registers 3
     .param p1, "name"    # Ljava/lang/String;
 
     .line 207
@@ -797,7 +797,7 @@
 .end method
 
 .method public getExtra(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 1
+    .registers 4
     .param p1, "name"    # Ljava/lang/String;
     .param p2, "fallback"    # Ljava/lang/String;
 
@@ -805,7 +805,7 @@
     :try_start_0
     iget-object v0, p0, Lcom/winlator/container/Container;->extraData:Lorg/json/JSONObject;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_15
 
     iget-object v0, p0, Lcom/winlator/container/Container;->extraData:Lorg/json/JSONObject;
 
@@ -813,33 +813,33 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_15
 
     iget-object v0, p0, Lcom/winlator/container/Container;->extraData:Lorg/json/JSONObject;
 
     invoke-virtual {v0, p1}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_12
+    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_12} :catch_13
 
-    goto :goto_0
+    goto :goto_16
 
     .line 214
-    :catch_0
+    :catch_13
     move-exception v0
 
-    goto :goto_1
+    goto :goto_17
 
     .line 212
-    :cond_0
+    :cond_15
     move-object v0, p2
 
-    :goto_0
+    :goto_16
     return-object v0
 
     .line 214
-    :goto_1
+    :goto_17
     nop
 
     .line 215
@@ -848,7 +848,7 @@
 .end method
 
 .method public getGraphicsDriver()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 83
     iget-object v0, p0, Lcom/winlator/container/Container;->graphicsDriver:Ljava/lang/String;
@@ -857,7 +857,7 @@
 .end method
 
 .method public getGraphicsDriverConfig()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 99
     iget-object v0, p0, Lcom/winlator/container/Container;->graphicsDriverConfig:Ljava/lang/String;
@@ -866,7 +866,7 @@
 .end method
 
 .method public getHUDMode()B
-    .locals 1
+    .registers 2
 
     .line 147
     iget-byte v0, p0, Lcom/winlator/container/Container;->hudMode:B
@@ -875,7 +875,7 @@
 .end method
 
 .method public getIconsDir(I)Ljava/io/File;
-    .locals 4
+    .registers 6
     .param p1, "size"    # I
 
     .line 251
@@ -913,7 +913,7 @@
 .end method
 
 .method public getName()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 59
     iget-object v0, p0, Lcom/winlator/container/Container;->name:Ljava/lang/String;
@@ -922,7 +922,7 @@
 .end method
 
 .method public getRootDir()Ljava/io/File;
-    .locals 1
+    .registers 2
 
     .line 195
     iget-object v0, p0, Lcom/winlator/container/Container;->rootDir:Ljava/io/File;
@@ -931,7 +931,7 @@
 .end method
 
 .method public getScreenSize()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 67
     iget-object v0, p0, Lcom/winlator/container/Container;->screenSize:Ljava/lang/String;
@@ -940,7 +940,7 @@
 .end method
 
 .method public getStartMenuDir()Ljava/io/File;
-    .locals 3
+    .registers 4
 
     .line 247
     new-instance v0, Ljava/io/File;
@@ -955,7 +955,7 @@
 .end method
 
 .method public getStartupSelection()B
-    .locals 1
+    .registers 2
 
     .line 155
     iget-byte v0, p0, Lcom/winlator/container/Container;->startupSelection:B
@@ -964,7 +964,7 @@
 .end method
 
 .method public getUserDir()Ljava/io/File;
-    .locals 3
+    .registers 4
 
     .line 243
     new-instance v0, Ljava/io/File;
@@ -979,7 +979,7 @@
 .end method
 
 .method public getWinComponents()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 131
     iget-object v0, p0, Lcom/winlator/container/Container;->wincomponents:Ljava/lang/String;
@@ -988,7 +988,7 @@
 .end method
 
 .method public getWineVersion()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 231
     iget-object v0, p0, Lcom/winlator/container/Container;->wineVersion:Ljava/lang/String;
@@ -997,7 +997,7 @@
 .end method
 
 .method public loadData(Lorg/json/JSONObject;)V
-    .locals 3
+    .registers 5
     .param p1, "data"    # Lorg/json/JSONObject;
 
     .line 315
@@ -1029,12 +1029,12 @@
     move-result-object v0
 
     .local v0, "it":Ljava/util/Iterator;, "Ljava/util/Iterator<Ljava/lang/String;>;"
-    :goto_0
+    :goto_17
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_1cb
 
     .line 323
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
@@ -1049,291 +1049,291 @@
 
     move-result v2
 
-    sparse-switch v2, :sswitch_data_0
+    sparse-switch v2, :sswitch_data_1ce
 
-    :cond_0
-    goto/16 :goto_1
+    :cond_2a
+    goto/16 :goto_10a
 
-    :sswitch_0
+    :sswitch_2c
     const-string v2, "showFPS"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/16 v2, 0xc
 
-    goto/16 :goto_2
+    goto/16 :goto_10b
 
-    :sswitch_1
+    :sswitch_38
     const-string v2, "dxwrapperConfig"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/16 v2, 0x8
 
-    goto/16 :goto_2
+    goto/16 :goto_10b
 
-    :sswitch_2
+    :sswitch_44
     const-string v2, "graphicsDriverConfig"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/16 v2, 0x9
 
-    goto/16 :goto_2
+    goto/16 :goto_10b
 
-    :sswitch_3
+    :sswitch_50
     const-string v2, "startupSelection"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/16 v2, 0xe
 
-    goto/16 :goto_2
+    goto/16 :goto_10b
 
-    :sswitch_4
+    :sswitch_5c
     const-string v2, "hudMode"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/16 v2, 0xd
 
-    goto/16 :goto_2
+    goto/16 :goto_10b
 
-    :sswitch_5
+    :sswitch_68
     const-string v2, "desktopTheme"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/16 v2, 0x13
 
-    goto/16 :goto_2
+    goto/16 :goto_10b
 
-    :sswitch_6
+    :sswitch_74
     const-string v2, "cpuList"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/4 v2, 0x3
 
-    goto/16 :goto_2
+    goto/16 :goto_10b
 
-    :sswitch_7
+    :sswitch_7f
     const-string v2, "audioDriver"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/16 v2, 0x12
 
-    goto/16 :goto_2
+    goto/16 :goto_10b
 
-    :sswitch_8
+    :sswitch_8b
     const-string v2, "name"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/4 v2, 0x0
 
-    goto/16 :goto_2
+    goto/16 :goto_10b
 
-    :sswitch_9
+    :sswitch_96
     const-string v2, "dxwrapper"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/4 v2, 0x7
 
-    goto/16 :goto_2
+    goto/16 :goto_10b
 
-    :sswitch_a
+    :sswitch_a1
     const-string v2, "cpuListWoW64"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/4 v2, 0x4
 
-    goto :goto_2
+    goto :goto_10b
 
-    :sswitch_b
+    :sswitch_ab
     const-string v2, "extraData"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/16 v2, 0xf
 
-    goto :goto_2
+    goto :goto_10b
 
-    :sswitch_c
+    :sswitch_b6
     const-string v2, "screenSize"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/4 v2, 0x1
 
-    goto :goto_2
+    goto :goto_10b
 
-    :sswitch_d
+    :sswitch_c0
     const-string v2, "wincomponents"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/4 v2, 0x6
 
-    goto :goto_2
+    goto :goto_10b
 
-    :sswitch_e
+    :sswitch_ca
     const-string v2, "audioDriverConfig"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/16 v2, 0xa
 
-    goto :goto_2
+    goto :goto_10b
 
-    :sswitch_f
+    :sswitch_d5
     const-string v2, "drives"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/16 v2, 0xb
 
-    goto :goto_2
+    goto :goto_10b
 
-    :sswitch_10
+    :sswitch_e0
     const-string v2, "box64Preset"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/16 v2, 0x11
 
-    goto :goto_2
+    goto :goto_10b
 
-    :sswitch_11
+    :sswitch_eb
     const-string v2, "envVars"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/4 v2, 0x2
 
-    goto :goto_2
+    goto :goto_10b
 
-    :sswitch_12
+    :sswitch_f5
     const-string v2, "graphicsDriver"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/4 v2, 0x5
 
-    goto :goto_2
+    goto :goto_10b
 
-    :sswitch_13
+    :sswitch_ff
     const-string v2, "wineVersion"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     const/16 v2, 0x10
 
-    goto :goto_2
+    goto :goto_10b
 
-    :goto_1
+    :goto_10a
     const/4 v2, -0x1
 
-    :goto_2
-    packed-switch v2, :pswitch_data_0
+    :goto_10b
+    packed-switch v2, :pswitch_data_220
 
-    goto/16 :goto_5
+    goto/16 :goto_1c9
 
     .line 386
-    :pswitch_0
+    :pswitch_110
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setDesktopTheme(Ljava/lang/String;)V
 
-    goto/16 :goto_5
+    goto/16 :goto_1c9
 
     .line 383
-    :pswitch_1
+    :pswitch_119
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1341,10 +1341,10 @@
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setAudioDriver(Ljava/lang/String;)V
 
     .line 384
-    goto/16 :goto_5
+    goto/16 :goto_1c9
 
     .line 380
-    :pswitch_2
+    :pswitch_122
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1352,10 +1352,10 @@
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setBox64Preset(Ljava/lang/String;)V
 
     .line 381
-    goto/16 :goto_5
+    goto/16 :goto_1c9
 
     .line 377
-    :pswitch_3
+    :pswitch_12b
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1363,10 +1363,10 @@
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setWineVersion(Ljava/lang/String;)V
 
     .line 378
-    goto/16 :goto_5
+    goto/16 :goto_1c9
 
     .line 371
-    :pswitch_4
+    :pswitch_134
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v2
@@ -1379,11 +1379,11 @@
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setExtraData(Lorg/json/JSONObject;)V
 
     .line 374
-    goto/16 :goto_5
+    goto/16 :goto_1c9
 
     .line 368
     .end local v2    # "extraData":Lorg/json/JSONObject;
-    :pswitch_5
+    :pswitch_140
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
 
     move-result v2
@@ -1393,10 +1393,10 @@
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setStartupSelection(B)V
 
     .line 369
-    goto/16 :goto_5
+    goto/16 :goto_1c9
 
     .line 365
-    :pswitch_6
+    :pswitch_14a
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
 
     move-result v2
@@ -1406,40 +1406,40 @@
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setHUDMode(B)V
 
     .line 366
-    goto/16 :goto_5
+    goto/16 :goto_1c9
 
     .line 362
-    :pswitch_7
+    :pswitch_154
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getBoolean(Ljava/lang/String;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_161
 
     sget-object v2, Lcom/winlator/widget/FrameRating$Mode;->SIMPLE:Lcom/winlator/widget/FrameRating$Mode;
 
-    :goto_3
+    :goto_15c
     invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
 
     move-result v2
 
-    goto :goto_4
+    goto :goto_164
 
-    :cond_1
+    :cond_161
     sget-object v2, Lcom/winlator/widget/FrameRating$Mode;->DISABLED:Lcom/winlator/widget/FrameRating$Mode;
 
-    goto :goto_3
+    goto :goto_15c
 
-    :goto_4
+    :goto_164
     int-to-byte v2, v2
 
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setHUDMode(B)V
 
     .line 363
-    goto :goto_5
+    goto :goto_1c9
 
     .line 359
-    :pswitch_8
+    :pswitch_169
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1447,10 +1447,10 @@
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setDrives(Ljava/lang/String;)V
 
     .line 360
-    goto :goto_5
+    goto :goto_1c9
 
     .line 356
-    :pswitch_9
+    :pswitch_171
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1458,10 +1458,10 @@
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setAudioDriverConfig(Ljava/lang/String;)V
 
     .line 357
-    goto :goto_5
+    goto :goto_1c9
 
     .line 353
-    :pswitch_a
+    :pswitch_179
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1469,10 +1469,10 @@
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setGraphicsDriverConfig(Ljava/lang/String;)V
 
     .line 354
-    goto :goto_5
+    goto :goto_1c9
 
     .line 350
-    :pswitch_b
+    :pswitch_181
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1480,10 +1480,10 @@
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setDXWrapperConfig(Ljava/lang/String;)V
 
     .line 351
-    goto :goto_5
+    goto :goto_1c9
 
     .line 347
-    :pswitch_c
+    :pswitch_189
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1491,10 +1491,10 @@
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setDXWrapper(Ljava/lang/String;)V
 
     .line 348
-    goto :goto_5
+    goto :goto_1c9
 
     .line 344
-    :pswitch_d
+    :pswitch_191
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1502,10 +1502,10 @@
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setWinComponents(Ljava/lang/String;)V
 
     .line 345
-    goto :goto_5
+    goto :goto_1c9
 
     .line 341
-    :pswitch_e
+    :pswitch_199
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1513,10 +1513,10 @@
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setGraphicsDriver(Ljava/lang/String;)V
 
     .line 342
-    goto :goto_5
+    goto :goto_1c9
 
     .line 338
-    :pswitch_f
+    :pswitch_1a1
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1524,10 +1524,10 @@
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setCPUListWoW64(Ljava/lang/String;)V
 
     .line 339
-    goto :goto_5
+    goto :goto_1c9
 
     .line 335
-    :pswitch_10
+    :pswitch_1a9
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1535,10 +1535,10 @@
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setCPUList(Ljava/lang/String;)V
 
     .line 336
-    goto :goto_5
+    goto :goto_1c9
 
     .line 332
-    :pswitch_11
+    :pswitch_1b1
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1546,10 +1546,10 @@
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setEnvVars(Ljava/lang/String;)V
 
     .line 333
-    goto :goto_5
+    goto :goto_1c9
 
     .line 329
-    :pswitch_12
+    :pswitch_1b9
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1557,10 +1557,10 @@
     invoke-virtual {p0, v2}, Lcom/winlator/container/Container;->setScreenSize(Ljava/lang/String;)V
 
     .line 330
-    goto :goto_5
+    goto :goto_1c9
 
     .line 326
-    :pswitch_13
+    :pswitch_1c1
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1572,11 +1572,11 @@
 
     .line 389
     .end local v1    # "key":Ljava/lang/String;
-    :goto_5
-    goto/16 :goto_0
+    :goto_1c9
+    goto/16 :goto_17
 
     .line 322
-    :cond_2
+    :cond_1cb
     nop
 
     .line 390
@@ -1585,64 +1585,64 @@
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_1ce
     .sparse-switch
-        -0x6e256771 -> :sswitch_13
-        -0x6323256d -> :sswitch_12
-        -0x5ece2347 -> :sswitch_11
-        -0x5d4a2df8 -> :sswitch_10
-        -0x4ee367d7 -> :sswitch_f
-        -0x49c7d780 -> :sswitch_e
-        -0x19a1d40e -> :sswitch_d
-        -0x18e10173 -> :sswitch_c
-        -0xf209026 -> :sswitch_b
-        -0xea54349 -> :sswitch_a
-        -0x49e1681 -> :sswitch_9
-        0x337a8b -> :sswitch_8
-        0xa4679e -> :sswitch_7
-        0x3abc9266 -> :sswitch_6
-        0x3b02a70d -> :sswitch_5
-        0x4ad4ef3a -> :sswitch_4
-        0x51a5cb8f -> :sswitch_3
-        0x6f29cfb5 -> :sswitch_2
-        0x716afda1 -> :sswitch_1
-        0x7b37f8ac -> :sswitch_0
+        -0x6e256771 -> :sswitch_ff
+        -0x6323256d -> :sswitch_f5
+        -0x5ece2347 -> :sswitch_eb
+        -0x5d4a2df8 -> :sswitch_e0
+        -0x4ee367d7 -> :sswitch_d5
+        -0x49c7d780 -> :sswitch_ca
+        -0x19a1d40e -> :sswitch_c0
+        -0x18e10173 -> :sswitch_b6
+        -0xf209026 -> :sswitch_ab
+        -0xea54349 -> :sswitch_a1
+        -0x49e1681 -> :sswitch_96
+        0x337a8b -> :sswitch_8b
+        0xa4679e -> :sswitch_7f
+        0x3abc9266 -> :sswitch_74
+        0x3b02a70d -> :sswitch_68
+        0x4ad4ef3a -> :sswitch_5c
+        0x51a5cb8f -> :sswitch_50
+        0x6f29cfb5 -> :sswitch_44
+        0x716afda1 -> :sswitch_38
+        0x7b37f8ac -> :sswitch_2c
     .end sparse-switch
 
-    :pswitch_data_0
+    :pswitch_data_220
     .packed-switch 0x0
-        :pswitch_13
-        :pswitch_12
-        :pswitch_11
-        :pswitch_10
-        :pswitch_f
-        :pswitch_e
-        :pswitch_d
-        :pswitch_c
-        :pswitch_b
-        :pswitch_a
-        :pswitch_9
-        :pswitch_8
-        :pswitch_7
-        :pswitch_6
-        :pswitch_5
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_1c1
+        :pswitch_1b9
+        :pswitch_1b1
+        :pswitch_1a9
+        :pswitch_1a1
+        :pswitch_199
+        :pswitch_191
+        :pswitch_189
+        :pswitch_181
+        :pswitch_179
+        :pswitch_171
+        :pswitch_169
+        :pswitch_154
+        :pswitch_14a
+        :pswitch_140
+        :pswitch_134
+        :pswitch_12b
+        :pswitch_122
+        :pswitch_119
+        :pswitch_110
     .end packed-switch
 .end method
 
 .method public putExtra(Ljava/lang/String;Ljava/lang/Object;)V
-    .locals 1
+    .registers 4
     .param p1, "name"    # Ljava/lang/String;
     .param p2, "value"    # Ljava/lang/Object;
 
     .line 220
     iget-object v0, p0, Lcom/winlator/container/Container;->extraData:Lorg/json/JSONObject;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_b
 
     new-instance v0, Lorg/json/JSONObject;
 
@@ -1651,33 +1651,33 @@
     iput-object v0, p0, Lcom/winlator/container/Container;->extraData:Lorg/json/JSONObject;
 
     .line 222
-    :cond_0
-    if-eqz p2, :cond_1
+    :cond_b
+    if-eqz p2, :cond_15
 
     .line 223
-    :try_start_0
+    :try_start_d
     iget-object v0, p0, Lcom/winlator/container/Container;->extraData:Lorg/json/JSONObject;
 
     invoke-virtual {v0, p1, p2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    goto :goto_0
+    goto :goto_1a
 
     .line 227
-    :catch_0
+    :catch_13
     move-exception v0
 
-    goto :goto_0
+    goto :goto_1a
 
     .line 225
-    :cond_1
+    :cond_15
     iget-object v0, p0, Lcom/winlator/container/Container;->extraData:Lorg/json/JSONObject;
 
     invoke-virtual {v0, p1}, Lorg/json/JSONObject;->remove(Ljava/lang/String;)Ljava/lang/Object;
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_1a
+    .catch Lorg/json/JSONException; {:try_start_d .. :try_end_1a} :catch_13
 
     .line 227
-    :goto_0
+    :goto_1a
     nop
 
     .line 228
@@ -1685,7 +1685,7 @@
 .end method
 
 .method public saveData()V
-    .locals 3
+    .registers 4
 
     .line 287
     :try_start_0
@@ -1757,7 +1757,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_4f
 
     const-string v1, "dxwrapperConfig"
 
@@ -1765,26 +1765,26 @@
 
     invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    goto :goto_0
+    goto :goto_4f
 
     .line 311
     .end local v0    # "data":Lorg/json/JSONObject;
-    :catch_0
+    :catch_4d
     move-exception v0
 
-    goto :goto_1
+    goto :goto_c0
 
     .line 297
     .restart local v0    # "data":Lorg/json/JSONObject;
-    :cond_0
-    :goto_0
+    :cond_4f
+    :goto_4f
     iget-object v1, p0, Lcom/winlator/container/Container;->graphicsDriverConfig:Ljava/lang/String;
 
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_5e
 
     const-string v1, "graphicsDriverConfig"
 
@@ -1793,14 +1793,14 @@
     invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     .line 298
-    :cond_1
+    :cond_5e
     iget-object v1, p0, Lcom/winlator/container/Container;->audioDriverConfig:Ljava/lang/String;
 
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_6d
 
     const-string v1, "audioDriverConfig"
 
@@ -1809,7 +1809,7 @@
     invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     .line 299
-    :cond_2
+    :cond_6d
     const-string v1, "audioDriver"
 
     iget-object v2, p0, Lcom/winlator/container/Container;->audioDriver:Ljava/lang/String;
@@ -1872,7 +1872,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_3
+    if-nez v1, :cond_b4
 
     const-string v1, "wineVersion"
 
@@ -1881,7 +1881,7 @@
     invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     .line 309
-    :cond_3
+    :cond_b4
     invoke-virtual {p0}, Lcom/winlator/container/Container;->getConfigFile()Ljava/io/File;
 
     move-result-object v1
@@ -1891,20 +1891,20 @@
     move-result-object v2
 
     invoke-static {v1, v2}, Lcom/winlator/core/FileUtils;->writeString(Ljava/io/File;Ljava/lang/String;)Z
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_bf
+    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_bf} :catch_4d
 
     .line 311
     nop
 
     .line 312
     .end local v0    # "data":Lorg/json/JSONObject;
-    :goto_1
+    :goto_c0
     return-void
 .end method
 
 .method public setAudioDriver(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "audioDriver"    # Ljava/lang/String;
 
     .line 127
@@ -1915,20 +1915,20 @@
 .end method
 
 .method public setAudioDriverConfig(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "audioDriverConfig"    # Ljava/lang/String;
 
     .line 119
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_4
 
     move-object v0, p1
 
-    goto :goto_0
+    goto :goto_6
 
-    :cond_0
+    :cond_4
     const-string v0, ""
 
-    :goto_0
+    :goto_6
     iput-object v0, p0, Lcom/winlator/container/Container;->audioDriverConfig:Ljava/lang/String;
 
     .line 120
@@ -1936,7 +1936,7 @@
 .end method
 
 .method public setBox64Preset(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "box64Preset"    # Ljava/lang/String;
 
     .line 191
@@ -1947,26 +1947,26 @@
 .end method
 
 .method public setCPUList(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "cpuList"    # Ljava/lang/String;
 
     .line 171
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_a
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_a
 
     move-object v0, p1
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_a
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_b
     iput-object v0, p0, Lcom/winlator/container/Container;->cpuList:Ljava/lang/String;
 
     .line 172
@@ -1974,26 +1974,26 @@
 .end method
 
 .method public setCPUListWoW64(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "cpuListWoW64"    # Ljava/lang/String;
 
     .line 183
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_a
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_a
 
     move-object v0, p1
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_a
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_b
     iput-object v0, p0, Lcom/winlator/container/Container;->cpuListWoW64:Ljava/lang/String;
 
     .line 184
@@ -2001,7 +2001,7 @@
 .end method
 
 .method public setDXWrapper(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "dxwrapper"    # Ljava/lang/String;
 
     .line 95
@@ -2012,20 +2012,20 @@
 .end method
 
 .method public setDXWrapperConfig(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "dxwrapperConfig"    # Ljava/lang/String;
 
     .line 111
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_4
 
     move-object v0, p1
 
-    goto :goto_0
+    goto :goto_6
 
-    :cond_0
+    :cond_4
     const-string v0, ""
 
-    :goto_0
+    :goto_6
     iput-object v0, p0, Lcom/winlator/container/Container;->dxwrapperConfig:Ljava/lang/String;
 
     .line 112
@@ -2033,7 +2033,7 @@
 .end method
 
 .method public setDesktopTheme(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "desktopTheme"    # Ljava/lang/String;
 
     .line 259
@@ -2044,7 +2044,7 @@
 .end method
 
 .method public setDrives(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "drives"    # Ljava/lang/String;
 
     .line 143
@@ -2055,20 +2055,20 @@
 .end method
 
 .method public setEnvVars(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "envVars"    # Ljava/lang/String;
 
     .line 79
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_4
 
     move-object v0, p1
 
-    goto :goto_0
+    goto :goto_6
 
-    :cond_0
+    :cond_4
     const-string v0, ""
 
-    :goto_0
+    :goto_6
     iput-object v0, p0, Lcom/winlator/container/Container;->envVars:Ljava/lang/String;
 
     .line 80
@@ -2076,7 +2076,7 @@
 .end method
 
 .method public setExtraData(Lorg/json/JSONObject;)V
-    .locals 0
+    .registers 2
     .param p1, "extraData"    # Lorg/json/JSONObject;
 
     .line 203
@@ -2087,7 +2087,7 @@
 .end method
 
 .method public setGraphicsDriver(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "graphicsDriver"    # Ljava/lang/String;
 
     .line 87
@@ -2098,20 +2098,20 @@
 .end method
 
 .method public setGraphicsDriverConfig(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "graphicsDriverConfig"    # Ljava/lang/String;
 
     .line 103
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_4
 
     move-object v0, p1
 
-    goto :goto_0
+    goto :goto_6
 
-    :cond_0
+    :cond_4
     const-string v0, ""
 
-    :goto_0
+    :goto_6
     iput-object v0, p0, Lcom/winlator/container/Container;->graphicsDriverConfig:Ljava/lang/String;
 
     .line 104
@@ -2119,7 +2119,7 @@
 .end method
 
 .method public setHUDMode(B)V
-    .locals 0
+    .registers 2
     .param p1, "hudMode"    # B
 
     .line 151
@@ -2130,7 +2130,7 @@
 .end method
 
 .method public setName(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "name"    # Ljava/lang/String;
 
     .line 63
@@ -2141,7 +2141,7 @@
 .end method
 
 .method public setRootDir(Ljava/io/File;)V
-    .locals 0
+    .registers 2
     .param p1, "rootDir"    # Ljava/io/File;
 
     .line 199
@@ -2152,7 +2152,7 @@
 .end method
 
 .method public setScreenSize(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "screenSize"    # Ljava/lang/String;
 
     .line 71
@@ -2163,7 +2163,7 @@
 .end method
 
 .method public setStartupSelection(B)V
-    .locals 0
+    .registers 2
     .param p1, "startupSelection"    # B
 
     .line 159
@@ -2174,7 +2174,7 @@
 .end method
 
 .method public setWinComponents(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "wincomponents"    # Ljava/lang/String;
 
     .line 135
@@ -2185,7 +2185,7 @@
 .end method
 
 .method public setWineVersion(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "wineVersion"    # Ljava/lang/String;
 
     .line 235

@@ -19,7 +19,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 2
+    .registers 2
 
     .line 24
     new-instance v0, Ljava/lang/StringBuilder;
@@ -52,7 +52,7 @@
 .end method
 
 .method public static apply(Landroid/content/Context;Lcom/winlator/core/WineThemeManager$ThemeInfo;Lcom/winlator/xserver/ScreenInfo;)V
-    .locals 25
+    .registers 28
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "themeInfo"    # Lcom/winlator/core/WineThemeManager$ThemeInfo;
     .param p2, "screenInfo"    # Lcom/winlator/xserver/ScreenInfo;
@@ -92,7 +92,7 @@
 
     invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
 
-    iget v9, v1, Lcom/winlator/core/WineThemeManager$ThemeInfo;->backgroundColor:I
+    const/4 v9, 0x0
 
     invoke-static {v9}, Landroid/graphics/Color;->red(I)I
 
@@ -104,7 +104,7 @@
 
     invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget v10, v1, Lcom/winlator/core/WineThemeManager$ThemeInfo;->backgroundColor:I
+    const/4 v10, 0x0
 
     invoke-static {v10}, Landroid/graphics/Color;->green(I)I
 
@@ -114,7 +114,7 @@
 
     invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget v9, v1, Lcom/winlator/core/WineThemeManager$ThemeInfo;->backgroundColor:I
+    const/4 v9, 0x0
 
     invoke-static {v9}, Landroid/graphics/Color;->blue(I)I
 
@@ -132,7 +132,7 @@
 
     sget-object v10, Lcom/winlator/core/WineThemeManager$BackgroundType;->IMAGE:Lcom/winlator/core/WineThemeManager$BackgroundType;
 
-    if-ne v9, v10, :cond_0
+    goto :goto_53
 
     iget-object v9, v1, Lcom/winlator/core/WineThemeManager$ThemeInfo;->wallpaperId:Ljava/lang/String;
 
@@ -142,36 +142,40 @@
 
     invoke-static {v10, v9, v11}, Lcom/winlator/core/WineThemeManager;->createWallpaperBMPFile(Landroid/content/Context;Ljava/lang/String;Lcom/winlator/xserver/ScreenInfo;)V
 
-    goto :goto_0
+    goto :goto_57
 
-    :cond_0
+    :goto_53
     move-object/from16 v10, p0
 
     move-object/from16 v11, p2
 
     .line 58
-    :goto_0
+    :goto_57
     new-instance v9, Lcom/winlator/core/WineRegistryEditor;
 
     invoke-direct {v9, v7}, Lcom/winlator/core/WineRegistryEditor;-><init>(Ljava/io/File;)V
 
     .line 59
     .local v9, "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :try_start_0
+    :try_start_5c
     iget-object v12, v1, Lcom/winlator/core/WineThemeManager$ThemeInfo;->backgroundType:Lcom/winlator/core/WineThemeManager$BackgroundType;
 
     sget-object v13, Lcom/winlator/core/WineThemeManager$BackgroundType;->IMAGE:Lcom/winlator/core/WineThemeManager$BackgroundType;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_2
+    :try_end_60
+    .catchall {:try_start_5c .. :try_end_60} :catchall_1fd
 
     const-string v14, "Wallpaper"
 
     const-string v15, "Control Panel\\Desktop"
 
-    if-ne v12, v13, :cond_1
+    const-string v12, ""
+
+    invoke-virtual {v9, v15, v14, v12}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_8b
 
     .line 60
-    :try_start_1
+    :try_start_6a
     new-instance v12, Ljava/lang/StringBuilder;
 
     invoke-direct {v12}, Ljava/lang/StringBuilder;-><init>()V
@@ -191,13 +195,13 @@
     move-result-object v12
 
     invoke-virtual {v9, v15, v14, v12}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_82
+    .catchall {:try_start_6a .. :try_end_82} :catchall_83
 
-    goto :goto_1
+    goto :goto_8e
 
     .line 58
-    :catchall_0
+    :catchall_83
     move-exception v0
 
     move-object v1, v0
@@ -206,20 +210,20 @@
 
     move-object/from16 v17, v7
 
-    goto/16 :goto_3
+    goto/16 :goto_203
 
     .line 62
-    :cond_1
-    :try_start_2
+    :goto_8b
+    :try_start_8b
     invoke-virtual {v9, v15, v14}, Lcom/winlator/core/WineRegistryEditor;->removeValue(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 64
-    :goto_1
+    :goto_8e
     iget-object v12, v1, Lcom/winlator/core/WineThemeManager$ThemeInfo;->theme:Lcom/winlator/core/WineThemeManager$Theme;
 
     sget-object v13, Lcom/winlator/core/WineThemeManager$Theme;->LIGHT:Lcom/winlator/core/WineThemeManager$Theme;
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_2
+    :try_end_92
+    .catchall {:try_start_8b .. :try_end_92} :catchall_1fd
 
     const-string v14, "ButtonShadow"
 
@@ -271,10 +275,10 @@
 
     const-string v14, "Control Panel\\Colors"
 
-    if-ne v12, v13, :cond_2
+    if-ne v12, v13, :cond_15a
 
     .line 65
-    :try_start_3
+    :try_start_c2
     invoke-virtual {v9, v14, v1, v5}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 66
@@ -420,18 +424,18 @@
 
     invoke-virtual {v9, v14, v0, v3}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    goto/16 :goto_2
+    goto/16 :goto_1f9
 
     .line 58
-    :catchall_1
+    :catchall_156
     move-exception v0
 
     move-object v1, v0
 
-    goto/16 :goto_3
+    goto/16 :goto_203
 
     .line 96
-    :cond_2
+    :cond_15a
     move-object/from16 v13, v20
 
     move-object/from16 v0, v21
@@ -450,7 +454,7 @@
 
     sget-object v1, Lcom/winlator/core/WineThemeManager$Theme;->DARK:Lcom/winlator/core/WineThemeManager$Theme;
 
-    if-ne v0, v1, :cond_3
+    if-ne v0, v1, :cond_1f9
 
     .line 97
     move-object/from16 v0, v19
@@ -591,12 +595,12 @@
     const-string v0, "WindowText"
 
     invoke-virtual {v9, v14, v0, v12}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_1f9
+    .catchall {:try_start_c2 .. :try_end_1f9} :catchall_156
 
     .line 128
-    :cond_3
-    :goto_2
+    :cond_1f9
+    :goto_1f9
     invoke-virtual {v9}, Lcom/winlator/core/WineRegistryEditor;->close()V
 
     .line 129
@@ -609,7 +613,7 @@
     .restart local v6    # "rootDir":Ljava/io/File;
     .restart local v7    # "userRegFile":Ljava/io/File;
     .restart local v9    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :catchall_2
+    :catchall_1fd
     move-exception v0
 
     move-object/from16 v16, v6
@@ -622,27 +626,27 @@
     .end local v7    # "userRegFile":Ljava/io/File;
     .restart local v16    # "rootDir":Ljava/io/File;
     .restart local v17    # "userRegFile":Ljava/io/File;
-    :goto_3
-    :try_start_4
+    :goto_203
+    :try_start_203
     invoke-virtual {v9}, Lcom/winlator/core/WineRegistryEditor;->close()V
-    :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_3
+    :try_end_206
+    .catchall {:try_start_203 .. :try_end_206} :catchall_207
 
-    goto :goto_4
+    goto :goto_20c
 
-    :catchall_3
+    :catchall_207
     move-exception v0
 
     move-object v2, v0
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_4
+    :goto_20c
     throw v1
 .end method
 
 .method private static createWallpaperBMPFile(Landroid/content/Context;Ljava/lang/String;Lcom/winlator/xserver/ScreenInfo;)V
-    .locals 26
+    .registers 29
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "wallpaperId"    # Ljava/lang/String;
     .param p2, "screenInfo"    # Lcom/winlator/xserver/ScreenInfo;
@@ -724,13 +728,13 @@
 
     const/4 v14, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_62
 
     invoke-virtual/range {v16 .. v16}, Ljava/io/File;->isFile()Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_62
 
     .line 141
     invoke-virtual/range {v16 .. v16}, Ljava/io/File;->getPath()Ljava/lang/String;
@@ -773,17 +777,17 @@
     .end local v7    # "dstRect":Landroid/graphics/Rect;
     move-object v13, v15
 
-    goto/16 :goto_1
+    goto/16 :goto_185
 
     .line 146
-    :cond_0
+    :cond_62
     const-string v0, "wallpaper-"
 
     invoke-virtual {v2, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_184
 
     .line 147
     new-instance v0, Ljava/lang/StringBuilder;
@@ -802,7 +806,7 @@
 
     .line 150
     .local v7, "wallpaperDir":Ljava/lang/String;
-    :try_start_0
+    :try_start_7b
     new-instance v0, Lorg/json/JSONObject;
 
     new-instance v10, Ljava/lang/StringBuilder;
@@ -824,8 +828,8 @@
     move-result-object v10
 
     invoke-direct {v0, v10}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_95
+    .catch Lorg/json/JSONException; {:try_start_7b .. :try_end_95} :catch_181
 
     .line 154
     .local v0, "config":Lorg/json/JSONObject;
@@ -917,7 +921,7 @@
 
     const/high16 v19, 0x3f000000    # 0.5f
 
-    if-eqz v10, :cond_1
+    if-eqz v10, :cond_120
 
     .line 164
     invoke-virtual {v9, v13}, Landroid/graphics/Paint;->setColor(I)V
@@ -1003,7 +1007,7 @@
 
     move/from16 v22, v25
 
-    goto :goto_0
+    goto :goto_154
 
     .line 169
     .end local v5    # "orientation":Ljava/lang/String;
@@ -1018,7 +1022,7 @@
     .restart local v14    # "wallpaperBitmap":Landroid/graphics/Bitmap;
     .local v15, "scale":F
     .local v17, "canvas":Landroid/graphics/Canvas;
-    :cond_1
+    :cond_120
     move-object/from16 v21, v0
 
     move-object v5, v11
@@ -1051,7 +1055,7 @@
 
     move-result v10
 
-    if-eqz v10, :cond_2
+    if-eqz v10, :cond_152
 
     .line 170
     move/from16 v15, v25
@@ -1091,18 +1095,18 @@
 
     invoke-virtual/range {v10 .. v15}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    goto :goto_0
+    goto :goto_154
 
     .line 169
     .end local v22    # "primaryColor":I
     .restart local v25    # "primaryColor":I
-    :cond_2
+    :cond_152
     move/from16 v22, v25
 
     .line 176
     .end local v25    # "primaryColor":I
     .restart local v22    # "primaryColor":I
-    :goto_0
+    :goto_154
     const/high16 v10, 0x43f00000    # 480.0f
 
     mul-float v15, v17, v10
@@ -1165,7 +1169,7 @@
     .restart local v14    # "wallpaperBitmap":Landroid/graphics/Bitmap;
     invoke-virtual {v13, v14, v0, v12, v9}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    goto :goto_1
+    goto :goto_185
 
     .line 152
     .end local v0    # "srcRect":Landroid/graphics/Rect;
@@ -1180,7 +1184,7 @@
     .end local v22    # "primaryColor":I
     .end local v24    # "secondaryColor":I
     .local v15, "canvas":Landroid/graphics/Canvas;
-    :catch_0
+    :catch_181
     move-exception v0
 
     move-object v13, v15
@@ -1196,13 +1200,13 @@
     .end local v7    # "wallpaperDir":Ljava/lang/String;
     .end local v13    # "canvas":Landroid/graphics/Canvas;
     .restart local v15    # "canvas":Landroid/graphics/Canvas;
-    :cond_3
+    :cond_184
     move-object v13, v15
 
     .line 184
     .end local v15    # "canvas":Landroid/graphics/Canvas;
     .restart local v13    # "canvas":Landroid/graphics/Canvas;
-    :goto_1
+    :goto_185
     invoke-static/range {p0 .. p0}, Lcom/winlator/xenvironment/RootFS;->find(Landroid/content/Context;)Lcom/winlator/xenvironment/RootFS;
 
     move-result-object v0
@@ -1226,7 +1230,7 @@
 .end method
 
 .method public static getUserWallpaperFile(Landroid/content/Context;)Ljava/io/File;
-    .locals 3
+    .registers 4
     .param p0, "context"    # Landroid/content/Context;
 
     .line 189

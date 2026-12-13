@@ -17,7 +17,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/Window;)V
-    .locals 1
+    .registers 3
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 17
@@ -57,7 +57,7 @@
 
 # virtual methods
 .method public send(SLcom/winlator/xconnector/XOutputStream;)V
-    .locals 3
+    .registers 6
     .param p1, "sequenceNumber"    # S
     .param p2, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
 
@@ -68,7 +68,7 @@
 
     .line 28
     .local v0, "lock":Lcom/winlator/xconnector/XStreamLock;
-    :try_start_0
+    :try_start_4
     iget-byte v1, p0, Lcom/winlator/xserver/events/Event;->code:B
 
     invoke-virtual {p2, v1}, Lcom/winlator/xconnector/XOutputStream;->writeByte(B)V
@@ -115,39 +115,39 @@
     const/16 v1, 0xe
 
     invoke-virtual {p2, v1}, Lcom/winlator/xconnector/XOutputStream;->writePad(I)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_33
+    .catchall {:try_start_4 .. :try_end_33} :catchall_39
 
     .line 38
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_38
 
     invoke-interface {v0}, Lcom/winlator/xconnector/XStreamLock;->close()V
 
     .line 39
     .end local v0    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :cond_0
+    :cond_38
     return-void
 
     .line 27
     .restart local v0    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :catchall_0
+    :catchall_39
     move-exception v1
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_44
 
-    :try_start_1
+    :try_start_3c
     invoke-interface {v0}, Lcom/winlator/xconnector/XStreamLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_3f
+    .catchall {:try_start_3c .. :try_end_3f} :catchall_40
 
-    goto :goto_0
+    goto :goto_44
 
-    :catchall_1
+    :catchall_40
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_1
-    :goto_0
+    :cond_44
+    :goto_44
     throw v1
 .end method

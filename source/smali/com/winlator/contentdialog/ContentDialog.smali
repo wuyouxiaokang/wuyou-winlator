@@ -13,7 +13,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$098ribEMbFGyaiQHunyPEA_RyMY(Lcom/winlator/contentdialog/ContentDialog;Landroid/view/View;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/contentdialog/ContentDialog;->lambda$new$0(Landroid/view/View;)V
@@ -22,7 +22,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$NPqsT49j97r0GufDrEsp85qu7VY(Lcom/winlator/contentdialog/ContentDialog;Landroid/view/View;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/contentdialog/ContentDialog;->lambda$new$1(Landroid/view/View;)V
@@ -31,7 +31,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$VEe4aAyZ54do_79GNxWZpTpDsog(Landroid/widget/ListView;Lcom/winlator/core/Callback;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/contentdialog/ContentDialog;->lambda$showSelectionList$3(Landroid/widget/ListView;Lcom/winlator/core/Callback;)V
@@ -40,7 +40,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$bMdilFhZfw9Ho3PQnEufSop5o3k(Landroid/widget/EditText;Lcom/winlator/core/Callback;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/contentdialog/ContentDialog;->lambda$prompt$2(Landroid/widget/EditText;Lcom/winlator/core/Callback;)V
@@ -49,7 +49,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;)V
-    .locals 1
+    .registers 3
     .param p1, "context"    # Landroid/content/Context;
 
     .line 30
@@ -62,7 +62,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;I)V
-    .locals 3
+    .registers 6
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "layoutResId"    # I
 
@@ -87,7 +87,7 @@
     iput-object v0, p0, Lcom/winlator/contentdialog/ContentDialog;->contentView:Landroid/view/View;
 
     .line 37
-    if-lez p2, :cond_0
+    if-lez p2, :cond_30
 
     .line 38
     iget-object v0, p0, Lcom/winlator/contentdialog/ContentDialog;->contentView:Landroid/view/View;
@@ -122,7 +122,7 @@
     .line 44
     .end local v0    # "frameLayout":Landroid/widget/FrameLayout;
     .end local v1    # "view":Landroid/view/View;
-    :cond_0
+    :cond_30
     iget-object v0, p0, Lcom/winlator/contentdialog/ContentDialog;->contentView:Landroid/view/View;
 
     const v1, 0x7f09000e
@@ -166,7 +166,7 @@
 .end method
 
 .method public static confirm(Landroid/content/Context;ILjava/lang/Runnable;)V
-    .locals 2
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "msgResId"    # I
     .param p2, "callback"    # Ljava/lang/Runnable;
@@ -198,20 +198,20 @@
 .end method
 
 .method private synthetic lambda$new$0(Landroid/view/View;)V
-    .locals 1
+    .registers 3
     .param p1, "v"    # Landroid/view/View;
 
     .line 46
     iget-object v0, p0, Lcom/winlator/contentdialog/ContentDialog;->onConfirmCallback:Ljava/lang/Runnable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     iget-object v0, p0, Lcom/winlator/contentdialog/ContentDialog;->onConfirmCallback:Ljava/lang/Runnable;
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
     .line 47
-    :cond_0
+    :cond_9
     invoke-virtual {p0}, Landroid/app/Dialog;->dismiss()V
 
     .line 48
@@ -219,20 +219,20 @@
 .end method
 
 .method private synthetic lambda$new$1(Landroid/view/View;)V
-    .locals 1
+    .registers 3
     .param p1, "v"    # Landroid/view/View;
 
     .line 52
     iget-object v0, p0, Lcom/winlator/contentdialog/ContentDialog;->onCancelCallback:Ljava/lang/Runnable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     iget-object v0, p0, Lcom/winlator/contentdialog/ContentDialog;->onCancelCallback:Ljava/lang/Runnable;
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
     .line 53
-    :cond_0
+    :cond_9
     invoke-virtual {p0}, Landroid/app/Dialog;->dismiss()V
 
     .line 54
@@ -240,7 +240,7 @@
 .end method
 
 .method private static synthetic lambda$prompt$2(Landroid/widget/EditText;Lcom/winlator/core/Callback;)V
-    .locals 2
+    .registers 4
     .param p0, "editText"    # Landroid/widget/EditText;
     .param p1, "callback"    # Lcom/winlator/core/Callback;
 
@@ -263,17 +263,17 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_15
 
     invoke-interface {p1, v0}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
 
     .line 169
-    :cond_0
+    :cond_15
     return-void
 .end method
 
 .method private static synthetic lambda$showSelectionList$3(Landroid/widget/ListView;Lcom/winlator/core/Callback;)V
-    .locals 4
+    .registers 6
     .param p0, "listView"    # Landroid/widget/ListView;
     .param p1, "callback"    # Lcom/winlator/core/Callback;
 
@@ -293,19 +293,19 @@
     const/4 v2, 0x0
 
     .local v2, "i":I
-    :goto_0
+    :goto_a
     invoke-virtual {v1}, Landroid/util/SparseBooleanArray;->size()I
 
     move-result v3
 
-    if-ge v2, v3, :cond_1
+    if-ge v2, v3, :cond_24
 
     .line 193
     invoke-virtual {v1, v2}, Landroid/util/SparseBooleanArray;->valueAt(I)Z
 
     move-result v3
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_21
 
     invoke-virtual {v1, v2}, Landroid/util/SparseBooleanArray;->keyAt(I)I
 
@@ -318,12 +318,12 @@
     invoke-virtual {v0, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 192
-    :cond_0
+    :cond_21
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_a
 
-    :cond_1
+    :cond_24
     nop
 
     .line 195
@@ -335,7 +335,7 @@
 .end method
 
 .method public static prompt(Landroid/content/Context;ILjava/lang/String;Lcom/winlator/core/Callback;)V
-    .locals 3
+    .registers 7
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "titleResId"    # I
     .param p2, "defaultText"    # Ljava/lang/String;
@@ -363,12 +363,12 @@
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setHint(I)V
 
     .line 162
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_19
 
     invoke-virtual {v1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 163
-    :cond_0
+    :cond_19
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
@@ -391,7 +391,7 @@
 .end method
 
 .method public static showSelectionList(Landroid/content/Context;I[Ljava/lang/String;ZLcom/winlator/core/Callback;)V
-    .locals 1
+    .registers 6
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "titleResId"    # I
     .param p2, "items"    # [Ljava/lang/String;
@@ -410,7 +410,7 @@
 .end method
 
 .method public static showSelectionList(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/String;ZLcom/winlator/core/Callback;)V
-    .locals 4
+    .registers 9
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "title"    # Ljava/lang/String;
     .param p2, "items"    # [Ljava/lang/String;
@@ -445,31 +445,31 @@
     iput v3, v2, Landroid/view/ViewGroup$LayoutParams;->width:I
 
     .line 183
-    if-eqz p3, :cond_0
+    if-eqz p3, :cond_1c
 
     const/4 v2, 0x2
 
-    goto :goto_0
+    goto :goto_1d
 
-    :cond_0
+    :cond_1c
     const/4 v2, 0x1
 
-    :goto_0
+    :goto_1d
     invoke-virtual {v1, v2}, Landroid/widget/AbsListView;->setChoiceMode(I)V
 
     .line 184
-    if-eqz p3, :cond_1
+    if-eqz p3, :cond_26
 
     const v2, 0x7f0c00a2
 
-    goto :goto_1
+    goto :goto_29
 
-    :cond_1
+    :cond_26
     const v2, 0x7f0c00a3
 
     .line 185
     .local v2, "layoutResId":I
-    :goto_1
+    :goto_29
     new-instance v3, Landroid/widget/ArrayAdapter;
 
     invoke-direct {v3, p0, v2, p2}, Landroid/widget/ArrayAdapter;-><init>(Landroid/content/Context;I[Ljava/lang/Object;)V
@@ -501,7 +501,7 @@
 
 # virtual methods
 .method public getContentView()Landroid/view/View;
-    .locals 1
+    .registers 2
 
     .line 60
     iget-object v0, p0, Lcom/winlator/contentdialog/ContentDialog;->contentView:Landroid/view/View;
@@ -510,7 +510,7 @@
 .end method
 
 .method public setBottomBarText(Ljava/lang/String;)V
-    .locals 2
+    .registers 4
     .param p1, "bottomBarText"    # Ljava/lang/String;
 
     .line 97
@@ -524,13 +524,13 @@
 
     .line 99
     .local v0, "tvBottomBarText":Landroid/widget/TextView;
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_19
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_19
 
     .line 100
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -540,10 +540,10 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    goto :goto_0
+    goto :goto_23
 
     .line 104
-    :cond_0
+    :cond_19
     const-string v1, ""
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -554,12 +554,12 @@
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
     .line 107
-    :goto_0
+    :goto_23
     return-void
 .end method
 
 .method public setIcon(I)V
-    .locals 2
+    .registers 4
     .param p1, "iconResId"    # I
 
     .line 77
@@ -585,7 +585,7 @@
 .end method
 
 .method public setMessage(II)V
-    .locals 1
+    .registers 4
     .param p1, "msgResId"    # I
     .param p2, "iconResId"    # I
 
@@ -605,7 +605,7 @@
 .end method
 
 .method public setMessage(Ljava/lang/String;I)V
-    .locals 4
+    .registers 7
     .param p1, "message"    # Ljava/lang/String;
     .param p2, "iconResId"    # I
 
@@ -635,13 +635,13 @@
     invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setVisibility(I)V
 
     .line 126
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_2f
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_2f
 
     .line 127
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -652,7 +652,7 @@
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
 
     .line 130
-    if-lez p2, :cond_1
+    if-lez p2, :cond_37
 
     .line 131
     invoke-virtual {v1, p2}, Landroid/widget/ImageView;->setImageResource(I)V
@@ -660,10 +660,10 @@
     .line 132
     invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    goto :goto_0
+    goto :goto_37
 
     .line 136
-    :cond_0
+    :cond_2f
     const-string v3, ""
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -672,13 +672,13 @@
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
 
     .line 139
-    :cond_1
-    :goto_0
+    :cond_37
+    :goto_37
     return-void
 .end method
 
 .method public setOnCancelCallback(Ljava/lang/Runnable;)V
-    .locals 0
+    .registers 2
     .param p1, "onCancelCallback"    # Ljava/lang/Runnable;
 
     .line 68
@@ -689,7 +689,7 @@
 .end method
 
 .method public setOnConfirmCallback(Ljava/lang/Runnable;)V
-    .locals 0
+    .registers 2
     .param p1, "onConfirmCallback"    # Ljava/lang/Runnable;
 
     .line 64
@@ -700,7 +700,7 @@
 .end method
 
 .method public setTitle(I)V
-    .locals 1
+    .registers 3
     .param p1, "titleResId"    # I
 
     .line 73
@@ -719,7 +719,7 @@
 .end method
 
 .method public setTitle(Ljava/lang/String;)V
-    .locals 3
+    .registers 5
     .param p1, "title"    # Ljava/lang/String;
 
     .line 83
@@ -743,13 +743,13 @@
 
     .line 86
     .local v1, "tvTitle":Landroid/widget/TextView;
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_22
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_22
 
     .line 87
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -759,10 +759,10 @@
 
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
 
-    goto :goto_0
+    goto :goto_2c
 
     .line 91
-    :cond_0
+    :cond_22
     const-string v2, ""
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -773,6 +773,6 @@
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
 
     .line 94
-    :goto_0
+    :goto_2c
     return-void
 .end method

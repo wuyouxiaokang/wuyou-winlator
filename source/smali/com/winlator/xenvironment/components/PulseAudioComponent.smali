@@ -19,7 +19,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 17
     const/4 v0, -0x1
@@ -37,7 +37,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/xconnector/UnixSocketConfig;)V
-    .locals 1
+    .registers 3
     .param p1, "socketConfig"    # Lcom/winlator/xconnector/UnixSocketConfig;
 
     .line 22
@@ -61,7 +61,7 @@
 .end method
 
 .method private execPulseAudio()I
-    .locals 9
+    .registers 10
 
     .line 61
     iget-object v0, p0, Lcom/winlator/xenvironment/EnvironmentComponent;->environment:Lcom/winlator/xenvironment/XEnvironment;
@@ -96,7 +96,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_25
 
     .line 65
     invoke-virtual {v2}, Ljava/io/File;->mkdirs()Z
@@ -107,7 +107,7 @@
     invoke-static {v2, v3}, Lcom/winlator/core/FileUtils;->chmod(Ljava/io/File;I)V
 
     .line 69
-    :cond_0
+    :cond_25
     new-instance v3, Ljava/io/File;
 
     const-string v4, "default.pa"
@@ -375,7 +375,7 @@
 
 # virtual methods
 .method public setPerformanceMode(I)V
-    .locals 1
+    .registers 3
     .param p1, "performanceMode"    # I
 
     .line 57
@@ -388,7 +388,7 @@
 .end method
 
 .method public setVolume(F)V
-    .locals 0
+    .registers 2
     .param p1, "volume"    # F
 
     .line 49
@@ -399,7 +399,7 @@
 .end method
 
 .method public start()V
-    .locals 2
+    .registers 3
 
     .line 28
     sget-object v0, Lcom/winlator/xenvironment/components/PulseAudioComponent;->lock:Ljava/lang/Object;
@@ -407,7 +407,7 @@
     monitor-enter v0
 
     .line 29
-    :try_start_0
+    :try_start_3
     invoke-virtual {p0}, Lcom/winlator/xenvironment/components/PulseAudioComponent;->stop()V
 
     .line 30
@@ -424,18 +424,18 @@
     return-void
 
     .line 31
-    :catchall_0
+    :catchall_e
     move-exception v1
 
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_10
+    .catchall {:try_start_3 .. :try_end_10} :catchall_e
 
     throw v1
 .end method
 
 .method public stop()V
-    .locals 3
+    .registers 4
 
     .line 36
     sget-object v0, Lcom/winlator/xenvironment/components/PulseAudioComponent;->lock:Ljava/lang/Object;
@@ -443,12 +443,12 @@
     monitor-enter v0
 
     .line 37
-    :try_start_0
+    :try_start_3
     sget v1, Lcom/winlator/xenvironment/components/PulseAudioComponent;->pid:I
 
     const/4 v2, -0x1
 
-    if-eq v1, v2, :cond_0
+    if-eq v1, v2, :cond_12
 
     .line 38
     sget v1, Lcom/winlator/xenvironment/components/PulseAudioComponent;->pid:I
@@ -458,26 +458,26 @@
     .line 39
     sput v2, Lcom/winlator/xenvironment/components/PulseAudioComponent;->pid:I
 
-    goto :goto_0
+    goto :goto_12
 
     .line 41
-    :catchall_0
+    :catchall_10
     move-exception v1
 
-    goto :goto_1
+    goto :goto_14
 
-    :cond_0
-    :goto_0
+    :cond_12
+    :goto_12
     monitor-exit v0
 
     .line 42
     return-void
 
     .line 41
-    :goto_1
+    :goto_14
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_15
+    .catchall {:try_start_3 .. :try_end_15} :catchall_10
 
     throw v1
 .end method

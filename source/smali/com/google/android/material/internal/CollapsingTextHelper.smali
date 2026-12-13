@@ -135,7 +135,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 2
+    .registers 2
 
     .line 70
     const/4 v0, 0x0
@@ -150,7 +150,7 @@
     .line 81
     sget-object v0, Lcom/google/android/material/internal/CollapsingTextHelper;->DEBUG_DRAW_PAINT:Landroid/graphics/Paint;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_18
 
     .line 82
     sget-object v0, Lcom/google/android/material/internal/CollapsingTextHelper;->DEBUG_DRAW_PAINT:Landroid/graphics/Paint;
@@ -167,12 +167,12 @@
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
     .line 85
-    :cond_0
+    :cond_18
     return-void
 .end method
 
 .method public constructor <init>(Landroid/view/View;)V
-    .locals 2
+    .registers 4
     .param p1, "view"    # Landroid/view/View;
 
     .line 163
@@ -271,7 +271,7 @@
 .end method
 
 .method private static blendColors(IIF)I
-    .locals 9
+    .registers 12
     .param p0, "color1"    # I
     .param p1, "color2"    # I
     .param p2, "ratio"    # F
@@ -379,7 +379,7 @@
 .end method
 
 .method private calculateBaseOffsets(Z)V
-    .locals 11
+    .registers 13
     .param p1, "forceRecalculate"    # Z
 
     .line 654
@@ -394,11 +394,11 @@
     .line 658
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textToDraw:Ljava/lang/CharSequence;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_22
 
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textLayout:Landroid/text/StaticLayout;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_22
 
     .line 659
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textToDraw:Ljava/lang/CharSequence;
@@ -423,14 +423,14 @@
     iput-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textToDrawCollapsed:Ljava/lang/CharSequence;
 
     .line 662
-    :cond_0
+    :cond_22
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textToDrawCollapsed:Ljava/lang/CharSequence;
 
     const/4 v2, 0x0
 
     const/4 v3, 0x0
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_37
 
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textPaint:Landroid/text/TextPaint;
 
@@ -447,14 +447,14 @@
 
     move-result v1
 
-    goto :goto_0
+    goto :goto_38
 
-    :cond_1
+    :cond_37
     move v1, v2
 
     .line 666
     .local v1, "width":F
-    :goto_0
+    :goto_38
     iget v4, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedTextGravity:I
 
     iget-boolean v5, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->isRtl:Z
@@ -470,7 +470,7 @@
 
     const/high16 v6, 0x40000000    # 2.0f
 
-    sparse-switch v5, :sswitch_data_0
+    sparse-switch v5, :sswitch_data_14c
 
     .line 680
     iget-object v5, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textPaint:Landroid/text/TextPaint;
@@ -503,11 +503,11 @@
 
     iput v7, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedDrawY:F
 
-    goto :goto_1
+    goto :goto_77
 
     .line 673
     .end local v5    # "textOffset":F
-    :sswitch_0
+    :sswitch_60
     iget-object v5, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedBounds:Landroid/graphics/Rect;
 
     iget v5, v5, Landroid/graphics/Rect;->bottom:I
@@ -525,10 +525,10 @@
     iput v5, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedDrawY:F
 
     .line 674
-    goto :goto_1
+    goto :goto_77
 
     .line 676
-    :sswitch_1
+    :sswitch_6f
     iget-object v5, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedBounds:Landroid/graphics/Rect;
 
     iget v5, v5, Landroid/graphics/Rect;->top:I
@@ -541,12 +541,12 @@
     nop
 
     .line 685
-    :goto_1
+    :goto_77
     const v5, 0x800007
 
     and-int v7, v4, v5
 
-    sparse-switch v7, :sswitch_data_1
+    sparse-switch v7, :sswitch_data_156
 
     .line 694
     iget-object v7, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedBounds:Landroid/graphics/Rect;
@@ -557,10 +557,10 @@
 
     iput v7, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedDrawX:F
 
-    goto :goto_2
+    goto :goto_9d
 
     .line 690
-    :sswitch_2
+    :sswitch_87
     iget-object v7, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedBounds:Landroid/graphics/Rect;
 
     iget v7, v7, Landroid/graphics/Rect;->right:I
@@ -572,10 +572,10 @@
     iput v7, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedDrawX:F
 
     .line 691
-    goto :goto_2
+    goto :goto_9d
 
     .line 687
-    :sswitch_3
+    :sswitch_90
     iget-object v7, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedBounds:Landroid/graphics/Rect;
 
     invoke-virtual {v7}, Landroid/graphics/Rect;->centerX()I
@@ -594,7 +594,7 @@
     nop
 
     .line 698
-    :goto_2
+    :goto_9d
     iget v7, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTextSize:F
 
     invoke-direct {p0, v7, p1}, Lcom/google/android/material/internal/CollapsingTextHelper;->calculateUsingTextSize(FZ)V
@@ -602,7 +602,7 @@
     .line 699
     iget-object v7, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textLayout:Landroid/text/StaticLayout;
 
-    if-eqz v7, :cond_2
+    if-eqz v7, :cond_ae
 
     iget-object v7, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textLayout:Landroid/text/StaticLayout;
 
@@ -612,17 +612,17 @@
 
     int-to-float v7, v7
 
-    goto :goto_3
+    goto :goto_af
 
-    :cond_2
+    :cond_ae
     move v7, v2
 
     .line 701
     .local v7, "expandedTextHeight":F
-    :goto_3
+    :goto_af
     iget-object v8, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textToDraw:Ljava/lang/CharSequence;
 
-    if-eqz v8, :cond_3
+    if-eqz v8, :cond_c2
 
     iget-object v8, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textPaint:Landroid/text/TextPaint;
 
@@ -639,23 +639,23 @@
 
     move-result v8
 
-    goto :goto_4
+    goto :goto_c3
 
-    :cond_3
+    :cond_c2
     move v8, v2
 
     .line 703
     .local v8, "measuredWidth":F
-    :goto_4
+    :goto_c3
     iget-object v9, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textLayout:Landroid/text/StaticLayout;
 
     const/4 v10, 0x1
 
-    if-eqz v9, :cond_4
+    if-eqz v9, :cond_d4
 
     iget v9, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->maxLines:I
 
-    if-le v9, v10, :cond_4
+    if-le v9, v10, :cond_d4
 
     iget-object v9, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textLayout:Landroid/text/StaticLayout;
 
@@ -666,22 +666,22 @@
 
     int-to-float v9, v9
 
-    goto :goto_5
+    goto :goto_d5
 
-    :cond_4
+    :cond_d4
     move v9, v8
 
-    :goto_5
+    :goto_d5
     move v1, v9
 
     .line 706
     iget-object v9, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textLayout:Landroid/text/StaticLayout;
 
-    if-eqz v9, :cond_6
+    if-eqz v9, :cond_ed
 
     iget v2, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->maxLines:I
 
-    if-le v2, v10, :cond_5
+    if-le v2, v10, :cond_e6
 
     iget-object v2, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textLayout:Landroid/text/StaticLayout;
 
@@ -692,21 +692,21 @@
 
     int-to-float v2, v2
 
-    goto :goto_6
+    goto :goto_ee
 
-    :cond_5
+    :cond_e6
     iget-object v2, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textLayout:Landroid/text/StaticLayout;
 
     invoke-virtual {v2, v3}, Landroid/text/Layout;->getLineLeft(I)F
 
     move-result v2
 
-    goto :goto_6
+    goto :goto_ee
 
-    :cond_6
+    :cond_ed
     nop
 
-    :goto_6
+    :goto_ee
     iput v2, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedFirstLineDrawX:F
 
     .line 711
@@ -723,7 +723,7 @@
     .local v2, "expandedAbsGravity":I
     and-int/lit8 v3, v2, 0x70
 
-    sparse-switch v3, :sswitch_data_2
+    sparse-switch v3, :sswitch_data_160
 
     .line 724
     div-float v3, v7, v6
@@ -742,11 +742,11 @@
 
     iput v9, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedDrawY:F
 
-    goto :goto_7
+    goto :goto_122
 
     .line 717
     .end local v3    # "textOffset":F
-    :sswitch_4
+    :sswitch_10a
     iget-object v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedBounds:Landroid/graphics/Rect;
 
     iget v3, v3, Landroid/graphics/Rect;->bottom:I
@@ -766,10 +766,10 @@
     iput v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedDrawY:F
 
     .line 718
-    goto :goto_7
+    goto :goto_122
 
     .line 720
-    :sswitch_5
+    :sswitch_11a
     iget-object v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedBounds:Landroid/graphics/Rect;
 
     iget v3, v3, Landroid/graphics/Rect;->top:I
@@ -782,10 +782,10 @@
     nop
 
     .line 729
-    :goto_7
+    :goto_122
     and-int v3, v2, v5
 
-    sparse-switch v3, :sswitch_data_3
+    sparse-switch v3, :sswitch_data_16a
 
     .line 738
     iget-object v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedBounds:Landroid/graphics/Rect;
@@ -796,10 +796,10 @@
 
     iput v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedDrawX:F
 
-    goto :goto_8
+    goto :goto_145
 
     .line 734
-    :sswitch_6
+    :sswitch_12f
     iget-object v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedBounds:Landroid/graphics/Rect;
 
     iget v3, v3, Landroid/graphics/Rect;->right:I
@@ -811,10 +811,10 @@
     iput v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedDrawX:F
 
     .line 735
-    goto :goto_8
+    goto :goto_145
 
     .line 731
-    :sswitch_7
+    :sswitch_138
     iget-object v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedBounds:Landroid/graphics/Rect;
 
     invoke-virtual {v3}, Landroid/graphics/Rect;->centerX()I
@@ -833,7 +833,7 @@
     nop
 
     .line 743
-    :goto_8
+    :goto_145
     invoke-direct {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->clearTexture()V
 
     .line 745
@@ -842,33 +842,33 @@
     .line 746
     return-void
 
-    :sswitch_data_0
+    :sswitch_data_14c
     .sparse-switch
-        0x30 -> :sswitch_1
-        0x50 -> :sswitch_0
+        0x30 -> :sswitch_6f
+        0x50 -> :sswitch_60
     .end sparse-switch
 
-    :sswitch_data_1
+    :sswitch_data_156
     .sparse-switch
-        0x1 -> :sswitch_3
-        0x5 -> :sswitch_2
+        0x1 -> :sswitch_90
+        0x5 -> :sswitch_87
     .end sparse-switch
 
-    :sswitch_data_2
+    :sswitch_data_160
     .sparse-switch
-        0x30 -> :sswitch_5
-        0x50 -> :sswitch_4
+        0x30 -> :sswitch_11a
+        0x50 -> :sswitch_10a
     .end sparse-switch
 
-    :sswitch_data_3
+    :sswitch_data_16a
     .sparse-switch
-        0x1 -> :sswitch_7
-        0x5 -> :sswitch_6
+        0x1 -> :sswitch_138
+        0x5 -> :sswitch_12f
     .end sparse-switch
 .end method
 
 .method private calculateCurrentOffsets()V
-    .locals 1
+    .registers 2
 
     .line 542
     iget v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedFraction:F
@@ -880,7 +880,7 @@
 .end method
 
 .method private calculateFadeModeTextAlpha(F)F
-    .locals 4
+    .registers 6
     .param p1, "fraction"    # F
 
     .line 615
@@ -892,7 +892,7 @@
 
     const/high16 v2, 0x3f800000    # 1.0f
 
-    if-gtz v0, :cond_0
+    if-gtz v0, :cond_12
 
     .line 616
     iget v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->fadeModeStartFraction:F
@@ -906,7 +906,7 @@
     return v0
 
     .line 623
-    :cond_0
+    :cond_12
     iget v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->fadeModeThresholdFraction:F
 
     invoke-static {v1, v2, v0, v2, p1}, Lcom/google/android/material/animation/AnimationUtils;->lerp(FFFFF)F
@@ -917,7 +917,7 @@
 .end method
 
 .method private calculateFadeModeThresholdFraction()F
-    .locals 3
+    .registers 4
 
     .line 306
     iget v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->fadeModeStartFraction:F
@@ -938,7 +938,7 @@
 .end method
 
 .method private calculateIsRtl(Ljava/lang/CharSequence;)Z
-    .locals 2
+    .registers 4
     .param p1, "text"    # Ljava/lang/CharSequence;
 
     .line 858
@@ -950,25 +950,25 @@
     .local v0, "defaultIsRtl":Z
     iget-boolean v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->isRtlTextDirectionHeuristicsEnabled:Z
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_d
 
     .line 860
     invoke-direct {p0, p1, v0}, Lcom/google/android/material/internal/CollapsingTextHelper;->isTextDirectionHeuristicsIsRtl(Ljava/lang/CharSequence;Z)Z
 
     move-result v1
 
-    goto :goto_0
+    goto :goto_e
 
-    :cond_0
+    :cond_d
     move v1, v0
 
     .line 859
-    :goto_0
+    :goto_e
     return v1
 .end method
 
 .method private calculateOffsets(F)V
-    .locals 7
+    .registers 9
     .param p1, "fraction"    # F
 
     .line 546
@@ -977,14 +977,14 @@
     .line 548
     iget-boolean v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->fadeModeEnabled:Z
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_35
 
     .line 549
     iget v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->fadeModeThresholdFraction:F
 
     cmpg-float v0, p1, v0
 
-    if-gez v0, :cond_0
+    if-gez v0, :cond_1c
 
     .line 550
     const/4 v0, 0x0
@@ -1005,11 +1005,11 @@
 
     invoke-direct {p0, v1}, Lcom/google/android/material/internal/CollapsingTextHelper;->setInterpolatedTextSize(F)V
 
-    goto :goto_0
+    goto :goto_5b
 
     .line 556
     .end local v0    # "textBlendFraction":F
-    :cond_0
+    :cond_1c
     const/high16 v0, 0x3f800000    # 1.0f
 
     .line 557
@@ -1040,11 +1040,11 @@
 
     invoke-direct {p0, v1}, Lcom/google/android/material/internal/CollapsingTextHelper;->setInterpolatedTextSize(F)V
 
-    goto :goto_0
+    goto :goto_5b
 
     .line 563
     .end local v0    # "textBlendFraction":F
-    :cond_1
+    :cond_35
     move v0, p1
 
     .line 564
@@ -1090,7 +1090,7 @@
     invoke-direct {p0, v1}, Lcom/google/android/material/internal/CollapsingTextHelper;->setInterpolatedTextSize(F)V
 
     .line 571
-    :goto_0
+    :goto_5b
     const/high16 v1, 0x3f800000    # 1.0f
 
     sub-float v2, v1, p1
@@ -1123,7 +1123,7 @@
 
     iget-object v2, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTextColor:Landroid/content/res/ColorStateList;
 
-    if-eq v1, v2, :cond_2
+    if-eq v1, v2, :cond_8c
 
     .line 578
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textPaint:Landroid/text/TextPaint;
@@ -1145,10 +1145,10 @@
     .line 578
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    goto :goto_1
+    goto :goto_95
 
     .line 582
-    :cond_2
+    :cond_8c
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textPaint:Landroid/text/TextPaint;
 
     invoke-virtual {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->getCurrentCollapsedTextColor()I
@@ -1158,7 +1158,7 @@
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
 
     .line 585
-    :goto_1
+    :goto_95
     nop
 
     .line 586
@@ -1168,7 +1168,7 @@
 
     cmpl-float v1, v1, v2
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_ae
 
     .line 587
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textPaint:Landroid/text/TextPaint;
@@ -1187,10 +1187,10 @@
     .line 587
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setLetterSpacing(F)V
 
-    goto :goto_2
+    goto :goto_b5
 
     .line 594
-    :cond_3
+    :cond_ae
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textPaint:Landroid/text/TextPaint;
 
     iget v2, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedLetterSpacing:F
@@ -1198,7 +1198,7 @@
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setLetterSpacing(F)V
 
     .line 598
-    :goto_2
+    :goto_b5
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textPaint:Landroid/text/TextPaint;
 
     iget v2, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedShadowRadius:F
@@ -1254,7 +1254,7 @@
     .line 605
     iget-boolean v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->fadeModeEnabled:Z
 
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_f4
 
     .line 606
     invoke-direct {p0, p1}, Lcom/google/android/material/internal/CollapsingTextHelper;->calculateFadeModeTextAlpha(F)F
@@ -1275,7 +1275,7 @@
 
     .line 610
     .end local v1    # "textAlpha":I
-    :cond_4
+    :cond_f4
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->view:Landroid/view/View;
 
     invoke-static {v1}, Landroidx/core/view/ViewCompat;->postInvalidateOnAnimation(Landroid/view/View;)V
@@ -1285,7 +1285,7 @@
 .end method
 
 .method private calculateUsingTextSize(F)V
-    .locals 1
+    .registers 3
     .param p1, "textSize"    # F
 
     .line 890
@@ -1298,20 +1298,20 @@
 .end method
 
 .method private calculateUsingTextSize(FZ)V
-    .locals 10
+    .registers 13
     .param p1, "textSize"    # F
     .param p2, "forceRecalculate"    # Z
 
     .line 895
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->text:Ljava/lang/CharSequence;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_5
 
     .line 896
     return-void
 
     .line 899
-    :cond_0
+    :cond_5
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedBounds:Landroid/graphics/Rect;
 
     invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
@@ -1344,7 +1344,7 @@
 
     const/high16 v4, 0x3f800000    # 1.0f
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_2f
 
     .line 907
     iget v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedTextSize:F
@@ -1358,7 +1358,7 @@
 
     iget-object v6, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedTypeface:Landroid/graphics/Typeface;
 
-    if-eq v5, v6, :cond_1
+    if-eq v5, v6, :cond_2d
 
     .line 910
     iget-object v5, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedTypeface:Landroid/graphics/Typeface;
@@ -1369,16 +1369,16 @@
     const/4 v2, 0x1
 
     .line 913
-    :cond_1
+    :cond_2d
     move v5, v0
 
     .local v5, "availableWidth":F
-    goto :goto_2
+    goto :goto_66
 
     .line 915
     .end local v3    # "newTextSize":F
     .end local v5    # "availableWidth":F
-    :cond_2
+    :cond_2f
     iget v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTextSize:F
 
     .line 916
@@ -1387,7 +1387,7 @@
 
     iget-object v6, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTypeface:Landroid/graphics/Typeface;
 
-    if-eq v5, v6, :cond_3
+    if-eq v5, v6, :cond_3c
 
     .line 917
     iget-object v5, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTypeface:Landroid/graphics/Typeface;
@@ -1398,22 +1398,22 @@
     const/4 v2, 0x1
 
     .line 920
-    :cond_3
+    :cond_3c
     iget v5, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTextSize:F
 
     invoke-static {p1, v5}, Lcom/google/android/material/internal/CollapsingTextHelper;->isClose(FF)Z
 
     move-result v5
 
-    if-eqz v5, :cond_4
+    if-eqz v5, :cond_47
 
     .line 922
     iput v4, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->scale:F
 
-    goto :goto_0
+    goto :goto_4d
 
     .line 925
-    :cond_4
+    :cond_47
     iget v5, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTextSize:F
 
     div-float v5, p1, v5
@@ -1421,7 +1421,7 @@
     iput v5, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->scale:F
 
     .line 928
-    :goto_0
+    :goto_4d
     iget v5, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedTextSize:F
 
     iget v6, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTextSize:F
@@ -1434,7 +1434,7 @@
 
     .line 933
     .local v6, "scaledDownWidth":F
-    if-eqz p2, :cond_5
+    if-eqz p2, :cond_59
 
     .line 936
     move v7, v1
@@ -1442,14 +1442,14 @@
     move v5, v7
 
     .local v7, "availableWidth":F
-    goto :goto_2
+    goto :goto_66
 
     .line 943
     .end local v7    # "availableWidth":F
-    :cond_5
+    :cond_59
     cmpl-float v7, v6, v0
 
-    if-lez v7, :cond_6
+    if-lez v7, :cond_64
 
     div-float v7, v0, v5
 
@@ -1458,18 +1458,18 @@
 
     move-result v7
 
-    goto :goto_1
+    goto :goto_65
 
-    :cond_6
+    :cond_64
     move v7, v1
 
-    :goto_1
+    :goto_65
     move v5, v7
 
     .line 949
     .end local v6    # "scaledDownWidth":F
     .local v5, "availableWidth":F
-    :goto_2
+    :goto_66
     const/4 v6, 0x0
 
     cmpl-float v6, v5, v6
@@ -1478,33 +1478,33 @@
 
     const/4 v8, 0x0
 
-    if-lez v6, :cond_9
+    if-lez v6, :cond_82
 
     .line 950
     iget v6, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->currentTextSize:F
 
     cmpl-float v6, v6, v3
 
-    if-nez v6, :cond_7
+    if-nez v6, :cond_79
 
     iget-boolean v6, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->boundsChanged:Z
 
-    if-nez v6, :cond_7
+    if-nez v6, :cond_79
 
-    if-eqz v2, :cond_8
+    if-eqz v2, :cond_7a
 
-    :cond_7
-    goto :goto_3
+    :cond_79
+    goto :goto_7c
 
-    :cond_8
+    :cond_7a
     move v6, v8
 
-    goto :goto_4
+    goto :goto_7d
 
-    :goto_3
+    :goto_7c
     move v6, v7
 
-    :goto_4
+    :goto_7d
     move v2, v6
 
     .line 951
@@ -1514,15 +1514,15 @@
     iput-boolean v8, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->boundsChanged:Z
 
     .line 955
-    :cond_9
+    :cond_82
     iget-object v6, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textToDraw:Ljava/lang/CharSequence;
 
-    if-eqz v6, :cond_a
+    if-eqz v6, :cond_88
 
-    if-eqz v2, :cond_d
+    if-eqz v2, :cond_c2
 
     .line 956
-    :cond_a
+    :cond_88
     iget-object v6, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textPaint:Landroid/text/TextPaint;
 
     iget v9, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->currentTextSize:F
@@ -1543,11 +1543,11 @@
 
     cmpl-float v4, v9, v4
 
-    if-eqz v4, :cond_b
+    if-eqz v4, :cond_9f
 
     move v8, v7
 
-    :cond_b
+    :cond_9f
     invoke-virtual {v6, v8}, Landroid/graphics/Paint;->setLinearText(Z)V
 
     .line 961
@@ -1564,11 +1564,11 @@
 
     move-result v4
 
-    if-eqz v4, :cond_c
+    if-eqz v4, :cond_b2
 
     iget v7, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->maxLines:I
 
-    :cond_c
+    :cond_b2
     iget-boolean v4, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->isRtl:Z
 
     invoke-direct {p0, v7, v5, v4}, Lcom/google/android/material/internal/CollapsingTextHelper;->createStaticLayout(IFZ)Landroid/text/StaticLayout;
@@ -1587,17 +1587,17 @@
     iput-object v4, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textToDraw:Ljava/lang/CharSequence;
 
     .line 965
-    :cond_d
+    :cond_c2
     return-void
 .end method
 
 .method private clearTexture()V
-    .locals 1
+    .registers 2
 
     .line 1043
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTitleTexture:Landroid/graphics/Bitmap;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     .line 1044
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTitleTexture:Landroid/graphics/Bitmap;
@@ -1610,12 +1610,12 @@
     iput-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTitleTexture:Landroid/graphics/Bitmap;
 
     .line 1047
-    :cond_0
+    :cond_c
     return-void
 .end method
 
 .method private createStaticLayout(IFZ)Landroid/text/StaticLayout;
-    .locals 4
+    .registers 8
     .param p1, "maxLines"    # I
     .param p2, "availableWidth"    # F
     .param p3, "isRtl"    # Z
@@ -1704,7 +1704,7 @@
 .end method
 
 .method private drawMultilineTransition(Landroid/graphics/Canvas;FF)V
-    .locals 11
+    .registers 15
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "currentExpandedX"    # F
     .param p3, "y"    # F
@@ -1787,7 +1787,7 @@
     .line 839
     iget-boolean v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->fadeModeEnabled:Z
 
-    if-nez v3, :cond_1
+    if-nez v3, :cond_77
 
     .line 841
     iget-object v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textToDrawCollapsed:Ljava/lang/CharSequence;
@@ -1808,7 +1808,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_5a
 
     .line 843
     invoke-virtual {v3}, Ljava/lang/String;->length()I
@@ -1822,7 +1822,7 @@
     move-result-object v3
 
     .line 846
-    :cond_0
+    :cond_5a
     iget-object v4, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textPaint:Landroid/text/TextPaint;
 
     invoke-virtual {v4, v0}, Landroid/graphics/Paint;->setAlpha(I)V
@@ -1860,17 +1860,17 @@
 
     .line 855
     .end local v3    # "tmp":Ljava/lang/String;
-    :cond_1
+    :cond_77
     return-void
 .end method
 
 .method private ensureExpandedTexture()V
-    .locals 5
+    .registers 6
 
     .line 988
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTitleTexture:Landroid/graphics/Bitmap;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_14
 
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedBounds:Landroid/graphics/Rect;
 
@@ -1878,7 +1878,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_14
 
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textToDraw:Ljava/lang/CharSequence;
 
@@ -1886,13 +1886,13 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_15
 
-    :cond_0
-    goto :goto_1
+    :cond_14
+    goto :goto_4c
 
     .line 992
-    :cond_1
+    :cond_15
     const/4 v0, 0x0
 
     invoke-direct {p0, v0}, Lcom/google/android/material/internal/CollapsingTextHelper;->calculateOffsets(F)V
@@ -1914,15 +1914,15 @@
 
     .line 996
     .local v1, "height":I
-    if-lez v0, :cond_2
+    if-lez v0, :cond_29
 
-    if-gtz v1, :cond_3
+    if-gtz v1, :cond_2a
 
-    :cond_2
-    goto :goto_0
+    :cond_29
+    goto :goto_4b
 
     .line 1000
-    :cond_3
+    :cond_2a
     sget-object v2, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
     invoke-static {v0, v1, v2}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
@@ -1947,7 +1947,7 @@
     .line 1004
     iget-object v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->texturePaint:Landroid/graphics/Paint;
 
-    if-nez v3, :cond_4
+    if-nez v3, :cond_4a
 
     .line 1006
     new-instance v3, Landroid/graphics/Paint;
@@ -1959,62 +1959,62 @@
     iput-object v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->texturePaint:Landroid/graphics/Paint;
 
     .line 1008
-    :cond_4
+    :cond_4a
     return-void
 
     .line 997
     .end local v2    # "c":Landroid/graphics/Canvas;
-    :goto_0
+    :goto_4b
     return-void
 
     .line 989
     .end local v0    # "width":I
     .end local v1    # "height":I
-    :goto_1
+    :goto_4c
     return-void
 .end method
 
 .method private getCollapsedTextLeftBound(II)F
-    .locals 3
+    .registers 6
     .param p1, "width"    # I
     .param p2, "gravity"    # I
 
     .line 247
     const/16 v0, 0x11
 
-    if-eq p2, v0, :cond_0
+    if-eq p2, v0, :cond_9
 
     and-int/lit8 v0, p2, 0x7
 
     const/4 v1, 0x1
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_a
 
-    :cond_0
-    goto :goto_3
+    :cond_9
+    goto :goto_41
 
     .line 250
-    :cond_1
+    :cond_a
     const v0, 0x800005
 
     and-int v1, p2, v0
 
-    if-eq v1, v0, :cond_2
+    if-eq v1, v0, :cond_16
 
     and-int/lit8 v0, p2, 0x5
 
     const/4 v1, 0x5
 
-    if-ne v0, v1, :cond_3
+    if-ne v0, v1, :cond_17
 
-    :cond_2
-    goto :goto_1
+    :cond_16
+    goto :goto_2c
 
     .line 254
-    :cond_3
+    :cond_17
     iget-boolean v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->isRtl:Z
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_26
 
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedBounds:Landroid/graphics/Rect;
 
@@ -2028,23 +2028,23 @@
 
     sub-float/2addr v0, v1
 
-    goto :goto_0
+    goto :goto_2b
 
-    :cond_4
+    :cond_26
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedBounds:Landroid/graphics/Rect;
 
     iget v0, v0, Landroid/graphics/Rect;->left:I
 
     int-to-float v0, v0
 
-    :goto_0
+    :goto_2b
     return v0
 
     .line 252
-    :goto_1
+    :goto_2c
     iget-boolean v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->isRtl:Z
 
-    if-eqz v0, :cond_5
+    if-eqz v0, :cond_36
 
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedBounds:Landroid/graphics/Rect;
 
@@ -2052,9 +2052,9 @@
 
     int-to-float v0, v0
 
-    goto :goto_2
+    goto :goto_40
 
-    :cond_5
+    :cond_36
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedBounds:Landroid/graphics/Rect;
 
     iget v0, v0, Landroid/graphics/Rect;->right:I
@@ -2067,11 +2067,11 @@
 
     sub-float/2addr v0, v1
 
-    :goto_2
+    :goto_40
     return v0
 
     .line 249
-    :goto_3
+    :goto_41
     int-to-float v0, p1
 
     const/high16 v1, 0x40000000    # 2.0f
@@ -2090,7 +2090,7 @@
 .end method
 
 .method private getCollapsedTextRightBound(Landroid/graphics/RectF;II)F
-    .locals 3
+    .registers 7
     .param p1, "bounds"    # Landroid/graphics/RectF;
     .param p2, "width"    # I
     .param p3, "gravity"    # I
@@ -2098,39 +2098,39 @@
     .line 259
     const/16 v0, 0x11
 
-    if-eq p3, v0, :cond_0
+    if-eq p3, v0, :cond_9
 
     and-int/lit8 v0, p3, 0x7
 
     const/4 v1, 0x1
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_a
 
-    :cond_0
-    goto :goto_3
+    :cond_9
+    goto :goto_3b
 
     .line 262
-    :cond_1
+    :cond_a
     const v0, 0x800005
 
     and-int v1, p3, v0
 
-    if-eq v1, v0, :cond_2
+    if-eq v1, v0, :cond_16
 
     and-int/lit8 v0, p3, 0x5
 
     const/4 v1, 0x5
 
-    if-ne v0, v1, :cond_3
+    if-ne v0, v1, :cond_17
 
-    :cond_2
-    goto :goto_1
+    :cond_16
+    goto :goto_29
 
     .line 266
-    :cond_3
+    :cond_17
     iget-boolean v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->isRtl:Z
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_21
 
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedBounds:Landroid/graphics/Rect;
 
@@ -2138,9 +2138,9 @@
 
     int-to-float v0, v0
 
-    goto :goto_0
+    goto :goto_28
 
-    :cond_4
+    :cond_21
     iget v0, p1, Landroid/graphics/RectF;->left:F
 
     invoke-virtual {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->calculateCollapsedTextWidth()F
@@ -2149,14 +2149,14 @@
 
     add-float/2addr v0, v1
 
-    :goto_0
+    :goto_28
     return v0
 
     .line 264
-    :goto_1
+    :goto_29
     iget-boolean v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->isRtl:Z
 
-    if-eqz v0, :cond_5
+    if-eqz v0, :cond_35
 
     iget v0, p1, Landroid/graphics/RectF;->left:F
 
@@ -2166,20 +2166,20 @@
 
     add-float/2addr v0, v1
 
-    goto :goto_2
+    goto :goto_3a
 
-    :cond_5
+    :cond_35
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedBounds:Landroid/graphics/Rect;
 
     iget v0, v0, Landroid/graphics/Rect;->right:I
 
     int-to-float v0, v0
 
-    :goto_2
+    :goto_3a
     return v0
 
     .line 261
-    :goto_3
+    :goto_3b
     int-to-float v0, p2
 
     const/high16 v1, 0x40000000    # 2.0f
@@ -2198,22 +2198,22 @@
 .end method
 
 .method private getCurrentColor(Landroid/content/res/ColorStateList;)I
-    .locals 2
+    .registers 4
     .param p1, "colorStateList"    # Landroid/content/res/ColorStateList;
 
     .line 644
     const/4 v0, 0x0
 
-    if-nez p1, :cond_0
+    if-nez p1, :cond_4
 
     .line 645
     return v0
 
     .line 647
-    :cond_0
+    :cond_4
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->state:[I
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_f
 
     .line 648
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->state:[I
@@ -2225,7 +2225,7 @@
     return v0
 
     .line 650
-    :cond_1
+    :cond_f
     invoke-virtual {p1}, Landroid/content/res/ColorStateList;->getDefaultColor()I
 
     move-result v0
@@ -2234,7 +2234,7 @@
 .end method
 
 .method private getCurrentExpandedTextColor()I
-    .locals 1
+    .registers 2
 
     .line 634
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTextColor:Landroid/content/res/ColorStateList;
@@ -2247,7 +2247,7 @@
 .end method
 
 .method private getTextPaintCollapsed(Landroid/text/TextPaint;)V
-    .locals 1
+    .registers 3
     .param p1, "textPaint"    # Landroid/text/TextPaint;
 
     .line 323
@@ -2273,7 +2273,7 @@
 .end method
 
 .method private getTextPaintExpanded(Landroid/text/TextPaint;)V
-    .locals 1
+    .registers 3
     .param p1, "textPaint"    # Landroid/text/TextPaint;
 
     .line 315
@@ -2299,13 +2299,13 @@
 .end method
 
 .method private interpolateBounds(F)V
-    .locals 4
+    .registers 6
     .param p1, "fraction"    # F
 
     .line 749
     iget-boolean v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->fadeModeEnabled:Z
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_15
 
     .line 750
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->currentBounds:Landroid/graphics/RectF;
@@ -2314,22 +2314,22 @@
 
     cmpg-float v1, p1, v1
 
-    if-gez v1, :cond_0
+    if-gez v1, :cond_f
 
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedBounds:Landroid/graphics/Rect;
 
-    goto :goto_0
+    goto :goto_11
 
-    :cond_0
+    :cond_f
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedBounds:Landroid/graphics/Rect;
 
-    :goto_0
+    :goto_11
     invoke-virtual {v0, v1}, Landroid/graphics/RectF;->set(Landroid/graphics/Rect;)V
 
-    goto :goto_1
+    goto :goto_5f
 
     .line 752
-    :cond_1
+    :cond_15
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->currentBounds:Landroid/graphics/RectF;
 
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedBounds:Landroid/graphics/Rect;
@@ -2417,12 +2417,12 @@
     iput v1, v0, Landroid/graphics/RectF;->bottom:F
 
     .line 760
-    :goto_1
+    :goto_5f
     return-void
 .end method
 
 .method private static isClose(FF)Z
-    .locals 2
+    .registers 4
     .param p0, "value"    # F
     .param p1, "targetValue"    # F
 
@@ -2437,21 +2437,21 @@
 
     cmpg-float v0, v0, v1
 
-    if-gez v0, :cond_0
+    if-gez v0, :cond_f
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_10
 
-    :cond_0
+    :cond_f
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_10
     return v0
 .end method
 
 .method private isDefaultIsRtl()Z
-    .locals 2
+    .registers 3
 
     .line 865
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->view:Landroid/view/View;
@@ -2462,34 +2462,34 @@
 
     const/4 v1, 0x1
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_a
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_a
     const/4 v1, 0x0
 
-    :goto_0
+    :goto_b
     return v1
 .end method
 
 .method private isTextDirectionHeuristicsIsRtl(Ljava/lang/CharSequence;Z)Z
-    .locals 3
+    .registers 6
     .param p1, "text"    # Ljava/lang/CharSequence;
     .param p2, "defaultIsRtl"    # Z
 
     .line 869
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_5
 
     sget-object v0, Landroidx/core/text/TextDirectionHeuristicsCompat;->FIRSTSTRONG_RTL:Landroidx/core/text/TextDirectionHeuristicCompat;
 
-    goto :goto_0
+    goto :goto_7
 
-    :cond_0
+    :cond_5
     sget-object v0, Landroidx/core/text/TextDirectionHeuristicsCompat;->FIRSTSTRONG_LTR:Landroidx/core/text/TextDirectionHeuristicCompat;
 
     .line 872
-    :goto_0
+    :goto_7
     invoke-interface {p1}, Ljava/lang/CharSequence;->length()I
 
     move-result v1
@@ -2505,14 +2505,14 @@
 .end method
 
 .method private static lerp(FFFLandroid/animation/TimeInterpolator;)F
-    .locals 1
+    .registers 5
     .param p0, "startValue"    # F
     .param p1, "endValue"    # F
     .param p2, "fraction"    # F
     .param p3, "interpolator"    # Landroid/animation/TimeInterpolator;
 
     .line 1128
-    if-eqz p3, :cond_0
+    if-eqz p3, :cond_6
 
     .line 1129
     invoke-interface {p3, p2}, Landroid/animation/TimeInterpolator;->getInterpolation(F)F
@@ -2520,7 +2520,7 @@
     move-result p2
 
     .line 1131
-    :cond_0
+    :cond_6
     invoke-static {p0, p1, p2}, Lcom/google/android/material/animation/AnimationUtils;->lerp(FFF)F
 
     move-result v0
@@ -2529,7 +2529,7 @@
 .end method
 
 .method private static rectEquals(Landroid/graphics/Rect;IIII)Z
-    .locals 1
+    .registers 6
     .param p0, "r"    # Landroid/graphics/Rect;
     .param p1, "left"    # I
     .param p2, "top"    # I
@@ -2539,33 +2539,33 @@
     .line 1135
     iget v0, p0, Landroid/graphics/Rect;->left:I
 
-    if-ne v0, p1, :cond_0
+    if-ne v0, p1, :cond_12
 
     iget v0, p0, Landroid/graphics/Rect;->top:I
 
-    if-ne v0, p2, :cond_0
+    if-ne v0, p2, :cond_12
 
     iget v0, p0, Landroid/graphics/Rect;->right:I
 
-    if-ne v0, p3, :cond_0
+    if-ne v0, p3, :cond_12
 
     iget v0, p0, Landroid/graphics/Rect;->bottom:I
 
-    if-ne v0, p4, :cond_0
+    if-ne v0, p4, :cond_12
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_13
 
-    :cond_0
+    :cond_12
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_13
     return v0
 .end method
 
 .method private setCollapsedTextBlend(F)V
-    .locals 1
+    .registers 3
     .param p1, "blend"    # F
 
     .line 763
@@ -2581,13 +2581,13 @@
 .end method
 
 .method private setCollapsedTypefaceInternal(Landroid/graphics/Typeface;)Z
-    .locals 1
+    .registers 3
     .param p1, "typeface"    # Landroid/graphics/Typeface;
 
     .line 453
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedFontCallback:Lcom/google/android/material/resources/CancelableFontCallback;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     .line 454
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedFontCallback:Lcom/google/android/material/resources/CancelableFontCallback;
@@ -2595,10 +2595,10 @@
     invoke-virtual {v0}, Lcom/google/android/material/resources/CancelableFontCallback;->cancel()V
 
     .line 456
-    :cond_0
+    :cond_9
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedTypeface:Landroid/graphics/Typeface;
 
-    if-eq v0, p1, :cond_1
+    if-eq v0, p1, :cond_11
 
     .line 457
     iput-object p1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedTypeface:Landroid/graphics/Typeface;
@@ -2609,14 +2609,14 @@
     return v0
 
     .line 460
-    :cond_1
+    :cond_11
     const/4 v0, 0x0
 
     return v0
 .end method
 
 .method private setExpandedTextBlend(F)V
-    .locals 1
+    .registers 3
     .param p1, "blend"    # F
 
     .line 768
@@ -2632,13 +2632,13 @@
 .end method
 
 .method private setExpandedTypefaceInternal(Landroid/graphics/Typeface;)Z
-    .locals 1
+    .registers 3
     .param p1, "typeface"    # Landroid/graphics/Typeface;
 
     .line 467
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedFontCallback:Lcom/google/android/material/resources/CancelableFontCallback;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     .line 468
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedFontCallback:Lcom/google/android/material/resources/CancelableFontCallback;
@@ -2646,10 +2646,10 @@
     invoke-virtual {v0}, Lcom/google/android/material/resources/CancelableFontCallback;->cancel()V
 
     .line 470
-    :cond_0
+    :cond_9
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTypeface:Landroid/graphics/Typeface;
 
-    if-eq v0, p1, :cond_1
+    if-eq v0, p1, :cond_11
 
     .line 471
     iput-object p1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTypeface:Landroid/graphics/Typeface;
@@ -2660,14 +2660,14 @@
     return v0
 
     .line 474
-    :cond_1
+    :cond_11
     const/4 v0, 0x0
 
     return v0
 .end method
 
 .method private setInterpolatedTextSize(F)V
-    .locals 2
+    .registers 4
     .param p1, "textSize"    # F
 
     .line 876
@@ -2676,7 +2676,7 @@
     .line 879
     sget-boolean v0, Lcom/google/android/material/internal/CollapsingTextHelper;->USE_SCALING_TEXTURE:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_11
 
     iget v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->scale:F
 
@@ -2684,28 +2684,28 @@
 
     cmpl-float v0, v0, v1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_11
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_12
 
-    :cond_0
+    :cond_11
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_12
     iput-boolean v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->useTexture:Z
 
     .line 881
     iget-boolean v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->useTexture:Z
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1b
 
     .line 883
     invoke-direct {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->ensureExpandedTexture()V
 
     .line 886
-    :cond_1
+    :cond_1b
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->view:Landroid/view/View;
 
     invoke-static {v0}, Landroidx/core/view/ViewCompat;->postInvalidateOnAnimation(Landroid/view/View;)V
@@ -2715,46 +2715,46 @@
 .end method
 
 .method private shouldDrawMultiline()Z
-    .locals 2
+    .registers 3
 
     .line 818
     iget v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->maxLines:I
 
     const/4 v1, 0x1
 
-    if-le v0, v1, :cond_1
+    if-le v0, v1, :cond_12
 
     iget-boolean v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->isRtl:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_d
 
     iget-boolean v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->fadeModeEnabled:Z
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_12
 
-    :cond_0
+    :cond_d
     iget-boolean v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->useTexture:Z
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_12
 
-    goto :goto_0
+    goto :goto_13
 
-    :cond_1
+    :cond_12
     const/4 v1, 0x0
 
-    :goto_0
+    :goto_13
     return v1
 .end method
 
 
 # virtual methods
 .method public calculateCollapsedTextWidth()F
-    .locals 4
+    .registers 5
 
     .line 271
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->text:Ljava/lang/CharSequence;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_6
 
     .line 272
     const/4 v0, 0x0
@@ -2762,7 +2762,7 @@
     return v0
 
     .line 274
-    :cond_0
+    :cond_6
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->tmpPaint:Landroid/text/TextPaint;
 
     invoke-direct {p0, v0}, Lcom/google/android/material/internal/CollapsingTextHelper;->getTextPaintCollapsed(Landroid/text/TextPaint;)V
@@ -2788,7 +2788,7 @@
 .end method
 
 .method public draw(Landroid/graphics/Canvas;)V
-    .locals 8
+    .registers 10
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 773
@@ -2800,11 +2800,11 @@
     .local v0, "saveCount":I
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textToDraw:Ljava/lang/CharSequence;
 
-    if-eqz v1, :cond_6
+    if-eqz v1, :cond_7f
 
     iget-boolean v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->drawTitle:Z
 
-    if-eqz v1, :cond_6
+    if-eqz v1, :cond_7f
 
     .line 776
     iget v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->maxLines:I
@@ -2813,7 +2813,7 @@
 
     const/4 v3, 0x0
 
-    if-le v1, v2, :cond_0
+    if-le v1, v2, :cond_1a
 
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textLayout:Landroid/text/StaticLayout;
 
@@ -2823,9 +2823,9 @@
 
     int-to-float v1, v1
 
-    goto :goto_0
+    goto :goto_20
 
-    :cond_0
+    :cond_1a
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->textLayout:Landroid/text/StaticLayout;
 
     invoke-virtual {v1, v3}, Landroid/text/Layout;->getLineLeft(I)F
@@ -2834,7 +2834,7 @@
 
     .line 777
     .local v1, "firstLineX":F
-    :goto_0
+    :goto_20
     iget v4, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->currentDrawX:F
 
     add-float/2addr v4, v1
@@ -2866,31 +2866,31 @@
     .local v6, "y":F
     iget-boolean v7, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->useTexture:Z
 
-    if-eqz v7, :cond_1
+    if-eqz v7, :cond_3d
 
     iget-object v7, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTitleTexture:Landroid/graphics/Bitmap;
 
-    if-eqz v7, :cond_1
+    if-eqz v7, :cond_3d
 
-    goto :goto_1
+    goto :goto_3e
 
-    :cond_1
+    :cond_3d
     move v2, v3
 
     .line 794
     .local v2, "drawTexture":Z
-    :goto_1
+    :goto_3e
     iget v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->scale:F
 
     const/high16 v7, 0x3f800000    # 1.0f
 
     cmpl-float v3, v3, v7
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_51
 
     iget-boolean v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->fadeModeEnabled:Z
 
-    if-nez v3, :cond_2
+    if-nez v3, :cond_51
 
     .line 795
     iget v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->scale:F
@@ -2900,8 +2900,8 @@
     invoke-virtual {p1, v3, v7, v5, v6}, Landroid/graphics/Canvas;->scale(FFFF)V
 
     .line 798
-    :cond_2
-    if-eqz v2, :cond_3
+    :cond_51
+    if-eqz v2, :cond_5e
 
     .line 800
     iget-object v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTitleTexture:Landroid/graphics/Bitmap;
@@ -2917,16 +2917,16 @@
     return-void
 
     .line 805
-    :cond_3
+    :cond_5e
     invoke-direct {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->shouldDrawMultiline()Z
 
     move-result v3
 
-    if-eqz v3, :cond_5
+    if-eqz v3, :cond_74
 
     iget-boolean v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->fadeModeEnabled:Z
 
-    if-eqz v3, :cond_4
+    if-eqz v3, :cond_70
 
     iget v3, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedFraction:F
 
@@ -2934,16 +2934,16 @@
 
     cmpl-float v3, v3, v7
 
-    if-lez v3, :cond_5
+    if-lez v3, :cond_74
 
     .line 807
-    :cond_4
+    :cond_70
     invoke-direct {p0, p1, v4, v6}, Lcom/google/android/material/internal/CollapsingTextHelper;->drawMultilineTransition(Landroid/graphics/Canvas;FF)V
 
-    goto :goto_2
+    goto :goto_7c
 
     .line 809
-    :cond_5
+    :cond_74
     invoke-virtual {p1, v5, v6}, Landroid/graphics/Canvas;->translate(FF)V
 
     .line 810
@@ -2952,7 +2952,7 @@
     invoke-virtual {v3, p1}, Landroid/text/Layout;->draw(Landroid/graphics/Canvas;)V
 
     .line 813
-    :goto_2
+    :goto_7c
     invoke-virtual {p1, v0}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
     .line 815
@@ -2961,12 +2961,12 @@
     .end local v4    # "currentExpandedX":F
     .end local v5    # "x":F
     .end local v6    # "y":F
-    :cond_6
+    :cond_7f
     return-void
 .end method
 
 .method public getCollapsedTextActualBounds(Landroid/graphics/RectF;II)V
-    .locals 2
+    .registers 6
     .param p1, "bounds"    # Landroid/graphics/RectF;
     .param p2, "labelWidth"    # I
     .param p3, "textGravity"    # I
@@ -3023,7 +3023,7 @@
 .end method
 
 .method public getCollapsedTextColor()Landroid/content/res/ColorStateList;
-    .locals 1
+    .registers 2
 
     .line 1108
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedTextColor:Landroid/content/res/ColorStateList;
@@ -3032,7 +3032,7 @@
 .end method
 
 .method public getCollapsedTextHeight()F
-    .locals 1
+    .registers 2
 
     .line 291
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->tmpPaint:Landroid/text/TextPaint;
@@ -3052,7 +3052,7 @@
 .end method
 
 .method public getCurrentCollapsedTextColor()I
-    .locals 1
+    .registers 2
 
     .line 639
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedTextColor:Landroid/content/res/ColorStateList;
@@ -3065,7 +3065,7 @@
 .end method
 
 .method public getExpandedTextHeight()F
-    .locals 1
+    .registers 2
 
     .line 279
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->tmpPaint:Landroid/text/TextPaint;
@@ -3085,7 +3085,7 @@
 .end method
 
 .method public getExpansionFraction()F
-    .locals 1
+    .registers 2
 
     .line 522
     iget v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedFraction:F
@@ -3094,12 +3094,12 @@
 .end method
 
 .method public final isStateful()Z
-    .locals 1
+    .registers 2
 
     .line 513
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedTextColor:Landroid/content/res/ColorStateList;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedTextColor:Landroid/content/res/ColorStateList;
 
@@ -3107,14 +3107,14 @@
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_19
 
-    :cond_0
+    :cond_c
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTextColor:Landroid/content/res/ColorStateList;
 
     nop
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_1b
 
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTextColor:Landroid/content/res/ColorStateList;
 
@@ -3123,23 +3123,23 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_1b
 
-    :cond_1
+    :cond_19
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_1c
 
-    :cond_2
+    :cond_1b
     const/4 v0, 0x0
 
     .line 513
-    :goto_0
+    :goto_1c
     return v0
 .end method
 
 .method onBoundsChanged()V
-    .locals 1
+    .registers 2
 
     .line 331
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedBounds:Landroid/graphics/Rect;
@@ -3151,7 +3151,7 @@
 
     nop
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_25
 
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedBounds:Landroid/graphics/Rect;
 
@@ -3162,7 +3162,7 @@
 
     nop
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_25
 
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedBounds:Landroid/graphics/Rect;
 
@@ -3173,7 +3173,7 @@
 
     nop
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_25
 
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedBounds:Landroid/graphics/Rect;
 
@@ -3182,16 +3182,16 @@
 
     move-result v0
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_25
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_26
 
-    :cond_0
+    :cond_25
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_26
     iput-boolean v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->drawTitle:Z
 
     .line 336
@@ -3199,7 +3199,7 @@
 .end method
 
 .method public recalculate()V
-    .locals 1
+    .registers 2
 
     .line 1011
     const/4 v0, 0x0
@@ -3211,7 +3211,7 @@
 .end method
 
 .method public recalculate(Z)V
-    .locals 1
+    .registers 3
     .param p1, "forceRecalculate"    # Z
 
     .line 1015
@@ -3221,7 +3221,7 @@
 
     move-result v0
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_10
 
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->view:Landroid/view/View;
 
@@ -3229,25 +3229,25 @@
 
     move-result v0
 
-    if-gtz v0, :cond_1
+    if-gtz v0, :cond_12
 
-    :cond_0
-    if-eqz p1, :cond_2
+    :cond_10
+    if-eqz p1, :cond_18
 
     .line 1018
-    :cond_1
+    :cond_12
     invoke-direct {p0, p1}, Lcom/google/android/material/internal/CollapsingTextHelper;->calculateBaseOffsets(Z)V
 
     .line 1019
     invoke-direct {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->calculateCurrentOffsets()V
 
     .line 1021
-    :cond_2
+    :cond_18
     return-void
 .end method
 
 .method public setCollapsedBounds(IIII)V
-    .locals 1
+    .registers 6
     .param p1, "left"    # I
     .param p2, "top"    # I
     .param p3, "right"    # I
@@ -3260,7 +3260,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_13
 
     .line 228
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedBounds:Landroid/graphics/Rect;
@@ -3276,12 +3276,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->onBoundsChanged()V
 
     .line 232
-    :cond_0
+    :cond_13
     return-void
 .end method
 
 .method public setCollapsedBounds(Landroid/graphics/Rect;)V
-    .locals 4
+    .registers 6
     .param p1, "bounds"    # Landroid/graphics/Rect;
 
     .line 235
@@ -3300,7 +3300,7 @@
 .end method
 
 .method public setCollapsedTextAppearance(I)V
-    .locals 4
+    .registers 6
     .param p1, "resId"    # I
 
     .line 361
@@ -3318,7 +3318,7 @@
     .local v0, "textAppearance":Lcom/google/android/material/resources/TextAppearance;
     iget-object v1, v0, Lcom/google/android/material/resources/TextAppearance;->textColor:Landroid/content/res/ColorStateList;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_13
 
     .line 364
     iget-object v1, v0, Lcom/google/android/material/resources/TextAppearance;->textColor:Landroid/content/res/ColorStateList;
@@ -3326,14 +3326,14 @@
     iput-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedTextColor:Landroid/content/res/ColorStateList;
 
     .line 366
-    :cond_0
+    :cond_13
     iget v1, v0, Lcom/google/android/material/resources/TextAppearance;->textSize:F
 
     const/4 v2, 0x0
 
     cmpl-float v1, v1, v2
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1e
 
     .line 367
     iget v1, v0, Lcom/google/android/material/resources/TextAppearance;->textSize:F
@@ -3341,10 +3341,10 @@
     iput v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedTextSize:F
 
     .line 369
-    :cond_1
+    :cond_1e
     iget-object v1, v0, Lcom/google/android/material/resources/TextAppearance;->shadowColor:Landroid/content/res/ColorStateList;
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_26
 
     .line 370
     iget-object v1, v0, Lcom/google/android/material/resources/TextAppearance;->shadowColor:Landroid/content/res/ColorStateList;
@@ -3352,7 +3352,7 @@
     iput-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedShadowColor:Landroid/content/res/ColorStateList;
 
     .line 372
-    :cond_2
+    :cond_26
     iget v1, v0, Lcom/google/android/material/resources/TextAppearance;->shadowDx:F
 
     iput v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedShadowDx:F
@@ -3375,7 +3375,7 @@
     .line 378
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedFontCallback:Lcom/google/android/material/resources/CancelableFontCallback;
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_3f
 
     .line 379
     iget-object v1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedFontCallback:Lcom/google/android/material/resources/CancelableFontCallback;
@@ -3383,7 +3383,7 @@
     invoke-virtual {v1}, Lcom/google/android/material/resources/CancelableFontCallback;->cancel()V
 
     .line 381
-    :cond_3
+    :cond_3f
     new-instance v1, Lcom/google/android/material/resources/CancelableFontCallback;
 
     new-instance v2, Lcom/google/android/material/internal/CollapsingTextHelper$1;
@@ -3418,13 +3418,13 @@
 .end method
 
 .method public setCollapsedTextColor(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "textColor"    # Landroid/content/res/ColorStateList;
 
     .line 201
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedTextColor:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_9
 
     .line 202
     iput-object p1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedTextColor:Landroid/content/res/ColorStateList;
@@ -3433,18 +3433,18 @@
     invoke-virtual {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->recalculate()V
 
     .line 205
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method public setCollapsedTextGravity(I)V
-    .locals 1
+    .registers 3
     .param p1, "gravity"    # I
 
     .line 350
     iget v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedTextGravity:I
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_9
 
     .line 351
     iput p1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->collapsedTextGravity:I
@@ -3453,12 +3453,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->recalculate()V
 
     .line 354
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method public setCollapsedTypeface(Landroid/graphics/Typeface;)V
-    .locals 1
+    .registers 3
     .param p1, "typeface"    # Landroid/graphics/Typeface;
 
     .line 430
@@ -3466,18 +3466,18 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     .line 431
     invoke-virtual {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->recalculate()V
 
     .line 433
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method public setExpandedBounds(IIII)V
-    .locals 1
+    .registers 6
     .param p1, "left"    # I
     .param p2, "top"    # I
     .param p3, "right"    # I
@@ -3490,7 +3490,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_13
 
     .line 216
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedBounds:Landroid/graphics/Rect;
@@ -3506,12 +3506,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->onBoundsChanged()V
 
     .line 220
-    :cond_0
+    :cond_13
     return-void
 .end method
 
 .method public setExpandedBounds(Landroid/graphics/Rect;)V
-    .locals 4
+    .registers 6
     .param p1, "bounds"    # Landroid/graphics/Rect;
 
     .line 223
@@ -3530,13 +3530,13 @@
 .end method
 
 .method public setExpandedTextColor(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "textColor"    # Landroid/content/res/ColorStateList;
 
     .line 208
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTextColor:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_9
 
     .line 209
     iput-object p1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTextColor:Landroid/content/res/ColorStateList;
@@ -3545,18 +3545,18 @@
     invoke-virtual {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->recalculate()V
 
     .line 212
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method public setExpandedTextGravity(I)V
-    .locals 1
+    .registers 3
     .param p1, "gravity"    # I
 
     .line 339
     iget v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTextGravity:I
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_9
 
     .line 340
     iput p1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTextGravity:I
@@ -3565,12 +3565,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->recalculate()V
 
     .line 343
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method public setExpandedTextSize(F)V
-    .locals 1
+    .registers 3
     .param p1, "textSize"    # F
 
     .line 187
@@ -3578,7 +3578,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_b
 
     .line 188
     iput p1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedTextSize:F
@@ -3587,12 +3587,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->recalculate()V
 
     .line 191
-    :cond_0
+    :cond_b
     return-void
 .end method
 
 .method public setExpansionFraction(F)V
-    .locals 2
+    .registers 4
     .param p1, "fraction"    # F
 
     .line 493
@@ -3609,7 +3609,7 @@
 
     cmpl-float v0, p1, v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
     .line 496
     iput p1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->expandedFraction:F
@@ -3618,12 +3618,12 @@
     invoke-direct {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->calculateCurrentOffsets()V
 
     .line 499
-    :cond_0
+    :cond_12
     return-void
 .end method
 
 .method public setPositionInterpolator(Landroid/animation/TimeInterpolator;)V
-    .locals 0
+    .registers 2
     .param p1, "interpolator"    # Landroid/animation/TimeInterpolator;
 
     .line 182
@@ -3637,7 +3637,7 @@
 .end method
 
 .method public final setState([I)Z
-    .locals 1
+    .registers 3
     .param p1, "state"    # [I
 
     .line 502
@@ -3648,7 +3648,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_d
 
     .line 505
     invoke-virtual {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->recalculate()V
@@ -3659,18 +3659,18 @@
     return v0
 
     .line 509
-    :cond_0
+    :cond_d
     const/4 v0, 0x0
 
     return v0
 .end method
 
 .method public setText(Ljava/lang/CharSequence;)V
-    .locals 1
+    .registers 3
     .param p1, "text"    # Ljava/lang/CharSequence;
 
     .line 1029
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_a
 
     iget-object v0, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->text:Ljava/lang/CharSequence;
 
@@ -3678,10 +3678,10 @@
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_15
 
     .line 1030
-    :cond_0
+    :cond_a
     iput-object p1, p0, Lcom/google/android/material/internal/CollapsingTextHelper;->text:Ljava/lang/CharSequence;
 
     .line 1031
@@ -3696,12 +3696,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->recalculate()V
 
     .line 1035
-    :cond_1
+    :cond_15
     return-void
 .end method
 
 .method public setTextSizeInterpolator(Landroid/animation/TimeInterpolator;)V
-    .locals 0
+    .registers 2
     .param p1, "interpolator"    # Landroid/animation/TimeInterpolator;
 
     .line 177
@@ -3715,7 +3715,7 @@
 .end method
 
 .method public setTypefaces(Landroid/graphics/Typeface;)V
-    .locals 2
+    .registers 4
     .param p1, "typeface"    # Landroid/graphics/Typeface;
 
     .line 442
@@ -3731,15 +3731,15 @@
 
     .line 444
     .local v1, "expandedFontChanged":Z
-    if-nez v0, :cond_0
+    if-nez v0, :cond_c
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_f
 
     .line 445
-    :cond_0
+    :cond_c
     invoke-virtual {p0}, Lcom/google/android/material/internal/CollapsingTextHelper;->recalculate()V
 
     .line 447
-    :cond_1
+    :cond_f
     return-void
 .end method

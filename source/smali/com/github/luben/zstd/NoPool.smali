@@ -12,7 +12,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 9
     new-instance v0, Lcom/github/luben/zstd/NoPool;
@@ -25,7 +25,7 @@
 .end method
 
 .method private constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 11
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -37,7 +37,7 @@
 
 # virtual methods
 .method public get(I)Ljava/nio/ByteBuffer;
-    .locals 1
+    .registers 3
     .param p1, "capacity"    # I
 
     .line 16
@@ -49,7 +49,7 @@
 .end method
 
 .method public release(Ljava/nio/ByteBuffer;)V
-    .locals 0
+    .registers 2
     .param p1, "buffer"    # Ljava/nio/ByteBuffer;
 
     .line 21

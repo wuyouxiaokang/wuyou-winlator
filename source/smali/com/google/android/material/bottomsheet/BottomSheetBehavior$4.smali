@@ -25,7 +25,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;Z)V
-    .locals 0
+    .registers 3
     .param p1, "this$0"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
     .line 1370
@@ -42,7 +42,7 @@
 
 # virtual methods
 .method public onApplyWindowInsets(Landroid/view/View;Landroidx/core/view/WindowInsetsCompat;Lcom/google/android/material/internal/ViewUtils$RelativePadding;)Landroidx/core/view/WindowInsetsCompat;
-    .locals 6
+    .registers 10
     .param p1, "view"    # Landroid/view/View;
     .param p2, "insets"    # Landroidx/core/view/WindowInsetsCompat;
     .param p3, "initialPadding"    # Lcom/google/android/material/internal/ViewUtils$RelativePadding;
@@ -55,6 +55,7 @@
 
     move-result v1
 
+    # setter for: Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->insetTop:I
     invoke-static {v0, v1}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->access$102(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;I)I
 
     .line 1376
@@ -84,11 +85,12 @@
     .local v3, "rightPadding":I
     iget-object v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$4;->this$0:Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
+    # getter for: Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->paddingBottomSystemWindowInsets:Z
     invoke-static {v4}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->access$200(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_34
 
     .line 1383
     iget-object v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$4;->this$0:Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
@@ -97,6 +99,7 @@
 
     move-result v5
 
+    # setter for: Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->insetBottom:I
     invoke-static {v4, v5}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->access$302(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;I)I
 
     .line 1384
@@ -104,6 +107,7 @@
 
     iget-object v5, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$4;->this$0:Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
+    # getter for: Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->insetBottom:I
     invoke-static {v5}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->access$300(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)I
 
     move-result v5
@@ -111,26 +115,27 @@
     add-int v1, v4, v5
 
     .line 1387
-    :cond_0
+    :cond_34
     iget-object v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$4;->this$0:Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
+    # getter for: Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->paddingLeftSystemWindowInsets:Z
     invoke-static {v4}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->access$400(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_49
 
     .line 1388
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_41
 
     iget v4, p3, Lcom/google/android/material/internal/ViewUtils$RelativePadding;->end:I
 
-    goto :goto_0
+    goto :goto_43
 
-    :cond_1
+    :cond_41
     iget v4, p3, Lcom/google/android/material/internal/ViewUtils$RelativePadding;->start:I
 
-    :goto_0
+    :goto_43
     move v2, v4
 
     .line 1389
@@ -141,26 +146,27 @@
     add-int/2addr v2, v4
 
     .line 1392
-    :cond_2
+    :cond_49
     iget-object v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$4;->this$0:Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
+    # getter for: Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->paddingRightSystemWindowInsets:Z
     invoke-static {v4}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->access$500(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_4
+    if-eqz v4, :cond_5e
 
     .line 1393
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_56
 
     iget v4, p3, Lcom/google/android/material/internal/ViewUtils$RelativePadding;->start:I
 
-    goto :goto_1
+    goto :goto_58
 
-    :cond_3
+    :cond_56
     iget v4, p3, Lcom/google/android/material/internal/ViewUtils$RelativePadding;->end:I
 
-    :goto_1
+    :goto_58
     move v3, v4
 
     .line 1394
@@ -171,7 +177,7 @@
     add-int/2addr v3, v4
 
     .line 1397
-    :cond_4
+    :cond_5e
     invoke-virtual {p1}, Landroid/view/View;->getPaddingTop()I
 
     move-result v4
@@ -181,7 +187,7 @@
     .line 1399
     iget-boolean v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$4;->val$shouldHandleGestureInsets:Z
 
-    if-eqz v4, :cond_5
+    if-eqz v4, :cond_74
 
     .line 1400
     iget-object v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$4;->this$0:Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
@@ -192,31 +198,34 @@
 
     iget v5, v5, Landroidx/core/graphics/Insets;->bottom:I
 
+    # setter for: Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->gestureInsetBottom:I
     invoke-static {v4, v5}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->access$602(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;I)I
 
     .line 1405
-    :cond_5
+    :cond_74
     iget-object v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$4;->this$0:Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
+    # getter for: Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->paddingBottomSystemWindowInsets:Z
     invoke-static {v4}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->access$200(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)Z
 
     move-result v4
 
-    if-nez v4, :cond_6
+    if-nez v4, :cond_80
 
     iget-boolean v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$4;->val$shouldHandleGestureInsets:Z
 
-    if-eqz v4, :cond_7
+    if-eqz v4, :cond_86
 
     .line 1406
-    :cond_6
+    :cond_80
     iget-object v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$4;->this$0:Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
     const/4 v5, 0x0
 
+    # invokes: Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->updatePeekHeight(Z)V
     invoke-static {v4, v5}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->access$700(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;Z)V
 
     .line 1408
-    :cond_7
+    :cond_86
     return-object p2
 .end method

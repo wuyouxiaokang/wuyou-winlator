@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static bridge synthetic m(Ljava/lang/Object;)Landroid/os/VibratorManager;
-    .locals 0
+    .registers 1
 
     .line 0
     check-cast p0, Landroid/os/VibratorManager;

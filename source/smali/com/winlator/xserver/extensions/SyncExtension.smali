@@ -9,7 +9,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/XServer;B)V
-    .locals 1
+    .registers 4
     .param p1, "xServer"    # Lcom/winlator/xserver/XServer;
     .param p2, "majorOpcode"    # B
 
@@ -28,7 +28,7 @@
 .end method
 
 .method private awaitFence(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 7
+    .registers 11
     .param p1, "client"    # Lcom/winlator/xserver/XClient;
     .param p2, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p3, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -50,8 +50,8 @@
 
     .line 106
     .local v2, "i":I
-    :goto_0
-    if-eqz v0, :cond_0
+    :goto_9
+    if-eqz v0, :cond_17
 
     .line 107
     add-int/lit8 v3, v2, 0x1
@@ -69,22 +69,22 @@
 
     move v2, v3
 
-    goto :goto_0
+    goto :goto_9
 
     .line 111
     .end local v3    # "i":I
     .restart local v2    # "i":I
-    :cond_0
+    :cond_17
     const/4 v3, 0x0
 
     .line 112
     .local v3, "busyWaitIter":I
-    :goto_1
+    :goto_18
     invoke-direct {p0, v1}, Lcom/winlator/xserver/extensions/SyncExtension;->isAnyTriggered([I)Z
 
     move-result v4
 
-    if-nez v4, :cond_2
+    if-nez v4, :cond_35
 
     .line 114
     add-int/lit8 v4, v3, 0x1
@@ -93,38 +93,38 @@
     .local v4, "busyWaitIter":I
     const/16 v5, 0x1f4
 
-    if-ge v3, v5, :cond_1
+    if-ge v3, v5, :cond_2a
 
     .line 115
-    :try_start_0
+    :try_start_24
     invoke-static {}, Ljava/lang/Thread;->yield()V
 
-    goto :goto_2
+    goto :goto_31
 
     .line 119
-    :catch_0
+    :catch_28
     move-exception v3
 
-    goto :goto_3
+    goto :goto_33
 
     .line 117
-    :cond_1
+    :cond_2a
     sget-object v3, Ljava/util/concurrent/TimeUnit;->MICROSECONDS:Ljava/util/concurrent/TimeUnit;
 
     const-wide/16 v5, 0x64
 
     invoke-virtual {v3, v5, v6}, Ljava/util/concurrent/TimeUnit;->sleep(J)V
-    :try_end_0
-    .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_31
+    .catch Ljava/lang/InterruptedException; {:try_start_24 .. :try_end_31} :catch_28
 
     .line 121
-    :goto_2
+    :goto_31
     move v3, v4
 
-    goto :goto_1
+    goto :goto_18
 
     .line 119
-    :goto_3
+    :goto_33
     nop
 
     .line 120
@@ -134,12 +134,12 @@
     .line 123
     .end local v4    # "busyWaitIter":I
     .local v3, "busyWaitIter":I
-    :cond_2
+    :cond_35
     return-void
 .end method
 
 .method private createFence(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 4
+    .registers 8
     .param p1, "client"    # Lcom/winlator/xserver/XClient;
     .param p2, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p3, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -152,7 +152,7 @@
     .line 61
     const/4 v1, 0x4
 
-    :try_start_0
+    :try_start_4
     invoke-virtual {p2, v1}, Lcom/winlator/xconnector/XInputStream;->skip(I)V
 
     .line 62
@@ -168,7 +168,7 @@
 
     move-result v2
 
-    if-gez v2, :cond_1
+    if-gez v2, :cond_2a
 
     .line 66
     invoke-virtual {p2}, Lcom/winlator/xconnector/XInputStream;->readByte()B
@@ -177,14 +177,14 @@
 
     const/4 v3, 0x1
 
-    if-ne v2, v3, :cond_0
+    if-ne v2, v3, :cond_1b
 
-    goto :goto_0
+    goto :goto_1c
 
-    :cond_0
+    :cond_1b
     const/4 v3, 0x0
 
-    :goto_0
+    :goto_1c
     move v2, v3
 
     .line 67
@@ -207,14 +207,14 @@
     return-void
 
     .line 70
-    :catchall_0
+    :catchall_28
     move-exception v1
 
-    goto :goto_1
+    goto :goto_30
 
     .line 64
     .restart local v1    # "id":I
-    :cond_1
+    :cond_2a
     new-instance v2, Lcom/winlator/xserver/errors/BadIdChoice;
 
     invoke-direct {v2, v1}, Lcom/winlator/xserver/errors/BadIdChoice;-><init>(I)V
@@ -229,16 +229,16 @@
     .restart local p1    # "client":Lcom/winlator/xserver/XClient;
     .restart local p2    # "inputStream":Lcom/winlator/xconnector/XInputStream;
     .restart local p3    # "outputStream":Lcom/winlator/xconnector/XOutputStream;
-    :goto_1
+    :goto_30
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_31
+    .catchall {:try_start_4 .. :try_end_31} :catchall_28
 
     throw v1
 .end method
 
 .method private destroyFence(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 3
+    .registers 7
     .param p1, "client"    # Lcom/winlator/xserver/XClient;
     .param p2, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p3, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -249,7 +249,7 @@
     monitor-enter v0
 
     .line 95
-    :try_start_0
+    :try_start_3
     invoke-virtual {p2}, Lcom/winlator/xconnector/XInputStream;->readInt()I
 
     move-result v1
@@ -262,7 +262,7 @@
 
     move-result v2
 
-    if-ltz v2, :cond_0
+    if-ltz v2, :cond_18
 
     .line 97
     iget-object v2, p0, Lcom/winlator/xserver/extensions/SyncExtension;->fences:Landroid/util/SparseBooleanArray;
@@ -277,14 +277,14 @@
     return-void
 
     .line 98
-    :catchall_0
+    :catchall_16
     move-exception v1
 
-    goto :goto_0
+    goto :goto_1e
 
     .line 96
     .restart local v1    # "id":I
-    :cond_0
+    :cond_18
     new-instance v2, Lcom/winlator/xserver/errors/BadFence;
 
     invoke-direct {v2, v1}, Lcom/winlator/xserver/errors/BadFence;-><init>(I)V
@@ -299,16 +299,16 @@
     .restart local p1    # "client":Lcom/winlator/xserver/XClient;
     .restart local p2    # "inputStream":Lcom/winlator/xconnector/XInputStream;
     .restart local p3    # "outputStream":Lcom/winlator/xconnector/XOutputStream;
-    :goto_0
+    :goto_1e
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_1f
+    .catchall {:try_start_3 .. :try_end_1f} :catchall_16
 
     throw v1
 .end method
 
 .method private isAnyTriggered([I)Z
-    .locals 6
+    .registers 8
     .param p1, "ids"    # [I
 
     .line 50
@@ -317,15 +317,15 @@
     monitor-enter v0
 
     .line 51
-    :try_start_0
+    :try_start_3
     array-length v1, p1
 
     const/4 v2, 0x0
 
     move v3, v2
 
-    :goto_0
-    if-ge v3, v1, :cond_2
+    :goto_6
+    if-ge v3, v1, :cond_29
 
     aget v4, p1, v3
 
@@ -337,7 +337,7 @@
 
     move-result v5
 
-    if-ltz v5, :cond_1
+    if-ltz v5, :cond_23
 
     .line 53
     iget-object v5, p0, Lcom/winlator/xserver/extensions/SyncExtension;->fences:Landroid/util/SparseBooleanArray;
@@ -346,7 +346,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_1f
 
     monitor-exit v0
 
@@ -356,25 +356,25 @@
 
     .line 56
     .end local v4    # "id":I
-    :catchall_0
+    :catchall_1d
     move-exception v1
 
-    goto :goto_1
+    goto :goto_2b
 
     .line 53
     .restart local v4    # "id":I
-    :cond_0
+    :cond_1f
     nop
 
     .line 51
     .end local v4    # "id":I
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_6
 
     .line 52
     .restart local v4    # "id":I
-    :cond_1
+    :cond_23
     new-instance v1, Lcom/winlator/xserver/errors/BadFence;
 
     invoke-direct {v1, v4}, Lcom/winlator/xserver/errors/BadFence;-><init>(I)V
@@ -385,22 +385,22 @@
     .line 55
     .end local v4    # "id":I
     .restart local p1    # "ids":[I
-    :cond_2
+    :cond_29
     monitor-exit v0
 
     return v2
 
     .line 56
-    :goto_1
+    :goto_2b
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_2c
+    .catchall {:try_start_3 .. :try_end_2c} :catchall_1d
 
     throw v1
 .end method
 
 .method private resetFence(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 5
+    .registers 9
     .param p1, "client"    # Lcom/winlator/xserver/XClient;
     .param p2, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p3, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -411,7 +411,7 @@
     monitor-enter v0
 
     .line 83
-    :try_start_0
+    :try_start_3
     invoke-virtual {p2}, Lcom/winlator/xconnector/XInputStream;->readInt()I
 
     move-result v1
@@ -424,7 +424,7 @@
 
     move-result v2
 
-    if-ltz v2, :cond_1
+    if-ltz v2, :cond_27
 
     .line 86
     iget-object v2, p0, Lcom/winlator/xserver/extensions/SyncExtension;->fences:Landroid/util/SparseBooleanArray;
@@ -435,7 +435,7 @@
 
     .line 87
     .local v2, "triggered":Z
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_21
 
     .line 89
     iget-object v3, p0, Lcom/winlator/xserver/extensions/SyncExtension;->fences:Landroid/util/SparseBooleanArray;
@@ -453,15 +453,15 @@
     return-void
 
     .line 90
-    :catchall_0
+    :catchall_1f
     move-exception v1
 
-    goto :goto_0
+    goto :goto_2d
 
     .line 87
     .restart local v1    # "id":I
     .restart local v2    # "triggered":Z
-    :cond_0
+    :cond_21
     new-instance v3, Lcom/winlator/xserver/errors/BadMatch;
 
     invoke-direct {v3}, Lcom/winlator/xserver/errors/BadMatch;-><init>()V
@@ -476,7 +476,7 @@
     .restart local p1    # "client":Lcom/winlator/xserver/XClient;
     .restart local p2    # "inputStream":Lcom/winlator/xconnector/XInputStream;
     .restart local p3    # "outputStream":Lcom/winlator/xconnector/XOutputStream;
-    :cond_1
+    :cond_27
     new-instance v2, Lcom/winlator/xserver/errors/BadFence;
 
     invoke-direct {v2, v1}, Lcom/winlator/xserver/errors/BadFence;-><init>(I)V
@@ -491,16 +491,16 @@
     .restart local p1    # "client":Lcom/winlator/xserver/XClient;
     .restart local p2    # "inputStream":Lcom/winlator/xconnector/XInputStream;
     .restart local p3    # "outputStream":Lcom/winlator/xconnector/XOutputStream;
-    :goto_0
+    :goto_2d
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_2e
+    .catchall {:try_start_3 .. :try_end_2e} :catchall_1f
 
     throw v1
 .end method
 
 .method private triggerFence(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 4
+    .registers 8
     .param p1, "client"    # Lcom/winlator/xserver/XClient;
     .param p2, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p3, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -511,7 +511,7 @@
     monitor-enter v0
 
     .line 75
-    :try_start_0
+    :try_start_3
     invoke-virtual {p2}, Lcom/winlator/xconnector/XInputStream;->readInt()I
 
     move-result v1
@@ -524,7 +524,7 @@
 
     move-result v2
 
-    if-ltz v2, :cond_0
+    if-ltz v2, :cond_19
 
     .line 77
     iget-object v2, p0, Lcom/winlator/xserver/extensions/SyncExtension;->fences:Landroid/util/SparseBooleanArray;
@@ -541,14 +541,14 @@
     return-void
 
     .line 78
-    :catchall_0
+    :catchall_17
     move-exception v1
 
-    goto :goto_0
+    goto :goto_1f
 
     .line 76
     .restart local v1    # "id":I
-    :cond_0
+    :cond_19
     new-instance v2, Lcom/winlator/xserver/errors/BadFence;
 
     invoke-direct {v2, v1}, Lcom/winlator/xserver/errors/BadFence;-><init>(I)V
@@ -563,10 +563,10 @@
     .restart local p1    # "client":Lcom/winlator/xserver/XClient;
     .restart local p2    # "inputStream":Lcom/winlator/xconnector/XInputStream;
     .restart local p3    # "outputStream":Lcom/winlator/xconnector/XOutputStream;
-    :goto_0
+    :goto_1f
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_20
+    .catchall {:try_start_3 .. :try_end_20} :catchall_17
 
     throw v1
 .end method
@@ -574,7 +574,7 @@
 
 # virtual methods
 .method public getErrorCount()B
-    .locals 1
+    .registers 2
 
     .line 40
     const/4 v0, 0x1
@@ -583,7 +583,7 @@
 .end method
 
 .method public getName()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 35
     const-string v0, "SYNC"
@@ -592,7 +592,7 @@
 .end method
 
 .method public handleRequest(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 2
+    .registers 6
     .param p1, "client"    # Lcom/winlator/xserver/XClient;
     .param p2, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p3, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -604,10 +604,10 @@
 
     .line 128
     .local v0, "opcode":I
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_22
 
     .line 145
-    :pswitch_0
+    :pswitch_7
     new-instance v1, Lcom/winlator/xserver/errors/BadImplementation;
 
     invoke-direct {v1}, Lcom/winlator/xserver/errors/BadImplementation;-><init>()V
@@ -615,57 +615,57 @@
     throw v1
 
     .line 142
-    :pswitch_1
+    :pswitch_d
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/xserver/extensions/SyncExtension;->awaitFence(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
 
     .line 143
-    goto :goto_0
+    goto :goto_21
 
     .line 139
-    :pswitch_2
+    :pswitch_11
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/xserver/extensions/SyncExtension;->destroyFence(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
 
     .line 140
-    goto :goto_0
+    goto :goto_21
 
     .line 136
-    :pswitch_3
+    :pswitch_15
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/xserver/extensions/SyncExtension;->resetFence(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
 
     .line 137
-    goto :goto_0
+    goto :goto_21
 
     .line 133
-    :pswitch_4
+    :pswitch_19
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/xserver/extensions/SyncExtension;->triggerFence(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
 
     .line 134
-    goto :goto_0
+    goto :goto_21
 
     .line 130
-    :pswitch_5
+    :pswitch_1d
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/xserver/extensions/SyncExtension;->createFence(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
 
     .line 131
     nop
 
     .line 147
-    :goto_0
+    :goto_21
     return-void
 
-    :pswitch_data_0
+    :pswitch_data_22
     .packed-switch 0xe
-        :pswitch_5
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_0
-        :pswitch_1
+        :pswitch_1d
+        :pswitch_19
+        :pswitch_15
+        :pswitch_11
+        :pswitch_7
+        :pswitch_d
     .end packed-switch
 .end method
 
 .method public setTriggered(I)V
-    .locals 3
+    .registers 5
     .param p1, "id"    # I
 
     .line 44
@@ -674,14 +674,14 @@
     monitor-enter v0
 
     .line 45
-    :try_start_0
+    :try_start_3
     iget-object v1, p0, Lcom/winlator/xserver/extensions/SyncExtension;->fences:Landroid/util/SparseBooleanArray;
 
     invoke-virtual {v1, p1}, Landroid/util/SparseBooleanArray;->indexOfKey(I)I
 
     move-result v1
 
-    if-ltz v1, :cond_0
+    if-ltz v1, :cond_14
 
     iget-object v1, p0, Lcom/winlator/xserver/extensions/SyncExtension;->fences:Landroid/util/SparseBooleanArray;
 
@@ -689,26 +689,26 @@
 
     invoke-virtual {v1, p1, v2}, Landroid/util/SparseBooleanArray;->put(IZ)V
 
-    goto :goto_0
+    goto :goto_14
 
     .line 46
-    :catchall_0
+    :catchall_12
     move-exception v1
 
-    goto :goto_1
+    goto :goto_16
 
-    :cond_0
-    :goto_0
+    :cond_14
+    :goto_14
     monitor-exit v0
 
     .line 47
     return-void
 
     .line 46
-    :goto_1
+    :goto_16
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_17
+    .catchall {:try_start_3 .. :try_end_17} :catchall_12
 
     throw v1
 .end method

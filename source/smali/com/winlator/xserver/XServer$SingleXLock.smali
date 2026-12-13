@@ -25,7 +25,7 @@
 
 # direct methods
 .method private constructor <init>(Lcom/winlator/xserver/XServer;Lcom/winlator/xserver/XServer$Lockable;)V
-    .locals 0
+    .registers 3
     .param p2, "lockable"    # Lcom/winlator/xserver/XServer$Lockable;
 
     .line 104
@@ -34,6 +34,7 @@
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 105
+    # getter for: Lcom/winlator/xserver/XServer;->locks:Ljava/util/EnumMap;
     invoke-static {p1}, Lcom/winlator/xserver/XServer;->access$000(Lcom/winlator/xserver/XServer;)Ljava/util/EnumMap;
 
     move-result-object p1
@@ -56,7 +57,7 @@
 .end method
 
 .method synthetic constructor <init>(Lcom/winlator/xserver/XServer;Lcom/winlator/xserver/XServer$Lockable;Lcom/winlator/xserver/XServer$1;)V
-    .locals 0
+    .registers 4
     .param p1, "x0"    # Lcom/winlator/xserver/XServer;
     .param p2, "x1"    # Lcom/winlator/xserver/XServer$Lockable;
     .param p3, "x2"    # Lcom/winlator/xserver/XServer$1;
@@ -70,7 +71,7 @@
 
 # virtual methods
 .method public close()V
-    .locals 1
+    .registers 2
 
     .line 111
     iget-object v0, p0, Lcom/winlator/xserver/XServer$SingleXLock;->lock:Ljava/util/concurrent/locks/ReentrantLock;

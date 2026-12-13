@@ -11,7 +11,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/DrawableManager;)V
-    .locals 1
+    .registers 3
     .param p1, "drawableManager"    # Lcom/winlator/xserver/DrawableManager;
 
     .line 11
@@ -32,7 +32,7 @@
 .end method
 
 .method private static isEmptyMaskImage(Lcom/winlator/xserver/Drawable;)Z
-    .locals 4
+    .registers 5
     .param p0, "maskImage"    # Lcom/winlator/xserver/Drawable;
 
     .line 34
@@ -53,43 +53,43 @@
     const/4 v2, 0x0
 
     .local v2, "i":I
-    :goto_0
+    :goto_a
     invoke-virtual {v0}, Ljava/nio/Buffer;->capacity()I
 
     move-result v3
 
-    if-ge v2, v3, :cond_1
+    if-ge v2, v3, :cond_1b
 
     .line 37
     invoke-virtual {v0, v2}, Ljava/nio/IntBuffer;->get(I)I
 
     move-result v3
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_18
 
     .line 38
     const/4 v1, 0x0
 
     .line 39
-    goto :goto_1
+    goto :goto_1b
 
     .line 36
-    :cond_0
+    :cond_18
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_a
 
     .line 42
     .end local v2    # "i":I
-    :cond_1
-    :goto_1
+    :cond_1b
+    :goto_1b
     return v1
 .end method
 
 
 # virtual methods
 .method public createCursor(ISSLcom/winlator/xserver/Pixmap;Lcom/winlator/xserver/Pixmap;)Lcom/winlator/xserver/Cursor;
-    .locals 13
+    .registers 19
     .param p1, "id"    # I
     .param p2, "x"    # S
     .param p3, "y"    # S
@@ -113,12 +113,12 @@
 
     const/4 v2, 0x0
 
-    if-ltz v1, :cond_0
+    if-ltz v1, :cond_10
 
     return-object v2
 
     .line 21
-    :cond_0
+    :cond_10
     iget-object v1, v0, Lcom/winlator/xserver/CursorManager;->drawableManager:Lcom/winlator/xserver/DrawableManager;
 
     iget-object v3, v9, Lcom/winlator/xserver/Pixmap;->drawable:Lcom/winlator/xserver/Drawable;
@@ -145,18 +145,18 @@
 
     iget-object v6, v9, Lcom/winlator/xserver/Pixmap;->drawable:Lcom/winlator/xserver/Drawable;
 
-    if-eqz v10, :cond_1
+    if-eqz v10, :cond_2d
 
     iget-object v1, v10, Lcom/winlator/xserver/Pixmap;->drawable:Lcom/winlator/xserver/Drawable;
 
     move-object v7, v1
 
-    goto :goto_0
+    goto :goto_2e
 
-    :cond_1
+    :cond_2d
     move-object v7, v2
 
-    :goto_0
+    :goto_2e
     move-object v1, v12
 
     move v2, p1
@@ -183,7 +183,7 @@
 .end method
 
 .method public freeCursor(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 29
@@ -207,7 +207,7 @@
 .end method
 
 .method public getCursor(I)Lcom/winlator/xserver/Cursor;
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 16
@@ -223,7 +223,7 @@
 .end method
 
 .method public recolorCursor(Lcom/winlator/xserver/Cursor;BBBBBB)V
-    .locals 11
+    .registers 19
     .param p1, "cursor"    # Lcom/winlator/xserver/Cursor;
     .param p2, "foreRed"    # B
     .param p3, "foreGreen"    # B
@@ -237,7 +237,7 @@
 
     iget-object v1, v0, Lcom/winlator/xserver/Cursor;->maskImage:Lcom/winlator/xserver/Drawable;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_24
 
     .line 47
     iget-object v1, v0, Lcom/winlator/xserver/Cursor;->maskImage:Lcom/winlator/xserver/Drawable;
@@ -253,7 +253,7 @@
     invoke-virtual {p1, v1}, Lcom/winlator/xserver/Cursor;->setVisible(Z)V
 
     .line 49
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_24
 
     iget-object v2, v0, Lcom/winlator/xserver/Cursor;->cursorImage:Lcom/winlator/xserver/Drawable;
 
@@ -277,6 +277,6 @@
 
     .line 51
     .end local v1    # "visible":Z
-    :cond_0
+    :cond_24
     return-void
 .end method

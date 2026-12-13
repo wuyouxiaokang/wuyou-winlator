@@ -9,7 +9,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 9
     const/4 v0, 0x0
@@ -21,7 +21,7 @@
 .end method
 
 .method private generateFramebuffer()V
-    .locals 3
+    .registers 4
 
     .line 13
     const/4 v0, 0x1
@@ -46,19 +46,19 @@
 
 # virtual methods
 .method public allocateFramebuffer(II)V
-    .locals 12
+    .registers 15
     .param p1, "width"    # I
     .param p2, "height"    # I
 
     .line 19
     iget v0, p0, Lcom/winlator/renderer/RenderTarget;->framebuffer:I
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_5
 
     return-void
 
     .line 20
-    :cond_0
+    :cond_5
     invoke-direct {p0}, Lcom/winlator/renderer/RenderTarget;->generateFramebuffer()V
 
     .line 21
@@ -125,7 +125,7 @@
 .end method
 
 .method public getFramebuffer()I
-    .locals 1
+    .registers 2
 
     .line 35
     iget v0, p0, Lcom/winlator/renderer/RenderTarget;->framebuffer:I

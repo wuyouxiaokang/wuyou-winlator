@@ -2,18 +2,18 @@
 <FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <ScrollView android:layout_width="fill_parent" android:layout_height="fill_parent">
-        <LinearLayout android:orientation="vertical" android:paddingLeft="14.0dip" android:paddingTop="6.0dip" android:paddingRight="14.0dip" android:paddingBottom="28.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:paddingLeft="16.0dip" android:paddingTop="6.0dip" android:paddingRight="16.0dip" android:paddingBottom="28.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
             <FrameLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
                 <LinearLayout style="@style/FieldSet">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cursor_speed" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cursor_speed" style="@style/FieldCaption" />
                     <com.winlator.widget.SeekBar android:id="@id/SBCursorSpeed" android:layout_width="fill_parent" android:layout_height="wrap_content" app:maxValue="200" app:minValue="10" app:suffix="%" />
                     <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
                         <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cursor_size" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cursor_size" style="@style/FieldCaption" />
                             <com.winlator.widget.SeekBar android:id="@id/SBCursorSize" android:layout_width="fill_parent" android:layout_height="wrap_content" app:maxValue="200" app:minValue="100" app:step="5" app:suffix="%" />
                         </LinearLayout>
                         <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/color" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/color" style="@style/FieldCaption" />
                             <com.winlator.widget.ColorPickerView android:id="@id/CPVCursorColor" android:layout_width="84.0dip" android:layout_height="wrap_content" />
                         </LinearLayout>
                     </LinearLayout>
@@ -24,9 +24,16 @@
                 </LinearLayout>
                 <TextView android:text="@string/mouse" style="@style/FieldSetLabel" />
             </FrameLayout>
+            <FrameLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip">
+                <LinearLayout style="@style/FieldSet">
+                    <CheckBox android:id="@id/CBWlImeSuggestions" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/wl_ime_suggestions" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/wl_ime_suggestions_desc" android:lineSpacingExtra="2.0dip" />
+                </LinearLayout>
+                <TextView android:text="@string/keyboard" style="@style/FieldSetLabel" />
+            </FrameLayout>
             <FrameLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
                 <LinearLayout style="@style/FieldSet">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gamepad_model" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gamepad_model" style="@style/FieldCaption" />
                     <Spinner android:id="@id/SGamepadModel" android:layout_width="fill_parent" style="@style/ComboBox" />
                     <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="8.0dip" android:text="@string/player" />
@@ -46,9 +53,9 @@
             </FrameLayout>
             <FrameLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
                 <LinearLayout style="@style/FieldSet">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/midi_input_device" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/midi_input_device" style="@style/FieldCaption" />
                     <Spinner android:id="@id/SMIDIInputDevice" android:layout_width="fill_parent" style="@style/ComboBox" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/midi_soundfont" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/midi_soundfont" style="@style/FieldCaption" />
                     <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
                         <Spinner android:id="@id/SSoundFont" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" style="@style/ComboBox" />
                         <LinearLayout android:id="@id/SoundFontToolbox" style="@style/Toolbox">
@@ -62,9 +69,9 @@
             </FrameLayout>
             <FrameLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
                 <LinearLayout style="@style/FieldSet">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/language" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/language" style="@style/FieldCaption" />
                     <Spinner android:entries="@array/language_entries" android:id="@id/SLanguage" android:layout_width="fill_parent" style="@style/ComboBox" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/theme" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/theme" style="@style/FieldCaption" />
                     <RadioGroup android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/RGAppTheme" android:layout_width="fill_parent" android:layout_height="wrap_content">
                         <RadioButton android:id="@id/RBLight" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/light" />
                         <RadioButton android:id="@id/RBDark" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/dark" />
@@ -79,7 +86,7 @@
             </FrameLayout>
             <FrameLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
                 <LinearLayout style="@style/FieldSet">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/box64_version" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/box64_version" style="@style/FieldCaption" />
                     <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
                         <Spinner android:id="@id/SBox64Version" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" style="@style/ComboBox" />
                         <LinearLayout android:id="@id/Box64Toolbox" style="@style/Toolbox">
@@ -87,7 +94,7 @@
                             <ImageButton android:tag="remove" android:layout_marginRight="0.0dip" android:src="@drawable/icon_remove" style="@style/ListMenuButton" />
                         </LinearLayout>
                     </LinearLayout>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/box64_preset" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/box64_preset" style="@style/FieldCaption" />
                     <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
                         <Spinner android:id="@id/SBox64Preset" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" style="@style/ComboBox" />
                         <LinearLayout style="@style/Toolbox">
@@ -103,13 +110,13 @@
                         <LinearLayout android:orientation="horizontal" android:id="@id/LLWineDebugChannels" android:padding="4.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" />
                     </HorizontalScrollView>
                     <View style="@style/FieldSeparator" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/box64_logs" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/box64_logs" style="@style/FieldCaption" />
                     <Spinner android:entries="@array/box64_logs" android:id="@id/SBox64Logs" android:layout_width="fill_parent" style="@style/ComboBox" />
                     <CheckBox android:id="@id/CBSaveLogsToFile" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="8.0dip" android:text="@string/save_logs_to_file" />
                     <EditText android:id="@id/ETLogFile" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" style="@style/EditText" />
                     <LinearLayout android:orientation="vertical" android:id="@id/LLWineInstallation" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
                         <View style="@style/FieldSeparator" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/wine_version" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/wine_version" style="@style/FieldCaption" />
                         <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
                             <Spinner android:id="@id/SWineVersion" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" style="@style/ComboBox" />
                             <LinearLayout style="@style/Toolbox">

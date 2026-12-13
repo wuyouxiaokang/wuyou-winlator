@@ -27,7 +27,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -41,7 +41,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 2
+    .registers 6
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -85,7 +85,7 @@
 .end method
 
 .method private keyIndexFromTouchPoint(FF)B
-    .locals 12
+    .registers 15
     .param p1, "touchX"    # F
     .param p2, "touchY"    # F
 
@@ -139,24 +139,24 @@
     const/4 v8, 0x0
 
     .local v8, "i":I
-    :goto_0
+    :goto_19
     iget v9, p0, Lcom/winlator/widget/SimplePianoKeyboard;->octaves:I
 
-    if-ge v8, v9, :cond_4
+    if-ge v8, v9, :cond_52
 
     .line 129
     const/4 v9, 0x0
 
     .local v9, "j":I
-    :goto_1
-    if-ge v9, v4, :cond_3
+    :goto_1e
+    if-ge v9, v4, :cond_4f
 
     .line 130
     const/4 v10, 0x3
 
-    if-eq v9, v10, :cond_1
+    if-eq v9, v10, :cond_3d
 
-    if-eqz v9, :cond_1
+    if-eqz v9, :cond_3d
 
     .line 131
     const/high16 v10, 0x3f000000    # 0.5f
@@ -167,7 +167,7 @@
 
     cmpl-float v11, p1, v11
 
-    if-ltz v11, :cond_0
+    if-ltz v11, :cond_3a
 
     mul-float/2addr v10, v5
 
@@ -175,37 +175,37 @@
 
     cmpg-float v10, p1, v10
 
-    if-gtz v10, :cond_0
+    if-gtz v10, :cond_3a
 
     cmpg-float v10, p2, v6
 
-    if-gtz v10, :cond_0
+    if-gtz v10, :cond_3a
 
     .line 132
     return v7
 
     .line 134
-    :cond_0
+    :cond_3a
     add-int/lit8 v10, v7, 0x1
 
     int-to-byte v7, v10
 
     .line 137
-    :cond_1
+    :cond_3d
     cmpl-float v10, p1, v3
 
-    if-ltz v10, :cond_2
+    if-ltz v10, :cond_48
 
     add-float v10, v3, v2
 
     cmpg-float v10, p1, v10
 
-    if-gtz v10, :cond_2
+    if-gtz v10, :cond_48
 
     return v7
 
     .line 138
-    :cond_2
+    :cond_48
     add-int/lit8 v10, v7, 0x1
 
     int-to-byte v7, v10
@@ -216,16 +216,16 @@
     .line 129
     add-int/lit8 v9, v9, 0x1
 
-    goto :goto_1
+    goto :goto_1e
 
     .line 128
-    :cond_3
+    :cond_4f
     add-int/lit8 v8, v8, 0x1
 
-    goto :goto_0
+    goto :goto_19
 
     .end local v9    # "j":I
-    :cond_4
+    :cond_52
     nop
 
     .line 143
@@ -238,7 +238,7 @@
 
 # virtual methods
 .method public getOctaves()I
-    .locals 1
+    .registers 2
 
     .line 43
     iget v0, p0, Lcom/winlator/widget/SimplePianoKeyboard;->octaves:I
@@ -247,7 +247,7 @@
 .end method
 
 .method public getOnKeyListener()Lcom/winlator/widget/SimplePianoKeyboard$OnKeyListener;
-    .locals 1
+    .registers 2
 
     .line 51
     iget-object v0, p0, Lcom/winlator/widget/SimplePianoKeyboard;->onKeyListener:Lcom/winlator/widget/SimplePianoKeyboard$OnKeyListener;
@@ -256,7 +256,7 @@
 .end method
 
 .method protected onDraw(Landroid/graphics/Canvas;)V
-    .locals 30
+    .registers 32
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 60
@@ -287,15 +287,15 @@
 
     .line 64
     .local v7, "height":I
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_17
 
-    if-nez v7, :cond_1
+    if-nez v7, :cond_19
 
-    :cond_0
-    goto/16 :goto_6
+    :cond_17
+    goto/16 :goto_153
 
     .line 66
-    :cond_1
+    :cond_19
     const/high16 v8, 0x40000000    # 2.0f
 
     invoke-static {v8}, Lcom/winlator/core/UnitUtils;->dpToPx(F)F
@@ -400,10 +400,10 @@
     const/4 v15, 0x0
 
     .local v15, "i":I
-    :goto_0
+    :goto_5f
     iget v4, v0, Lcom/winlator/widget/SimplePianoKeyboard;->octaves:I
 
-    if-ge v15, v4, :cond_8
+    if-ge v15, v4, :cond_151
 
     .line 80
     const/4 v4, 0x0
@@ -413,17 +413,17 @@
     .end local v13    # "offsetX":F
     .local v4, "j":I
     .local v29, "offsetX":F
-    :goto_1
-    if-ge v4, v3, :cond_7
+    :goto_66
+    if-ge v4, v3, :cond_13e
 
     .line 81
     const/4 v13, 0x0
 
     .line 82
     .local v13, "sharpKeyPressed":Z
-    if-eq v4, v2, :cond_2
+    if-eq v4, v2, :cond_7c
 
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_7c
 
     .line 83
     iget-object v3, v0, Lcom/winlator/widget/SimplePianoKeyboard;->pressedKeys:Landroid/util/ArraySet;
@@ -443,15 +443,15 @@
 
     move v2, v13
 
-    goto :goto_2
+    goto :goto_7d
 
     .line 87
-    :cond_2
+    :cond_7c
     move v2, v13
 
     .end local v13    # "sharpKeyPressed":Z
     .local v2, "sharpKeyPressed":Z
-    :goto_2
+    :goto_7d
     iget-object v3, v0, Lcom/winlator/widget/SimplePianoKeyboard;->path:Landroid/graphics/Path;
 
     invoke-virtual {v3}, Landroid/graphics/Path;->reset()V
@@ -493,16 +493,16 @@
 
     move-result v5
 
-    if-eqz v5, :cond_3
+    if-eqz v5, :cond_ac
 
     const v5, -0x3f3f40
 
-    goto :goto_3
+    goto :goto_ad
 
-    :cond_3
+    :cond_ac
     const/4 v5, -0x1
 
-    :goto_3
+    :goto_ad
     invoke-virtual {v3, v5}, Landroid/graphics/Paint;->setColor(I)V
 
     .line 92
@@ -545,9 +545,9 @@
     .local v3, "index":B
     const/4 v14, 0x3
 
-    if-eq v4, v14, :cond_5
+    if-eq v4, v14, :cond_127
 
-    if-eqz v4, :cond_5
+    if-eqz v4, :cond_127
 
     .line 100
     iget-object v13, v0, Lcom/winlator/widget/SimplePianoKeyboard;->path:Landroid/graphics/Path;
@@ -595,16 +595,16 @@
     .line 103
     iget-object v13, v0, Lcom/winlator/widget/SimplePianoKeyboard;->paint:Landroid/graphics/Paint;
 
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_106
 
     const v14, -0x9f9fa0
 
-    goto :goto_4
+    goto :goto_107
 
-    :cond_4
+    :cond_106
     move v14, v5
 
-    :goto_4
+    :goto_107
     invoke-virtual {v13, v14}, Landroid/graphics/Paint;->setColor(I)V
 
     .line 104
@@ -615,7 +615,7 @@
     invoke-virtual {v1, v13, v14}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
     .line 106
-    if-eqz v2, :cond_6
+    if-eqz v2, :cond_12b
 
     .line 107
     iget-object v13, v0, Lcom/winlator/widget/SimplePianoKeyboard;->paint:Landroid/graphics/Paint;
@@ -636,12 +636,12 @@
 
     invoke-virtual {v1, v5, v13}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    goto :goto_5
+    goto :goto_12b
 
     .line 99
     .end local v22    # "i":I
     .restart local v15    # "i":I
-    :cond_5
+    :cond_127
     move/from16 v21, v14
 
     move/from16 v22, v15
@@ -649,8 +649,8 @@
     .line 113
     .end local v15    # "i":I
     .restart local v22    # "i":I
-    :cond_6
-    :goto_5
+    :cond_12b
+    :goto_12b
     const/high16 v5, 0x3f000000    # 0.5f
 
     mul-float v13, v8, v5
@@ -674,7 +674,7 @@
 
     const/4 v3, 0x7
 
-    goto/16 :goto_1
+    goto/16 :goto_66
 
     .line 79
     .end local v2    # "sharpKeyPressed":Z
@@ -682,7 +682,7 @@
     .end local v22    # "i":I
     .restart local v14    # "index":B
     .restart local v15    # "i":I
-    :cond_7
+    :cond_13e
     move/from16 v21, v2
 
     move/from16 v22, v15
@@ -709,14 +709,14 @@
 
     .end local v22    # "i":I
     .local v2, "i":I
-    goto/16 :goto_0
+    goto/16 :goto_5f
 
     .end local v2    # "i":I
     .end local v4    # "j":I
     .end local v29    # "offsetX":F
     .local v13, "offsetX":F
     .restart local v15    # "i":I
-    :cond_8
+    :cond_151
     nop
 
     .line 116
@@ -734,12 +734,12 @@
     .end local v25    # "bottomRadius":[F
     .end local v27    # "startY":F
     .end local v28    # "endY":F
-    :goto_6
+    :goto_153
     return-void
 .end method
 
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
-    .locals 5
+    .registers 7
     .param p1, "event"    # Landroid/view/MotionEvent;
 
     .line 148
@@ -751,7 +751,7 @@
     .local v0, "action":I
     const/4 v1, 0x1
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_2e
 
     .line 150
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
@@ -770,19 +770,19 @@
     .local v2, "index":B
     const/4 v3, -0x1
 
-    if-eq v2, v3, :cond_1
+    if-eq v2, v3, :cond_2c
 
     .line 152
     iget-object v3, p0, Lcom/winlator/widget/SimplePianoKeyboard;->onKeyListener:Lcom/winlator/widget/SimplePianoKeyboard$OnKeyListener;
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_1f
 
     iget-object v3, p0, Lcom/winlator/widget/SimplePianoKeyboard;->onKeyListener:Lcom/winlator/widget/SimplePianoKeyboard$OnKeyListener;
 
     invoke-interface {v3, v2}, Lcom/winlator/widget/SimplePianoKeyboard$OnKeyListener;->onKeyDown(I)V
 
     .line 153
-    :cond_0
+    :cond_1f
     iget-object v3, p0, Lcom/winlator/widget/SimplePianoKeyboard;->pressedKeys:Landroid/util/ArraySet;
 
     invoke-static {v2}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
@@ -798,21 +798,21 @@
     return v1
 
     .line 151
-    :cond_1
+    :cond_2c
     nop
 
     .line 157
     .end local v2    # "index":B
-    goto :goto_1
+    goto :goto_59
 
     .line 158
-    :cond_2
-    if-ne v0, v1, :cond_4
+    :cond_2e
+    if-ne v0, v1, :cond_59
 
     .line 159
     iget-object v2, p0, Lcom/winlator/widget/SimplePianoKeyboard;->onKeyListener:Lcom/winlator/widget/SimplePianoKeyboard$OnKeyListener;
 
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_50
 
     iget-object v2, p0, Lcom/winlator/widget/SimplePianoKeyboard;->pressedKeys:Landroid/util/ArraySet;
 
@@ -820,12 +820,12 @@
 
     move-result-object v2
 
-    :goto_0
+    :goto_3a
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_50
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -843,10 +843,10 @@
     invoke-interface {v4, v3}, Lcom/winlator/widget/SimplePianoKeyboard$OnKeyListener;->onKeyUp(I)V
 
     .end local v3    # "index":I
-    goto :goto_0
+    goto :goto_3a
 
     .line 160
-    :cond_3
+    :cond_50
     iget-object v2, p0, Lcom/winlator/widget/SimplePianoKeyboard;->pressedKeys:Landroid/util/ArraySet;
 
     invoke-virtual {v2}, Landroid/util/ArraySet;->clear()V
@@ -858,8 +858,8 @@
     return v1
 
     .line 165
-    :cond_4
-    :goto_1
+    :cond_59
+    :goto_59
     invoke-super {p0, p1}, Landroid/view/View;->onTouchEvent(Landroid/view/MotionEvent;)Z
 
     move-result v1
@@ -868,7 +868,7 @@
 .end method
 
 .method public setOctaves(I)V
-    .locals 0
+    .registers 2
     .param p1, "octaves"    # I
 
     .line 47
@@ -879,7 +879,7 @@
 .end method
 
 .method public setOnKeyListener(Lcom/winlator/widget/SimplePianoKeyboard$OnKeyListener;)V
-    .locals 0
+    .registers 2
     .param p1, "onKeyListener"    # Lcom/winlator/widget/SimplePianoKeyboard$OnKeyListener;
 
     .line 55

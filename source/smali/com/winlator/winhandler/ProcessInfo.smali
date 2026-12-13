@@ -17,7 +17,7 @@
 
 # direct methods
 .method public constructor <init>(ILjava/lang/String;JIZ)V
-    .locals 0
+    .registers 7
     .param p1, "pid"    # I
     .param p2, "name"    # Ljava/lang/String;
     .param p3, "memoryUsage"    # J
@@ -49,7 +49,7 @@
 
 # virtual methods
 .method public getCPUList()Ljava/lang/String;
-    .locals 5
+    .registers 6
 
     .line 27
     invoke-static {}, Ljava/lang/Runtime;->getRuntime()Ljava/lang/Runtime;
@@ -71,8 +71,8 @@
     const/4 v2, 0x0
 
     .local v2, "i":B
-    :goto_0
-    if-ge v2, v0, :cond_1
+    :goto_e
+    if-ge v2, v0, :cond_22
 
     .line 30
     iget v3, p0, Lcom/winlator/winhandler/ProcessInfo;->affinityMask:I
@@ -83,7 +83,7 @@
 
     and-int/2addr v3, v4
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_1e
 
     invoke-static {v2}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
@@ -92,14 +92,14 @@
     invoke-virtual {v1, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 29
-    :cond_0
+    :cond_1e
     add-int/lit8 v3, v2, 0x1
 
     int-to-byte v2, v3
 
-    goto :goto_0
+    goto :goto_e
 
-    :cond_1
+    :cond_22
     nop
 
     .line 32
@@ -124,7 +124,7 @@
 .end method
 
 .method public getFormattedMemoryUsage()Ljava/lang/String;
-    .locals 2
+    .registers 3
 
     .line 23
     iget-wide v0, p0, Lcom/winlator/winhandler/ProcessInfo;->memoryUsage:J

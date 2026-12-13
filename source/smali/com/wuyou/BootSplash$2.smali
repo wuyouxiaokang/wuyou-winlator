@@ -12,7 +12,7 @@
 
 # direct methods
 .method constructor <init>(Landroid/view/View;)V
-    .locals 0
+    .registers 2
 
     iput-object p1, p0, Lcom/wuyou/BootSplash$2;->val$overlay:Landroid/view/View;
 
@@ -24,15 +24,15 @@
 
 # virtual methods
 .method public run()V
-    .locals 3
+    .registers 4
 
     iget-object v0, p0, Lcom/wuyou/BootSplash$2;->val$overlay:Landroid/view/View;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_5
 
     return-void
 
-    :cond_0
+    :cond_5
     const/high16 v1, 0x3f800000    # 1.0f
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V

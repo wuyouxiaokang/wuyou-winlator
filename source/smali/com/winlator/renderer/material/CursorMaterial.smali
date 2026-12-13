@@ -17,7 +17,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 3
     invoke-direct {p0}, Lcom/winlator/renderer/material/ShaderMaterial;-><init>()V
@@ -35,7 +35,7 @@
 
 # virtual methods
 .method protected getFragmentShader()Ljava/lang/String;
-    .locals 3
+    .registers 4
 
     .line 32
     const/16 v0, 0xa
@@ -112,7 +112,7 @@
 .end method
 
 .method protected getVertexShader()Ljava/lang/String;
-    .locals 3
+    .registers 4
 
     .line 16
     const/16 v0, 0x9

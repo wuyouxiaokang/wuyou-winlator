@@ -14,7 +14,7 @@
 
 # direct methods
 .method public static doOnApplyWindowInsets(Landroid/view/View;Lcom/google/android/material/internal/ViewUtils$OnApplyWindowInsetsListener;)V
-    .locals 5
+    .registers 7
     .param p0, "view"    # Landroid/view/View;
     .param p1, "listener"    # Lcom/google/android/material/internal/ViewUtils$OnApplyWindowInsetsListener;
 
@@ -59,7 +59,7 @@
 .end method
 
 .method public static dpToPx(Landroid/content/Context;I)F
-    .locals 4
+    .registers 6
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "dp"    # I
 
@@ -86,7 +86,7 @@
 .end method
 
 .method public static getParentAbsoluteElevation(Landroid/view/View;)F
-    .locals 3
+    .registers 4
     .param p0, "view"    # Landroid/view/View;
 
     .line 264
@@ -100,10 +100,10 @@
 
     .line 266
     .local v1, "viewParent":Landroid/view/ViewParent;
-    :goto_0
+    :goto_5
     instance-of v2, v1, Landroid/view/View;
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_16
 
     .line 267
     move-object v2, v1
@@ -121,15 +121,15 @@
 
     move-result-object v1
 
-    goto :goto_0
+    goto :goto_5
 
     .line 270
-    :cond_0
+    :cond_16
     return v0
 .end method
 
 .method public static isLayoutRtl(Landroid/view/View;)Z
-    .locals 2
+    .registers 3
     .param p0, "view"    # Landroid/view/View;
 
     .line 77
@@ -139,77 +139,77 @@
 
     const/4 v1, 0x1
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_8
 
-    goto :goto_0
+    goto :goto_9
 
-    :cond_0
+    :cond_8
     const/4 v1, 0x0
 
-    :goto_0
+    :goto_9
     return v1
 .end method
 
 .method public static parseTintMode(ILandroid/graphics/PorterDuff$Mode;)Landroid/graphics/PorterDuff$Mode;
-    .locals 1
+    .registers 3
     .param p0, "value"    # I
     .param p1, "defaultMode"    # Landroid/graphics/PorterDuff$Mode;
 
     .line 58
-    sparse-switch p0, :sswitch_data_0
+    sparse-switch p0, :sswitch_data_16
 
     .line 72
     return-object p1
 
     .line 70
-    :sswitch_0
+    :sswitch_4
     sget-object v0, Landroid/graphics/PorterDuff$Mode;->ADD:Landroid/graphics/PorterDuff$Mode;
 
     return-object v0
 
     .line 68
-    :sswitch_1
+    :sswitch_7
     sget-object v0, Landroid/graphics/PorterDuff$Mode;->SCREEN:Landroid/graphics/PorterDuff$Mode;
 
     return-object v0
 
     .line 66
-    :sswitch_2
+    :sswitch_a
     sget-object v0, Landroid/graphics/PorterDuff$Mode;->MULTIPLY:Landroid/graphics/PorterDuff$Mode;
 
     return-object v0
 
     .line 64
-    :sswitch_3
+    :sswitch_d
     sget-object v0, Landroid/graphics/PorterDuff$Mode;->SRC_ATOP:Landroid/graphics/PorterDuff$Mode;
 
     return-object v0
 
     .line 62
-    :sswitch_4
+    :sswitch_10
     sget-object v0, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
 
     return-object v0
 
     .line 60
-    :sswitch_5
+    :sswitch_13
     sget-object v0, Landroid/graphics/PorterDuff$Mode;->SRC_OVER:Landroid/graphics/PorterDuff$Mode;
 
     return-object v0
 
-    :sswitch_data_0
+    :sswitch_data_16
     .sparse-switch
-        0x3 -> :sswitch_5
-        0x5 -> :sswitch_4
-        0x9 -> :sswitch_3
-        0xe -> :sswitch_2
-        0xf -> :sswitch_1
-        0x10 -> :sswitch_0
+        0x3 -> :sswitch_13
+        0x5 -> :sswitch_10
+        0x9 -> :sswitch_d
+        0xe -> :sswitch_a
+        0xf -> :sswitch_7
+        0x10 -> :sswitch_4
     .end sparse-switch
 .end method
 
 .method public static requestApplyInsetsWhenAttached(Landroid/view/View;)V
-    .locals 1
+    .registers 2
     .param p0, "view"    # Landroid/view/View;
 
     .line 240
@@ -217,15 +217,15 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
     .line 242
     invoke-static {p0}, Landroidx/core/view/ViewCompat;->requestApplyInsets(Landroid/view/View;)V
 
-    goto :goto_0
+    goto :goto_12
 
     .line 245
-    :cond_0
+    :cond_a
     new-instance v0, Lcom/google/android/material/internal/ViewUtils$4;
 
     invoke-direct {v0}, Lcom/google/android/material/internal/ViewUtils$4;-><init>()V
@@ -233,6 +233,6 @@
     invoke-virtual {p0, v0}, Landroid/view/View;->addOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
 
     .line 257
-    :goto_0
+    :goto_12
     return-void
 .end method

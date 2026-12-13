@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$DqXnz_GN9Ej6iTMcB4cCfTc1wPg(Landroid/widget/Spinner;Lcom/winlator/widget/SeekBar;Lcom/winlator/widget/SeekBar;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-static {p0, p1, p2, p3}, Lcom/winlator/contentdialog/AudioDriverConfigDialog;->lambda$new$0(Landroid/widget/Spinner;Lcom/winlator/widget/SeekBar;Lcom/winlator/widget/SeekBar;Landroid/view/View;)V
@@ -14,7 +14,7 @@
 .end method
 
 .method public constructor <init>(Landroid/view/View;)V
-    .locals 7
+    .registers 9
     .param p1, "anchor"    # Landroid/view/View;
 
     .line 17
@@ -159,7 +159,7 @@
 .end method
 
 .method private static synthetic lambda$new$0(Landroid/widget/Spinner;Lcom/winlator/widget/SeekBar;Lcom/winlator/widget/SeekBar;Landroid/view/View;)V
-    .locals 3
+    .registers 7
     .param p0, "sPerformanceMode"    # Landroid/widget/Spinner;
     .param p1, "sbVolume"    # Lcom/winlator/widget/SeekBar;
     .param p2, "sbLatencyMillis"    # Lcom/winlator/widget/SeekBar;

@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static getFlagFor(Lcom/winlator/xserver/Pointer$Button;Z)I
-    .locals 2
+    .registers 4
     .param p0, "button"    # Lcom/winlator/xserver/Pointer$Button;
     .param p1, "isActionDown"    # Z
 
@@ -18,7 +18,7 @@
 
     aget v0, v0, v1
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_26
 
     .line 31
     const/4 v0, 0x0
@@ -26,59 +26,59 @@
     return v0
 
     .line 29
-    :pswitch_0
+    :pswitch_d
     const/16 v0, 0x800
 
     return v0
 
     .line 26
-    :pswitch_1
-    if-eqz p1, :cond_0
+    :pswitch_10
+    if-eqz p1, :cond_15
 
     const/16 v0, 0x8
 
-    goto :goto_0
+    goto :goto_17
 
-    :cond_0
+    :cond_15
     const/16 v0, 0x10
 
-    :goto_0
+    :goto_17
     return v0
 
     .line 24
-    :pswitch_2
-    if-eqz p1, :cond_1
+    :pswitch_18
+    if-eqz p1, :cond_1d
 
     const/16 v0, 0x20
 
-    goto :goto_1
+    goto :goto_1f
 
-    :cond_1
+    :cond_1d
     const/16 v0, 0x40
 
-    :goto_1
+    :goto_1f
     return v0
 
     .line 22
-    :pswitch_3
-    if-eqz p1, :cond_2
+    :pswitch_20
+    if-eqz p1, :cond_24
 
     const/4 v0, 0x2
 
-    goto :goto_2
+    goto :goto_25
 
-    :cond_2
+    :cond_24
     const/4 v0, 0x4
 
-    :goto_2
+    :goto_25
     return v0
 
-    :pswitch_data_0
+    :pswitch_data_26
     .packed-switch 0x1
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-        :pswitch_0
+        :pswitch_20
+        :pswitch_18
+        :pswitch_10
+        :pswitch_d
+        :pswitch_d
     .end packed-switch
 .end method

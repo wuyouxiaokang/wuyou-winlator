@@ -17,7 +17,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 7
+    .registers 11
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -90,7 +90,7 @@
 
 # virtual methods
 .method public draw(Landroid/graphics/Canvas;)V
-    .locals 8
+    .registers 10
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 109
@@ -111,11 +111,11 @@
     .local v1, "height":I
     iget-object v2, p0, Lcom/google/android/material/internal/ScrimInsetsFrameLayout;->insets:Landroid/graphics/Rect;
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_9c
 
     iget-object v2, p0, Lcom/google/android/material/internal/ScrimInsetsFrameLayout;->insetForeground:Landroid/graphics/drawable/Drawable;
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_9c
 
     .line 114
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
@@ -143,7 +143,7 @@
 
     const/4 v4, 0x0
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_3e
 
     .line 119
     iget-object v3, p0, Lcom/google/android/material/internal/ScrimInsetsFrameLayout;->tempRect:Landroid/graphics/Rect;
@@ -167,10 +167,10 @@
     invoke-virtual {v3, p1}, Landroid/graphics/drawable/Drawable;->draw(Landroid/graphics/Canvas;)V
 
     .line 125
-    :cond_0
+    :cond_3e
     iget-boolean v3, p0, Lcom/google/android/material/internal/ScrimInsetsFrameLayout;->drawBottomInsetForeground:Z
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_59
 
     .line 126
     iget-object v3, p0, Lcom/google/android/material/internal/ScrimInsetsFrameLayout;->tempRect:Landroid/graphics/Rect;
@@ -196,7 +196,7 @@
     invoke-virtual {v3, p1}, Landroid/graphics/drawable/Drawable;->draw(Landroid/graphics/Canvas;)V
 
     .line 132
-    :cond_1
+    :cond_59
     iget-object v3, p0, Lcom/google/android/material/internal/ScrimInsetsFrameLayout;->tempRect:Landroid/graphics/Rect;
 
     iget-object v5, p0, Lcom/google/android/material/internal/ScrimInsetsFrameLayout;->insets:Landroid/graphics/Rect;
@@ -265,12 +265,12 @@
 
     .line 143
     .end local v2    # "sc":I
-    :cond_2
+    :cond_9c
     return-void
 .end method
 
 .method protected onAttachedToWindow()V
-    .locals 1
+    .registers 2
 
     .line 147
     invoke-super {p0}, Landroid/view/View;->onAttachedToWindow()V
@@ -278,7 +278,7 @@
     .line 148
     iget-object v0, p0, Lcom/google/android/material/internal/ScrimInsetsFrameLayout;->insetForeground:Landroid/graphics/drawable/Drawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     .line 149
     iget-object v0, p0, Lcom/google/android/material/internal/ScrimInsetsFrameLayout;->insetForeground:Landroid/graphics/drawable/Drawable;
@@ -286,12 +286,12 @@
     invoke-virtual {v0, p0}, Landroid/graphics/drawable/Drawable;->setCallback(Landroid/graphics/drawable/Drawable$Callback;)V
 
     .line 151
-    :cond_0
+    :cond_c
     return-void
 .end method
 
 .method protected onDetachedFromWindow()V
-    .locals 2
+    .registers 3
 
     .line 155
     invoke-super {p0}, Landroid/view/View;->onDetachedFromWindow()V
@@ -299,7 +299,7 @@
     .line 156
     iget-object v0, p0, Lcom/google/android/material/internal/ScrimInsetsFrameLayout;->insetForeground:Landroid/graphics/drawable/Drawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_d
 
     .line 157
     iget-object v0, p0, Lcom/google/android/material/internal/ScrimInsetsFrameLayout;->insetForeground:Landroid/graphics/drawable/Drawable;
@@ -309,7 +309,7 @@
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/Drawable;->setCallback(Landroid/graphics/drawable/Drawable$Callback;)V
 
     .line 159
-    :cond_0
+    :cond_d
     return-void
 .end method
 
@@ -317,7 +317,7 @@
 .end method
 
 .method public setDrawBottomInsetForeground(Z)V
-    .locals 0
+    .registers 2
     .param p1, "drawBottomInsetForeground"    # Z
 
     .line 104
@@ -328,7 +328,7 @@
 .end method
 
 .method public setDrawTopInsetForeground(Z)V
-    .locals 0
+    .registers 2
     .param p1, "drawTopInsetForeground"    # Z
 
     .line 100
@@ -339,7 +339,7 @@
 .end method
 
 .method public setScrimInsetForeground(Landroid/graphics/drawable/Drawable;)V
-    .locals 0
+    .registers 2
     .param p1, "drawable"    # Landroid/graphics/drawable/Drawable;
 
     .line 96

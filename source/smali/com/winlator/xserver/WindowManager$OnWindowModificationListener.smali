@@ -16,7 +16,7 @@
 
 # virtual methods
 .method public onChangeWindowZOrder(Lcom/winlator/xserver/Window;)V
-    .locals 0
+    .registers 2
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 38
@@ -24,7 +24,7 @@
 .end method
 
 .method public onMapWindow(Lcom/winlator/xserver/Window;)V
-    .locals 0
+    .registers 2
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 34
@@ -32,7 +32,7 @@
 .end method
 
 .method public onModifyWindowProperty(Lcom/winlator/xserver/Window;Lcom/winlator/xserver/Property;)V
-    .locals 0
+    .registers 3
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "property"    # Lcom/winlator/xserver/Property;
 
@@ -41,7 +41,7 @@
 .end method
 
 .method public onUnmapWindow(Lcom/winlator/xserver/Window;)V
-    .locals 0
+    .registers 2
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 36
@@ -49,7 +49,7 @@
 .end method
 
 .method public onUpdateWindowAttributes(Lcom/winlator/xserver/Window;Lcom/winlator/core/Bitmask;)V
-    .locals 0
+    .registers 3
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "mask"    # Lcom/winlator/core/Bitmask;
 
@@ -58,7 +58,7 @@
 .end method
 
 .method public onUpdateWindowContent(Lcom/winlator/xserver/Window;)V
-    .locals 0
+    .registers 2
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 40
@@ -66,7 +66,7 @@
 .end method
 
 .method public onUpdateWindowGeometry(Lcom/winlator/xserver/Window;Z)V
-    .locals 0
+    .registers 3
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "resized"    # Z
 

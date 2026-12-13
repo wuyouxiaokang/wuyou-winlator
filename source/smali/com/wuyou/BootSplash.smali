@@ -11,7 +11,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -19,7 +19,7 @@
 .end method
 
 .method private static build(Landroid/app/Activity;)Landroid/view/View;
-    .locals 14
+    .registers 15
 
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
@@ -31,13 +31,13 @@
 
     instance-of v2, v1, Landroid/view/ViewGroup;
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_e
 
     const/4 v0, 0x0
 
     return-object v0
 
-    :cond_0
+    :cond_e
     check-cast v1, Landroid/view/ViewGroup;
 
     invoke-virtual {p0}, Landroid/app/Activity;->getLayoutInflater()Landroid/view/LayoutInflater;
@@ -176,7 +176,7 @@
 .end method
 
 .method private static dp(Landroid/content/Context;I)I
-    .locals 3
+    .registers 5
 
     int-to-float v1, p1
 
@@ -202,38 +202,38 @@
 .end method
 
 .method private static forceRemove(Landroid/view/View;)V
-    .locals 2
+    .registers 3
 
-    if-nez p0, :cond_0
+    if-nez p0, :cond_3
 
     return-void
 
-    :cond_0
+    :cond_3
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v0
 
     instance-of v1, v0, Landroid/view/ViewGroup;
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_10
 
     check-cast v0, Landroid/view/ViewGroup;
 
     invoke-virtual {v0, p0}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    :cond_1
+    :cond_10
     return-void
 .end method
 
 .method private static pulse(Landroid/view/View;)V
-    .locals 8
+    .registers 9
 
-    if-nez p0, :cond_0
+    if-nez p0, :cond_3
 
     return-void
 
-    :cond_0
-    :try_start_0
+    :cond_3
+    :try_start_3
     new-instance v0, Landroid/view/animation/ScaleAnimation;
 
     const/high16 v1, 0x3f800000    # 1.0f
@@ -265,38 +265,38 @@
     invoke-virtual {v0, v3}, Landroid/view/animation/Animation;->setRepeatMode(I)V
 
     invoke-virtual {p0, v0}, Landroid/view/View;->startAnimation(Landroid/view/animation/Animation;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_27
+    .catchall {:try_start_3 .. :try_end_27} :catchall_28
 
-    goto :goto_0
+    goto :goto_29
 
-    :catchall_0
+    :catchall_28
     move-exception v0
 
-    :goto_0
+    :goto_29
     return-void
 .end method
 
 .method public static show(Landroid/app/Activity;)V
-    .locals 4
+    .registers 5
 
-    if-nez p0, :cond_0
+    if-nez p0, :cond_3
 
     return-void
 
-    :cond_0
+    :cond_3
     const/4 v0, 0x0
 
-    :try_start_0
+    :try_start_4
     invoke-static {p0}, Lcom/wuyou/BootSplash;->build(Landroid/app/Activity;)Landroid/view/View;
 
     move-result-object v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_b
 
     return-void
 
-    :cond_1
+    :cond_b
     const/high16 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
@@ -324,16 +324,16 @@
     const-wide/16 v2, 0xfa0
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_2e
+    .catchall {:try_start_4 .. :try_end_2e} :catchall_2f
 
-    goto :goto_0
+    goto :goto_33
 
-    :catchall_0
+    :catchall_2f
     move-exception v1
 
     invoke-static {v0}, Lcom/wuyou/BootSplash;->forceRemove(Landroid/view/View;)V
 
-    :goto_0
+    :goto_33
     return-void
 .end method

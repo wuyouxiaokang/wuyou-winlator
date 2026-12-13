@@ -23,7 +23,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;
 
     .line 91
@@ -37,7 +37,7 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 3
+    .registers 5
     .param p1, "v"    # Landroid/view/View;
 
     .line 94
@@ -51,13 +51,13 @@
 
     .line 95
     .local v0, "editText":Landroid/widget/EditText;
-    if-nez v0, :cond_0
+    if-nez v0, :cond_b
 
     .line 96
     return-void
 
     .line 99
-    :cond_0
+    :cond_b
     invoke-virtual {v0}, Landroid/widget/TextView;->getSelectionEnd()I
 
     move-result v1
@@ -66,21 +66,22 @@
     .local v1, "selection":I
     iget-object v2, p0, Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate$4;->this$0:Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;
 
+    # invokes: Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;->hasPasswordTransformation()Z
     invoke-static {v2}, Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;->access$000(Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_1c
 
     .line 101
     const/4 v2, 0x0
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTransformationMethod(Landroid/text/method/TransformationMethod;)V
 
-    goto :goto_0
+    goto :goto_23
 
     .line 103
-    :cond_1
+    :cond_1c
     invoke-static {}, Landroid/text/method/PasswordTransformationMethod;->getInstance()Landroid/text/method/PasswordTransformationMethod;
 
     move-result-object v2
@@ -88,14 +89,14 @@
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTransformationMethod(Landroid/text/method/TransformationMethod;)V
 
     .line 106
-    :goto_0
-    if-ltz v1, :cond_2
+    :goto_23
+    if-ltz v1, :cond_28
 
     .line 107
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setSelection(I)V
 
     .line 110
-    :cond_2
+    :cond_28
     iget-object v2, p0, Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate$4;->this$0:Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;
 
     iget-object v2, v2, Lcom/google/android/material/textfield/EndIconDelegate;->textInputLayout:Lcom/google/android/material/textfield/TextInputLayout;

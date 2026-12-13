@@ -34,7 +34,7 @@
 
 # direct methods
 .method private static synthetic $values()[Lcom/winlator/alsaserver/ALSAClient$DataType;
-    .locals 5
+    .registers 5
 
     .line 19
     sget-object v0, Lcom/winlator/alsaserver/ALSAClient$DataType;->U8:Lcom/winlator/alsaserver/ALSAClient$DataType;
@@ -55,7 +55,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 4
+    .registers 4
 
     .line 20
     new-instance v0, Lcom/winlator/alsaserver/ALSAClient$DataType;
@@ -119,7 +119,7 @@
 .end method
 
 .method private constructor <init>(Ljava/lang/String;II)V
-    .locals 0
+    .registers 4
     .param p3, "byteCount"    # I
 
     .line 23
@@ -135,7 +135,7 @@
 .end method
 
 .method public static valueOf(Ljava/lang/String;)Lcom/winlator/alsaserver/ALSAClient$DataType;
-    .locals 1
+    .registers 2
     .param p0, "name"    # Ljava/lang/String;
 
     .line 19
@@ -151,7 +151,7 @@
 .end method
 
 .method public static values()[Lcom/winlator/alsaserver/ALSAClient$DataType;
-    .locals 1
+    .registers 1
 
     .line 19
     sget-object v0, Lcom/winlator/alsaserver/ALSAClient$DataType;->$VALUES:[Lcom/winlator/alsaserver/ALSAClient$DataType;

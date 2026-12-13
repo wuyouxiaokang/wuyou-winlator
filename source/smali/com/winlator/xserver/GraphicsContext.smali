@@ -30,7 +30,7 @@
 
 # direct methods
 .method public constructor <init>(ILcom/winlator/xserver/Drawable;)V
-    .locals 1
+    .registers 4
     .param p1, "id"    # I
     .param p2, "drawable"    # Lcom/winlator/xserver/Drawable;
 
@@ -77,7 +77,7 @@
 
 # virtual methods
 .method public getBackground()I
-    .locals 1
+    .registers 2
 
     .line 51
     iget v0, p0, Lcom/winlator/xserver/GraphicsContext;->background:I
@@ -86,7 +86,7 @@
 .end method
 
 .method public getForeground()I
-    .locals 1
+    .registers 2
 
     .line 43
     iget v0, p0, Lcom/winlator/xserver/GraphicsContext;->foreground:I
@@ -95,7 +95,7 @@
 .end method
 
 .method public getFunction()Lcom/winlator/xserver/GraphicsContext$Function;
-    .locals 1
+    .registers 2
 
     .line 75
     iget-object v0, p0, Lcom/winlator/xserver/GraphicsContext;->function:Lcom/winlator/xserver/GraphicsContext$Function;
@@ -104,7 +104,7 @@
 .end method
 
 .method public getLineWidth()I
-    .locals 1
+    .registers 2
 
     .line 59
     iget v0, p0, Lcom/winlator/xserver/GraphicsContext;->lineWidth:I
@@ -113,7 +113,7 @@
 .end method
 
 .method public setBackground(I)V
-    .locals 0
+    .registers 2
     .param p1, "background"    # I
 
     .line 55
@@ -124,7 +124,7 @@
 .end method
 
 .method public setForeground(I)V
-    .locals 0
+    .registers 2
     .param p1, "foreground"    # I
 
     .line 47
@@ -135,7 +135,7 @@
 .end method
 
 .method public setFunction(Lcom/winlator/xserver/GraphicsContext$Function;)V
-    .locals 0
+    .registers 2
     .param p1, "function"    # Lcom/winlator/xserver/GraphicsContext$Function;
 
     .line 79
@@ -146,7 +146,7 @@
 .end method
 
 .method public setLineWidth(I)V
-    .locals 0
+    .registers 2
     .param p1, "lineWidth"    # I
 
     .line 63
@@ -157,7 +157,7 @@
 .end method
 
 .method public setPlaneMask(I)V
-    .locals 0
+    .registers 2
     .param p1, "planeMask"    # I
 
     .line 71
@@ -168,7 +168,7 @@
 .end method
 
 .method public setSubwindowMode(Lcom/winlator/xserver/GraphicsContext$SubwindowMode;)V
-    .locals 0
+    .registers 2
     .param p1, "subwindowMode"    # Lcom/winlator/xserver/GraphicsContext$SubwindowMode;
 
     .line 87

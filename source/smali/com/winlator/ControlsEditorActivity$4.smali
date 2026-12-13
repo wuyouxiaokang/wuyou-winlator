@@ -29,7 +29,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/ControlsEditorActivity;Landroid/widget/Spinner;Lcom/winlator/inputcontrols/ControlElement;I)V
-    .locals 0
+    .registers 5
     .param p1, "this$0"    # Lcom/winlator/ControlsEditorActivity;
 
     .line 384
@@ -49,7 +49,7 @@
 
 # virtual methods
 .method public onItemSelected(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
-    .locals 3
+    .registers 9
     .param p2, "view"    # Landroid/view/View;
     .param p3, "position"    # I
     .param p4, "id"    # J
@@ -66,22 +66,22 @@
 
     move-result v1
 
-    packed-switch v1, :pswitch_data_0
+    packed-switch v1, :pswitch_data_46
 
-    goto :goto_0
+    goto :goto_21
 
     .line 396
-    :pswitch_0
+    :pswitch_c
     invoke-static {}, Lcom/winlator/inputcontrols/Binding;->gamepadBindingValues()[Lcom/winlator/inputcontrols/Binding;
 
     move-result-object v1
 
     aget-object v0, v1, p3
 
-    goto :goto_0
+    goto :goto_21
 
     .line 393
-    :pswitch_1
+    :pswitch_13
     invoke-static {}, Lcom/winlator/inputcontrols/Binding;->mouseBindingValues()[Lcom/winlator/inputcontrols/Binding;
 
     move-result-object v1
@@ -89,10 +89,10 @@
     aget-object v0, v1, p3
 
     .line 394
-    goto :goto_0
+    goto :goto_21
 
     .line 390
-    :pswitch_2
+    :pswitch_1a
     invoke-static {}, Lcom/winlator/inputcontrols/Binding;->keyboardBindingValues()[Lcom/winlator/inputcontrols/Binding;
 
     move-result-object v1
@@ -103,7 +103,7 @@
     nop
 
     .line 400
-    :goto_0
+    :goto_21
     iget-object v1, p0, Lcom/winlator/ControlsEditorActivity$4;->val$element:Lcom/winlator/inputcontrols/ControlElement;
 
     iget v2, p0, Lcom/winlator/ControlsEditorActivity$4;->val$index:I
@@ -112,7 +112,7 @@
 
     move-result-object v1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_44
 
     .line 401
     iget-object v1, p0, Lcom/winlator/ControlsEditorActivity$4;->val$element:Lcom/winlator/inputcontrols/ControlElement;
@@ -124,6 +124,7 @@
     .line 402
     iget-object v1, p0, Lcom/winlator/ControlsEditorActivity$4;->this$0:Lcom/winlator/ControlsEditorActivity;
 
+    # getter for: Lcom/winlator/ControlsEditorActivity;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
     invoke-static {v1}, Lcom/winlator/ControlsEditorActivity;->access$000(Lcom/winlator/ControlsEditorActivity;)Lcom/winlator/inputcontrols/ControlsProfile;
 
     move-result-object v1
@@ -133,6 +134,7 @@
     .line 403
     iget-object v1, p0, Lcom/winlator/ControlsEditorActivity$4;->this$0:Lcom/winlator/ControlsEditorActivity;
 
+    # getter for: Lcom/winlator/ControlsEditorActivity;->inputControlsView:Lcom/winlator/widget/InputControlsView;
     invoke-static {v1}, Lcom/winlator/ControlsEditorActivity;->access$100(Lcom/winlator/ControlsEditorActivity;)Lcom/winlator/widget/InputControlsView;
 
     move-result-object v1
@@ -140,21 +142,21 @@
     invoke-virtual {v1}, Landroid/view/View;->invalidate()V
 
     .line 405
-    :cond_0
+    :cond_44
     return-void
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_46
     .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_1a
+        :pswitch_13
+        :pswitch_c
     .end packed-switch
 .end method
 
 .method public onNothingSelected(Landroid/widget/AdapterView;)V
-    .locals 0
+    .registers 2
 
     .line 408
     .local p1, "parent":Landroid/widget/AdapterView;, "Landroid/widget/AdapterView<*>;"

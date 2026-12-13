@@ -7,7 +7,7 @@
     </LinearLayout>
     <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
         <ImageView android:id="@id/IVWindow" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-        <ImageView android:id="@id/IVDashedFrame" android:visibility="gone" android:layout_width="116.0dip" android:layout_height="116.0dip" android:src="@drawable/dashed_frame" app:tint="#ffbdbdbd" />
-        <ImageView android:layout_gravity="center" android:id="@id/IVHidden" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_hide" app:tint="#ffbdbdbd" />
+        <ImageView android:id="@id/IVDashedFrame" android:visibility="gone" android:layout_width="116.0dip" android:layout_height="116.0dip" android:src="@drawable/dashed_frame" app:tint="#ffdedede" />
+        <ImageView android:layout_gravity="center" android:id="@id/IVHidden" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_hide" app:tint="#ffdedede" />
     </FrameLayout>
 </LinearLayout>

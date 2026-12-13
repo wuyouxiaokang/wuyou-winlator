@@ -37,7 +37,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$3Zizl-ni8SEVWI377il25-4JN6o(Lcom/winlator/winhandler/WinHandler;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Lcom/winlator/winhandler/WinHandler;->lambda$handleRequest$13()V
@@ -46,7 +46,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$4vse4JIDSueWkzDENfSPq-Wg5vM(Lcom/winlator/winhandler/WinHandler;Ljava/lang/String;I)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/winhandler/WinHandler;->lambda$killProcess$1(Ljava/lang/String;I)V
@@ -55,7 +55,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$8TtK9DCCKIzXARxaP6uLaq2qIKE(Lcom/winlator/winhandler/WinHandler;Ljava/lang/String;J)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/winhandler/WinHandler;->lambda$bringToFront$7(Ljava/lang/String;J)V
@@ -64,7 +64,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$CF7vjtbLUbP-p5VWpC24Lh-uFEU(Lcom/winlator/winhandler/WinHandler;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Lcom/winlator/winhandler/WinHandler;->lambda$showDesktop$8()V
@@ -73,7 +73,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$EDhA3EcC7sfg-rHW4YdjRYT9_uM(Lcom/winlator/winhandler/WinHandler;Ljava/lang/String;I)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/winhandler/WinHandler;->lambda$setProcessAffinity$3(Ljava/lang/String;I)V
@@ -82,7 +82,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$L4OsvxmRH5jXjFBCfRPnWCHSlEw(Lcom/winlator/winhandler/WinHandler;I)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/winhandler/WinHandler;->lambda$getExecutablePath$11(I)V
@@ -91,7 +91,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$QaZ-fWEhhiLzJ9Ptdjvt8nmQJV0(Lcom/winlator/winhandler/WinHandler;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Lcom/winlator/winhandler/WinHandler;->lambda$startSendThread$12()V
@@ -100,7 +100,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$V97eFdVhuEShbmBtL7GtHoXjYes(Lcom/winlator/winhandler/WinHandler;II)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/winhandler/WinHandler;->lambda$setProcessAffinity$4(II)V
@@ -109,7 +109,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$V_1k3XjQ7wXS2pcm89oWO28GLko(Lcom/winlator/winhandler/WinHandler;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Lcom/winlator/winhandler/WinHandler;->lambda$start$14()V
@@ -118,7 +118,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$X9JiBWmwR0zIekWA-buFhy7Lmx0(Lcom/winlator/winhandler/WinHandler;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/winhandler/WinHandler;->lambda$exec$0(Ljava/lang/String;Ljava/lang/String;)V
@@ -127,7 +127,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$iOSe9aKeBw9YiRCPFjqlZrWr9k0(Lcom/winlator/winhandler/WinHandler;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Lcom/winlator/winhandler/WinHandler;->lambda$listProcesses$2()V
@@ -136,7 +136,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$jggmBc1E8r7Gm24KPMzqCTfEdjU(Lcom/winlator/winhandler/WinHandler;Ljava/lang/String;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/winhandler/WinHandler;->lambda$setClipboardData$10(Ljava/lang/String;)V
@@ -145,7 +145,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$kdo1ITKQTdFyV0VaoOvS-JcysZ4(Lcom/winlator/winhandler/WinHandler;JI)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/winhandler/WinHandler;->lambda$showWindow$9(JI)V
@@ -154,7 +154,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$l7OCMoRp4wO0HGFScGjAyIH1-WU(Lcom/winlator/winhandler/WinHandler;IIII)V
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/winlator/winhandler/WinHandler;->lambda$mouseEvent$5(IIII)V
@@ -163,7 +163,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/XServerDisplayActivity;)V
-    .locals 3
+    .registers 5
     .param p1, "activity"    # Lcom/winlator/XServerDisplayActivity;
 
     .line 46
@@ -267,7 +267,7 @@
 .end method
 
 .method private handleRequest(BI)V
-    .locals 18
+    .registers 21
     .param p1, "requestCode"    # B
     .param p2, "port"    # I
 
@@ -280,12 +280,12 @@
 
     const/4 v3, 0x1
 
-    sparse-switch p1, :sswitch_data_0
+    sparse-switch p1, :sswitch_data_17c
 
-    goto/16 :goto_2
+    goto/16 :goto_177
 
     .line 409
-    :sswitch_0
+    :sswitch_b
     iget-object v4, v1, Lcom/winlator/winhandler/WinHandler;->receiveData:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v4}, Ljava/nio/ByteBuffer;->getInt()I
@@ -298,7 +298,7 @@
 
     .line 411
     .local v5, "shouldExit":Z
-    if-lez v4, :cond_0
+    if-lez v4, :cond_32
 
     .line 412
     new-array v6, v4, [B
@@ -326,7 +326,7 @@
     .local v7, "path":Ljava/lang/String;
     iget-object v8, v1, Lcom/winlator/winhandler/WinHandler;->onPreExecListener:Lcom/winlator/winhandler/OnPreExecListener;
 
-    if-eqz v8, :cond_0
+    if-eqz v8, :cond_32
 
     iget-object v8, v1, Lcom/winlator/winhandler/WinHandler;->onPreExecListener:Lcom/winlator/winhandler/OnPreExecListener;
 
@@ -337,7 +337,7 @@
     .line 417
     .end local v6    # "data":[B
     .end local v7    # "path":Ljava/lang/String;
-    :cond_0
+    :cond_32
     int-to-byte v6, v5
 
     new-array v3, v3, [B
@@ -347,12 +347,12 @@
     invoke-virtual {v1, v2, v3}, Lcom/winlator/winhandler/WinHandler;->sendPacket(I[B)Z
 
     .line 418
-    goto/16 :goto_2
+    goto/16 :goto_177
 
     .line 393
     .end local v4    # "requestLength":I
     .end local v5    # "shouldExit":Z
-    :sswitch_1
+    :sswitch_3c
     iget-object v0, v1, Lcom/winlator/winhandler/WinHandler;->receiveData:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v0}, Ljava/nio/ByteBuffer;->getInt()I
@@ -365,7 +365,7 @@
 
     .line 395
     .local v0, "path":Ljava/lang/String;
-    if-lez v3, :cond_1
+    if-lez v3, :cond_5d
 
     .line 396
     new-array v4, v3, [B
@@ -393,20 +393,20 @@
 
     move-object v4, v0
 
-    goto :goto_0
+    goto :goto_5e
 
     .line 395
     .end local v4    # "data":[B
-    :cond_1
+    :cond_5d
     move-object v4, v0
 
     .line 400
     .end local v0    # "path":Ljava/lang/String;
     .local v4, "path":Ljava/lang/String;
-    :goto_0
+    :goto_5e
     iget-object v0, v1, Lcom/winlator/winhandler/WinHandler;->requestCallback:Lcom/winlator/core/Callback;
 
-    if-eqz v0, :cond_7
+    if-eqz v0, :cond_177
 
     .line 401
     iget-object v5, v1, Lcom/winlator/winhandler/WinHandler;->requestCallback:Lcom/winlator/core/Callback;
@@ -414,7 +414,7 @@
     monitor-enter v5
 
     .line 402
-    :try_start_0
+    :try_start_65
     iget-object v0, v1, Lcom/winlator/winhandler/WinHandler;->requestCallback:Lcom/winlator/core/Callback;
 
     invoke-interface {v0, v4}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
@@ -427,33 +427,33 @@
     .line 404
     monitor-exit v5
 
-    goto/16 :goto_2
+    goto/16 :goto_177
 
-    :catchall_0
+    :catchall_72
     move-exception v0
 
     monitor-exit v5
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_74
+    .catchall {:try_start_65 .. :try_end_74} :catchall_72
 
     throw v0
 
     .line 349
     .end local v3    # "requestLength":I
     .end local v4    # "path":Ljava/lang/String;
-    :sswitch_2
+    :sswitch_75
     iget-object v0, v1, Lcom/winlator/winhandler/WinHandler;->gamepadHandler:Lcom/winlator/winhandler/GamepadHandler;
 
     invoke-virtual {v0, v2}, Lcom/winlator/winhandler/GamepadHandler;->handleSetGamepadStateRequest(I)V
 
     .line 350
-    goto/16 :goto_2
+    goto/16 :goto_177
 
     .line 386
-    :sswitch_3
+    :sswitch_7c
     iget-object v0, v1, Lcom/winlator/winhandler/WinHandler;->midiHandler:Lcom/winlator/winhandler/MIDIHandler;
 
-    if-eqz v0, :cond_7
+    if-eqz v0, :cond_177
 
     .line 387
     iget-object v0, v1, Lcom/winlator/winhandler/WinHandler;->midiHandler:Lcom/winlator/winhandler/MIDIHandler;
@@ -465,26 +465,26 @@
 
     invoke-virtual {v0}, Lcom/winlator/winhandler/MIDIHandler;->close()V
 
-    goto/16 :goto_2
+    goto/16 :goto_177
 
     .line 369
-    :sswitch_4
+    :sswitch_8c
     iget-object v4, v1, Lcom/winlator/winhandler/WinHandler;->receiveData:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v4}, Ljava/nio/ByteBuffer;->get()B
 
     move-result v4
 
-    if-ne v4, v3, :cond_2
+    if-ne v4, v3, :cond_95
 
     move v0, v3
 
     .line 370
     .local v0, "isMidiOut":Z
-    :cond_2
+    :cond_95
     iget-object v3, v1, Lcom/winlator/winhandler/WinHandler;->midiHandler:Lcom/winlator/winhandler/MIDIHandler;
 
-    if-nez v3, :cond_3
+    if-nez v3, :cond_a0
 
     new-instance v3, Lcom/winlator/winhandler/MIDIHandler;
 
@@ -493,8 +493,8 @@
     iput-object v3, v1, Lcom/winlator/winhandler/WinHandler;->midiHandler:Lcom/winlator/winhandler/MIDIHandler;
 
     .line 371
-    :cond_3
-    if-eqz v0, :cond_4
+    :cond_a0
+    if-eqz v0, :cond_ae
 
     .line 372
     iget-object v3, v1, Lcom/winlator/winhandler/WinHandler;->midiHandler:Lcom/winlator/winhandler/MIDIHandler;
@@ -505,10 +505,10 @@
 
     invoke-virtual {v3, v4}, Lcom/winlator/winhandler/MIDIHandler;->open(Ljava/lang/Runnable;)V
 
-    goto/16 :goto_2
+    goto/16 :goto_177
 
     .line 380
-    :cond_4
+    :cond_ae
     iget-object v3, v1, Lcom/winlator/winhandler/WinHandler;->midiHandler:Lcom/winlator/winhandler/MIDIHandler;
 
     invoke-virtual {v3}, Lcom/winlator/winhandler/MIDIHandler;->outputPortConnect()V
@@ -519,11 +519,11 @@
     invoke-virtual {v3, v2}, Lcom/winlator/winhandler/MIDIHandler;->addClient(I)V
 
     .line 383
-    goto/16 :goto_2
+    goto/16 :goto_177
 
     .line 362
     .end local v0    # "isMidiOut":Z
-    :sswitch_5
+    :sswitch_ba
     iget-object v0, v1, Lcom/winlator/winhandler/WinHandler;->receiveData:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v0}, Ljava/nio/ByteBuffer;->getInt()I
@@ -556,12 +556,12 @@
     invoke-static {v4, v5}, Lcom/winlator/core/FileUtils;->openIntent(Landroid/app/Activity;Ljava/lang/String;)V
 
     .line 366
-    goto/16 :goto_2
+    goto/16 :goto_177
 
     .line 353
     .end local v0    # "requestLength":I
     .end local v3    # "data":[B
-    :sswitch_6
+    :sswitch_d9
     iget-object v0, v1, Lcom/winlator/winhandler/WinHandler;->receiveData:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v0}, Ljava/nio/ByteBuffer;->getShort()S
@@ -605,39 +605,39 @@
     invoke-virtual {v5}, Landroid/opengl/GLSurfaceView;->requestRender()V
 
     .line 359
-    goto/16 :goto_2
+    goto/16 :goto_177
 
     .line 345
     .end local v0    # "x":S
     .end local v3    # "y":S
     .end local v4    # "xServer":Lcom/winlator/xserver/XServer;
-    :sswitch_7
+    :sswitch_100
     iget-object v0, v1, Lcom/winlator/winhandler/WinHandler;->gamepadHandler:Lcom/winlator/winhandler/GamepadHandler;
 
     invoke-virtual {v0, v2}, Lcom/winlator/winhandler/GamepadHandler;->handleReleaseGamepadRequest(I)V
 
     .line 346
-    goto/16 :goto_2
+    goto/16 :goto_177
 
     .line 341
-    :sswitch_8
+    :sswitch_107
     iget-object v0, v1, Lcom/winlator/winhandler/WinHandler;->gamepadHandler:Lcom/winlator/winhandler/GamepadHandler;
 
     invoke-virtual {v0, v2}, Lcom/winlator/winhandler/GamepadHandler;->handleGetGamepadRequest(I)V
 
     .line 342
-    goto/16 :goto_2
+    goto/16 :goto_177
 
     .line 324
-    :sswitch_9
+    :sswitch_10e
     iget-object v4, v1, Lcom/winlator/winhandler/WinHandler;->onGetProcessInfoListener:Lcom/winlator/winhandler/OnGetProcessInfoListener;
 
-    if-nez v4, :cond_5
+    if-nez v4, :cond_113
 
     return-void
 
     .line 325
-    :cond_5
+    :cond_113
     iget-object v4, v1, Lcom/winlator/winhandler/WinHandler;->receiveData:Ljava/nio/ByteBuffer;
 
     iget-object v5, v1, Lcom/winlator/winhandler/WinHandler;->receiveData:Ljava/nio/ByteBuffer;
@@ -697,18 +697,18 @@
 
     move-result v7
 
-    if-ne v7, v3, :cond_6
+    if-ne v7, v3, :cond_148
 
     move v13, v3
 
-    goto :goto_1
+    goto :goto_149
 
-    :cond_6
+    :cond_148
     move v13, v0
 
     .line 333
     .local v13, "wow64Process":Z
-    :goto_1
+    :goto_149
     const/16 v0, 0x20
 
     new-array v0, v0, [B
@@ -753,7 +753,7 @@
     invoke-interface {v2, v5, v4, v0}, Lcom/winlator/winhandler/OnGetProcessInfoListener;->onGetProcessInfo(IILcom/winlator/winhandler/ProcessInfo;)V
 
     .line 338
-    goto :goto_2
+    goto :goto_177
 
     .line 316
     .end local v3    # "name":Ljava/lang/String;
@@ -764,7 +764,7 @@
     .end local v14    # "memoryUsage":J
     .end local v16    # "affinityMask":I
     .end local v17    # "bytes":[B
-    :sswitch_a
+    :sswitch_16b
     iput-boolean v3, v1, Lcom/winlator/winhandler/WinHandler;->initReceived:Z
 
     .line 318
@@ -773,7 +773,7 @@
     monitor-enter v2
 
     .line 319
-    :try_start_1
+    :try_start_170
     iget-object v0, v1, Lcom/winlator/winhandler/WinHandler;->actions:Ljava/util/ArrayDeque;
 
     invoke-virtual {v0}, Ljava/lang/Object;->notify()V
@@ -785,40 +785,40 @@
     nop
 
     .line 421
-    :cond_7
-    :goto_2
+    :cond_177
+    :goto_177
     return-void
 
     .line 320
-    :catchall_1
+    :catchall_178
     move-exception v0
 
     monitor-exit v2
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_17a
+    .catchall {:try_start_170 .. :try_end_17a} :catchall_178
 
     throw v0
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_17c
     .sparse-switch
-        0x1 -> :sswitch_a
-        0x5 -> :sswitch_9
-        0x8 -> :sswitch_8
-        0xa -> :sswitch_7
-        0xd -> :sswitch_6
-        0xf -> :sswitch_5
-        0x10 -> :sswitch_4
-        0x11 -> :sswitch_3
-        0x13 -> :sswitch_2
-        0x15 -> :sswitch_1
-        0x16 -> :sswitch_0
+        0x1 -> :sswitch_16b
+        0x5 -> :sswitch_10e
+        0x8 -> :sswitch_107
+        0xa -> :sswitch_100
+        0xd -> :sswitch_d9
+        0xf -> :sswitch_ba
+        0x10 -> :sswitch_8c
+        0x11 -> :sswitch_7c
+        0x13 -> :sswitch_75
+        0x15 -> :sswitch_3c
+        0x16 -> :sswitch_b
     .end sparse-switch
 .end method
 
 .method private synthetic lambda$bringToFront$7(Ljava/lang/String;J)V
-    .locals 4
+    .registers 8
     .param p1, "processName"    # Ljava/lang/String;
     .param p2, "handle"    # J
 
@@ -877,7 +877,7 @@
 .end method
 
 .method private synthetic lambda$exec$0(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 4
+    .registers 7
     .param p1, "filename"    # Ljava/lang/String;
     .param p2, "parameters"    # Ljava/lang/String;
 
@@ -912,7 +912,7 @@
     invoke-virtual {v1, v0}, Ljava/nio/ByteBuffer;->put([B)Ljava/nio/ByteBuffer;
 
     .line 85
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_2c
 
     .line 86
     invoke-virtual {p2}, Ljava/lang/String;->getBytes()[B
@@ -934,10 +934,10 @@
 
     .line 89
     .end local v1    # "parametersBytes":[B
-    goto :goto_0
+    goto :goto_32
 
     .line 90
-    :cond_0
+    :cond_2c
     iget-object v1, p0, Lcom/winlator/winhandler/WinHandler;->sendData:Ljava/nio/ByteBuffer;
 
     const/4 v2, 0x0
@@ -945,7 +945,7 @@
     invoke-virtual {v1, v2}, Ljava/nio/ByteBuffer;->putInt(I)Ljava/nio/ByteBuffer;
 
     .line 91
-    :goto_0
+    :goto_32
     const/16 v1, 0x1f0a
 
     invoke-virtual {p0, v1}, Lcom/winlator/winhandler/WinHandler;->sendPacket(I)Z
@@ -955,7 +955,7 @@
 .end method
 
 .method private synthetic lambda$getExecutablePath$11(I)V
-    .locals 2
+    .registers 4
     .param p1, "processId"    # I
 
     .line 240
@@ -982,7 +982,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_26
 
     .line 244
     iget-object v0, p0, Lcom/winlator/winhandler/WinHandler;->requestCallback:Lcom/winlator/core/Callback;
@@ -990,7 +990,7 @@
     monitor-enter v0
 
     .line 245
-    :try_start_0
+    :try_start_1c
     iget-object v1, p0, Lcom/winlator/winhandler/WinHandler;->requestCallback:Lcom/winlator/core/Callback;
 
     invoke-virtual {v1}, Ljava/lang/Object;->notify()V
@@ -998,25 +998,25 @@
     .line 246
     monitor-exit v0
 
-    goto :goto_0
+    goto :goto_26
 
-    :catchall_0
+    :catchall_23
     move-exception v1
 
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_25
+    .catchall {:try_start_1c .. :try_end_25} :catchall_23
 
     throw v1
 
     .line 248
-    :cond_0
-    :goto_0
+    :cond_26
+    :goto_26
     return-void
 .end method
 
 .method private synthetic lambda$handleRequest$13()V
-    .locals 4
+    .registers 5
 
     .line 373
     iget-object v0, p0, Lcom/winlator/winhandler/WinHandler;->midiHandler:Lcom/winlator/winhandler/MIDIHandler;
@@ -1025,7 +1025,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_23
 
     .line 374
     iget-object v0, p0, Lcom/winlator/winhandler/WinHandler;->activity:Lcom/winlator/XServerDisplayActivity;
@@ -1058,12 +1058,12 @@
 
     .line 377
     .end local v0    # "soundfont":Ljava/lang/String;
-    :cond_0
+    :cond_23
     return-void
 .end method
 
 .method private synthetic lambda$killProcess$1(Ljava/lang/String;I)V
-    .locals 4
+    .registers 7
     .param p1, "processName"    # Ljava/lang/String;
     .param p2, "pid"    # I
 
@@ -1082,7 +1082,7 @@
     .line 112
     const/4 v0, 0x0
 
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_24
 
     .line 113
     invoke-virtual {p1}, Ljava/lang/String;->getBytes()[B
@@ -1113,16 +1113,16 @@
     .line 117
     .end local v1    # "bytes":[B
     .end local v2    # "minLength":I
-    goto :goto_0
+    goto :goto_29
 
     .line 118
-    :cond_0
+    :cond_24
     iget-object v1, p0, Lcom/winlator/winhandler/WinHandler;->sendData:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v1, v0}, Ljava/nio/ByteBuffer;->putInt(I)Ljava/nio/ByteBuffer;
 
     .line 119
-    :goto_0
+    :goto_29
     iget-object v0, p0, Lcom/winlator/winhandler/WinHandler;->sendData:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v0, p2}, Ljava/nio/ByteBuffer;->putInt(I)Ljava/nio/ByteBuffer;
@@ -1137,7 +1137,7 @@
 .end method
 
 .method private synthetic lambda$listProcesses$2()V
-    .locals 3
+    .registers 4
 
     .line 126
     iget-object v0, p0, Lcom/winlator/winhandler/WinHandler;->sendData:Ljava/nio/ByteBuffer;
@@ -1165,11 +1165,11 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_23
 
     iget-object v0, p0, Lcom/winlator/winhandler/WinHandler;->onGetProcessInfoListener:Lcom/winlator/winhandler/OnGetProcessInfoListener;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_23
 
     .line 131
     iget-object v0, p0, Lcom/winlator/winhandler/WinHandler;->onGetProcessInfoListener:Lcom/winlator/winhandler/OnGetProcessInfoListener;
@@ -1179,12 +1179,12 @@
     invoke-interface {v0, v1, v1, v2}, Lcom/winlator/winhandler/OnGetProcessInfoListener;->onGetProcessInfo(IILcom/winlator/winhandler/ProcessInfo;)V
 
     .line 133
-    :cond_0
+    :cond_23
     return-void
 .end method
 
 .method private synthetic lambda$mouseEvent$5(IIII)V
-    .locals 2
+    .registers 7
     .param p1, "flags"    # I
     .param p2, "dx"    # I
     .param p3, "dy"    # I
@@ -1240,16 +1240,16 @@
 
     and-int/lit8 v1, p1, 0x1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_31
 
     const/4 v1, 0x1
 
-    goto :goto_0
+    goto :goto_32
 
-    :cond_0
+    :cond_31
     const/4 v1, 0x0
 
-    :goto_0
+    :goto_32
     int-to-byte v1, v1
 
     invoke-virtual {v0, v1}, Ljava/nio/ByteBuffer;->put(B)Ljava/nio/ByteBuffer;
@@ -1264,7 +1264,7 @@
 .end method
 
 .method private synthetic lambda$setClipboardData$10(Ljava/lang/String;)V
-    .locals 4
+    .registers 6
     .param p1, "data"    # Ljava/lang/String;
 
     .line 226
@@ -1317,7 +1317,7 @@
 .end method
 
 .method private synthetic lambda$setProcessAffinity$3(Ljava/lang/String;I)V
-    .locals 3
+    .registers 6
     .param p1, "processName"    # Ljava/lang/String;
     .param p2, "affinityMask"    # I
 
@@ -1384,7 +1384,7 @@
 .end method
 
 .method private synthetic lambda$setProcessAffinity$4(II)V
-    .locals 2
+    .registers 5
     .param p1, "pid"    # I
     .param p2, "affinityMask"    # I
 
@@ -1434,7 +1434,7 @@
 .end method
 
 .method private synthetic lambda$showDesktop$8()V
-    .locals 2
+    .registers 3
 
     .line 207
     iget-object v0, p0, Lcom/winlator/winhandler/WinHandler;->sendData:Ljava/nio/ByteBuffer;
@@ -1465,7 +1465,7 @@
 .end method
 
 .method private synthetic lambda$showWindow$9(JI)V
-    .locals 2
+    .registers 6
     .param p1, "handle"    # J
     .param p3, "nCmdShow"    # I
 
@@ -1501,7 +1501,7 @@
 .end method
 
 .method private synthetic lambda$start$14()V
-    .locals 4
+    .registers 5
 
     .line 438
     :try_start_0
@@ -1532,10 +1532,10 @@
     invoke-virtual {v0, v2}, Ljava/net/DatagramSocket;->bind(Ljava/net/SocketAddress;)V
 
     .line 442
-    :goto_0
+    :goto_1a
     iget-boolean v0, p0, Lcom/winlator/winhandler/WinHandler;->running:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_42
 
     .line 443
     iget-object v0, p0, Lcom/winlator/winhandler/WinHandler;->socket:Ljava/net/DatagramSocket;
@@ -1548,11 +1548,11 @@
     iget-object v0, p0, Lcom/winlator/winhandler/WinHandler;->actions:Ljava/util/ArrayDeque;
 
     monitor-enter v0
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_28
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_28} :catch_41
 
     .line 446
-    :try_start_1
+    :try_start_28
     iget-object v1, p0, Lcom/winlator/winhandler/WinHandler;->receiveData:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v1}, Ljava/nio/ByteBuffer;->rewind()Ljava/nio/Buffer;
@@ -1578,25 +1578,25 @@
     .end local v1    # "requestCode":B
     monitor-exit v0
 
-    goto :goto_0
+    goto :goto_1a
 
-    :catchall_0
+    :catchall_3e
     move-exception v1
 
     monitor-exit v0
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_40
+    .catchall {:try_start_28 .. :try_end_40} :catchall_3e
 
-    :try_start_2
+    :try_start_40
     throw v1
-    :try_end_2
-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
+    :try_end_41
+    .catch Ljava/io/IOException; {:try_start_40 .. :try_end_41} :catch_41
 
     .line 452
-    :catch_0
+    :catch_41
     move-exception v0
 
-    :cond_0
+    :cond_42
     nop
 
     .line 453
@@ -1604,15 +1604,15 @@
 .end method
 
 .method private synthetic lambda$startSendThread$12()V
-    .locals 2
+    .registers 3
 
     .line 282
     nop
 
-    :goto_0
+    :goto_1
     iget-boolean v0, p0, Lcom/winlator/winhandler/WinHandler;->running:Z
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_2e
 
     .line 283
     iget-object v0, p0, Lcom/winlator/winhandler/WinHandler;->actions:Ljava/util/ArrayDeque;
@@ -1620,11 +1620,11 @@
     monitor-enter v0
 
     .line 284
-    :goto_1
-    :try_start_0
+    :goto_8
+    :try_start_8
     iget-boolean v1, p0, Lcom/winlator/winhandler/WinHandler;->initReceived:Z
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_22
 
     iget-object v1, p0, Lcom/winlator/winhandler/WinHandler;->actions:Ljava/util/ArrayDeque;
 
@@ -1632,7 +1632,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_22
 
     iget-object v1, p0, Lcom/winlator/winhandler/WinHandler;->actions:Ljava/util/ArrayDeque;
 
@@ -1643,57 +1643,57 @@
     check-cast v1, Ljava/lang/Runnable;
 
     invoke-interface {v1}, Ljava/lang/Runnable;->run()V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_1f
+    .catchall {:try_start_8 .. :try_end_1f} :catchall_20
 
-    goto :goto_1
+    goto :goto_8
 
     .line 289
-    :catchall_0
+    :catchall_20
     move-exception v1
 
-    goto :goto_4
+    goto :goto_2c
 
     .line 286
-    :cond_0
-    :try_start_1
+    :cond_22
+    :try_start_22
     iget-object v1, p0, Lcom/winlator/winhandler/WinHandler;->actions:Ljava/util/ArrayDeque;
 
     invoke-virtual {v1}, Ljava/lang/Object;->wait()V
-    :try_end_1
-    .catch Ljava/lang/InterruptedException; {:try_start_1 .. :try_end_1} :catch_0
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_27
+    .catch Ljava/lang/InterruptedException; {:try_start_22 .. :try_end_27} :catch_28
+    .catchall {:try_start_22 .. :try_end_27} :catchall_20
 
     .line 288
-    :goto_2
-    goto :goto_3
+    :goto_27
+    goto :goto_2a
 
-    :catch_0
+    :catch_28
     move-exception v1
 
-    goto :goto_2
+    goto :goto_27
 
     .line 289
-    :goto_3
-    :try_start_2
+    :goto_2a
+    :try_start_2a
     monitor-exit v0
 
-    goto :goto_0
+    goto :goto_1
 
-    :goto_4
+    :goto_2c
     monitor-exit v0
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    :try_end_2d
+    .catchall {:try_start_2a .. :try_end_2d} :catchall_20
 
     throw v1
 
     .line 291
-    :cond_1
+    :cond_2e
     return-void
 .end method
 
 .method private startSendThread()V
-    .locals 2
+    .registers 3
 
     .line 281
     invoke-static {}, Ljava/util/concurrent/Executors;->newSingleThreadExecutor()Ljava/util/concurrent/ExecutorService;
@@ -1713,7 +1713,7 @@
 
 # virtual methods
 .method protected addAction(Ljava/lang/Runnable;)V
-    .locals 2
+    .registers 4
     .param p1, "action"    # Ljava/lang/Runnable;
 
     .line 260
@@ -1722,7 +1722,7 @@
     monitor-enter v0
 
     .line 261
-    :try_start_0
+    :try_start_3
     iget-object v1, p0, Lcom/winlator/winhandler/WinHandler;->actions:Ljava/util/ArrayDeque;
 
     invoke-virtual {v1, p1}, Ljava/util/ArrayDeque;->add(Ljava/lang/Object;)Z
@@ -1739,18 +1739,18 @@
     return-void
 
     .line 263
-    :catchall_0
+    :catchall_f
     move-exception v1
 
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_11
+    .catchall {:try_start_3 .. :try_end_11} :catchall_f
 
     throw v1
 .end method
 
 .method public bringToFront(Ljava/lang/String;)V
-    .locals 2
+    .registers 4
     .param p1, "processName"    # Ljava/lang/String;
 
     .line 189
@@ -1763,7 +1763,7 @@
 .end method
 
 .method public bringToFront(Ljava/lang/String;J)V
-    .locals 1
+    .registers 5
     .param p1, "processName"    # Ljava/lang/String;
     .param p2, "handle"    # J
 
@@ -1779,7 +1779,7 @@
 .end method
 
 .method public exec(Ljava/lang/String;)V
-    .locals 4
+    .registers 6
     .param p1, "command"    # Ljava/lang/String;
 
     .line 96
@@ -1792,12 +1792,12 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_b
 
     return-void
 
     .line 98
-    :cond_0
+    :cond_b
     const-string v0, " "
 
     const/4 v1, 0x2
@@ -1818,18 +1818,18 @@
 
     const/4 v3, 0x1
 
-    if-le v2, v3, :cond_1
+    if-le v2, v3, :cond_1c
 
     aget-object v2, v0, v3
 
-    goto :goto_0
+    goto :goto_1e
 
-    :cond_1
+    :cond_1c
     const-string v2, ""
 
     .line 101
     .local v2, "parameters":Ljava/lang/String;
-    :goto_0
+    :goto_1e
     invoke-virtual {p0, v1, v2}, Lcom/winlator/winhandler/WinHandler;->exec(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 102
@@ -1837,7 +1837,7 @@
 .end method
 
 .method public exec(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 1
+    .registers 4
     .param p1, "filename"    # Ljava/lang/String;
     .param p2, "parameters"    # Ljava/lang/String;
 
@@ -1853,7 +1853,7 @@
 .end method
 
 .method public getExecutablePath(I)Ljava/lang/String;
-    .locals 5
+    .registers 7
     .param p1, "processId"    # I
 
     .line 237
@@ -1886,38 +1886,38 @@
     monitor-enter v1
 
     .line 251
-    :try_start_0
+    :try_start_1c
     iget-object v2, p0, Lcom/winlator/winhandler/WinHandler;->requestCallback:Lcom/winlator/core/Callback;
 
     const-wide/16 v3, 0x7d0
 
     invoke-virtual {v2, v3, v4}, Ljava/lang/Object;->wait(J)V
-    :try_end_0
-    .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_23
+    .catch Ljava/lang/InterruptedException; {:try_start_1c .. :try_end_23} :catch_26
+    .catchall {:try_start_1c .. :try_end_23} :catchall_24
 
     .line 253
-    :goto_0
-    goto :goto_1
+    :goto_23
+    goto :goto_28
 
     .line 254
-    :catchall_0
+    :catchall_24
     move-exception v2
 
-    goto :goto_2
+    goto :goto_33
 
     .line 253
-    :catch_0
+    :catch_26
     move-exception v2
 
-    goto :goto_0
+    goto :goto_23
 
     .line 254
-    :goto_1
-    :try_start_1
+    :goto_28
+    :try_start_28
     monitor-exit v1
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_29
+    .catchall {:try_start_28 .. :try_end_29} :catchall_24
 
     .line 255
     const/4 v1, 0x0
@@ -1934,22 +1934,22 @@
     return-object v1
 
     .line 254
-    :goto_2
-    :try_start_2
+    :goto_33
+    :try_start_33
     monitor-exit v1
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    :try_end_34
+    .catchall {:try_start_33 .. :try_end_34} :catchall_24
 
     throw v2
 .end method
 
 .method public getMIDIhandler()Lcom/winlator/winhandler/MIDIHandler;
-    .locals 1
+    .registers 2
 
     .line 465
     iget-object v0, p0, Lcom/winlator/winhandler/WinHandler;->midiHandler:Lcom/winlator/winhandler/MIDIHandler;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_b
 
     new-instance v0, Lcom/winlator/winhandler/MIDIHandler;
 
@@ -1958,14 +1958,14 @@
     iput-object v0, p0, Lcom/winlator/winhandler/WinHandler;->midiHandler:Lcom/winlator/winhandler/MIDIHandler;
 
     .line 466
-    :cond_0
+    :cond_b
     iget-object v0, p0, Lcom/winlator/winhandler/WinHandler;->midiHandler:Lcom/winlator/winhandler/MIDIHandler;
 
     return-object v0
 .end method
 
 .method public killProcess(Ljava/lang/String;I)V
-    .locals 1
+    .registers 4
     .param p1, "processName"    # Ljava/lang/String;
     .param p2, "pid"    # I
 
@@ -1981,7 +1981,7 @@
 .end method
 
 .method public listProcesses()V
-    .locals 1
+    .registers 2
 
     .line 125
     new-instance v0, Lcom/winlator/winhandler/WinHandler$$ExternalSyntheticLambda2;
@@ -1995,7 +1995,7 @@
 .end method
 
 .method public mouseEvent(IIII)V
-    .locals 7
+    .registers 12
     .param p1, "flags"    # I
     .param p2, "dx"    # I
     .param p3, "dy"    # I
@@ -2004,12 +2004,12 @@
     .line 163
     iget-boolean v0, p0, Lcom/winlator/winhandler/WinHandler;->initReceived:Z
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_5
 
     return-void
 
     .line 164
-    :cond_0
+    :cond_5
     new-instance v0, Lcom/winlator/winhandler/WinHandler$$ExternalSyntheticLambda1;
 
     move-object v1, v0
@@ -2033,7 +2033,7 @@
 .end method
 
 .method public onGenericMotionEvent(Landroid/view/MotionEvent;)Z
-    .locals 1
+    .registers 3
     .param p1, "event"    # Landroid/view/MotionEvent;
 
     .line 457
@@ -2047,7 +2047,7 @@
 .end method
 
 .method public onKeyEvent(Landroid/view/KeyEvent;)Z
-    .locals 1
+    .registers 3
     .param p1, "event"    # Landroid/view/KeyEvent;
 
     .line 461
@@ -2061,13 +2061,13 @@
 .end method
 
 .method protected sendPacket(I)Z
-    .locals 4
+    .registers 6
     .param p1, "port"    # I
 
     .line 52
     const/4 v0, 0x0
 
-    :try_start_0
+    :try_start_1
     iget-object v1, p0, Lcom/winlator/winhandler/WinHandler;->sendData:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v1}, Ljava/nio/Buffer;->position()I
@@ -2076,12 +2076,12 @@
 
     .line 53
     .local v1, "size":I
-    if-nez v1, :cond_0
+    if-nez v1, :cond_a
 
     return v0
 
     .line 54
-    :cond_0
+    :cond_a
     iget-object v2, p0, Lcom/winlator/winhandler/WinHandler;->sendPacket:Ljava/net/DatagramPacket;
 
     iget-object v3, p0, Lcom/winlator/winhandler/WinHandler;->localhost:Ljava/net/InetAddress;
@@ -2099,8 +2099,8 @@
     iget-object v3, p0, Lcom/winlator/winhandler/WinHandler;->sendPacket:Ljava/net/DatagramPacket;
 
     invoke-virtual {v2, v3}, Ljava/net/DatagramSocket;->send(Ljava/net/DatagramPacket;)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_1d
+    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1d} :catch_1f
 
     .line 57
     const/4 v0, 0x1
@@ -2109,7 +2109,7 @@
 
     .line 59
     .end local v1    # "size":I
-    :catch_0
+    :catch_1f
     move-exception v1
 
     .line 60
@@ -2118,7 +2118,7 @@
 .end method
 
 .method protected sendPacket(I[B)Z
-    .locals 2
+    .registers 5
     .param p1, "port"    # I
     .param p2, "data"    # [B
 
@@ -2157,8 +2157,8 @@
     move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/net/DatagramPacket;->setData([B)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_23
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_23} :catch_25
 
     .line 71
     const/4 v0, 0x1
@@ -2166,7 +2166,7 @@
     return v0
 
     .line 73
-    :catch_0
+    :catch_25
     move-exception v0
 
     .line 74
@@ -2177,7 +2177,7 @@
 .end method
 
 .method public setClipboardData(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "data"    # Ljava/lang/String;
 
     .line 225
@@ -2192,7 +2192,7 @@
 .end method
 
 .method public setOnGetProcessInfoListener(Lcom/winlator/winhandler/OnGetProcessInfoListener;)V
-    .locals 2
+    .registers 4
     .param p1, "onGetProcessInfoListener"    # Lcom/winlator/winhandler/OnGetProcessInfoListener;
 
     .line 271
@@ -2201,7 +2201,7 @@
     monitor-enter v0
 
     .line 272
-    :try_start_0
+    :try_start_3
     iput-object p1, p0, Lcom/winlator/winhandler/WinHandler;->onGetProcessInfoListener:Lcom/winlator/winhandler/OnGetProcessInfoListener;
 
     .line 273
@@ -2211,18 +2211,18 @@
     return-void
 
     .line 273
-    :catchall_0
+    :catchall_7
     move-exception v1
 
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_9
+    .catchall {:try_start_3 .. :try_end_9} :catchall_7
 
     throw v1
 .end method
 
 .method public setOnPreExecListener(Lcom/winlator/winhandler/OnPreExecListener;)V
-    .locals 0
+    .registers 2
     .param p1, "onPreExecListener"    # Lcom/winlator/winhandler/OnPreExecListener;
 
     .line 277
@@ -2233,7 +2233,7 @@
 .end method
 
 .method public setProcessAffinity(II)V
-    .locals 1
+    .registers 4
     .param p1, "pid"    # I
     .param p2, "affinityMask"    # I
 
@@ -2249,7 +2249,7 @@
 .end method
 
 .method public setProcessAffinity(Ljava/lang/String;I)V
-    .locals 1
+    .registers 4
     .param p1, "processName"    # Ljava/lang/String;
     .param p2, "affinityMask"    # I
 
@@ -2265,7 +2265,7 @@
 .end method
 
 .method public showDesktop()V
-    .locals 1
+    .registers 2
 
     .line 206
     new-instance v0, Lcom/winlator/winhandler/WinHandler$$ExternalSyntheticLambda4;
@@ -2279,7 +2279,7 @@
 .end method
 
 .method public showWindow(JI)V
-    .locals 1
+    .registers 5
     .param p1, "handle"    # J
     .param p3, "nCmdShow"    # I
 
@@ -2295,7 +2295,7 @@
 .end method
 
 .method public start()V
-    .locals 2
+    .registers 3
 
     .line 425
     :try_start_0
@@ -2304,19 +2304,19 @@
     move-result-object v0
 
     iput-object v0, p0, Lcom/winlator/winhandler/WinHandler;->localhost:Ljava/net/InetAddress;
-    :try_end_0
-    .catch Ljava/net/UnknownHostException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_6
+    .catch Ljava/net/UnknownHostException; {:try_start_0 .. :try_end_6} :catch_7
 
     .line 432
-    goto :goto_1
+    goto :goto_13
 
     .line 427
-    :catch_0
+    :catch_7
     move-exception v0
 
     .line 429
     .local v0, "e":Ljava/net/UnknownHostException;
-    :try_start_1
+    :try_start_8
     const-string v1, "127.0.0.1"
 
     invoke-static {v1}, Ljava/net/InetAddress;->getByName(Ljava/lang/String;)Ljava/net/InetAddress;
@@ -2324,21 +2324,21 @@
     move-result-object v1
 
     iput-object v1, p0, Lcom/winlator/winhandler/WinHandler;->localhost:Ljava/net/InetAddress;
-    :try_end_1
-    .catch Ljava/net/UnknownHostException; {:try_start_1 .. :try_end_1} :catch_1
+    :try_end_10
+    .catch Ljava/net/UnknownHostException; {:try_start_8 .. :try_end_10} :catch_11
 
     .line 431
-    :goto_0
-    goto :goto_1
+    :goto_10
+    goto :goto_13
 
-    :catch_1
+    :catch_11
     move-exception v1
 
-    goto :goto_0
+    goto :goto_10
 
     .line 434
     .end local v0    # "e":Ljava/net/UnknownHostException;
-    :goto_1
+    :goto_13
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/winlator/winhandler/WinHandler;->running:Z
@@ -2362,7 +2362,7 @@
 .end method
 
 .method public stop()V
-    .locals 3
+    .registers 4
 
     .line 295
     const/4 v0, 0x0
@@ -2374,7 +2374,7 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     .line 298
     iget-object v0, p0, Lcom/winlator/winhandler/WinHandler;->socket:Ljava/net/DatagramSocket;
@@ -2385,26 +2385,26 @@
     iput-object v1, p0, Lcom/winlator/winhandler/WinHandler;->socket:Ljava/net/DatagramSocket;
 
     .line 302
-    :cond_0
+    :cond_f
     iget-object v0, p0, Lcom/winlator/winhandler/WinHandler;->actions:Ljava/util/ArrayDeque;
 
     monitor-enter v0
 
     .line 303
-    :try_start_0
+    :try_start_12
     iget-object v2, p0, Lcom/winlator/winhandler/WinHandler;->actions:Ljava/util/ArrayDeque;
 
     invoke-virtual {v2}, Ljava/lang/Object;->notify()V
 
     .line 304
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_18
+    .catchall {:try_start_12 .. :try_end_18} :catchall_29
 
     .line 306
     iget-object v0, p0, Lcom/winlator/winhandler/WinHandler;->midiHandler:Lcom/winlator/winhandler/MIDIHandler;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_28
 
     .line 307
     iget-object v0, p0, Lcom/winlator/winhandler/WinHandler;->midiHandler:Lcom/winlator/winhandler/MIDIHandler;
@@ -2420,17 +2420,17 @@
     iput-object v1, p0, Lcom/winlator/winhandler/WinHandler;->midiHandler:Lcom/winlator/winhandler/MIDIHandler;
 
     .line 311
-    :cond_1
+    :cond_28
     return-void
 
     .line 304
-    :catchall_0
+    :catchall_29
     move-exception v1
 
-    :try_start_1
+    :try_start_2a
     monitor-exit v0
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_2b
+    .catchall {:try_start_2a .. :try_end_2b} :catchall_29
 
     throw v1
 .end method

@@ -20,7 +20,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/XServer;)V
-    .locals 1
+    .registers 3
     .param p1, "xServer"    # Lcom/winlator/xserver/XServer;
 
     .line 14
@@ -39,7 +39,7 @@
 .end method
 
 .method private activatePointerGrab(Lcom/winlator/xserver/Window;Lcom/winlator/xserver/EventListener;ZZ)V
-    .locals 3
+    .registers 8
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "eventListener"    # Lcom/winlator/xserver/EventListener;
     .param p3, "ownerEvents"    # Z
@@ -48,7 +48,7 @@
     .line 55
     iget-object v0, p0, Lcom/winlator/xserver/GrabManager;->window:Lcom/winlator/xserver/Window;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_15
 
     .line 56
     iget-object v0, p0, Lcom/winlator/xserver/GrabManager;->xServer:Lcom/winlator/xserver/XServer;
@@ -68,7 +68,7 @@
     invoke-virtual {v0, v1, p1, v2}, Lcom/winlator/xserver/InputDeviceManager;->sendEnterLeaveNotify(Lcom/winlator/xserver/Window;Lcom/winlator/xserver/Window;Lcom/winlator/xserver/events/PointerWindowEvent$Mode;)V
 
     .line 58
-    :cond_0
+    :cond_15
     iput-object p1, p0, Lcom/winlator/xserver/GrabManager;->window:Lcom/winlator/xserver/Window;
 
     .line 59
@@ -87,7 +87,7 @@
 
 # virtual methods
 .method public activatePointerGrab(Lcom/winlator/xserver/Window;)V
-    .locals 3
+    .registers 5
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 69
@@ -112,7 +112,7 @@
 .end method
 
 .method public activatePointerGrab(Lcom/winlator/xserver/Window;ZLcom/winlator/core/Bitmask;Lcom/winlator/xserver/XClient;)V
-    .locals 2
+    .registers 7
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "ownerEvents"    # Z
     .param p3, "eventMask"    # Lcom/winlator/core/Bitmask;
@@ -132,12 +132,12 @@
 .end method
 
 .method public deactivatePointerGrab()V
-    .locals 4
+    .registers 5
 
     .line 47
     iget-object v0, p0, Lcom/winlator/xserver/GrabManager;->window:Lcom/winlator/xserver/Window;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1c
 
     .line 48
     iget-object v0, p0, Lcom/winlator/xserver/GrabManager;->xServer:Lcom/winlator/xserver/XServer;
@@ -167,33 +167,33 @@
     iput-object v0, p0, Lcom/winlator/xserver/GrabManager;->eventListener:Lcom/winlator/xserver/EventListener;
 
     .line 52
-    :cond_0
+    :cond_1c
     return-void
 .end method
 
 .method public getClient()Lcom/winlator/xserver/XClient;
-    .locals 1
+    .registers 2
 
     .line 43
     iget-object v0, p0, Lcom/winlator/xserver/GrabManager;->eventListener:Lcom/winlator/xserver/EventListener;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     iget-object v0, p0, Lcom/winlator/xserver/GrabManager;->eventListener:Lcom/winlator/xserver/EventListener;
 
     iget-object v0, v0, Lcom/winlator/xserver/EventListener;->client:Lcom/winlator/xserver/XClient;
 
-    goto :goto_0
+    goto :goto_a
 
-    :cond_0
+    :cond_9
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_a
     return-object v0
 .end method
 
 .method public getEventListener()Lcom/winlator/xserver/EventListener;
-    .locals 1
+    .registers 2
 
     .line 39
     iget-object v0, p0, Lcom/winlator/xserver/GrabManager;->eventListener:Lcom/winlator/xserver/EventListener;
@@ -202,7 +202,7 @@
 .end method
 
 .method public getWindow()Lcom/winlator/xserver/Window;
-    .locals 1
+    .registers 2
 
     .line 27
     iget-object v0, p0, Lcom/winlator/xserver/GrabManager;->window:Lcom/winlator/xserver/Window;
@@ -211,7 +211,7 @@
 .end method
 
 .method public isOwnerEvents()Z
-    .locals 1
+    .registers 2
 
     .line 31
     iget-boolean v0, p0, Lcom/winlator/xserver/GrabManager;->ownerEvents:Z
@@ -220,7 +220,7 @@
 .end method
 
 .method public isReleaseWithButtons()Z
-    .locals 1
+    .registers 2
 
     .line 35
     iget-boolean v0, p0, Lcom/winlator/xserver/GrabManager;->releaseWithButtons:Z
@@ -229,11 +229,11 @@
 .end method
 
 .method public onUnmapWindow(Lcom/winlator/xserver/Window;)V
-    .locals 2
+    .registers 4
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 21
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_d
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->getMapState()Lcom/winlator/xserver/Window$MapState;
 
@@ -241,12 +241,12 @@
 
     sget-object v1, Lcom/winlator/xserver/Window$MapState;->VIEWABLE:Lcom/winlator/xserver/Window$MapState;
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_d
 
     .line 22
     invoke-virtual {p0}, Lcom/winlator/xserver/GrabManager;->deactivatePointerGrab()V
 
     .line 24
-    :cond_0
+    :cond_d
     return-void
 .end method

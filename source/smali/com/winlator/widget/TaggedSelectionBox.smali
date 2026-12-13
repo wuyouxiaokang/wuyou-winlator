@@ -22,7 +22,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$3CCPtEDkcMuRfyyX2lj8SNoSWfU(Lcom/winlator/widget/TaggedSelectionBox;Landroid/view/View;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/widget/TaggedSelectionBox;->lambda$new$2(Landroid/view/View;)V
@@ -31,7 +31,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$Id6kE8q8N54aDlPtA61vE8xNjXc(Lcom/winlator/widget/TaggedSelectionBox;Landroid/content/Context;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/widget/TaggedSelectionBox;->lambda$new$1(Landroid/content/Context;Landroid/view/View;)V
@@ -40,7 +40,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$Xklp26bLbOJ7t2Dw8SCN8Y9JH4Y(Lcom/winlator/widget/TaggedSelectionBox;Landroidx/appcompat/widget/ListPopupWindow;Landroid/widget/AdapterView;Landroid/view/View;IJ)V
-    .locals 0
+    .registers 7
 
     .line 0
     invoke-direct/range {p0 .. p6}, Lcom/winlator/widget/TaggedSelectionBox;->lambda$new$0(Landroidx/appcompat/widget/ListPopupWindow;Landroid/widget/AdapterView;Landroid/view/View;IJ)V
@@ -49,7 +49,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;)V
-    .locals 1
+    .registers 3
     .param p1, "context"    # Landroid/content/Context;
 
     .line 31
@@ -62,7 +62,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -76,7 +76,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 1
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -91,7 +91,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
-    .locals 5
+    .registers 10
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -168,7 +168,7 @@
 .end method
 
 .method private synthetic lambda$new$0(Landroidx/appcompat/widget/ListPopupWindow;Landroid/widget/AdapterView;Landroid/view/View;IJ)V
-    .locals 2
+    .registers 9
     .param p1, "popupWindow"    # Landroidx/appcompat/widget/ListPopupWindow;
     .param p2, "parent"    # Landroid/widget/AdapterView;
     .param p3, "view"    # Landroid/view/View;
@@ -193,7 +193,7 @@
     .line 60
     iget-object v0, p0, Lcom/winlator/widget/TaggedSelectionBox;->onItemSelectedListener:Lcom/winlator/widget/TaggedSelectionBox$OnItemSelectedListener;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1d
 
     iget-object v0, p0, Lcom/winlator/widget/TaggedSelectionBox;->onItemSelectedListener:Lcom/winlator/widget/TaggedSelectionBox$OnItemSelectedListener;
 
@@ -204,7 +204,7 @@
     invoke-interface {v0, v1}, Lcom/winlator/widget/TaggedSelectionBox$OnItemSelectedListener;->onItemSelected(Ljava/lang/String;)V
 
     .line 61
-    :cond_0
+    :cond_1d
     invoke-virtual {p1}, Landroidx/appcompat/widget/ListPopupWindow;->dismiss()V
 
     .line 62
@@ -212,19 +212,19 @@
 .end method
 
 .method private synthetic lambda$new$1(Landroid/content/Context;Landroid/view/View;)V
-    .locals 4
+    .registers 7
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "v"    # Landroid/view/View;
 
     .line 52
     iget-object v0, p0, Lcom/winlator/widget/TaggedSelectionBox;->items:[Ljava/lang/String;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_5
 
     return-void
 
     .line 53
-    :cond_0
+    :cond_5
     new-instance v0, Landroidx/appcompat/widget/ListPopupWindow;
 
     invoke-direct {v0, p1}, Landroidx/appcompat/widget/ListPopupWindow;-><init>(Landroid/content/Context;)V
@@ -266,27 +266,27 @@
 .end method
 
 .method private synthetic lambda$new$2(Landroid/view/View;)V
-    .locals 1
+    .registers 3
     .param p1, "view"    # Landroid/view/View;
 
     .line 67
     iget-object v0, p0, Lcom/winlator/widget/TaggedSelectionBox;->onButtonClickListener:Lcom/winlator/widget/TaggedSelectionBox$OnButtonClickListener;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     iget-object v0, p0, Lcom/winlator/widget/TaggedSelectionBox;->onButtonClickListener:Lcom/winlator/widget/TaggedSelectionBox$OnButtonClickListener;
 
     invoke-interface {v0}, Lcom/winlator/widget/TaggedSelectionBox$OnButtonClickListener;->onClick()V
 
     .line 68
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 
 # virtual methods
 .method public getItems()[Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 85
     iget-object v0, p0, Lcom/winlator/widget/TaggedSelectionBox;->items:[Ljava/lang/String;
@@ -295,7 +295,7 @@
 .end method
 
 .method public getOnButtonClickListener()Lcom/winlator/widget/TaggedSelectionBox$OnButtonClickListener;
-    .locals 1
+    .registers 2
 
     .line 93
     iget-object v0, p0, Lcom/winlator/widget/TaggedSelectionBox;->onButtonClickListener:Lcom/winlator/widget/TaggedSelectionBox$OnButtonClickListener;
@@ -304,7 +304,7 @@
 .end method
 
 .method public getOnItemSelectedListener()Lcom/winlator/widget/TaggedSelectionBox$OnItemSelectedListener;
-    .locals 1
+    .registers 2
 
     .line 101
     iget-object v0, p0, Lcom/winlator/widget/TaggedSelectionBox;->onItemSelectedListener:Lcom/winlator/widget/TaggedSelectionBox$OnItemSelectedListener;
@@ -313,7 +313,7 @@
 .end method
 
 .method public getSelectedItem()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 73
     const v0, 0x7f0900ef
@@ -336,7 +336,7 @@
 .end method
 
 .method public varargs setItems([Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "items"    # [Ljava/lang/String;
 
     .line 89
@@ -347,7 +347,7 @@
 .end method
 
 .method public setLabel(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "label"    # Ljava/lang/String;
 
     .line 81
@@ -366,7 +366,7 @@
 .end method
 
 .method public setOnButtonClickListener(Lcom/winlator/widget/TaggedSelectionBox$OnButtonClickListener;)V
-    .locals 0
+    .registers 2
     .param p1, "onButtonClickListener"    # Lcom/winlator/widget/TaggedSelectionBox$OnButtonClickListener;
 
     .line 97
@@ -377,7 +377,7 @@
 .end method
 
 .method public setOnItemSelectedListener(Lcom/winlator/widget/TaggedSelectionBox$OnItemSelectedListener;)V
-    .locals 0
+    .registers 2
     .param p1, "onItemSelectedListener"    # Lcom/winlator/widget/TaggedSelectionBox$OnItemSelectedListener;
 
     .line 105
@@ -388,7 +388,7 @@
 .end method
 
 .method public setSelectedItem(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "selectedItem"    # Ljava/lang/String;
 
     .line 77

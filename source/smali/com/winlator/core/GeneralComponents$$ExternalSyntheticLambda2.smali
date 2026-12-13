@@ -20,7 +20,7 @@
 
 # direct methods
 .method public synthetic constructor <init>(Landroid/widget/Spinner;Lcom/winlator/core/GeneralComponents$Type;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 0
+    .registers 6
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -41,7 +41,7 @@
 
 # virtual methods
 .method public final onClick(Landroid/view/View;)V
-    .locals 6
+    .registers 8
 
     .line 0
     iget-object v0, p0, Lcom/winlator/core/GeneralComponents$$ExternalSyntheticLambda2;->f$0:Landroid/widget/Spinner;

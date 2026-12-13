@@ -149,7 +149,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 2
+    .registers 2
 
     .line 165
     const v0, 0x101009e
@@ -175,7 +175,7 @@
 .end method
 
 .method private constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
-    .locals 4
+    .registers 9
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -288,7 +288,7 @@
     .line 321
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->debugPaint:Landroid/graphics/Paint;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_6a
 
     .line 322
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->debugPaint:Landroid/graphics/Paint;
@@ -298,7 +298,7 @@
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
     .line 325
-    :cond_0
+    :cond_6a
     sget-object v0, Lcom/google/android/material/chip/ChipDrawable;->DEFAULT_STATE:[I
 
     invoke-virtual {p0, v0}, Landroid/graphics/drawable/Drawable;->setState([I)Z
@@ -314,7 +314,7 @@
     .line 329
     sget-boolean v0, Lcom/google/android/material/ripple/RippleUtils;->USE_FRAMEWORK_RIPPLE:Z
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_80
 
     .line 331
     sget-object v0, Lcom/google/android/material/chip/ChipDrawable;->closeIconRippleMask:Landroid/graphics/drawable/ShapeDrawable;
@@ -324,22 +324,22 @@
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/Drawable;->setTint(I)V
 
     .line 333
-    :cond_1
+    :cond_80
     return-void
 .end method
 
 .method private applyChildDrawable(Landroid/graphics/drawable/Drawable;)V
-    .locals 2
+    .registers 4
     .param p1, "drawable"    # Landroid/graphics/drawable/Drawable;
 
     .line 1316
-    if-nez p1, :cond_0
+    if-nez p1, :cond_3
 
     .line 1317
     return-void
 
     .line 1319
-    :cond_0
+    :cond_3
     invoke-virtual {p1, p0}, Landroid/graphics/drawable/Drawable;->setCallback(Landroid/graphics/drawable/Drawable$Callback;)V
 
     .line 1320
@@ -368,14 +368,14 @@
     .line 1324
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIcon:Landroid/graphics/drawable/Drawable;
 
-    if-ne p1, v0, :cond_2
+    if-ne p1, v0, :cond_33
 
     .line 1325
     invoke-virtual {p1}, Landroid/graphics/drawable/Drawable;->isStateful()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_2d
 
     .line 1326
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->getCloseIconState()[I
@@ -385,7 +385,7 @@
     invoke-virtual {p1, v0}, Landroid/graphics/drawable/Drawable;->setState([I)Z
 
     .line 1328
-    :cond_1
+    :cond_2d
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconTint:Landroid/content/res/ColorStateList;
 
     invoke-static {p1, v0}, Landroidx/core/graphics/drawable/DrawableCompat;->setTintList(Landroid/graphics/drawable/Drawable;Landroid/content/res/ColorStateList;)V
@@ -394,12 +394,12 @@
     return-void
 
     .line 1331
-    :cond_2
+    :cond_33
     invoke-virtual {p1}, Landroid/graphics/drawable/Drawable;->isStateful()Z
 
     move-result v0
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_40
 
     .line 1332
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->getState()[I
@@ -409,14 +409,14 @@
     invoke-virtual {p1, v0}, Landroid/graphics/drawable/Drawable;->setState([I)Z
 
     .line 1334
-    :cond_3
+    :cond_40
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
 
-    if-ne p1, v0, :cond_4
+    if-ne p1, v0, :cond_4f
 
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->hasChipIconTint:Z
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_4f
 
     .line 1335
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
@@ -426,12 +426,12 @@
     invoke-static {v0, v1}, Landroidx/core/graphics/drawable/DrawableCompat;->setTintList(Landroid/graphics/drawable/Drawable;Landroid/content/res/ColorStateList;)V
 
     .line 1337
-    :cond_4
+    :cond_4f
     return-void
 .end method
 
 .method private calculateChipIconBounds(Landroid/graphics/Rect;Landroid/graphics/RectF;)V
-    .locals 5
+    .registers 8
     .param p1, "bounds"    # Landroid/graphics/Rect;
     .param p2, "outBounds"    # Landroid/graphics/RectF;
 
@@ -443,16 +443,16 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_f
 
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->showsCheckedIcon()Z
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_49
 
     .line 816
-    :cond_0
+    :cond_f
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipStartPadding:F
 
     iget v1, p0, Lcom/google/android/material/chip/ChipDrawable;->iconStartPadding:F
@@ -471,7 +471,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_1
+    if-nez v2, :cond_2a
 
     .line 820
     iget v2, p1, Landroid/graphics/Rect;->left:I
@@ -489,10 +489,10 @@
 
     iput v2, p2, Landroid/graphics/RectF;->right:F
 
-    goto :goto_0
+    goto :goto_35
 
     .line 823
-    :cond_1
+    :cond_2a
     iget v2, p1, Landroid/graphics/Rect;->right:I
 
     int-to-float v2, v2
@@ -509,7 +509,7 @@
     iput v2, p2, Landroid/graphics/RectF;->left:F
 
     .line 827
-    :goto_0
+    :goto_35
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->getCurrentChipIconHeight()F
 
     move-result v2
@@ -539,12 +539,12 @@
     .end local v0    # "offsetFromStart":F
     .end local v1    # "chipWidth":F
     .end local v2    # "chipHeight":F
-    :cond_2
+    :cond_49
     return-void
 .end method
 
 .method private calculateChipTouchBounds(Landroid/graphics/Rect;Landroid/graphics/RectF;)V
-    .locals 2
+    .registers 5
     .param p1, "bounds"    # Landroid/graphics/Rect;
     .param p2, "outBounds"    # Landroid/graphics/RectF;
 
@@ -556,7 +556,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_2a
 
     .line 926
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipEndPadding:F
@@ -583,7 +583,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_24
 
     .line 934
     iget v1, p1, Landroid/graphics/Rect;->right:I
@@ -594,10 +594,10 @@
 
     iput v1, p2, Landroid/graphics/RectF;->right:F
 
-    goto :goto_0
+    goto :goto_2a
 
     .line 936
-    :cond_0
+    :cond_24
     iget v1, p1, Landroid/graphics/Rect;->left:I
 
     int-to-float v1, v1
@@ -608,13 +608,13 @@
 
     .line 939
     .end local v0    # "offsetFromEnd":F
-    :cond_1
-    :goto_0
+    :cond_2a
+    :goto_2a
     return-void
 .end method
 
 .method private calculateCloseIconBounds(Landroid/graphics/Rect;Landroid/graphics/RectF;)V
-    .locals 4
+    .registers 7
     .param p1, "bounds"    # Landroid/graphics/Rect;
     .param p2, "outBounds"    # Landroid/graphics/RectF;
 
@@ -626,7 +626,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_42
 
     .line 907
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipEndPadding:F
@@ -641,7 +641,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_22
 
     .line 910
     iget v1, p1, Landroid/graphics/Rect;->right:I
@@ -661,10 +661,10 @@
 
     iput v1, p2, Landroid/graphics/RectF;->left:F
 
-    goto :goto_0
+    goto :goto_2f
 
     .line 913
-    :cond_0
+    :cond_22
     iget v1, p1, Landroid/graphics/Rect;->left:I
 
     int-to-float v1, v1
@@ -683,7 +683,7 @@
     iput v1, p2, Landroid/graphics/RectF;->right:F
 
     .line 917
-    :goto_0
+    :goto_2f
     invoke-virtual {p1}, Landroid/graphics/Rect;->exactCenterY()F
 
     move-result v1
@@ -709,12 +709,12 @@
 
     .line 920
     .end local v0    # "offsetFromEnd":F
-    :cond_1
+    :cond_42
     return-void
 .end method
 
 .method private calculateCloseIconTouchBounds(Landroid/graphics/Rect;Landroid/graphics/RectF;)V
-    .locals 2
+    .registers 5
     .param p1, "bounds"    # Landroid/graphics/Rect;
     .param p2, "outBounds"    # Landroid/graphics/RectF;
 
@@ -726,7 +726,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_3d
 
     .line 945
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipEndPadding:F
@@ -753,7 +753,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_28
 
     .line 953
     iget v1, p1, Landroid/graphics/Rect;->right:I
@@ -769,10 +769,10 @@
 
     iput v1, p2, Landroid/graphics/RectF;->left:F
 
-    goto :goto_0
+    goto :goto_33
 
     .line 956
-    :cond_0
+    :cond_28
     iget v1, p1, Landroid/graphics/Rect;->left:I
 
     int-to-float v1, v1
@@ -789,7 +789,7 @@
     iput v1, p2, Landroid/graphics/RectF;->right:F
 
     .line 960
-    :goto_0
+    :goto_33
     iget v1, p1, Landroid/graphics/Rect;->top:I
 
     int-to-float v1, v1
@@ -805,12 +805,12 @@
 
     .line 963
     .end local v0    # "offsetFromEnd":F
-    :cond_1
+    :cond_3d
     return-void
 .end method
 
 .method private calculateTextBounds(Landroid/graphics/Rect;Landroid/graphics/RectF;)V
-    .locals 3
+    .registers 6
     .param p1, "bounds"    # Landroid/graphics/Rect;
     .param p2, "outBounds"    # Landroid/graphics/RectF;
 
@@ -820,7 +820,7 @@
     .line 880
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->text:Ljava/lang/CharSequence;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_44
 
     .line 881
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipStartPadding:F
@@ -855,7 +855,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_2e
 
     .line 885
     iget v2, p1, Landroid/graphics/Rect;->left:I
@@ -875,10 +875,10 @@
 
     iput v2, p2, Landroid/graphics/RectF;->right:F
 
-    goto :goto_0
+    goto :goto_3a
 
     .line 888
-    :cond_0
+    :cond_2e
     iget v2, p1, Landroid/graphics/Rect;->left:I
 
     int-to-float v2, v2
@@ -897,7 +897,7 @@
     iput v2, p2, Landroid/graphics/RectF;->right:F
 
     .line 894
-    :goto_0
+    :goto_3a
     iget v2, p1, Landroid/graphics/Rect;->top:I
 
     int-to-float v2, v2
@@ -914,12 +914,12 @@
     .line 897
     .end local v0    # "offsetFromStart":F
     .end local v1    # "offsetFromEnd":F
-    :cond_1
+    :cond_44
     return-void
 .end method
 
 .method private calculateTextCenterFromBaseline()F
-    .locals 2
+    .registers 3
 
     .line 869
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->textDrawableHelper:Lcom/google/android/material/internal/TextDrawableHelper;
@@ -951,34 +951,34 @@
 .end method
 
 .method private canShowCheckedIcon()Z
-    .locals 1
+    .registers 2
 
     .line 523
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIconVisible:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIcon:Landroid/graphics/drawable/Drawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->checkable:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_0
+    :cond_e
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_f
     return v0
 .end method
 
 .method public static createFromAttributes(Landroid/content/Context;Landroid/util/AttributeSet;II)Lcom/google/android/material/chip/ChipDrawable;
-    .locals 1
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "attrs"    # Landroid/util/AttributeSet;
     .param p2, "defStyleAttr"    # I
@@ -998,7 +998,7 @@
 .end method
 
 .method private drawCheckedIcon(Landroid/graphics/Canvas;Landroid/graphics/Rect;)V
-    .locals 6
+    .registers 9
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "bounds"    # Landroid/graphics/Rect;
 
@@ -1007,7 +1007,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_34
 
     .line 700
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->rectF:Landroid/graphics/RectF;
@@ -1067,19 +1067,19 @@
     .line 711
     .end local v0    # "tx":F
     .end local v1    # "ty":F
-    :cond_0
+    :cond_34
     return-void
 .end method
 
 .method private drawChipBackground(Landroid/graphics/Canvas;Landroid/graphics/Rect;)V
-    .locals 4
+    .registers 7
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "bounds"    # Landroid/graphics/Rect;
 
     .line 639
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->isShapeThemingEnabled:Z
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_2f
 
     .line 640
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipPaint:Landroid/graphics/Paint;
@@ -1125,12 +1125,12 @@
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
     .line 646
-    :cond_0
+    :cond_2f
     return-void
 .end method
 
 .method private drawChipIcon(Landroid/graphics/Canvas;Landroid/graphics/Rect;)V
-    .locals 6
+    .registers 9
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "bounds"    # Landroid/graphics/Rect;
 
@@ -1139,7 +1139,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_34
 
     .line 685
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->rectF:Landroid/graphics/RectF;
@@ -1199,12 +1199,12 @@
     .line 696
     .end local v0    # "tx":F
     .end local v1    # "ty":F
-    :cond_0
+    :cond_34
     return-void
 .end method
 
 .method private drawChipStroke(Landroid/graphics/Canvas;Landroid/graphics/Rect;)V
-    .locals 7
+    .registers 10
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "bounds"    # Landroid/graphics/Rect;
 
@@ -1215,11 +1215,11 @@
 
     cmpl-float v0, v0, v1
 
-    if-lez v0, :cond_1
+    if-lez v0, :cond_56
 
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->isShapeThemingEnabled:Z
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_56
 
     .line 654
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipPaint:Landroid/graphics/Paint;
@@ -1238,7 +1238,7 @@
     .line 656
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->isShapeThemingEnabled:Z
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_26
 
     .line 657
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipPaint:Landroid/graphics/Paint;
@@ -1250,7 +1250,7 @@
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
 
     .line 659
-    :cond_0
+    :cond_26
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->rectF:Landroid/graphics/RectF;
 
     iget v1, p2, Landroid/graphics/Rect;->left:I
@@ -1316,19 +1316,19 @@
 
     .line 669
     .end local v0    # "strokeCornerRadius":F
-    :cond_1
+    :cond_56
     return-void
 .end method
 
 .method private drawChipSurface(Landroid/graphics/Canvas;Landroid/graphics/Rect;)V
-    .locals 4
+    .registers 7
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "bounds"    # Landroid/graphics/Rect;
 
     .line 630
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->isShapeThemingEnabled:Z
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_26
 
     .line 631
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipPaint:Landroid/graphics/Paint;
@@ -1365,12 +1365,12 @@
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
     .line 636
-    :cond_0
+    :cond_26
     return-void
 .end method
 
 .method private drawCloseIcon(Landroid/graphics/Canvas;Landroid/graphics/Rect;)V
-    .locals 6
+    .registers 9
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "bounds"    # Landroid/graphics/Rect;
 
@@ -1379,7 +1379,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_4e
 
     .line 751
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->rectF:Landroid/graphics/RectF;
@@ -1427,7 +1427,7 @@
     .line 759
     sget-boolean v2, Lcom/google/android/material/ripple/RippleUtils;->USE_FRAMEWORK_RIPPLE:Z
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_44
 
     .line 760
     iget-object v2, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconRipple:Landroid/graphics/drawable/Drawable;
@@ -1450,16 +1450,16 @@
 
     invoke-virtual {v2, p1}, Landroid/graphics/drawable/Drawable;->draw(Landroid/graphics/Canvas;)V
 
-    goto :goto_0
+    goto :goto_49
 
     .line 764
-    :cond_0
+    :cond_44
     iget-object v2, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIcon:Landroid/graphics/drawable/Drawable;
 
     invoke-virtual {v2, p1}, Landroid/graphics/drawable/Drawable;->draw(Landroid/graphics/Canvas;)V
 
     .line 767
-    :goto_0
+    :goto_49
     neg-float v2, v0
 
     neg-float v3, v1
@@ -1469,12 +1469,12 @@
     .line 769
     .end local v0    # "tx":F
     .end local v1    # "ty":F
-    :cond_1
+    :cond_4e
     return-void
 .end method
 
 .method private drawCompatRipple(Landroid/graphics/Canvas;Landroid/graphics/Rect;)V
-    .locals 4
+    .registers 7
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "bounds"    # Landroid/graphics/Rect;
 
@@ -1500,7 +1500,7 @@
     .line 675
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->isShapeThemingEnabled:Z
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_27
 
     .line 676
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->rectF:Landroid/graphics/RectF;
@@ -1517,10 +1517,10 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    goto :goto_0
+    goto :goto_3c
 
     .line 678
-    :cond_0
+    :cond_27
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0, p2}, Landroid/graphics/RectF;-><init>(Landroid/graphics/Rect;)V
@@ -1541,19 +1541,19 @@
     invoke-super {p0, p1, v0, v1, v2}, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawShape(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/Path;Landroid/graphics/RectF;)V
 
     .line 681
-    :goto_0
+    :goto_3c
     return-void
 .end method
 
 .method private drawDebug(Landroid/graphics/Canvas;Landroid/graphics/Rect;)V
-    .locals 9
+    .registers 12
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "bounds"    # Landroid/graphics/Rect;
 
     .line 772
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->debugPaint:Landroid/graphics/Paint;
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_87
 
     .line 773
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->debugPaint:Landroid/graphics/Paint;
@@ -1578,16 +1578,16 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_22
 
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->showsCheckedIcon()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_2e
 
     .line 780
-    :cond_0
+    :cond_22
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->rectF:Landroid/graphics/RectF;
 
     invoke-direct {p0, p2, v0}, Lcom/google/android/material/chip/ChipDrawable;->calculateChipIconBounds(Landroid/graphics/Rect;Landroid/graphics/RectF;)V
@@ -1600,10 +1600,10 @@
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
     .line 785
-    :cond_1
+    :cond_2e
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->text:Ljava/lang/CharSequence;
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_46
 
     .line 786
     iget v0, p2, Landroid/graphics/Rect;->left:I
@@ -1631,12 +1631,12 @@
     invoke-virtual/range {v3 .. v8}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
     .line 791
-    :cond_2
+    :cond_46
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->showsCloseIcon()Z
 
     move-result v0
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_58
 
     .line 792
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->rectF:Landroid/graphics/RectF;
@@ -1651,7 +1651,7 @@
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
     .line 797
-    :cond_3
+    :cond_58
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->debugPaint:Landroid/graphics/Paint;
 
     const/high16 v1, -0x10000
@@ -1698,19 +1698,19 @@
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
     .line 806
-    :cond_4
+    :cond_87
     return-void
 .end method
 
 .method private drawText(Landroid/graphics/Canvas;Landroid/graphics/Rect;)V
-    .locals 11
+    .registers 14
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "bounds"    # Landroid/graphics/Rect;
 
     .line 715
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->text:Ljava/lang/CharSequence;
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_9a
 
     .line 716
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->pointF:Landroid/graphics/PointF;
@@ -1732,7 +1732,7 @@
 
     move-result-object v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_2a
 
     .line 722
     iget-object v1, p0, Lcom/google/android/material/chip/ChipDrawable;->textDrawableHelper:Lcom/google/android/material/internal/TextDrawableHelper;
@@ -1755,7 +1755,7 @@
     invoke-virtual {v1, v2}, Lcom/google/android/material/internal/TextDrawableHelper;->updateTextPaintDrawState(Landroid/content/Context;)V
 
     .line 725
-    :cond_0
+    :cond_2a
     iget-object v1, p0, Lcom/google/android/material/chip/ChipDrawable;->textDrawableHelper:Lcom/google/android/material/internal/TextDrawableHelper;
 
     invoke-virtual {v1}, Lcom/google/android/material/internal/TextDrawableHelper;->getTextPaint()Landroid/text/TextPaint;
@@ -1795,23 +1795,23 @@
 
     move-result v2
 
-    if-le v1, v2, :cond_1
+    if-le v1, v2, :cond_53
 
     const/4 v1, 0x1
 
-    goto :goto_0
+    goto :goto_54
 
-    :cond_1
+    :cond_53
     const/4 v1, 0x0
 
     .line 730
     .local v1, "clip":Z
-    :goto_0
+    :goto_54
     const/4 v2, 0x0
 
     .line 731
     .local v2, "saveCount":I
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_60
 
     .line 732
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
@@ -1824,16 +1824,16 @@
     invoke-virtual {p1, v3}, Landroid/graphics/Canvas;->clipRect(Landroid/graphics/RectF;)Z
 
     .line 736
-    :cond_2
+    :cond_60
     iget-object v3, p0, Lcom/google/android/material/chip/ChipDrawable;->text:Ljava/lang/CharSequence;
 
     .line 737
     .local v3, "finalText":Ljava/lang/CharSequence;
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_7c
 
     iget-object v4, p0, Lcom/google/android/material/chip/ChipDrawable;->truncateAt:Landroid/text/TextUtils$TruncateAt;
 
-    if-eqz v4, :cond_3
+    if-eqz v4, :cond_7c
 
     .line 738
     iget-object v4, p0, Lcom/google/android/material/chip/ChipDrawable;->text:Ljava/lang/CharSequence;
@@ -1858,7 +1858,7 @@
     move-result-object v3
 
     .line 741
-    :cond_3
+    :cond_7c
     nop
 
     .line 742
@@ -1890,7 +1890,7 @@
     invoke-virtual/range {v4 .. v10}, Landroid/graphics/Canvas;->drawText(Ljava/lang/CharSequence;IIFFLandroid/graphics/Paint;)V
 
     .line 743
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_9a
 
     .line 744
     invoke-virtual {p1, v2}, Landroid/graphics/Canvas;->restoreToCount(I)V
@@ -1900,37 +1900,37 @@
     .end local v1    # "clip":Z
     .end local v2    # "saveCount":I
     .end local v3    # "finalText":Ljava/lang/CharSequence;
-    :cond_4
+    :cond_9a
     return-void
 .end method
 
 .method private getCurrentChipIconHeight()F
-    .locals 3
+    .registers 4
 
     .line 551
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->currentChecked:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIcon:Landroid/graphics/drawable/Drawable;
 
-    goto :goto_0
+    goto :goto_9
 
-    :cond_0
+    :cond_7
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
 
     .line 552
     .local v0, "icon":Landroid/graphics/drawable/Drawable;
-    :goto_0
+    :goto_9
     iget v1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIconSize:F
 
     const/4 v2, 0x0
 
     cmpg-float v1, v1, v2
 
-    if-gtz v1, :cond_2
+    if-gtz v1, :cond_30
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_30
 
     .line 553
     iget-object v1, p0, Lcom/google/android/material/chip/ChipDrawable;->context:Landroid/content/Context;
@@ -1959,7 +1959,7 @@
 
     cmpg-float v2, v2, v1
 
-    if-gtz v2, :cond_1
+    if-gtz v2, :cond_2f
 
     .line 555
     invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->getIntrinsicHeight()I
@@ -1971,44 +1971,44 @@
     return v2
 
     .line 557
-    :cond_1
+    :cond_2f
     return v1
 
     .line 560
     .end local v1    # "maxChipIconHeight":F
-    :cond_2
+    :cond_30
     iget v1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIconSize:F
 
     return v1
 .end method
 
 .method private getCurrentChipIconWidth()F
-    .locals 3
+    .registers 4
 
     .line 539
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->currentChecked:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIcon:Landroid/graphics/drawable/Drawable;
 
-    goto :goto_0
+    goto :goto_9
 
-    :cond_0
+    :cond_7
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
 
     .line 540
     .local v0, "iconDrawable":Landroid/graphics/drawable/Drawable;
-    :goto_0
+    :goto_9
     iget v1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIconSize:F
 
     const/4 v2, 0x0
 
     cmpg-float v1, v1, v2
 
-    if-gtz v1, :cond_1
+    if-gtz v1, :cond_18
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_18
 
     .line 541
     invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->getIntrinsicWidth()I
@@ -2020,58 +2020,58 @@
     return v1
 
     .line 543
-    :cond_1
+    :cond_18
     iget v1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIconSize:F
 
     return v1
 .end method
 
 .method private getTintColorFilter()Landroid/graphics/ColorFilter;
-    .locals 1
+    .registers 2
 
     .line 1345
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->colorFilter:Landroid/graphics/ColorFilter;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->colorFilter:Landroid/graphics/ColorFilter;
 
-    goto :goto_0
+    goto :goto_9
 
-    :cond_0
+    :cond_7
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->tintFilter:Landroid/graphics/PorterDuffColorFilter;
 
-    :goto_0
+    :goto_9
     return-object v0
 .end method
 
 .method private static hasState([II)Z
-    .locals 4
+    .registers 6
     .param p0, "stateSet"    # [I
     .param p1, "state"    # I
 
     .line 1362
     const/4 v0, 0x0
 
-    if-nez p0, :cond_0
+    if-nez p0, :cond_4
 
     .line 1363
     return v0
 
     .line 1366
-    :cond_0
+    :cond_4
     array-length v1, p0
 
     move v2, v0
 
-    :goto_0
-    if-ge v2, v1, :cond_2
+    :goto_6
+    if-ge v2, v1, :cond_12
 
     aget v3, p0, v2
 
     .line 1367
     .local v3, "s":I
-    if-ne v3, p1, :cond_1
+    if-ne v3, p1, :cond_e
 
     .line 1368
     const/4 v0, 0x1
@@ -2079,78 +2079,78 @@
     return v0
 
     .line 1367
-    :cond_1
+    :cond_e
     nop
 
     .line 1366
     .end local v3    # "s":I
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_6
 
     .line 1371
-    :cond_2
+    :cond_12
     return v0
 .end method
 
 .method private static isStateful(Landroid/content/res/ColorStateList;)Z
-    .locals 1
+    .registers 2
     .param p0, "colorStateList"    # Landroid/content/res/ColorStateList;
 
     .line 1141
-    if-eqz p0, :cond_0
+    if-eqz p0, :cond_a
 
     invoke-virtual {p0}, Landroid/content/res/ColorStateList;->isStateful()Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_a
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_b
     return v0
 .end method
 
 .method private static isStateful(Landroid/graphics/drawable/Drawable;)Z
-    .locals 1
+    .registers 2
     .param p0, "drawable"    # Landroid/graphics/drawable/Drawable;
 
     .line 1145
-    if-eqz p0, :cond_0
+    if-eqz p0, :cond_a
 
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->isStateful()Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_a
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_b
     return v0
 .end method
 
 .method private static isStateful(Lcom/google/android/material/resources/TextAppearance;)Z
-    .locals 1
+    .registers 2
     .param p0, "textAppearance"    # Lcom/google/android/material/resources/TextAppearance;
 
     .line 1149
-    if-eqz p0, :cond_0
+    if-eqz p0, :cond_10
 
     iget-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->textColor:Landroid/content/res/ColorStateList;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_10
 
     iget-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->textColor:Landroid/content/res/ColorStateList;
 
@@ -2159,22 +2159,22 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_10
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_11
 
-    :cond_0
+    :cond_10
     const/4 v0, 0x0
 
     .line 1149
-    :goto_0
+    :goto_11
     return v0
 .end method
 
 .method private loadFromAttributes(Landroid/util/AttributeSet;II)V
-    .locals 9
+    .registers 13
     .param p1, "attrs"    # Landroid/util/AttributeSet;
     .param p2, "defStyleAttr"    # I
     .param p3, "defStyleRes"    # I
@@ -2253,7 +2253,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_47
 
     .line 348
     sget v1, Lcom/google/android/material/R$styleable;->Chip_chipCornerRadius:I
@@ -2265,7 +2265,7 @@
     invoke-virtual {p0, v1}, Lcom/google/android/material/chip/ChipDrawable;->setChipCornerRadius(F)V
 
     .line 350
-    :cond_0
+    :cond_47
     iget-object v1, p0, Lcom/google/android/material/chip/ChipDrawable;->context:Landroid/content/Context;
 
     sget v3, Lcom/google/android/material/R$styleable;->Chip_chipStrokeColor:I
@@ -2343,30 +2343,30 @@
 
     .line 364
     .local v4, "ellipsize":I
-    packed-switch v4, :pswitch_data_0
+    packed-switch v4, :pswitch_data_1f4
 
-    goto :goto_0
+    goto :goto_a0
 
     .line 372
-    :pswitch_0
+    :pswitch_8e
     sget-object v5, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {p0, v5}, Lcom/google/android/material/chip/ChipDrawable;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
     .line 373
-    goto :goto_0
+    goto :goto_a0
 
     .line 369
-    :pswitch_1
+    :pswitch_94
     sget-object v5, Landroid/text/TextUtils$TruncateAt;->MIDDLE:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {p0, v5}, Lcom/google/android/material/chip/ChipDrawable;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
     .line 370
-    goto :goto_0
+    goto :goto_a0
 
     .line 366
-    :pswitch_2
+    :pswitch_9a
     sget-object v5, Landroid/text/TextUtils$TruncateAt;->START:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {p0, v5}, Lcom/google/android/material/chip/ChipDrawable;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
@@ -2375,7 +2375,7 @@
     nop
 
     .line 380
-    :goto_0
+    :goto_a0
     sget v5, Lcom/google/android/material/R$styleable;->Chip_chipIconVisible:I
 
     invoke-virtual {v0, v5, v6}, Landroid/content/res/TypedArray;->getBoolean(IZ)Z
@@ -2389,7 +2389,7 @@
 
     nop
 
-    if-eqz p1, :cond_1
+    if-eqz p1, :cond_c8
 
     .line 384
     const-string v7, "chipIconEnabled"
@@ -2400,7 +2400,7 @@
 
     nop
 
-    if-eqz v7, :cond_1
+    if-eqz v7, :cond_c8
 
     .line 385
     const-string v7, "chipIconVisible"
@@ -2409,7 +2409,7 @@
 
     move-result-object v7
 
-    if-nez v7, :cond_1
+    if-nez v7, :cond_c8
 
     .line 386
     sget v7, Lcom/google/android/material/R$styleable;->Chip_chipIconEnabled:I
@@ -2421,7 +2421,7 @@
     invoke-virtual {p0, v7}, Lcom/google/android/material/chip/ChipDrawable;->setChipIconVisible(Z)V
 
     .line 388
-    :cond_1
+    :cond_c8
     iget-object v7, p0, Lcom/google/android/material/chip/ChipDrawable;->context:Landroid/content/Context;
 
     sget v8, Lcom/google/android/material/R$styleable;->Chip_chipIcon:I
@@ -2439,7 +2439,7 @@
 
     move-result v7
 
-    if-eqz v7, :cond_2
+    if-eqz v7, :cond_e6
 
     .line 390
     iget-object v7, p0, Lcom/google/android/material/chip/ChipDrawable;->context:Landroid/content/Context;
@@ -2455,7 +2455,7 @@
     invoke-virtual {p0, v7}, Lcom/google/android/material/chip/ChipDrawable;->setChipIconTint(Landroid/content/res/ColorStateList;)V
 
     .line 393
-    :cond_2
+    :cond_e6
     sget v7, Lcom/google/android/material/R$styleable;->Chip_chipIconSize:I
 
     const/high16 v8, -0x40800000    # -1.0f
@@ -2480,7 +2480,7 @@
 
     nop
 
-    if-eqz p1, :cond_3
+    if-eqz p1, :cond_118
 
     .line 400
     const-string v7, "closeIconEnabled"
@@ -2491,7 +2491,7 @@
 
     nop
 
-    if-eqz v7, :cond_3
+    if-eqz v7, :cond_118
 
     .line 401
     const-string v7, "closeIconVisible"
@@ -2500,7 +2500,7 @@
 
     move-result-object v7
 
-    if-nez v7, :cond_3
+    if-nez v7, :cond_118
 
     .line 402
     sget v7, Lcom/google/android/material/R$styleable;->Chip_closeIconEnabled:I
@@ -2512,7 +2512,7 @@
     invoke-virtual {p0, v7}, Lcom/google/android/material/chip/ChipDrawable;->setCloseIconVisible(Z)V
 
     .line 404
-    :cond_3
+    :cond_118
     iget-object v7, p0, Lcom/google/android/material/chip/ChipDrawable;->context:Landroid/content/Context;
 
     sget v8, Lcom/google/android/material/R$styleable;->Chip_closeIcon:I
@@ -2568,7 +2568,7 @@
 
     nop
 
-    if-eqz p1, :cond_4
+    if-eqz p1, :cond_167
 
     .line 415
     const-string v7, "checkedIconEnabled"
@@ -2579,7 +2579,7 @@
 
     nop
 
-    if-eqz v7, :cond_4
+    if-eqz v7, :cond_167
 
     .line 416
     const-string v7, "checkedIconVisible"
@@ -2588,7 +2588,7 @@
 
     move-result-object v5
 
-    if-nez v5, :cond_4
+    if-nez v5, :cond_167
 
     .line 417
     sget v5, Lcom/google/android/material/R$styleable;->Chip_checkedIconEnabled:I
@@ -2600,7 +2600,7 @@
     invoke-virtual {p0, v5}, Lcom/google/android/material/chip/ChipDrawable;->setCheckedIconVisible(Z)V
 
     .line 419
-    :cond_4
+    :cond_167
     iget-object v5, p0, Lcom/google/android/material/chip/ChipDrawable;->context:Landroid/content/Context;
 
     sget v6, Lcom/google/android/material/R$styleable;->Chip_checkedIcon:I
@@ -2618,7 +2618,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_5
+    if-eqz v5, :cond_185
 
     .line 421
     iget-object v5, p0, Lcom/google/android/material/chip/ChipDrawable;->context:Landroid/content/Context;
@@ -2634,7 +2634,7 @@
     invoke-virtual {p0, v5}, Lcom/google/android/material/chip/ChipDrawable;->setCheckedIconTint(Landroid/content/res/ColorStateList;)V
 
     .line 425
-    :cond_5
+    :cond_185
     iget-object v5, p0, Lcom/google/android/material/chip/ChipDrawable;->context:Landroid/content/Context;
 
     sget v6, Lcom/google/android/material/R$styleable;->Chip_showMotionSpec:I
@@ -2747,16 +2747,16 @@
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_1f4
     .packed-switch 0x1
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_9a
+        :pswitch_94
+        :pswitch_8e
     .end packed-switch
 .end method
 
 .method private onStateChange([I[I)Z
-    .locals 18
+    .registers 21
     .param p1, "chipState"    # [I
     .param p2, "closeIconState"    # [I
 
@@ -2779,7 +2779,7 @@
     .local v4, "sizeChanged":Z
     iget-object v5, v0, Lcom/google/android/material/chip/ChipDrawable;->chipSurfaceColor:Landroid/content/res/ColorStateList;
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_18
 
     iget-object v5, v0, Lcom/google/android/material/chip/ChipDrawable;->chipSurfaceColor:Landroid/content/res/ColorStateList;
 
@@ -2790,14 +2790,14 @@
 
     move-result v5
 
-    goto :goto_0
+    goto :goto_19
 
-    :cond_0
+    :cond_18
     const/4 v5, 0x0
 
     .line 1030
     .local v5, "newChipSurfaceColor":I
-    :goto_0
+    :goto_19
     invoke-virtual {v0, v5}, Lcom/google/android/material/shape/MaterialShapeDrawable;->compositeElevationOverlayIfNeeded(I)I
 
     move-result v5
@@ -2805,7 +2805,7 @@
     .line 1031
     iget v7, v0, Lcom/google/android/material/chip/ChipDrawable;->currentChipSurfaceColor:I
 
-    if-eq v7, v5, :cond_1
+    if-eq v7, v5, :cond_24
 
     .line 1032
     iput v5, v0, Lcom/google/android/material/chip/ChipDrawable;->currentChipSurfaceColor:I
@@ -2814,10 +2814,10 @@
     const/4 v3, 0x1
 
     .line 1036
-    :cond_1
+    :cond_24
     iget-object v7, v0, Lcom/google/android/material/chip/ChipDrawable;->chipBackgroundColor:Landroid/content/res/ColorStateList;
 
-    if-eqz v7, :cond_2
+    if-eqz v7, :cond_31
 
     iget-object v7, v0, Lcom/google/android/material/chip/ChipDrawable;->chipBackgroundColor:Landroid/content/res/ColorStateList;
 
@@ -2828,14 +2828,14 @@
 
     move-result v7
 
-    goto :goto_1
+    goto :goto_32
 
-    :cond_2
+    :cond_31
     const/4 v7, 0x0
 
     .line 1040
     .local v7, "newChipBackgroundColor":I
-    :goto_1
+    :goto_32
     invoke-virtual {v0, v7}, Lcom/google/android/material/shape/MaterialShapeDrawable;->compositeElevationOverlayIfNeeded(I)I
 
     move-result v7
@@ -2843,7 +2843,7 @@
     .line 1041
     iget v8, v0, Lcom/google/android/material/chip/ChipDrawable;->currentChipBackgroundColor:I
 
-    if-eq v8, v7, :cond_3
+    if-eq v8, v7, :cond_3d
 
     .line 1042
     iput v7, v0, Lcom/google/android/material/chip/ChipDrawable;->currentChipBackgroundColor:I
@@ -2852,7 +2852,7 @@
     const/4 v3, 0x1
 
     .line 1046
-    :cond_3
+    :cond_3d
     nop
 
     .line 1047
@@ -2866,36 +2866,36 @@
 
     const/4 v10, 0x1
 
-    if-eq v9, v8, :cond_4
+    if-eq v9, v8, :cond_49
 
     move v9, v10
 
-    goto :goto_2
+    goto :goto_4a
 
-    :cond_4
+    :cond_49
     const/4 v9, 0x0
 
     .line 1050
     .local v9, "shouldUpdate":Z
-    :goto_2
+    :goto_4a
     invoke-virtual/range {p0 .. p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->getFillColor()Landroid/content/res/ColorStateList;
 
     move-result-object v11
 
-    if-nez v11, :cond_5
+    if-nez v11, :cond_52
 
     move v11, v10
 
-    goto :goto_3
+    goto :goto_53
 
-    :cond_5
+    :cond_52
     const/4 v11, 0x0
 
-    :goto_3
+    :goto_53
     or-int/2addr v9, v11
 
     .line 1051
-    if-eqz v9, :cond_6
+    if-eqz v9, :cond_62
 
     .line 1052
     iput v8, v0, Lcom/google/android/material/chip/ChipDrawable;->currentCompositeSurfaceBackgroundColor:I
@@ -2913,10 +2913,10 @@
     const/4 v3, 0x1
 
     .line 1057
-    :cond_6
+    :cond_62
     iget-object v11, v0, Lcom/google/android/material/chip/ChipDrawable;->chipStrokeColor:Landroid/content/res/ColorStateList;
 
-    if-eqz v11, :cond_7
+    if-eqz v11, :cond_6f
 
     iget-object v11, v0, Lcom/google/android/material/chip/ChipDrawable;->chipStrokeColor:Landroid/content/res/ColorStateList;
 
@@ -2927,17 +2927,17 @@
 
     move-result v11
 
-    goto :goto_4
+    goto :goto_70
 
-    :cond_7
+    :cond_6f
     const/4 v11, 0x0
 
     .line 1061
     .local v11, "newChipStrokeColor":I
-    :goto_4
+    :goto_70
     iget v12, v0, Lcom/google/android/material/chip/ChipDrawable;->currentChipStrokeColor:I
 
-    if-eq v12, v11, :cond_8
+    if-eq v12, v11, :cond_77
 
     .line 1062
     iput v11, v0, Lcom/google/android/material/chip/ChipDrawable;->currentChipStrokeColor:I
@@ -2946,10 +2946,10 @@
     const/4 v3, 0x1
 
     .line 1066
-    :cond_8
+    :cond_77
     iget-object v12, v0, Lcom/google/android/material/chip/ChipDrawable;->compatRippleColor:Landroid/content/res/ColorStateList;
 
-    if-eqz v12, :cond_9
+    if-eqz v12, :cond_8b
 
     .line 1067
     invoke-static/range {p1 .. p1}, Lcom/google/android/material/ripple/RippleUtils;->shouldDrawRippleCompat([I)Z
@@ -2958,7 +2958,7 @@
 
     nop
 
-    if-eqz v12, :cond_9
+    if-eqz v12, :cond_8b
 
     iget-object v12, v0, Lcom/google/android/material/chip/ChipDrawable;->compatRippleColor:Landroid/content/res/ColorStateList;
 
@@ -2969,19 +2969,19 @@
 
     move-result v12
 
-    goto :goto_5
+    goto :goto_8c
 
-    :cond_9
+    :cond_8b
     const/4 v12, 0x0
 
-    :goto_5
+    :goto_8c
     nop
 
     .line 1070
     .local v12, "newCompatRippleColor":I
     iget v13, v0, Lcom/google/android/material/chip/ChipDrawable;->currentCompatRippleColor:I
 
-    if-eq v13, v12, :cond_a
+    if-eq v13, v12, :cond_98
 
     .line 1071
     iput v12, v0, Lcom/google/android/material/chip/ChipDrawable;->currentCompatRippleColor:I
@@ -2989,13 +2989,13 @@
     .line 1072
     iget-boolean v13, v0, Lcom/google/android/material/chip/ChipDrawable;->useCompatRipple:Z
 
-    if-eqz v13, :cond_a
+    if-eqz v13, :cond_98
 
     .line 1073
     const/4 v3, 0x1
 
     .line 1077
-    :cond_a
+    :cond_98
     iget-object v13, v0, Lcom/google/android/material/chip/ChipDrawable;->textDrawableHelper:Lcom/google/android/material/internal/TextDrawableHelper;
 
     .line 1078
@@ -3005,7 +3005,7 @@
 
     nop
 
-    if-eqz v13, :cond_b
+    if-eqz v13, :cond_bb
 
     iget-object v13, v0, Lcom/google/android/material/chip/ChipDrawable;->textDrawableHelper:Lcom/google/android/material/internal/TextDrawableHelper;
 
@@ -3018,7 +3018,7 @@
 
     nop
 
-    if-eqz v13, :cond_b
+    if-eqz v13, :cond_bb
 
     iget-object v13, v0, Lcom/google/android/material/chip/ChipDrawable;->textDrawableHelper:Lcom/google/android/material/internal/TextDrawableHelper;
 
@@ -3036,19 +3036,19 @@
 
     move-result v13
 
-    goto :goto_6
+    goto :goto_bc
 
-    :cond_b
+    :cond_bb
     const/4 v13, 0x0
 
-    :goto_6
+    :goto_bc
     nop
 
     .line 1085
     .local v13, "newTextColor":I
     iget v14, v0, Lcom/google/android/material/chip/ChipDrawable;->currentTextColor:I
 
-    if-eq v14, v13, :cond_c
+    if-eq v14, v13, :cond_c4
 
     .line 1086
     iput v13, v0, Lcom/google/android/material/chip/ChipDrawable;->currentTextColor:I
@@ -3057,7 +3057,7 @@
     const/4 v3, 0x1
 
     .line 1090
-    :cond_c
+    :cond_c4
     invoke-virtual/range {p0 .. p0}, Landroid/graphics/drawable/Drawable;->getState()[I
 
     move-result-object v14
@@ -3068,27 +3068,27 @@
 
     move-result v14
 
-    if-eqz v14, :cond_d
+    if-eqz v14, :cond_d6
 
     iget-boolean v14, v0, Lcom/google/android/material/chip/ChipDrawable;->checkable:Z
 
-    if-eqz v14, :cond_d
+    if-eqz v14, :cond_d6
 
-    goto :goto_7
+    goto :goto_d7
 
-    :cond_d
+    :cond_d6
     const/4 v10, 0x0
 
     .line 1091
     .local v10, "newChecked":Z
-    :goto_7
+    :goto_d7
     iget-boolean v14, v0, Lcom/google/android/material/chip/ChipDrawable;->currentChecked:Z
 
-    if-eq v14, v10, :cond_e
+    if-eq v14, v10, :cond_ef
 
     iget-object v14, v0, Lcom/google/android/material/chip/ChipDrawable;->checkedIcon:Landroid/graphics/drawable/Drawable;
 
-    if-eqz v14, :cond_e
+    if-eqz v14, :cond_ef
 
     .line 1092
     invoke-virtual/range {p0 .. p0}, Lcom/google/android/material/chip/ChipDrawable;->calculateChipIconWidth()F
@@ -3111,7 +3111,7 @@
     .line 1097
     cmpl-float v16, v14, v15
 
-    if-eqz v16, :cond_e
+    if-eqz v16, :cond_ef
 
     .line 1098
     const/4 v4, 0x1
@@ -3119,10 +3119,10 @@
     .line 1102
     .end local v14    # "oldChipIconWidth":F
     .end local v15    # "newChipIconWidth":F
-    :cond_e
+    :cond_ef
     iget-object v14, v0, Lcom/google/android/material/chip/ChipDrawable;->tint:Landroid/content/res/ColorStateList;
 
-    if-eqz v14, :cond_f
+    if-eqz v14, :cond_fc
 
     iget-object v14, v0, Lcom/google/android/material/chip/ChipDrawable;->tint:Landroid/content/res/ColorStateList;
 
@@ -3132,17 +3132,17 @@
 
     move-result v14
 
-    goto :goto_8
+    goto :goto_fd
 
-    :cond_f
+    :cond_fc
     const/4 v14, 0x0
 
     .line 1103
     .local v14, "newTint":I
-    :goto_8
+    :goto_fd
     iget v15, v0, Lcom/google/android/material/chip/ChipDrawable;->currentTint:I
 
-    if-eq v15, v14, :cond_10
+    if-eq v15, v14, :cond_10e
 
     .line 1104
     iput v14, v0, Lcom/google/android/material/chip/ChipDrawable;->currentTint:I
@@ -3162,14 +3162,14 @@
     const/4 v3, 0x1
 
     .line 1109
-    :cond_10
+    :cond_10e
     iget-object v6, v0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
 
     invoke-static {v6}, Lcom/google/android/material/chip/ChipDrawable;->isStateful(Landroid/graphics/drawable/Drawable;)Z
 
     move-result v6
 
-    if-eqz v6, :cond_11
+    if-eqz v6, :cond_11d
 
     .line 1110
     iget-object v6, v0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
@@ -3181,14 +3181,14 @@
     or-int/2addr v3, v6
 
     .line 1112
-    :cond_11
+    :cond_11d
     iget-object v6, v0, Lcom/google/android/material/chip/ChipDrawable;->checkedIcon:Landroid/graphics/drawable/Drawable;
 
     invoke-static {v6}, Lcom/google/android/material/chip/ChipDrawable;->isStateful(Landroid/graphics/drawable/Drawable;)Z
 
     move-result v6
 
-    if-eqz v6, :cond_12
+    if-eqz v6, :cond_12c
 
     .line 1113
     iget-object v6, v0, Lcom/google/android/material/chip/ChipDrawable;->checkedIcon:Landroid/graphics/drawable/Drawable;
@@ -3200,14 +3200,14 @@
     or-int/2addr v3, v6
 
     .line 1115
-    :cond_12
+    :cond_12c
     iget-object v6, v0, Lcom/google/android/material/chip/ChipDrawable;->closeIcon:Landroid/graphics/drawable/Drawable;
 
     invoke-static {v6}, Lcom/google/android/material/chip/ChipDrawable;->isStateful(Landroid/graphics/drawable/Drawable;)Z
 
     move-result v6
 
-    if-eqz v6, :cond_13
+    if-eqz v6, :cond_14d
 
     .line 1120
     array-length v6, v1
@@ -3246,22 +3246,22 @@
 
     or-int/2addr v3, v1
 
-    goto :goto_9
+    goto :goto_14f
 
     .line 1115
     .end local v6    # "closeIconMergedState":[I
     .end local v17    # "newChipSurfaceColor":I
     .restart local v5    # "newChipSurfaceColor":I
-    :cond_13
+    :cond_14d
     move/from16 v17, v5
 
     .line 1127
     .end local v5    # "newChipSurfaceColor":I
     .restart local v17    # "newChipSurfaceColor":I
-    :goto_9
+    :goto_14f
     sget-boolean v1, Lcom/google/android/material/ripple/RippleUtils;->USE_FRAMEWORK_RIPPLE:Z
 
-    if-eqz v1, :cond_14
+    if-eqz v1, :cond_162
 
     iget-object v1, v0, Lcom/google/android/material/chip/ChipDrawable;->closeIconRipple:Landroid/graphics/drawable/Drawable;
 
@@ -3269,7 +3269,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_14
+    if-eqz v1, :cond_162
 
     .line 1128
     iget-object v1, v0, Lcom/google/android/material/chip/ChipDrawable;->closeIconRipple:Landroid/graphics/drawable/Drawable;
@@ -3281,32 +3281,32 @@
     or-int/2addr v3, v1
 
     .line 1131
-    :cond_14
-    if-eqz v3, :cond_15
+    :cond_162
+    if-eqz v3, :cond_167
 
     .line 1132
     invoke-virtual/range {p0 .. p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelf()V
 
     .line 1134
-    :cond_15
-    if-eqz v4, :cond_16
+    :cond_167
+    if-eqz v4, :cond_16c
 
     .line 1135
     invoke-virtual/range {p0 .. p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
 
     .line 1137
-    :cond_16
+    :cond_16c
     return v3
 .end method
 
 .method private setChipSurfaceColor(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "chipSurfaceColor"    # Landroid/content/res/ColorStateList;
 
     .line 1354
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipSurfaceColor:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_d
 
     .line 1355
     iput-object p1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipSurfaceColor:Landroid/content/res/ColorStateList;
@@ -3319,89 +3319,89 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/chip/ChipDrawable;->onStateChange([I)Z
 
     .line 1358
-    :cond_0
+    :cond_d
     return-void
 .end method
 
 .method private showsCheckedIcon()Z
-    .locals 1
+    .registers 2
 
     .line 513
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIconVisible:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIcon:Landroid/graphics/drawable/Drawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->currentChecked:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_0
+    :cond_e
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_f
     return v0
 .end method
 
 .method private showsChipIcon()Z
-    .locals 1
+    .registers 2
 
     .line 508
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIconVisible:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_a
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_b
     return v0
 .end method
 
 .method private showsCloseIcon()Z
-    .locals 1
+    .registers 2
 
     .line 518
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconVisible:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIcon:Landroid/graphics/drawable/Drawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_a
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_b
     return v0
 .end method
 
 .method private unapplyChildDrawable(Landroid/graphics/drawable/Drawable;)V
-    .locals 1
+    .registers 3
     .param p1, "drawable"    # Landroid/graphics/drawable/Drawable;
 
     .line 1309
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_6
 
     .line 1310
     const/4 v0, 0x0
@@ -3409,17 +3409,17 @@
     invoke-virtual {p1, v0}, Landroid/graphics/drawable/Drawable;->setCallback(Landroid/graphics/drawable/Drawable$Callback;)V
 
     .line 1312
-    :cond_0
+    :cond_6
     return-void
 .end method
 
 .method private updateCompatRippleColor()V
-    .locals 1
+    .registers 2
 
     .line 1349
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->useCompatRipple:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_b
 
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->rippleColor:Landroid/content/res/ColorStateList;
 
@@ -3428,12 +3428,12 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_c
 
-    :cond_0
+    :cond_b
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_c
     iput-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->compatRippleColor:Landroid/content/res/ColorStateList;
 
     .line 1351
@@ -3441,7 +3441,7 @@
 .end method
 
 .method private updateFrameworkCloseIconRipple()V
-    .locals 4
+    .registers 5
 
     .line 1877
     new-instance v0, Landroid/graphics/drawable/RippleDrawable;
@@ -3470,32 +3470,32 @@
 
 # virtual methods
 .method calculateChipIconWidth()F
-    .locals 2
+    .registers 3
 
     .line 528
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->showsChipIcon()Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_c
 
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->showsCheckedIcon()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_d
 
-    :cond_0
-    goto :goto_0
+    :cond_c
+    goto :goto_f
 
     .line 531
-    :cond_1
+    :cond_d
     const/4 v0, 0x0
 
     return v0
 
     .line 529
-    :goto_0
+    :goto_f
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->iconStartPadding:F
 
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->getCurrentChipIconWidth()F
@@ -3512,14 +3512,14 @@
 .end method
 
 .method calculateCloseIconWidth()F
-    .locals 2
+    .registers 3
 
     .line 568
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->showsCloseIcon()Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     .line 569
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconStartPadding:F
@@ -3535,14 +3535,14 @@
     return v0
 
     .line 571
-    :cond_0
+    :cond_f
     const/4 v0, 0x0
 
     return v0
 .end method
 
 .method calculateTextOriginAndAlignment(Landroid/graphics/Rect;Landroid/graphics/PointF;)Landroid/graphics/Paint$Align;
-    .locals 4
+    .registers 7
     .param p1, "bounds"    # Landroid/graphics/Rect;
     .param p2, "pointF"    # Landroid/graphics/PointF;
 
@@ -3558,7 +3558,7 @@
     .local v0, "align":Landroid/graphics/Paint$Align;
     iget-object v1, p0, Lcom/google/android/material/chip/ChipDrawable;->text:Ljava/lang/CharSequence;
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_37
 
     .line 840
     iget v1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipStartPadding:F
@@ -3579,7 +3579,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_23
 
     .line 843
     iget v2, p1, Landroid/graphics/Rect;->left:I
@@ -3593,10 +3593,10 @@
     .line 844
     sget-object v0, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    goto :goto_0
+    goto :goto_2b
 
     .line 846
-    :cond_0
+    :cond_23
     iget v2, p1, Landroid/graphics/Rect;->right:I
 
     int-to-float v2, v2
@@ -3609,7 +3609,7 @@
     sget-object v0, Landroid/graphics/Paint$Align;->RIGHT:Landroid/graphics/Paint$Align;
 
     .line 850
-    :goto_0
+    :goto_2b
     invoke-virtual {p1}, Landroid/graphics/Rect;->centerY()I
 
     move-result v2
@@ -3626,12 +3626,12 @@
 
     .line 853
     .end local v1    # "offsetFromStart":F
-    :cond_1
+    :cond_37
     return-object v0
 .end method
 
 .method public draw(Landroid/graphics/Canvas;)V
-    .locals 10
+    .registers 12
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 580
@@ -3645,19 +3645,19 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_10
 
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->getAlpha()I
 
     move-result v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_11
 
-    :cond_0
-    goto :goto_0
+    :cond_10
+    goto :goto_59
 
     .line 585
-    :cond_1
+    :cond_11
     const/4 v1, 0x0
 
     .line 586
@@ -3666,7 +3666,7 @@
 
     const/16 v3, 0xff
 
-    if-ge v2, v3, :cond_2
+    if-ge v2, v3, :cond_2b
 
     .line 587
     iget v2, v0, Landroid/graphics/Rect;->left:I
@@ -3695,7 +3695,7 @@
     move-result v1
 
     .line 593
-    :cond_2
+    :cond_2b
     invoke-direct {p0, p1, v0}, Lcom/google/android/material/chip/ChipDrawable;->drawChipSurface(Landroid/graphics/Canvas;Landroid/graphics/Rect;)V
 
     .line 596
@@ -3704,13 +3704,13 @@
     .line 598
     iget-boolean v2, p0, Lcom/google/android/material/chip/ChipDrawable;->isShapeThemingEnabled:Z
 
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_38
 
     .line 599
     invoke-super {p0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->draw(Landroid/graphics/Canvas;)V
 
     .line 602
-    :cond_3
+    :cond_38
     invoke-direct {p0, p1, v0}, Lcom/google/android/material/chip/ChipDrawable;->drawChipStroke(Landroid/graphics/Canvas;Landroid/graphics/Rect;)V
 
     .line 605
@@ -3725,13 +3725,13 @@
     .line 614
     iget-boolean v2, p0, Lcom/google/android/material/chip/ChipDrawable;->shouldDrawText:Z
 
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_4b
 
     .line 615
     invoke-direct {p0, p1, v0}, Lcom/google/android/material/chip/ChipDrawable;->drawText(Landroid/graphics/Canvas;Landroid/graphics/Rect;)V
 
     .line 619
-    :cond_4
+    :cond_4b
     invoke-direct {p0, p1, v0}, Lcom/google/android/material/chip/ChipDrawable;->drawCloseIcon(Landroid/graphics/Canvas;Landroid/graphics/Rect;)V
 
     .line 622
@@ -3740,23 +3740,23 @@
     .line 624
     iget v2, p0, Lcom/google/android/material/chip/ChipDrawable;->alpha:I
 
-    if-ge v2, v3, :cond_5
+    if-ge v2, v3, :cond_58
 
     .line 625
     invoke-virtual {p1, v1}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
     .line 627
-    :cond_5
+    :cond_58
     return-void
 
     .line 582
     .end local v1    # "saveCount":I
-    :goto_0
+    :goto_59
     return-void
 .end method
 
 .method public getAlpha()I
-    .locals 1
+    .registers 2
 
     .line 1228
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->alpha:I
@@ -3765,7 +3765,7 @@
 .end method
 
 .method public getCheckedIcon()Landroid/graphics/drawable/Drawable;
-    .locals 1
+    .registers 2
 
     .line 2018
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIcon:Landroid/graphics/drawable/Drawable;
@@ -3774,7 +3774,7 @@
 .end method
 
 .method public getCheckedIconTint()Landroid/content/res/ColorStateList;
-    .locals 1
+    .registers 2
 
     .line 2057
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIconTint:Landroid/content/res/ColorStateList;
@@ -3783,7 +3783,7 @@
 .end method
 
 .method public getChipBackgroundColor()Landroid/content/res/ColorStateList;
-    .locals 1
+    .registers 2
 
     .line 1400
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipBackgroundColor:Landroid/content/res/ColorStateList;
@@ -3792,28 +3792,28 @@
 .end method
 
 .method public getChipCornerRadius()F
-    .locals 1
+    .registers 2
 
     .line 1467
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->isShapeThemingEnabled:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->getTopLeftCornerResolvedSize()F
 
     move-result v0
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_9
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipCornerRadius:F
 
-    :goto_0
+    :goto_b
     return v0
 .end method
 
 .method public getChipEndPadding()F
-    .locals 1
+    .registers 2
 
     .line 2410
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipEndPadding:F
@@ -3822,12 +3822,12 @@
 .end method
 
 .method public getChipIcon()Landroid/graphics/drawable/Drawable;
-    .locals 1
+    .registers 2
 
     .line 1696
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_b
 
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
 
@@ -3835,17 +3835,17 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_c
 
-    :cond_0
+    :cond_b
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_c
     return-object v0
 .end method
 
 .method public getChipIconSize()F
-    .locals 1
+    .registers 2
 
     .line 1764
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIconSize:F
@@ -3854,7 +3854,7 @@
 .end method
 
 .method public getChipIconTint()Landroid/content/res/ColorStateList;
-    .locals 1
+    .registers 2
 
     .line 1725
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIconTint:Landroid/content/res/ColorStateList;
@@ -3863,7 +3863,7 @@
 .end method
 
 .method public getChipMinHeight()F
-    .locals 1
+    .registers 2
 
     .line 1433
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipMinHeight:F
@@ -3872,7 +3872,7 @@
 .end method
 
 .method public getChipStartPadding()F
-    .locals 1
+    .registers 2
 
     .line 2158
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipStartPadding:F
@@ -3881,7 +3881,7 @@
 .end method
 
 .method public getChipStrokeColor()Landroid/content/res/ColorStateList;
-    .locals 1
+    .registers 2
 
     .line 1504
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipStrokeColor:Landroid/content/res/ColorStateList;
@@ -3890,7 +3890,7 @@
 .end method
 
 .method public getChipStrokeWidth()F
-    .locals 1
+    .registers 2
 
     .line 1540
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipStrokeWidth:F
@@ -3899,12 +3899,12 @@
 .end method
 
 .method public getCloseIcon()Landroid/graphics/drawable/Drawable;
-    .locals 1
+    .registers 2
 
     .line 1846
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIcon:Landroid/graphics/drawable/Drawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_b
 
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIcon:Landroid/graphics/drawable/Drawable;
 
@@ -3912,17 +3912,17 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_c
 
-    :cond_0
+    :cond_b
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_c
     return-object v0
 .end method
 
 .method public getCloseIconContentDescription()Ljava/lang/CharSequence;
-    .locals 1
+    .registers 2
 
     .line 1936
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconContentDescription:Ljava/lang/CharSequence;
@@ -3931,7 +3931,7 @@
 .end method
 
 .method public getCloseIconEndPadding()F
-    .locals 1
+    .registers 2
 
     .line 2374
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconEndPadding:F
@@ -3940,7 +3940,7 @@
 .end method
 
 .method public getCloseIconSize()F
-    .locals 1
+    .registers 2
 
     .line 1908
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconSize:F
@@ -3949,7 +3949,7 @@
 .end method
 
 .method public getCloseIconStartPadding()F
-    .locals 1
+    .registers 2
 
     .line 2338
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconStartPadding:F
@@ -3958,7 +3958,7 @@
 .end method
 
 .method public getCloseIconState()[I
-    .locals 1
+    .registers 2
 
     .line 1003
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconStateSet:[I
@@ -3967,7 +3967,7 @@
 .end method
 
 .method public getCloseIconTint()Landroid/content/res/ColorStateList;
-    .locals 1
+    .registers 2
 
     .line 1888
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconTint:Landroid/content/res/ColorStateList;
@@ -3976,7 +3976,7 @@
 .end method
 
 .method public getCloseIconTouchBounds(Landroid/graphics/RectF;)V
-    .locals 1
+    .registers 3
     .param p1, "bounds"    # Landroid/graphics/RectF;
 
     .line 482
@@ -3991,7 +3991,7 @@
 .end method
 
 .method public getColorFilter()Landroid/graphics/ColorFilter;
-    .locals 1
+    .registers 2
 
     .line 1242
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->colorFilter:Landroid/graphics/ColorFilter;
@@ -4000,7 +4000,7 @@
 .end method
 
 .method public getEllipsize()Landroid/text/TextUtils$TruncateAt;
-    .locals 1
+    .registers 2
 
     .line 1641
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->truncateAt:Landroid/text/TextUtils$TruncateAt;
@@ -4009,7 +4009,7 @@
 .end method
 
 .method public getHideMotionSpec()Lcom/google/android/material/animation/MotionSpec;
-    .locals 1
+    .registers 2
 
     .line 2128
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->hideMotionSpec:Lcom/google/android/material/animation/MotionSpec;
@@ -4018,7 +4018,7 @@
 .end method
 
 .method public getIconEndPadding()F
-    .locals 1
+    .registers 2
 
     .line 2231
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->iconEndPadding:F
@@ -4027,7 +4027,7 @@
 .end method
 
 .method public getIconStartPadding()F
-    .locals 1
+    .registers 2
 
     .line 2192
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->iconStartPadding:F
@@ -4036,7 +4036,7 @@
 .end method
 
 .method public getIntrinsicHeight()I
-    .locals 1
+    .registers 2
 
     .line 503
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipMinHeight:F
@@ -4047,7 +4047,7 @@
 .end method
 
 .method public getIntrinsicWidth()I
-    .locals 3
+    .registers 4
 
     .line 488
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipStartPadding:F
@@ -4112,7 +4112,7 @@
 .end method
 
 .method public getOpacity()I
-    .locals 1
+    .registers 2
 
     .line 1264
     const/4 v0, -0x3
@@ -4121,13 +4121,13 @@
 .end method
 
 .method public getOutline(Landroid/graphics/Outline;)V
-    .locals 8
+    .registers 10
     .param p1, "outline"    # Landroid/graphics/Outline;
 
     .line 1270
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->isShapeThemingEnabled:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_8
 
     .line 1271
     invoke-super {p0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->getOutline(Landroid/graphics/Outline;)V
@@ -4136,7 +4136,7 @@
     return-void
 
     .line 1274
-    :cond_0
+    :cond_8
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v0
@@ -4147,17 +4147,17 @@
 
     move-result v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_18
 
     .line 1276
     iget v1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipCornerRadius:F
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Outline;->setRoundRect(Landroid/graphics/Rect;F)V
 
-    goto :goto_0
+    goto :goto_28
 
     .line 1278
-    :cond_1
+    :cond_18
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->getIntrinsicWidth()I
 
     move-result v5
@@ -4177,7 +4177,7 @@
     invoke-virtual/range {v2 .. v7}, Landroid/graphics/Outline;->setRoundRect(IIIIF)V
 
     .line 1281
-    :goto_0
+    :goto_28
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->getAlpha()I
 
     move-result v1
@@ -4195,7 +4195,7 @@
 .end method
 
 .method public getRippleColor()Landroid/content/res/ColorStateList;
-    .locals 1
+    .registers 2
 
     .line 1579
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->rippleColor:Landroid/content/res/ColorStateList;
@@ -4204,7 +4204,7 @@
 .end method
 
 .method public getShowMotionSpec()Lcom/google/android/material/animation/MotionSpec;
-    .locals 1
+    .registers 2
 
     .line 2097
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->showMotionSpec:Lcom/google/android/material/animation/MotionSpec;
@@ -4213,7 +4213,7 @@
 .end method
 
 .method public getText()Ljava/lang/CharSequence;
-    .locals 1
+    .registers 2
 
     .line 1608
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->text:Ljava/lang/CharSequence;
@@ -4222,7 +4222,7 @@
 .end method
 
 .method public getTextAppearance()Lcom/google/android/material/resources/TextAppearance;
-    .locals 1
+    .registers 2
 
     .line 1629
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->textDrawableHelper:Lcom/google/android/material/internal/TextDrawableHelper;
@@ -4235,7 +4235,7 @@
 .end method
 
 .method public getTextEndPadding()F
-    .locals 1
+    .registers 2
 
     .line 2304
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->textEndPadding:F
@@ -4244,7 +4244,7 @@
 .end method
 
 .method public getTextStartPadding()F
-    .locals 1
+    .registers 2
 
     .line 2270
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->textStartPadding:F
@@ -4253,7 +4253,7 @@
 .end method
 
 .method public getUseCompatRipple()Z
-    .locals 1
+    .registers 2
 
     .line 453
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->useCompatRipple:Z
@@ -4262,7 +4262,7 @@
 .end method
 
 .method public invalidateDrawable(Landroid/graphics/drawable/Drawable;)V
-    .locals 1
+    .registers 3
     .param p1, "who"    # Landroid/graphics/drawable/Drawable;
 
     .line 1286
@@ -4272,18 +4272,18 @@
 
     .line 1287
     .local v0, "callback":Landroid/graphics/drawable/Drawable$Callback;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     .line 1288
     invoke-interface {v0, p0}, Landroid/graphics/drawable/Drawable$Callback;->invalidateDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 1290
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method public isCheckable()Z
-    .locals 1
+    .registers 2
 
     .line 1940
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->checkable:Z
@@ -4292,7 +4292,7 @@
 .end method
 
 .method public isCloseIconStateful()Z
-    .locals 1
+    .registers 2
 
     .line 983
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIcon:Landroid/graphics/drawable/Drawable;
@@ -4305,7 +4305,7 @@
 .end method
 
 .method public isCloseIconVisible()Z
-    .locals 1
+    .registers 2
 
     .line 1799
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconVisible:Z
@@ -4314,7 +4314,7 @@
 .end method
 
 .method public isStateful()Z
-    .locals 1
+    .registers 2
 
     .line 969
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipSurfaceColor:Landroid/content/res/ColorStateList;
@@ -4325,7 +4325,7 @@
 
     nop
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_58
 
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipBackgroundColor:Landroid/content/res/ColorStateList;
 
@@ -4336,7 +4336,7 @@
 
     nop
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_58
 
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipStrokeColor:Landroid/content/res/ColorStateList;
 
@@ -4347,13 +4347,13 @@
 
     nop
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_58
 
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->useCompatRipple:Z
 
     nop
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_28
 
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->compatRippleColor:Landroid/content/res/ColorStateList;
 
@@ -4362,9 +4362,9 @@
 
     move-result v0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_58
 
-    :cond_0
+    :cond_28
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->textDrawableHelper:Lcom/google/android/material/internal/TextDrawableHelper;
 
     .line 973
@@ -4376,7 +4376,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_58
 
     .line 974
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->canShowCheckedIcon()Z
@@ -4385,7 +4385,7 @@
 
     nop
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_58
 
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
 
@@ -4396,7 +4396,7 @@
 
     nop
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_58
 
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIcon:Landroid/graphics/drawable/Drawable;
 
@@ -4407,7 +4407,7 @@
 
     nop
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_58
 
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->tint:Landroid/content/res/ColorStateList;
 
@@ -4416,26 +4416,26 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_56
 
-    goto :goto_0
+    goto :goto_58
 
-    :cond_1
+    :cond_56
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_59
 
-    :cond_2
-    :goto_0
+    :cond_58
+    :goto_58
     const/4 v0, 0x1
 
     .line 969
-    :goto_1
+    :goto_59
     return v0
 .end method
 
 .method public onLayoutDirectionChanged(I)Z
-    .locals 2
+    .registers 4
     .param p1, "layoutDirection"    # I
 
     .line 1156
@@ -4449,7 +4449,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_11
 
     .line 1159
     iget-object v1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
@@ -4461,12 +4461,12 @@
     or-int/2addr v0, v1
 
     .line 1161
-    :cond_0
+    :cond_11
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->showsCheckedIcon()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1e
 
     .line 1162
     iget-object v1, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIcon:Landroid/graphics/drawable/Drawable;
@@ -4478,12 +4478,12 @@
     or-int/2addr v0, v1
 
     .line 1164
-    :cond_1
+    :cond_1e
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->showsCloseIcon()Z
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_2b
 
     .line 1165
     iget-object v1, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIcon:Landroid/graphics/drawable/Drawable;
@@ -4495,21 +4495,21 @@
     or-int/2addr v0, v1
 
     .line 1168
-    :cond_2
-    if-eqz v0, :cond_3
+    :cond_2b
+    if-eqz v0, :cond_30
 
     .line 1169
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelf()V
 
     .line 1171
-    :cond_3
+    :cond_30
     const/4 v1, 0x1
 
     return v1
 .end method
 
 .method protected onLevelChange(I)Z
-    .locals 2
+    .registers 4
     .param p1, "level"    # I
 
     .line 1176
@@ -4523,7 +4523,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_11
 
     .line 1179
     iget-object v1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
@@ -4535,12 +4535,12 @@
     or-int/2addr v0, v1
 
     .line 1181
-    :cond_0
+    :cond_11
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->showsCheckedIcon()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1e
 
     .line 1182
     iget-object v1, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIcon:Landroid/graphics/drawable/Drawable;
@@ -4552,12 +4552,12 @@
     or-int/2addr v0, v1
 
     .line 1184
-    :cond_1
+    :cond_1e
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->showsCloseIcon()Z
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_2b
 
     .line 1185
     iget-object v1, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIcon:Landroid/graphics/drawable/Drawable;
@@ -4569,19 +4569,19 @@
     or-int/2addr v0, v1
 
     .line 1188
-    :cond_2
-    if-eqz v0, :cond_3
+    :cond_2b
+    if-eqz v0, :cond_30
 
     .line 1189
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelf()V
 
     .line 1191
-    :cond_3
+    :cond_30
     return v0
 .end method
 
 .method protected onSizeChange()V
-    .locals 1
+    .registers 2
 
     .line 463
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->delegate:Ljava/lang/ref/WeakReference;
@@ -4594,30 +4594,30 @@
 
     .line 464
     .local v0, "delegate":Lcom/google/android/material/chip/ChipDrawable$Delegate;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_d
 
     .line 465
     invoke-interface {v0}, Lcom/google/android/material/chip/ChipDrawable$Delegate;->onChipDrawableSizeChange()V
 
     .line 467
-    :cond_0
+    :cond_d
     return-void
 .end method
 
 .method public onStateChange([I)Z
-    .locals 1
+    .registers 3
     .param p1, "state"    # [I
 
     .line 1014
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->isShapeThemingEnabled:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     .line 1015
     invoke-super {p0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->onStateChange([I)Z
 
     .line 1017
-    :cond_0
+    :cond_7
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->getCloseIconState()[I
 
     move-result-object v0
@@ -4630,7 +4630,7 @@
 .end method
 
 .method public onTextSizeChange()V
-    .locals 0
+    .registers 1
 
     .line 1008
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
@@ -4643,7 +4643,7 @@
 .end method
 
 .method public scheduleDrawable(Landroid/graphics/drawable/Drawable;Ljava/lang/Runnable;J)V
-    .locals 1
+    .registers 6
     .param p1, "who"    # Landroid/graphics/drawable/Drawable;
     .param p2, "what"    # Ljava/lang/Runnable;
     .param p3, "when"    # J
@@ -4655,24 +4655,24 @@
 
     .line 1295
     .local v0, "callback":Landroid/graphics/drawable/Drawable$Callback;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     .line 1296
     invoke-interface {v0, p0, p2, p3, p4}, Landroid/graphics/drawable/Drawable$Callback;->scheduleDrawable(Landroid/graphics/drawable/Drawable;Ljava/lang/Runnable;J)V
 
     .line 1298
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method public setAlpha(I)V
-    .locals 1
+    .registers 3
     .param p1, "alpha"    # I
 
     .line 1220
     iget v0, p0, Lcom/google/android/material/chip/ChipDrawable;->alpha:I
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_9
 
     .line 1221
     iput p1, p0, Lcom/google/android/material/chip/ChipDrawable;->alpha:I
@@ -4681,18 +4681,18 @@
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelf()V
 
     .line 1224
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method public setCheckable(Z)V
-    .locals 3
+    .registers 5
     .param p1, "checkable"    # Z
 
     .line 1948
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->checkable:Z
 
-    if-eq v0, p1, :cond_1
+    if-eq v0, p1, :cond_21
 
     .line 1949
     iput-boolean p1, p0, Lcom/google/android/material/chip/ChipDrawable;->checkable:Z
@@ -4704,11 +4704,11 @@
 
     .line 1952
     .local v0, "oldChipIconWidth":F
-    if-nez p1, :cond_0
+    if-nez p1, :cond_13
 
     iget-boolean v1, p0, Lcom/google/android/material/chip/ChipDrawable;->currentChecked:Z
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_13
 
     .line 1953
     const/4 v1, 0x0
@@ -4716,7 +4716,7 @@
     iput-boolean v1, p0, Lcom/google/android/material/chip/ChipDrawable;->currentChecked:Z
 
     .line 1955
-    :cond_0
+    :cond_13
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->calculateChipIconWidth()F
 
     move-result v1
@@ -4728,7 +4728,7 @@
     .line 1958
     cmpl-float v2, v0, v1
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_21
 
     .line 1959
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
@@ -4736,12 +4736,12 @@
     .line 1962
     .end local v0    # "oldChipIconWidth":F
     .end local v1    # "newChipIconWidth":F
-    :cond_1
+    :cond_21
     return-void
 .end method
 
 .method public setCheckableResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1944
@@ -4762,7 +4762,7 @@
 .end method
 
 .method public setCheckedIcon(Landroid/graphics/drawable/Drawable;)V
-    .locals 4
+    .registers 6
     .param p1, "checkedIcon"    # Landroid/graphics/drawable/Drawable;
 
     .line 2038
@@ -4770,7 +4770,7 @@
 
     .line 2039
     .local v0, "oldCheckedIcon":Landroid/graphics/drawable/Drawable;
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_22
 
     .line 2040
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->calculateChipIconWidth()F
@@ -4803,7 +4803,7 @@
     .line 2048
     cmpl-float v3, v1, v2
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_22
 
     .line 2049
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
@@ -4811,12 +4811,12 @@
     .line 2052
     .end local v1    # "oldChipIconWidth":F
     .end local v2    # "newChipIconWidth":F
-    :cond_0
+    :cond_22
     return-void
 .end method
 
 .method public setCheckedIconResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 2028
@@ -4833,13 +4833,13 @@
 .end method
 
 .method public setCheckedIconTint(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "checkedIconTint"    # Landroid/content/res/ColorStateList;
 
     .line 2078
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIconTint:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_1
+    if-eq v0, p1, :cond_18
 
     .line 2079
     iput-object p1, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIconTint:Landroid/content/res/ColorStateList;
@@ -4849,7 +4849,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_11
 
     .line 2082
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIcon:Landroid/graphics/drawable/Drawable;
@@ -4857,7 +4857,7 @@
     invoke-static {v0, p1}, Landroidx/core/graphics/drawable/DrawableCompat;->setTintList(Landroid/graphics/drawable/Drawable;Landroid/content/res/ColorStateList;)V
 
     .line 2085
-    :cond_0
+    :cond_11
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->getState()[I
 
     move-result-object v0
@@ -4865,12 +4865,12 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/chip/ChipDrawable;->onStateChange([I)Z
 
     .line 2087
-    :cond_1
+    :cond_18
     return-void
 .end method
 
 .method public setCheckedIconTintResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 2067
@@ -4887,7 +4887,7 @@
 .end method
 
 .method public setCheckedIconVisible(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1975
@@ -4908,13 +4908,13 @@
 .end method
 
 .method public setCheckedIconVisible(Z)V
-    .locals 4
+    .registers 6
     .param p1, "checkedIconVisible"    # Z
 
     .line 1979
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIconVisible:Z
 
-    if-eq v0, p1, :cond_2
+    if-eq v0, p1, :cond_28
 
     .line 1980
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->showsCheckedIcon()Z
@@ -4932,38 +4932,38 @@
 
     .line 1984
     .local v1, "newShowsCheckedIcon":Z
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_12
 
     const/4 v2, 0x1
 
-    goto :goto_0
+    goto :goto_13
 
-    :cond_0
+    :cond_12
     const/4 v2, 0x0
 
     .line 1985
     .local v2, "changed":Z
-    :goto_0
-    if-eqz v2, :cond_2
+    :goto_13
+    if-eqz v2, :cond_28
 
     .line 1986
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1d
 
     .line 1987
     iget-object v3, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIcon:Landroid/graphics/drawable/Drawable;
 
     invoke-direct {p0, v3}, Lcom/google/android/material/chip/ChipDrawable;->applyChildDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    goto :goto_1
+    goto :goto_22
 
     .line 1989
-    :cond_1
+    :cond_1d
     iget-object v3, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIcon:Landroid/graphics/drawable/Drawable;
 
     invoke-direct {p0, v3}, Lcom/google/android/material/chip/ChipDrawable;->unapplyChildDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 1992
-    :goto_1
+    :goto_22
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelf()V
 
     .line 1993
@@ -4973,18 +4973,18 @@
     .end local v0    # "oldShowsCheckedIcon":Z
     .end local v1    # "newShowsCheckedIcon":Z
     .end local v2    # "changed":Z
-    :cond_2
+    :cond_28
     return-void
 .end method
 
 .method public setChipBackgroundColor(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "chipBackgroundColor"    # Landroid/content/res/ColorStateList;
 
     .line 1420
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipBackgroundColor:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_d
 
     .line 1421
     iput-object p1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipBackgroundColor:Landroid/content/res/ColorStateList;
@@ -4997,12 +4997,12 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/chip/ChipDrawable;->onStateChange([I)Z
 
     .line 1424
-    :cond_0
+    :cond_d
     return-void
 .end method
 
 .method public setChipBackgroundColorResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1410
@@ -5019,7 +5019,7 @@
 .end method
 
 .method public setChipCornerRadius(F)V
-    .locals 1
+    .registers 3
     .param p1, "chipCornerRadius"    # F
 
     .line 1489
@@ -5027,7 +5027,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_13
 
     .line 1490
     iput p1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipCornerRadius:F
@@ -5044,12 +5044,12 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setShapeAppearanceModel(Lcom/google/android/material/shape/ShapeAppearanceModel;)V
 
     .line 1494
-    :cond_0
+    :cond_13
     return-void
 .end method
 
 .method public setChipCornerRadiusResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1478
@@ -5070,7 +5070,7 @@
 .end method
 
 .method public setChipEndPadding(F)V
-    .locals 1
+    .registers 3
     .param p1, "chipEndPadding"    # F
 
     .line 2430
@@ -5078,7 +5078,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     .line 2431
     iput p1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipEndPadding:F
@@ -5090,12 +5090,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
 
     .line 2435
-    :cond_0
+    :cond_e
     return-void
 .end method
 
 .method public setChipEndPaddingResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 2420
@@ -5116,7 +5116,7 @@
 .end method
 
 .method public setChipIcon(Landroid/graphics/drawable/Drawable;)V
-    .locals 4
+    .registers 6
     .param p1, "chipIcon"    # Landroid/graphics/drawable/Drawable;
 
     .line 1704
@@ -5126,7 +5126,7 @@
 
     .line 1705
     .local v0, "oldChipIcon":Landroid/graphics/drawable/Drawable;
-    if-eq v0, p1, :cond_2
+    if-eq v0, p1, :cond_34
 
     .line 1706
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->calculateChipIconWidth()F
@@ -5135,7 +5135,7 @@
 
     .line 1707
     .local v1, "oldChipIconWidth":F
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_15
 
     invoke-static {p1}, Landroidx/core/graphics/drawable/DrawableCompat;->wrap(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
 
@@ -5145,12 +5145,12 @@
 
     move-result-object v2
 
-    goto :goto_0
+    goto :goto_16
 
-    :cond_0
+    :cond_15
     const/4 v2, 0x0
 
-    :goto_0
+    :goto_16
     iput-object v2, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
 
     .line 1708
@@ -5167,7 +5167,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_2a
 
     .line 1712
     iget-object v3, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
@@ -5175,13 +5175,13 @@
     invoke-direct {p0, v3}, Lcom/google/android/material/chip/ChipDrawable;->applyChildDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 1715
-    :cond_1
+    :cond_2a
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelf()V
 
     .line 1716
     cmpl-float v3, v1, v2
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_34
 
     .line 1717
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
@@ -5189,12 +5189,12 @@
     .line 1720
     .end local v1    # "oldChipIconWidth":F
     .end local v2    # "newChipIconWidth":F
-    :cond_2
+    :cond_34
     return-void
 .end method
 
 .method public setChipIconResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1700
@@ -5211,7 +5211,7 @@
 .end method
 
 .method public setChipIconSize(F)V
-    .locals 3
+    .registers 5
     .param p1, "chipIconSize"    # F
 
     .line 1786
@@ -5219,7 +5219,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1a
 
     .line 1787
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->calculateChipIconWidth()F
@@ -5242,7 +5242,7 @@
     .line 1792
     cmpl-float v2, v0, v1
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1a
 
     .line 1793
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
@@ -5250,12 +5250,12 @@
     .line 1796
     .end local v0    # "oldChipIconWidth":F
     .end local v1    # "newChipIconWidth":F
-    :cond_0
+    :cond_1a
     return-void
 .end method
 
 .method public setChipIconSizeResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1775
@@ -5276,7 +5276,7 @@
 .end method
 
 .method public setChipIconTint(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "chipIconTint"    # Landroid/content/res/ColorStateList;
 
     .line 1745
@@ -5287,7 +5287,7 @@
     .line 1746
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIconTint:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_1
+    if-eq v0, p1, :cond_1b
 
     .line 1747
     iput-object p1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIconTint:Landroid/content/res/ColorStateList;
@@ -5297,7 +5297,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 1749
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
@@ -5305,7 +5305,7 @@
     invoke-static {v0, p1}, Landroidx/core/graphics/drawable/DrawableCompat;->setTintList(Landroid/graphics/drawable/Drawable;Landroid/content/res/ColorStateList;)V
 
     .line 1752
-    :cond_0
+    :cond_14
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->getState()[I
 
     move-result-object v0
@@ -5313,12 +5313,12 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/chip/ChipDrawable;->onStateChange([I)Z
 
     .line 1754
-    :cond_1
+    :cond_1b
     return-void
 .end method
 
 .method public setChipIconTintResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1735
@@ -5335,7 +5335,7 @@
 .end method
 
 .method public setChipIconVisible(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1659
@@ -5356,13 +5356,13 @@
 .end method
 
 .method public setChipIconVisible(Z)V
-    .locals 4
+    .registers 6
     .param p1, "chipIconVisible"    # Z
 
     .line 1663
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIconVisible:Z
 
-    if-eq v0, p1, :cond_2
+    if-eq v0, p1, :cond_28
 
     .line 1664
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->showsChipIcon()Z
@@ -5380,38 +5380,38 @@
 
     .line 1668
     .local v1, "newShowsChipIcon":Z
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_12
 
     const/4 v2, 0x1
 
-    goto :goto_0
+    goto :goto_13
 
-    :cond_0
+    :cond_12
     const/4 v2, 0x0
 
     .line 1669
     .local v2, "changed":Z
-    :goto_0
-    if-eqz v2, :cond_2
+    :goto_13
+    if-eqz v2, :cond_28
 
     .line 1670
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1d
 
     .line 1671
     iget-object v3, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
 
     invoke-direct {p0, v3}, Lcom/google/android/material/chip/ChipDrawable;->applyChildDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    goto :goto_1
+    goto :goto_22
 
     .line 1673
-    :cond_1
+    :cond_1d
     iget-object v3, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
 
     invoke-direct {p0, v3}, Lcom/google/android/material/chip/ChipDrawable;->unapplyChildDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 1676
-    :goto_1
+    :goto_22
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelf()V
 
     .line 1677
@@ -5421,12 +5421,12 @@
     .end local v0    # "oldShowsChipIcon":Z
     .end local v1    # "newShowsChipIcon":Z
     .end local v2    # "changed":Z
-    :cond_2
+    :cond_28
     return-void
 .end method
 
 .method public setChipMinHeight(F)V
-    .locals 1
+    .registers 3
     .param p1, "chipMinHeight"    # F
 
     .line 1453
@@ -5434,7 +5434,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     .line 1454
     iput p1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipMinHeight:F
@@ -5446,12 +5446,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
 
     .line 1458
-    :cond_0
+    :cond_e
     return-void
 .end method
 
 .method public setChipMinHeightResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1443
@@ -5472,7 +5472,7 @@
 .end method
 
 .method public setChipStartPadding(F)V
-    .locals 1
+    .registers 3
     .param p1, "chipStartPadding"    # F
 
     .line 2178
@@ -5480,7 +5480,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     .line 2179
     iput p1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipStartPadding:F
@@ -5492,12 +5492,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
 
     .line 2183
-    :cond_0
+    :cond_e
     return-void
 .end method
 
 .method public setChipStartPaddingResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 2168
@@ -5518,13 +5518,13 @@
 .end method
 
 .method public setChipStrokeColor(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "chipStrokeColor"    # Landroid/content/res/ColorStateList;
 
     .line 1524
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->chipStrokeColor:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_1
+    if-eq v0, p1, :cond_14
 
     .line 1525
     iput-object p1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipStrokeColor:Landroid/content/res/ColorStateList;
@@ -5532,13 +5532,13 @@
     .line 1526
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->isShapeThemingEnabled:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_d
 
     .line 1527
     invoke-virtual {p0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setStrokeColor(Landroid/content/res/ColorStateList;)V
 
     .line 1529
-    :cond_0
+    :cond_d
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->getState()[I
 
     move-result-object v0
@@ -5546,12 +5546,12 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/chip/ChipDrawable;->onStateChange([I)Z
 
     .line 1531
-    :cond_1
+    :cond_14
     return-void
 .end method
 
 .method public setChipStrokeColorResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1514
@@ -5568,7 +5568,7 @@
 .end method
 
 .method public setChipStrokeWidth(F)V
-    .locals 1
+    .registers 3
     .param p1, "chipStrokeWidth"    # F
 
     .line 1560
@@ -5576,7 +5576,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_17
 
     .line 1561
     iput p1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipStrokeWidth:F
@@ -5589,22 +5589,22 @@
     .line 1564
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->isShapeThemingEnabled:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 1565
     invoke-super {p0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setStrokeWidth(F)V
 
     .line 1567
-    :cond_0
+    :cond_14
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelf()V
 
     .line 1569
-    :cond_1
+    :cond_17
     return-void
 .end method
 
 .method public setChipStrokeWidthResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1550
@@ -5625,7 +5625,7 @@
 .end method
 
 .method public setCloseIcon(Landroid/graphics/drawable/Drawable;)V
-    .locals 4
+    .registers 6
     .param p1, "closeIcon"    # Landroid/graphics/drawable/Drawable;
 
     .line 1854
@@ -5635,7 +5635,7 @@
 
     .line 1855
     .local v0, "oldCloseIcon":Landroid/graphics/drawable/Drawable;
-    if-eq v0, p1, :cond_3
+    if-eq v0, p1, :cond_3b
 
     .line 1856
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->calculateCloseIconWidth()F
@@ -5644,7 +5644,7 @@
 
     .line 1857
     .local v1, "oldCloseIconWidth":F
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_15
 
     invoke-static {p1}, Landroidx/core/graphics/drawable/DrawableCompat;->wrap(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
 
@@ -5654,24 +5654,24 @@
 
     move-result-object v2
 
-    goto :goto_0
+    goto :goto_16
 
-    :cond_0
+    :cond_15
     const/4 v2, 0x0
 
-    :goto_0
+    :goto_16
     iput-object v2, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIcon:Landroid/graphics/drawable/Drawable;
 
     .line 1858
     sget-boolean v2, Lcom/google/android/material/ripple/RippleUtils;->USE_FRAMEWORK_RIPPLE:Z
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_1f
 
     .line 1859
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->updateFrameworkCloseIconRipple()V
 
     .line 1861
-    :cond_1
+    :cond_1f
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->calculateCloseIconWidth()F
 
     move-result v2
@@ -5685,7 +5685,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_31
 
     .line 1865
     iget-object v3, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIcon:Landroid/graphics/drawable/Drawable;
@@ -5693,13 +5693,13 @@
     invoke-direct {p0, v3}, Lcom/google/android/material/chip/ChipDrawable;->applyChildDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 1868
-    :cond_2
+    :cond_31
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelf()V
 
     .line 1869
     cmpl-float v3, v1, v2
 
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_3b
 
     .line 1870
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
@@ -5707,18 +5707,18 @@
     .line 1873
     .end local v1    # "oldCloseIconWidth":F
     .end local v2    # "newCloseIconWidth":F
-    :cond_3
+    :cond_3b
     return-void
 .end method
 
 .method public setCloseIconContentDescription(Ljava/lang/CharSequence;)V
-    .locals 1
+    .registers 3
     .param p1, "closeIconContentDescription"    # Ljava/lang/CharSequence;
 
     .line 1926
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconContentDescription:Ljava/lang/CharSequence;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_12
 
     .line 1927
     nop
@@ -5738,12 +5738,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelf()V
 
     .line 1932
-    :cond_0
+    :cond_12
     return-void
 .end method
 
 .method public setCloseIconEndPadding(F)V
-    .locals 1
+    .registers 3
     .param p1, "closeIconEndPadding"    # F
 
     .line 2394
@@ -5751,7 +5751,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 2395
     iput p1, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconEndPadding:F
@@ -5764,18 +5764,18 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 2398
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
 
     .line 2401
-    :cond_0
+    :cond_14
     return-void
 .end method
 
 .method public setCloseIconEndPaddingResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 2384
@@ -5796,7 +5796,7 @@
 .end method
 
 .method public setCloseIconResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1850
@@ -5813,7 +5813,7 @@
 .end method
 
 .method public setCloseIconSize(F)V
-    .locals 1
+    .registers 3
     .param p1, "closeIconSize"    # F
 
     .line 1916
@@ -5821,7 +5821,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 1917
     iput p1, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconSize:F
@@ -5834,18 +5834,18 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 1920
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
 
     .line 1923
-    :cond_0
+    :cond_14
     return-void
 .end method
 
 .method public setCloseIconSizeResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1912
@@ -5866,7 +5866,7 @@
 .end method
 
 .method public setCloseIconStartPadding(F)V
-    .locals 1
+    .registers 3
     .param p1, "closeIconStartPadding"    # F
 
     .line 2358
@@ -5874,7 +5874,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 2359
     iput p1, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconStartPadding:F
@@ -5887,18 +5887,18 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 2362
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
 
     .line 2365
-    :cond_0
+    :cond_14
     return-void
 .end method
 
 .method public setCloseIconStartPaddingResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 2348
@@ -5919,7 +5919,7 @@
 .end method
 
 .method public setCloseIconState([I)Z
-    .locals 1
+    .registers 3
     .param p1, "stateSet"    # [I
 
     .line 991
@@ -5929,7 +5929,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_19
 
     .line 992
     iput-object p1, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconStateSet:[I
@@ -5939,7 +5939,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_19
 
     .line 994
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->getState()[I
@@ -5953,20 +5953,20 @@
     return v0
 
     .line 997
-    :cond_0
+    :cond_19
     const/4 v0, 0x0
 
     return v0
 .end method
 
 .method public setCloseIconTint(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "closeIconTint"    # Landroid/content/res/ColorStateList;
 
     .line 1896
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconTint:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_1
+    if-eq v0, p1, :cond_18
 
     .line 1897
     iput-object p1, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconTint:Landroid/content/res/ColorStateList;
@@ -5976,7 +5976,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_11
 
     .line 1900
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIcon:Landroid/graphics/drawable/Drawable;
@@ -5984,7 +5984,7 @@
     invoke-static {v0, p1}, Landroidx/core/graphics/drawable/DrawableCompat;->setTintList(Landroid/graphics/drawable/Drawable;Landroid/content/res/ColorStateList;)V
 
     .line 1903
-    :cond_0
+    :cond_11
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->getState()[I
 
     move-result-object v0
@@ -5992,12 +5992,12 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/chip/ChipDrawable;->onStateChange([I)Z
 
     .line 1905
-    :cond_1
+    :cond_18
     return-void
 .end method
 
 .method public setCloseIconTintResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1892
@@ -6014,13 +6014,13 @@
 .end method
 
 .method public setCloseIconVisible(Z)V
-    .locals 4
+    .registers 6
     .param p1, "closeIconVisible"    # Z
 
     .line 1813
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIconVisible:Z
 
-    if-eq v0, p1, :cond_2
+    if-eq v0, p1, :cond_28
 
     .line 1814
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->showsCloseIcon()Z
@@ -6038,38 +6038,38 @@
 
     .line 1818
     .local v1, "newShowsCloseIcon":Z
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_12
 
     const/4 v2, 0x1
 
-    goto :goto_0
+    goto :goto_13
 
-    :cond_0
+    :cond_12
     const/4 v2, 0x0
 
     .line 1819
     .local v2, "changed":Z
-    :goto_0
-    if-eqz v2, :cond_2
+    :goto_13
+    if-eqz v2, :cond_28
 
     .line 1820
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1d
 
     .line 1821
     iget-object v3, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIcon:Landroid/graphics/drawable/Drawable;
 
     invoke-direct {p0, v3}, Lcom/google/android/material/chip/ChipDrawable;->applyChildDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    goto :goto_1
+    goto :goto_22
 
     .line 1823
-    :cond_1
+    :cond_1d
     iget-object v3, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIcon:Landroid/graphics/drawable/Drawable;
 
     invoke-direct {p0, v3}, Lcom/google/android/material/chip/ChipDrawable;->unapplyChildDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 1826
-    :goto_1
+    :goto_22
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelf()V
 
     .line 1827
@@ -6079,18 +6079,18 @@
     .end local v0    # "oldShowsCloseIcon":Z
     .end local v1    # "newShowsCloseIcon":Z
     .end local v2    # "changed":Z
-    :cond_2
+    :cond_28
     return-void
 .end method
 
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
-    .locals 1
+    .registers 3
     .param p1, "colorFilter"    # Landroid/graphics/ColorFilter;
 
     .line 1233
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->colorFilter:Landroid/graphics/ColorFilter;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_9
 
     .line 1234
     iput-object p1, p0, Lcom/google/android/material/chip/ChipDrawable;->colorFilter:Landroid/graphics/ColorFilter;
@@ -6099,12 +6099,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelf()V
 
     .line 1237
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method public setDelegate(Lcom/google/android/material/chip/ChipDrawable$Delegate;)V
-    .locals 1
+    .registers 3
     .param p1, "delegate"    # Lcom/google/android/material/chip/ChipDrawable$Delegate;
 
     .line 458
@@ -6119,7 +6119,7 @@
 .end method
 
 .method public setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
-    .locals 0
+    .registers 2
     .param p1, "truncateAt"    # Landroid/text/TextUtils$TruncateAt;
 
     .line 1645
@@ -6130,7 +6130,7 @@
 .end method
 
 .method public setHideMotionSpec(Lcom/google/android/material/animation/MotionSpec;)V
-    .locals 0
+    .registers 2
     .param p1, "hideMotionSpec"    # Lcom/google/android/material/animation/MotionSpec;
 
     .line 2148
@@ -6141,7 +6141,7 @@
 .end method
 
 .method public setHideMotionSpecResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 2138
@@ -6158,7 +6158,7 @@
 .end method
 
 .method public setIconEndPadding(F)V
-    .locals 3
+    .registers 5
     .param p1, "iconEndPadding"    # F
 
     .line 2251
@@ -6166,7 +6166,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1a
 
     .line 2252
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->calculateChipIconWidth()F
@@ -6189,7 +6189,7 @@
     .line 2257
     cmpl-float v2, v0, v1
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1a
 
     .line 2258
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
@@ -6197,12 +6197,12 @@
     .line 2261
     .end local v0    # "oldChipIconWidth":F
     .end local v1    # "newChipIconWidth":F
-    :cond_0
+    :cond_1a
     return-void
 .end method
 
 .method public setIconEndPaddingResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 2241
@@ -6223,7 +6223,7 @@
 .end method
 
 .method public setIconStartPadding(F)V
-    .locals 3
+    .registers 5
     .param p1, "iconStartPadding"    # F
 
     .line 2212
@@ -6231,7 +6231,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1a
 
     .line 2213
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->calculateChipIconWidth()F
@@ -6254,7 +6254,7 @@
     .line 2218
     cmpl-float v2, v0, v1
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1a
 
     .line 2219
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
@@ -6262,12 +6262,12 @@
     .line 2222
     .end local v0    # "oldChipIconWidth":F
     .end local v1    # "newChipIconWidth":F
-    :cond_0
+    :cond_1a
     return-void
 .end method
 
 .method public setIconStartPaddingResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 2202
@@ -6288,7 +6288,7 @@
 .end method
 
 .method public setMaxWidth(I)V
-    .locals 0
+    .registers 2
     .param p1, "maxWidth"    # I
 
     .line 2453
@@ -6299,13 +6299,13 @@
 .end method
 
 .method public setRippleColor(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "rippleColor"    # Landroid/content/res/ColorStateList;
 
     .line 1599
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->rippleColor:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_10
 
     .line 1600
     iput-object p1, p0, Lcom/google/android/material/chip/ChipDrawable;->rippleColor:Landroid/content/res/ColorStateList;
@@ -6321,12 +6321,12 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/chip/ChipDrawable;->onStateChange([I)Z
 
     .line 1604
-    :cond_0
+    :cond_10
     return-void
 .end method
 
 .method public setRippleColorResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1589
@@ -6343,7 +6343,7 @@
 .end method
 
 .method setShouldDrawText(Z)V
-    .locals 0
+    .registers 2
     .param p1, "shouldDrawText"    # Z
 
     .line 2467
@@ -6354,7 +6354,7 @@
 .end method
 
 .method public setShowMotionSpec(Lcom/google/android/material/animation/MotionSpec;)V
-    .locals 0
+    .registers 2
     .param p1, "showMotionSpec"    # Lcom/google/android/material/animation/MotionSpec;
 
     .line 2117
@@ -6365,7 +6365,7 @@
 .end method
 
 .method public setShowMotionSpecResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 2107
@@ -6382,24 +6382,24 @@
 .end method
 
 .method public setText(Ljava/lang/CharSequence;)V
-    .locals 2
+    .registers 4
     .param p1, "text"    # Ljava/lang/CharSequence;
 
     .line 1616
-    if-nez p1, :cond_0
+    if-nez p1, :cond_4
 
     .line 1617
     const-string p1, ""
 
     .line 1619
-    :cond_0
+    :cond_4
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->text:Ljava/lang/CharSequence;
 
     invoke-static {v0, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_1a
 
     .line 1620
     iput-object p1, p0, Lcom/google/android/material/chip/ChipDrawable;->text:Ljava/lang/CharSequence;
@@ -6418,12 +6418,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
 
     .line 1625
-    :cond_1
+    :cond_1a
     return-void
 .end method
 
 .method public setTextAppearance(Lcom/google/android/material/resources/TextAppearance;)V
-    .locals 2
+    .registers 4
     .param p1, "textAppearance"    # Lcom/google/android/material/resources/TextAppearance;
 
     .line 1637
@@ -6438,7 +6438,7 @@
 .end method
 
 .method public setTextAppearanceResource(I)V
-    .locals 2
+    .registers 4
     .param p1, "id"    # I
 
     .line 1633
@@ -6455,7 +6455,7 @@
 .end method
 
 .method public setTextEndPadding(F)V
-    .locals 1
+    .registers 3
     .param p1, "textEndPadding"    # F
 
     .line 2324
@@ -6463,7 +6463,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     .line 2325
     iput p1, p0, Lcom/google/android/material/chip/ChipDrawable;->textEndPadding:F
@@ -6475,12 +6475,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
 
     .line 2329
-    :cond_0
+    :cond_e
     return-void
 .end method
 
 .method public setTextEndPaddingResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 2314
@@ -6501,7 +6501,7 @@
 .end method
 
 .method public setTextStartPadding(F)V
-    .locals 1
+    .registers 3
     .param p1, "textStartPadding"    # F
 
     .line 2290
@@ -6509,7 +6509,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     .line 2291
     iput p1, p0, Lcom/google/android/material/chip/ChipDrawable;->textStartPadding:F
@@ -6521,12 +6521,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/chip/ChipDrawable;->onSizeChange()V
 
     .line 2295
-    :cond_0
+    :cond_e
     return-void
 .end method
 
 .method public setTextStartPaddingResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 2280
@@ -6547,13 +6547,13 @@
 .end method
 
 .method public setTintList(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "tint"    # Landroid/content/res/ColorStateList;
 
     .line 1247
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->tint:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_d
 
     .line 1248
     iput-object p1, p0, Lcom/google/android/material/chip/ChipDrawable;->tint:Landroid/content/res/ColorStateList;
@@ -6566,18 +6566,18 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/chip/ChipDrawable;->onStateChange([I)Z
 
     .line 1251
-    :cond_0
+    :cond_d
     return-void
 .end method
 
 .method public setTintMode(Landroid/graphics/PorterDuff$Mode;)V
-    .locals 1
+    .registers 3
     .param p1, "tintMode"    # Landroid/graphics/PorterDuff$Mode;
 
     .line 1255
     iget-object v0, p0, Lcom/google/android/material/chip/ChipDrawable;->tintMode:Landroid/graphics/PorterDuff$Mode;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_11
 
     .line 1256
     iput-object p1, p0, Lcom/google/android/material/chip/ChipDrawable;->tintMode:Landroid/graphics/PorterDuff$Mode;
@@ -6595,18 +6595,18 @@
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelf()V
 
     .line 1260
-    :cond_0
+    :cond_11
     return-void
 .end method
 
 .method public setUseCompatRipple(Z)V
-    .locals 1
+    .registers 3
     .param p1, "useCompatRipple"    # Z
 
     .line 444
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->useCompatRipple:Z
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_10
 
     .line 445
     iput-boolean p1, p0, Lcom/google/android/material/chip/ChipDrawable;->useCompatRipple:Z
@@ -6622,12 +6622,12 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/chip/ChipDrawable;->onStateChange([I)Z
 
     .line 449
-    :cond_0
+    :cond_10
     return-void
 .end method
 
 .method public setVisible(ZZ)Z
-    .locals 2
+    .registers 5
     .param p1, "visible"    # Z
     .param p2, "restart"    # Z
 
@@ -6642,7 +6642,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_11
 
     .line 1199
     iget-object v1, p0, Lcom/google/android/material/chip/ChipDrawable;->chipIcon:Landroid/graphics/drawable/Drawable;
@@ -6654,12 +6654,12 @@
     or-int/2addr v0, v1
 
     .line 1201
-    :cond_0
+    :cond_11
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->showsCheckedIcon()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1e
 
     .line 1202
     iget-object v1, p0, Lcom/google/android/material/chip/ChipDrawable;->checkedIcon:Landroid/graphics/drawable/Drawable;
@@ -6671,12 +6671,12 @@
     or-int/2addr v0, v1
 
     .line 1204
-    :cond_1
+    :cond_1e
     invoke-direct {p0}, Lcom/google/android/material/chip/ChipDrawable;->showsCloseIcon()Z
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_2b
 
     .line 1205
     iget-object v1, p0, Lcom/google/android/material/chip/ChipDrawable;->closeIcon:Landroid/graphics/drawable/Drawable;
@@ -6688,19 +6688,19 @@
     or-int/2addr v0, v1
 
     .line 1208
-    :cond_2
-    if-eqz v0, :cond_3
+    :cond_2b
+    if-eqz v0, :cond_30
 
     .line 1209
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelf()V
 
     .line 1211
-    :cond_3
+    :cond_30
     return v0
 .end method
 
 .method shouldDrawText()Z
-    .locals 1
+    .registers 2
 
     .line 2457
     iget-boolean v0, p0, Lcom/google/android/material/chip/ChipDrawable;->shouldDrawText:Z
@@ -6709,7 +6709,7 @@
 .end method
 
 .method public unscheduleDrawable(Landroid/graphics/drawable/Drawable;Ljava/lang/Runnable;)V
-    .locals 1
+    .registers 4
     .param p1, "who"    # Landroid/graphics/drawable/Drawable;
     .param p2, "what"    # Ljava/lang/Runnable;
 
@@ -6720,12 +6720,12 @@
 
     .line 1303
     .local v0, "callback":Landroid/graphics/drawable/Drawable$Callback;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     .line 1304
     invoke-interface {v0, p0, p2}, Landroid/graphics/drawable/Drawable$Callback;->unscheduleDrawable(Landroid/graphics/drawable/Drawable;Ljava/lang/Runnable;)V
 
     .line 1306
-    :cond_0
+    :cond_9
     return-void
 .end method

@@ -1,16 +1,3 @@
-# ============================================================================
-# 已修改 (MODIFIED) - 无忧win虚拟机 / Wuyou Winlator Mod
-# 修改者: wuyouxiaokang  <3266636647@qq.com>
-# 修改日期: 2026-11-25
-# 本项目: https://github.com/wuyouxiaokang/wuyou-winlator
-#
-# 本文件源自 Winlator (https://github.com/brunodev85/winlator)
-# 原始版权: Copyright (c) BrunoSX / brunodev85
-# 原始许可证: GNU Lesser General Public License v2.1 (见 LICENSE)
-#
-# 修改内容: 见仓库 CHANGES.md 中对应条目。主要涉及虚拟键盘接入、中文适配、
-#           UI 增强等，均以 LGPL-2.1 同样条款开放。
-# ============================================================================
 .class public Lcom/winlator/XServerDisplayActivity;
 .super Landroidx/appcompat/app/AppCompatActivity;
 .source "XServerDisplayActivity.java"
@@ -58,10 +45,6 @@
 
 .field private inputControlsView:Lcom/winlator/widget/InputControlsView;
 
-.field private wlHiddenInput:Landroid/widget/EditText;
-
-.field private wlKbButton:Landroid/widget/TextView;
-
 .field private magnifierView:Lcom/winlator/widget/MagnifierView;
 
 .field private overrideEnvVars:Lcom/winlator/core/EnvVars;
@@ -86,6 +69,10 @@
 
 .field private wineInfo:Lcom/winlator/core/WineInfo;
 
+.field private wlHiddenInput:Landroid/widget/EditText;
+
+.field private wlKbButton:Landroid/widget/TextView;
+
 .field private xServer:Lcom/winlator/xserver/XServer;
 
 .field private xServerView:Lcom/winlator/widget/XServerView;
@@ -93,7 +80,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$69LCCQrR9q7Fenj0CCUtqyQzp8A(Lcom/winlator/XServerDisplayActivity;Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/widget/CheckBox;Landroid/widget/CheckBox;)V
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-direct {p0, p2, p3, p4, p1}, Lcom/winlator/XServerDisplayActivity;->lambda$showInputControlsDialog$10(Landroid/widget/CheckBox;Landroid/widget/CheckBox;Landroid/widget/CheckBox;Landroid/widget/Spinner;)V
@@ -102,7 +89,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$7cjbKYT-AeN0E2c9eYC6syw0avM(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/XServerDisplayActivity;->lambda$onCreate$0(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
@@ -113,7 +100,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$FnxYuPyRXzqjwlPcgFoPyc0lVNI(Lcom/winlator/XServerDisplayActivity;Landroid/widget/Spinner;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/XServerDisplayActivity;->lambda$showInputControlsDialog$7(Landroid/widget/Spinner;)V
@@ -122,7 +109,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$LBeqVHYwV8YXa_109GRyqoSYuus(Lcom/winlator/XServerDisplayActivity;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Lcom/winlator/XServerDisplayActivity;->lambda$setupUI$6()V
@@ -131,7 +118,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$LH3yEreB5z7uR85oxDbO9YxNYfo(Lcom/winlator/XServerDisplayActivity;Ljava/lang/Runnable;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/XServerDisplayActivity;->lambda$showInputControlsDialog$8(Ljava/lang/Runnable;)V
@@ -140,7 +127,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$RYGA-C_15AUrldPnHocR4c_cLhU([Z[ZLjava/io/File;J)Ljava/io/File;
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-static {p0, p1, p2, p3, p4}, Lcom/winlator/XServerDisplayActivity;->lambda$extractDXWrapperFiles$11([Z[ZLjava/io/File;J)Ljava/io/File;
@@ -151,7 +138,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$aB9ebUMK789M9GPTYnOyZeDpg90(Lcom/winlator/XServerDisplayActivity;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Lcom/winlator/XServerDisplayActivity;->lambda$onCreate$2()V
@@ -160,7 +147,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$bXCaazlHBi_QaR_zT64aqmm2kQ4(Lcom/winlator/XServerDisplayActivity;Ljava/lang/Integer;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/XServerDisplayActivity;->lambda$setupXEnvironment$5(Ljava/lang/Integer;)V
@@ -169,7 +156,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$falVF1nzeyhTYLvW0Cok7Q9W52w(Lcom/winlator/XServerDisplayActivity;Lcom/winlator/renderer/GLRenderer;Ljava/lang/Float;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/XServerDisplayActivity;->lambda$onNavigationItemSelected$3(Lcom/winlator/renderer/GLRenderer;Ljava/lang/Float;)V
@@ -178,7 +165,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$k29yli_99S6R-tjiWvc22R5EyiE(Lcom/winlator/XServerDisplayActivity;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Lcom/winlator/XServerDisplayActivity;->lambda$changeFrameRatingVisibility$13()V
@@ -187,7 +174,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$mgIyCv8MHoFoN56jGdiDomnVzxA(Lcom/winlator/XServerDisplayActivity;Landroid/widget/FrameLayout;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/XServerDisplayActivity;->lambda$onNavigationItemSelected$4(Landroid/widget/FrameLayout;)V
@@ -196,7 +183,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$oEYyRkPrYEsCkBYi0LrLqo-qh1w(Lcom/winlator/XServerDisplayActivity;Ljava/lang/Integer;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/XServerDisplayActivity;->lambda$onCreate$1(Ljava/lang/Integer;)V
@@ -205,7 +192,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$weOseK5zIH7LFuVNn3b8lK5bBVo(Lcom/winlator/XServerDisplayActivity;Landroid/widget/Spinner;Ljava/lang/Runnable;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/XServerDisplayActivity;->lambda$showInputControlsDialog$9(Landroid/widget/Spinner;Ljava/lang/Runnable;Landroid/view/View;)V
@@ -214,7 +201,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$yMZnIPrQHXcL7SGbetPtPc4FtM0(Ljava/io/File;J)Ljava/io/File;
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/XServerDisplayActivity;->lambda$extractWinComponentFiles$12(Ljava/io/File;J)Ljava/io/File;
@@ -225,7 +212,7 @@
 .end method
 
 .method public constructor <init>()V
-    .locals 2
+    .registers 3
 
     .line 105
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatActivity;-><init>()V
@@ -308,7 +295,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/winlator/XServerDisplayActivity;)Lcom/winlator/widget/FrameRating;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/XServerDisplayActivity;
 
     .line 105
@@ -318,7 +305,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/winlator/XServerDisplayActivity;)Lcom/winlator/widget/XServerView;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/XServerDisplayActivity;
 
     .line 105
@@ -328,7 +315,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/winlator/XServerDisplayActivity;)Lcom/winlator/core/Win32AppWorkarounds;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/XServerDisplayActivity;
 
     .line 105
@@ -338,7 +325,7 @@
 .end method
 
 .method private applyGeneralPatches(Lcom/winlator/container/Container;)V
-    .locals 5
+    .registers 7
     .param p1, "container"    # Lcom/winlator/container/Container;
 
     .line 1072
@@ -407,7 +394,7 @@
 .end method
 
 .method private changeWineAudioDriver()V
-    .locals 8
+    .registers 9
 
     .line 1055
     const-string v0, "alsa"
@@ -426,7 +413,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_5e
 
     .line 1056
     iget-object v1, p0, Lcom/winlator/XServerDisplayActivity;->rootFS:Lcom/winlator/xenvironment/RootFS;
@@ -451,35 +438,35 @@
 
     .line 1059
     .local v4, "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :try_start_0
+    :try_start_24
     iget-object v5, p0, Lcom/winlator/XServerDisplayActivity;->audioDriver:Ljava/lang/String;
 
     invoke-virtual {v5, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_2a
+    .catchall {:try_start_24 .. :try_end_2a} :catchall_34
 
     const-string v6, "Audio"
 
     const-string v7, "Software\\Wine\\Drivers"
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_36
 
     .line 1060
-    :try_start_1
+    :try_start_30
     invoke-virtual {v4, v7, v6, v0}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_0
+    goto :goto_45
 
     .line 1058
-    :catchall_0
+    :catchall_34
     move-exception v0
 
-    goto :goto_1
+    goto :goto_55
 
     .line 1062
-    :cond_0
+    :cond_36
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->audioDriver:Ljava/lang/String;
 
     const-string v5, "pulseaudio"
@@ -488,18 +475,18 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_45
 
     .line 1063
     const-string v0, "pulse"
 
     invoke-virtual {v4, v7, v6, v0}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_45
+    .catchall {:try_start_30 .. :try_end_45} :catchall_34
 
     .line 1065
-    :cond_1
-    :goto_0
+    :cond_45
+    :goto_45
     invoke-virtual {v4}, Lcom/winlator/core/WineRegistryEditor;->close()V
 
     .line 1066
@@ -515,37 +502,37 @@
 
     invoke-virtual {v0}, Lcom/winlator/container/Container;->saveData()V
 
-    goto :goto_3
+    goto :goto_5e
 
     .line 1058
     .restart local v4    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :goto_1
-    :try_start_2
+    :goto_55
+    :try_start_55
     invoke-virtual {v4}, Lcom/winlator/core/WineRegistryEditor;->close()V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+    :try_end_58
+    .catchall {:try_start_55 .. :try_end_58} :catchall_59
 
-    goto :goto_2
+    goto :goto_5d
 
-    :catchall_1
+    :catchall_59
     move-exception v3
 
     invoke-virtual {v0, v3}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_2
+    :goto_5d
     throw v0
 
     .line 1069
     .end local v1    # "rootDir":Ljava/io/File;
     .end local v2    # "userRegFile":Ljava/io/File;
     .end local v4    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :cond_2
-    :goto_3
+    :cond_5e
+    :goto_5e
     return-void
 .end method
 
 .method private exit()V
-    .locals 4
+    .registers 5
 
     .line 427
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->winHandler:Lcom/winlator/winhandler/WinHandler;
@@ -555,14 +542,14 @@
     .line 428
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->environment:Lcom/winlator/xenvironment/XEnvironment;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->environment:Lcom/winlator/xenvironment/XEnvironment;
 
     invoke-virtual {v0}, Lcom/winlator/xenvironment/XEnvironment;->stopEnvironmentComponents()V
 
     .line 430
-    :cond_0
+    :cond_e
     invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
     move-result-object v0
@@ -575,7 +562,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_33
 
     .line 432
     new-instance v2, Lcom/winlator/core/AppUtils$RestartApplicationOptions;
@@ -606,14 +593,14 @@
 
     .line 436
     .end local v2    # "options":Lcom/winlator/core/AppUtils$RestartApplicationOptions;
-    goto :goto_0
+    goto :goto_36
 
     .line 437
-    :cond_1
+    :cond_33
     invoke-static {p0}, Lcom/winlator/core/AppUtils;->restartApplication(Landroid/content/Context;)V
 
     .line 438
-    :goto_0
+    :goto_36
     invoke-static {p0}, Lcom/winlator/services/ForegroundService;->stopSession(Landroid/content/Context;)V
 
     .line 439
@@ -621,7 +608,7 @@
 .end method
 
 .method private extractDXWrapperFiles()Z
-    .locals 25
+    .registers 26
 
     .line 805
     move-object/from16 v0, p0
@@ -650,7 +637,7 @@
 
     const/4 v9, 0x0
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_49
 
     .line 807
     iget-object v3, v0, Lcom/winlator/XServerDisplayActivity;->dxwrapperConfig:[Lcom/winlator/core/KeyValueSet;
@@ -696,17 +683,17 @@
 
     move-result-object v2
 
-    goto :goto_0
+    goto :goto_79
 
     .line 810
-    :cond_0
+    :cond_49
     iget-object v3, v0, Lcom/winlator/XServerDisplayActivity;->dxwrapper:Ljava/lang/String;
 
     invoke-virtual {v3, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_79
 
     .line 811
     iget-object v3, v0, Lcom/winlator/XServerDisplayActivity;->dxwrapperConfig:[Lcom/winlator/core/KeyValueSet;
@@ -745,8 +732,8 @@
     move-result-object v2
 
     .line 815
-    :cond_1
-    :goto_0
+    :cond_79
+    :goto_79
     iget-object v3, v0, Lcom/winlator/XServerDisplayActivity;->dxwrapperConfig:[Lcom/winlator/core/KeyValueSet;
 
     aget-object v3, v3, v9
@@ -821,7 +808,7 @@
 
     move-result v13
 
-    if-eqz v13, :cond_2
+    if-eqz v13, :cond_ce
 
     iget-object v13, v0, Lcom/winlator/XServerDisplayActivity;->envVars:Lcom/winlator/core/EnvVars;
 
@@ -832,13 +819,13 @@
     invoke-virtual {v13, v14, v15}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
     .line 822
-    :cond_2
-    if-nez v6, :cond_3
+    :cond_ce
+    if-nez v6, :cond_d1
 
     return v9
 
     .line 823
-    :cond_3
+    :cond_d1
     iget-object v13, v0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
 
     invoke-virtual {v13, v10, v2}, Lcom/winlator/container/Container;->putExtra(Ljava/lang/String;Ljava/lang/Object;)V
@@ -866,7 +853,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_5
+    if-eqz v5, :cond_11d
 
     .line 829
     iget-object v4, v0, Lcom/winlator/XServerDisplayActivity;->dxwrapperConfig:[Lcom/winlator/core/KeyValueSet;
@@ -883,7 +870,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_4
+    if-eqz v5, :cond_117
 
     .line 831
     const-string v23, "ddraw.dll"
@@ -918,28 +905,28 @@
 
     .line 833
     .end local v5    # "dlls":[Ljava/lang/String;
-    goto :goto_1
+    goto :goto_11c
 
     .line 834
-    :cond_4
+    :cond_117
     sget-object v5, Lcom/winlator/core/GeneralComponents$Type;->WINED3D:Lcom/winlator/core/GeneralComponents$Type;
 
     invoke-static {v5, v0, v4, v7}, Lcom/winlator/core/GeneralComponents;->extractFile(Lcom/winlator/core/GeneralComponents$Type;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 835
     .end local v4    # "version":Ljava/lang/String;
-    :goto_1
-    goto :goto_2
+    :goto_11c
+    goto :goto_161
 
     .line 836
-    :cond_5
+    :cond_11d
     iget-object v5, v0, Lcom/winlator/XServerDisplayActivity;->dxwrapper:Ljava/lang/String;
 
     invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_7
+    if-eqz v4, :cond_161
 
     .line 837
     new-array v4, v1, [Z
@@ -981,7 +968,7 @@
     .line 851
     aget-boolean v1, v4, v9
 
-    if-nez v1, :cond_6
+    if-nez v1, :cond_152
 
     .line 852
     sget-object v1, Lcom/winlator/core/TarCompressorUtils$Type;->ZSTD:Lcom/winlator/core/TarCompressorUtils$Type;
@@ -991,10 +978,10 @@
     invoke-static {v1, v0, v7, v13}, Lcom/winlator/core/TarCompressorUtils;->extract(Lcom/winlator/core/TarCompressorUtils$Type;Landroid/content/Context;Ljava/lang/String;Ljava/io/File;)Z
 
     .line 854
-    :cond_6
+    :cond_152
     aget-boolean v1, v5, v9
 
-    if-nez v1, :cond_7
+    if-nez v1, :cond_161
 
     const-string v1, "d3d10.dll"
 
@@ -1009,8 +996,8 @@
     .line 857
     .end local v4    # "hasD3D8DllFile":[Z
     .end local v5    # "hasD3D10DllFile":[Z
-    :cond_7
-    :goto_2
+    :cond_161
+    :goto_161
     sget-object v1, Lcom/winlator/core/GeneralComponents$Type;->VKD3D:Lcom/winlator/core/GeneralComponents$Type;
 
     iget-object v4, v0, Lcom/winlator/XServerDisplayActivity;->dxwrapperConfig:[Lcom/winlator/core/KeyValueSet;
@@ -1047,40 +1034,40 @@
 
     move-result v4
 
-    sparse-switch v4, :sswitch_data_0
+    sparse-switch v4, :sswitch_data_1f0
 
-    :cond_8
-    goto :goto_3
+    :cond_187
+    goto :goto_199
 
-    :sswitch_0
+    :sswitch_188
     const-string v4, "d7vk"
 
     invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_8
+    if-eqz v4, :cond_187
 
     const/4 v9, 0x1
 
-    goto :goto_4
+    goto :goto_19a
 
-    :sswitch_1
+    :sswitch_192
     invoke-virtual {v3, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_8
+    if-eqz v4, :cond_187
 
-    goto :goto_4
+    goto :goto_19a
 
-    :goto_3
+    :goto_199
     const/4 v9, -0x1
 
-    :goto_4
+    :goto_19a
     const-string v4, "ddraw.dll"
 
-    packed-switch v9, :pswitch_data_0
+    packed-switch v9, :pswitch_data_1fa
 
     .line 878
     filled-new-array {v4}, [Ljava/lang/String;
@@ -1089,10 +1076,10 @@
 
     invoke-direct {v0, v4}, Lcom/winlator/XServerDisplayActivity;->restoreBuiltinDllFiles([Ljava/lang/String;)V
 
-    goto :goto_5
+    goto :goto_1ee
 
     .line 873
-    :pswitch_0
+    :pswitch_1a7
     filled-new-array {v4}, [Ljava/lang/String;
 
     move-result-object v7
@@ -1118,10 +1105,10 @@
     invoke-static {v4, v0, v5, v13}, Lcom/winlator/core/TarCompressorUtils;->extract(Lcom/winlator/core/TarCompressorUtils$Type;Landroid/content/Context;Ljava/lang/String;Ljava/io/File;)Z
 
     .line 876
-    goto :goto_5
+    goto :goto_1ee
 
     .line 864
-    :pswitch_1
+    :pswitch_1c3
     const-string v4, "dxwrapper/cnc-ddraw-6.6"
 
     .line 865
@@ -1138,14 +1125,14 @@
 
     move-result v7
 
-    if-nez v7, :cond_9
+    if-nez v7, :cond_1d7
 
     const-string v7, "dxwrapper/cnc-ddraw-6.6/ddraw.ini"
 
     invoke-static {v0, v7, v5}, Lcom/winlator/core/FileUtils;->copy(Landroid/content/Context;Ljava/lang/String;Ljava/io/File;)V
 
     .line 867
-    :cond_9
+    :cond_1d7
     new-instance v7, Ljava/io/File;
 
     const-string v8, "/home/xuser/.wine/drive_c/ProgramData/cnc-ddraw/Shaders"
@@ -1175,26 +1162,26 @@
     .end local v4    # "assetDir":Ljava/lang/String;
     .end local v5    # "configFile":Ljava/io/File;
     .end local v7    # "shadersDir":Ljava/io/File;
-    :goto_5
+    :goto_1ee
     const/4 v4, 0x1
 
     return v4
 
-    :sswitch_data_0
+    :sswitch_data_1f0
     .sparse-switch
-        -0x3f44710d -> :sswitch_1
-        0x2e5248 -> :sswitch_0
+        -0x3f44710d -> :sswitch_192
+        0x2e5248 -> :sswitch_188
     .end sparse-switch
 
-    :pswitch_data_0
+    :pswitch_data_1fa
     .packed-switch 0x0
-        :pswitch_1
-        :pswitch_0
+        :pswitch_1c3
+        :pswitch_1a7
     .end packed-switch
 .end method
 
 .method private extractGraphicsDriverFiles()V
-    .locals 13
+    .registers 14
 
     .line 719
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->envVars:Lcom/winlator/core/EnvVars;
@@ -1228,7 +1215,7 @@
 
     const-string v6, "-"
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_40
 
     .line 723
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1259,10 +1246,10 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_61
 
     .line 725
-    :cond_0
+    :cond_40
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1292,7 +1279,7 @@
     move-result-object v0
 
     .line 726
-    :goto_0
+    :goto_61
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1362,7 +1349,7 @@
 
     .line 733
     .local v10, "libDir":Ljava/io/File;
-    if-eqz v6, :cond_1
+    if-eqz v6, :cond_db
 
     .line 734
     new-instance v11, Ljava/io/File;
@@ -1420,7 +1407,7 @@
 
     .line 745
     .end local v11    # "vulkanICDDir":Ljava/io/File;
-    :cond_1
+    :cond_db
     iget-object v7, p0, Lcom/winlator/XServerDisplayActivity;->graphicsDriver:[Ljava/lang/String;
 
     aget-object v7, v7, v2
@@ -1431,7 +1418,7 @@
 
     const-string v7, "vortek"
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_100
 
     .line 746
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->graphicsDriverConfig:[Lcom/winlator/core/KeyValueSet;
@@ -1443,7 +1430,7 @@
     invoke-static {p0, v3, v11}, Lcom/winlator/contentdialog/TurnipConfigDialog;->setEnvVars(Landroid/content/Context;Lcom/winlator/core/KeyValueSet;Lcom/winlator/core/EnvVars;)V
 
     .line 748
-    if-eqz v6, :cond_5
+    if-eqz v6, :cond_114
 
     .line 749
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->graphicsDriverConfig:[Lcom/winlator/core/KeyValueSet;
@@ -1462,10 +1449,10 @@
 
     .line 751
     .end local v3    # "version":Ljava/lang/String;
-    goto :goto_1
+    goto :goto_114
 
     .line 753
-    :cond_2
+    :cond_100
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->graphicsDriver:[Ljava/lang/String;
 
     aget-object v3, v3, v2
@@ -1474,15 +1461,15 @@
 
     move-result v3
 
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_10c
 
-    if-nez v6, :cond_4
+    if-nez v6, :cond_10d
 
-    :cond_3
-    goto :goto_1
+    :cond_10c
+    goto :goto_114
 
     .line 754
-    :cond_4
+    :cond_10d
     sget-object v3, Lcom/winlator/core/TarCompressorUtils$Type;->ZSTD:Lcom/winlator/core/TarCompressorUtils$Type;
 
     const-string v4, "graphics_driver/vortek-2.1.tzst"
@@ -1490,8 +1477,8 @@
     invoke-static {v3, p0, v4, v9}, Lcom/winlator/core/TarCompressorUtils;->extract(Lcom/winlator/core/TarCompressorUtils$Type;Landroid/content/Context;Ljava/lang/String;Ljava/io/File;)Z
 
     .line 757
-    :cond_5
-    :goto_1
+    :cond_114
+    :goto_114
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->graphicsDriver:[Ljava/lang/String;
 
     aget-object v3, v3, v8
@@ -1502,62 +1489,62 @@
 
     const-string v5, "zink"
 
-    sparse-switch v4, :sswitch_data_0
+    sparse-switch v4, :sswitch_data_1be
 
-    :cond_6
-    goto :goto_2
+    :cond_121
+    goto :goto_13e
 
-    :sswitch_0
+    :sswitch_122
     const-string v4, "virgl"
 
     invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_6
+    if-eqz v3, :cond_121
 
     move v3, v8
 
-    goto :goto_3
+    goto :goto_13f
 
-    :sswitch_1
+    :sswitch_12c
     invoke-virtual {v3, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_6
+    if-eqz v3, :cond_121
 
     move v3, v2
 
-    goto :goto_3
+    goto :goto_13f
 
-    :sswitch_2
+    :sswitch_134
     const-string v4, "gladio"
 
     invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_6
+    if-eqz v3, :cond_121
 
     const/4 v3, 0x2
 
-    goto :goto_3
+    goto :goto_13f
 
-    :goto_2
+    :goto_13e
     const/4 v3, -0x1
 
-    :goto_3
+    :goto_13f
     const-string v4, "GALLIUM_DRIVER"
 
     const-string v11, "1"
 
-    packed-switch v3, :pswitch_data_0
+    packed-switch v3, :pswitch_data_1cc
 
-    goto/16 :goto_4
+    goto/16 :goto_1bd
 
     .line 774
-    :pswitch_0
+    :pswitch_148
     iget-object v2, p0, Lcom/winlator/XServerDisplayActivity;->envVars:Lcom/winlator/core/EnvVars;
 
     const-string v3, "GLADIO_NO_ERROR"
@@ -1565,21 +1552,21 @@
     invoke-virtual {v2, v3, v11}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
     .line 776
-    if-nez v6, :cond_7
+    if-nez v6, :cond_152
 
-    goto :goto_4
+    goto :goto_1bd
 
-    :cond_7
+    :cond_152
     sget-object v2, Lcom/winlator/core/TarCompressorUtils$Type;->ZSTD:Lcom/winlator/core/TarCompressorUtils$Type;
 
     const-string v3, "graphics_driver/gladio-1.1.tzst"
 
     invoke-static {v2, p0, v3, v9}, Lcom/winlator/core/TarCompressorUtils;->extract(Lcom/winlator/core/TarCompressorUtils$Type;Landroid/content/Context;Ljava/lang/String;Ljava/io/File;)Z
 
-    goto :goto_4
+    goto :goto_1bd
 
     .line 766
-    :pswitch_1
+    :pswitch_15a
     iget-object v2, p0, Lcom/winlator/XServerDisplayActivity;->envVars:Lcom/winlator/core/EnvVars;
 
     const-string v3, "virpipe"
@@ -1626,7 +1613,7 @@
     invoke-static {v2, v3}, Lcom/winlator/contentdialog/VirGLConfigDialog;->setEnvVars(Lcom/winlator/core/KeyValueSet;Lcom/winlator/core/EnvVars;)V
 
     .line 771
-    if-eqz v6, :cond_9
+    if-eqz v6, :cond_1bd
 
     sget-object v2, Lcom/winlator/core/TarCompressorUtils$Type;->ZSTD:Lcom/winlator/core/TarCompressorUtils$Type;
 
@@ -1634,10 +1621,10 @@
 
     invoke-static {v2, p0, v3, v9}, Lcom/winlator/core/TarCompressorUtils;->extract(Lcom/winlator/core/TarCompressorUtils$Type;Landroid/content/Context;Ljava/lang/String;Ljava/io/File;)Z
 
-    goto :goto_4
+    goto :goto_1bd
 
     .line 759
-    :pswitch_2
+    :pswitch_195
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->envVars:Lcom/winlator/core/EnvVars;
 
     invoke-virtual {v3, v4, v5}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
@@ -1658,7 +1645,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_8
+    if-eqz v2, :cond_1b4
 
     iget-object v2, p0, Lcom/winlator/XServerDisplayActivity;->envVars:Lcom/winlator/core/EnvVars;
 
@@ -1669,8 +1656,8 @@
     invoke-virtual {v2, v3, v4}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
     .line 763
-    :cond_8
-    if-eqz v6, :cond_9
+    :cond_1b4
+    if-eqz v6, :cond_1bd
 
     sget-object v2, Lcom/winlator/core/TarCompressorUtils$Type;->ZSTD:Lcom/winlator/core/TarCompressorUtils$Type;
 
@@ -1679,27 +1666,27 @@
     invoke-static {v2, p0, v3, v9}, Lcom/winlator/core/TarCompressorUtils;->extract(Lcom/winlator/core/TarCompressorUtils$Type;Landroid/content/Context;Ljava/lang/String;Ljava/io/File;)Z
 
     .line 779
-    :cond_9
-    :goto_4
+    :cond_1bd
+    :goto_1bd
     return-void
 
-    :sswitch_data_0
+    :sswitch_data_1be
     .sparse-switch
-        -0x4a1d5112 -> :sswitch_2
-        0x390d2c -> :sswitch_1
-        0x6b04944 -> :sswitch_0
+        -0x4a1d5112 -> :sswitch_134
+        0x390d2c -> :sswitch_12c
+        0x6b04944 -> :sswitch_122
     .end sparse-switch
 
-    :pswitch_data_0
+    :pswitch_data_1cc
     .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_195
+        :pswitch_15a
+        :pswitch_148
     .end packed-switch
 .end method
 
 .method private extractWinComponentFiles()V
-    .locals 17
+    .registers 18
 
     .line 885
     move-object/from16 v1, p0
@@ -1732,7 +1719,7 @@
 
     .line 890
     .local v4, "systemRegFile":Ljava/io/File;
-    :try_start_0
+    :try_start_18
     new-instance v0, Lorg/json/JSONObject;
 
     const-string v5, "wincomponents/wincomponents.json"
@@ -1781,14 +1768,14 @@
 
     move-result-object v7
 
-    :goto_0
+    :goto_46
     invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v8
 
     const/4 v9, 0x0
 
-    if-eqz v8, :cond_5
+    if-eqz v8, :cond_ff
 
     invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1814,12 +1801,12 @@
 
     move-result v11
 
-    if-eqz v11, :cond_0
+    if-eqz v11, :cond_65
 
-    goto :goto_0
+    goto :goto_46
 
     .line 896
-    :cond_0
+    :cond_65
     aget-object v9, v8, v9
 
     .line 897
@@ -1831,8 +1818,8 @@
     invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v10
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_6f
+    .catch Lorg/json/JSONException; {:try_start_18 .. :try_end_6f} :catch_8f
 
     .line 899
     .local v10, "useNative":Z
@@ -1840,10 +1827,10 @@
 
     const-string v12, "wincomponents/"
 
-    if-eqz v10, :cond_1
+    if-eqz v10, :cond_92
 
     .line 900
-    :try_start_1
+    :try_start_75
     sget-object v13, Lcom/winlator/core/TarCompressorUtils$Type;->ZSTD:Lcom/winlator/core/TarCompressorUtils$Type;
 
     new-instance v14, Ljava/lang/StringBuilder;
@@ -1864,7 +1851,7 @@
 
     move-object/from16 v16, v0
 
-    goto :goto_3
+    goto :goto_f8
 
     .line 926
     .end local v0    # "wincomponentsJSONObject":Lorg/json/JSONObject;
@@ -1873,10 +1860,10 @@
     .end local v8    # "wincomponent":[Ljava/lang/String;
     .end local v9    # "identifier":Ljava/lang/String;
     .end local v10    # "useNative":Z
-    :catch_0
+    :catch_8f
     move-exception v0
 
-    goto/16 :goto_4
+    goto/16 :goto_119
 
     .line 903
     .restart local v0    # "wincomponentsJSONObject":Lorg/json/JSONObject;
@@ -1885,7 +1872,7 @@
     .restart local v8    # "wincomponent":[Ljava/lang/String;
     .restart local v9    # "identifier":Ljava/lang/String;
     .restart local v10    # "useNative":Z
-    :cond_1
+    :cond_92
     invoke-virtual {v0, v9}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v13
@@ -1898,7 +1885,7 @@
 
     move-result v14
 
-    if-eqz v14, :cond_4
+    if-eqz v14, :cond_da
 
     .line 905
     const-string v11, "dlnames"
@@ -1912,12 +1899,12 @@
     const/4 v12, 0x0
 
     .local v12, "i":I
-    :goto_1
+    :goto_a5
     invoke-virtual {v11}, Lorg/json/JSONArray;->length()I
 
     move-result v14
 
-    if-ge v12, v14, :cond_3
+    if-ge v12, v14, :cond_d7
 
     .line 907
     invoke-virtual {v11, v12}, Lorg/json/JSONArray;->getString(I)Ljava/lang/String;
@@ -1932,7 +1919,7 @@
 
     move-result v15
 
-    if-nez v15, :cond_2
+    if-nez v15, :cond_cb
 
     new-instance v15, Ljava/lang/StringBuilder;
 
@@ -1952,18 +1939,18 @@
 
     move-result-object v0
 
-    goto :goto_2
+    goto :goto_ce
 
     .end local v16    # "wincomponentsJSONObject":Lorg/json/JSONObject;
     .restart local v0    # "wincomponentsJSONObject":Lorg/json/JSONObject;
-    :cond_2
+    :cond_cb
     move-object/from16 v16, v0
 
     .end local v0    # "wincomponentsJSONObject":Lorg/json/JSONObject;
     .restart local v16    # "wincomponentsJSONObject":Lorg/json/JSONObject;
     move-object v0, v14
 
-    :goto_2
+    :goto_ce
     invoke-virtual {v6, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 906
@@ -1974,11 +1961,11 @@
 
     move-object/from16 v0, v16
 
-    goto :goto_1
+    goto :goto_a5
 
     .end local v16    # "wincomponentsJSONObject":Lorg/json/JSONObject;
     .restart local v0    # "wincomponentsJSONObject":Lorg/json/JSONObject;
-    :cond_3
+    :cond_d7
     move-object/from16 v16, v0
 
     .line 910
@@ -1986,12 +1973,12 @@
     .end local v11    # "dlnames":Lorg/json/JSONArray;
     .end local v12    # "i":I
     .restart local v16    # "wincomponentsJSONObject":Lorg/json/JSONObject;
-    goto :goto_3
+    goto :goto_f8
 
     .line 912
     .end local v16    # "wincomponentsJSONObject":Lorg/json/JSONObject;
     .restart local v0    # "wincomponentsJSONObject":Lorg/json/JSONObject;
-    :cond_4
+    :cond_da
     move-object/from16 v16, v0
 
     .end local v0    # "wincomponentsJSONObject":Lorg/json/JSONObject;
@@ -2020,7 +2007,7 @@
 
     .line 920
     .end local v13    # "wincomponentJSONObject":Lorg/json/JSONObject;
-    :goto_3
+    :goto_f8
     invoke-static {v4, v9, v10}, Lcom/winlator/core/WineUtils;->setWinComponentRegistryKeys(Ljava/io/File;Ljava/lang/String;Z)V
 
     .line 921
@@ -2029,12 +2016,12 @@
     .end local v10    # "useNative":Z
     move-object/from16 v0, v16
 
-    goto/16 :goto_0
+    goto/16 :goto_46
 
     .line 923
     .end local v16    # "wincomponentsJSONObject":Lorg/json/JSONObject;
     .restart local v0    # "wincomponentsJSONObject":Lorg/json/JSONObject;
-    :cond_5
+    :cond_ff
     move-object/from16 v16, v0
 
     .end local v0    # "wincomponentsJSONObject":Lorg/json/JSONObject;
@@ -2043,7 +2030,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_6
+    if-nez v0, :cond_112
 
     new-array v0, v9, [Ljava/lang/String;
 
@@ -2056,20 +2043,20 @@
     invoke-direct {v1, v0}, Lcom/winlator/XServerDisplayActivity;->restoreBuiltinDllFiles([Ljava/lang/String;)V
 
     .line 924
-    :cond_6
+    :cond_112
     iget-object v0, v1, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
 
     iget-object v7, v1, Lcom/winlator/XServerDisplayActivity;->wincomponents:Ljava/lang/String;
 
     invoke-static {v1, v0, v7}, Lcom/winlator/core/WineUtils;->overrideWinComponentDlls(Landroid/content/Context;Lcom/winlator/container/Container;Ljava/lang/String;)V
-    :try_end_1
-    .catch Lorg/json/JSONException; {:try_start_1 .. :try_end_1} :catch_0
+    :try_end_119
+    .catch Lorg/json/JSONException; {:try_start_75 .. :try_end_119} :catch_8f
 
     .line 926
     .end local v5    # "oldWinComponentsIter":Ljava/util/Iterator;, "Ljava/util/Iterator<[Ljava/lang/String;>;"
     .end local v6    # "builtinDlls":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Ljava/lang/String;>;"
     .end local v16    # "wincomponentsJSONObject":Lorg/json/JSONObject;
-    :goto_4
+    :goto_119
     nop
 
     .line 927
@@ -2077,7 +2064,7 @@
 .end method
 
 .method private getWineStartCommand()Ljava/lang/String;
-    .locals 11
+    .registers 12
 
     .line 948
     const-string v0, ""
@@ -2098,7 +2085,7 @@
 
     const-string v5, "\""
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_55
 
     .line 953
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->shortcut:Lcom/winlator/container/Shortcut;
@@ -2114,7 +2101,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_2b
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -2128,12 +2115,12 @@
 
     move-result-object v3
 
-    goto :goto_0
+    goto :goto_2d
 
-    :cond_0
+    :cond_2b
     const-string v3, ""
 
-    :goto_0
+    :goto_2d
     move-object v2, v3
 
     .line 956
@@ -2143,7 +2130,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_50
 
     .line 957
     new-instance v3, Ljava/lang/StringBuilder;
@@ -2166,18 +2153,18 @@
 
     move-result-object v0
 
-    goto :goto_1
+    goto :goto_86
 
     .line 959
-    :cond_1
+    :cond_50
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->shortcut:Lcom/winlator/container/Shortcut;
 
     iget-object v1, v3, Lcom/winlator/container/Shortcut;->path:Ljava/lang/String;
 
-    goto :goto_1
+    goto :goto_86
 
     .line 962
-    :cond_2
+    :cond_55
     invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
     move-result-object v3
@@ -2190,7 +2177,7 @@
 
     move-result v7
 
-    if-eqz v7, :cond_3
+    if-eqz v7, :cond_86
 
     .line 964
     invoke-virtual {v3, v6}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
@@ -2210,7 +2197,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_3
+    if-eqz v6, :cond_86
 
     .line 967
     new-instance v6, Ljava/lang/StringBuilder;
@@ -2232,9 +2219,9 @@
 
     .line 973
     .end local v3    # "intent":Landroid/content/Intent;
-    :cond_3
-    :goto_1
-    if-eqz v1, :cond_5
+    :cond_86
+    :goto_86
+    if-eqz v1, :cond_df
 
     .line 974
     invoke-static {v1}, Lcom/winlator/core/FileUtils;->getDirname(Ljava/lang/String;)Ljava/lang/String;
@@ -2262,7 +2249,7 @@
 
     nop
 
-    if-eq v7, v9, :cond_4
+    if-eq v7, v9, :cond_bc
 
     invoke-virtual {v6, v4, v8}, Ljava/lang/String;->indexOf(Ljava/lang/String;I)I
 
@@ -2271,7 +2258,7 @@
     move v10, v7
 
     .local v10, "spaceIndex":I
-    if-eq v7, v9, :cond_4
+    if-eq v7, v9, :cond_bc
 
     .line 978
     new-instance v7, Ljava/lang/StringBuilder;
@@ -2301,7 +2288,7 @@
 
     .line 981
     .end local v10    # "spaceIndex":I
-    :cond_4
+    :cond_bc
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
@@ -2334,20 +2321,20 @@
     .end local v3    # "execDir":Ljava/lang/String;
     .end local v6    # "filename":Ljava/lang/String;
     .end local v8    # "dotIndex":I
-    :cond_5
+    :cond_df
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
 
-    if-eqz v3, :cond_6
+    if-eqz v3, :cond_e7
 
     const-string v0, "/dir C:\\windows \"wfm.exe\""
 
     .line 986
-    :cond_6
+    :cond_e7
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->overrideEnvVars:Lcom/winlator/core/EnvVars;
 
-    if-eqz v3, :cond_7
+    if-eqz v3, :cond_112
 
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->overrideEnvVars:Lcom/winlator/core/EnvVars;
 
@@ -2357,7 +2344,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_7
+    if-eqz v3, :cond_112
 
     .line 987
     new-instance v3, Ljava/lang/StringBuilder;
@@ -2386,7 +2373,7 @@
     invoke-virtual {v3, v5}, Lcom/winlator/core/EnvVars;->remove(Ljava/lang/String;)V
 
     .line 990
-    :cond_7
+    :cond_112
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -2405,7 +2392,7 @@
 .end method
 
 .method private hideInputControls()V
-    .locals 3
+    .registers 4
 
     .line 702
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->inputControlsView:Lcom/winlator/widget/InputControlsView;
@@ -2452,7 +2439,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_3a
 
     .line 711
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->touchpadView:Lcom/winlator/widget/TouchpadView;
@@ -2469,7 +2456,7 @@
     invoke-virtual {v0, v1}, Lcom/winlator/renderer/GLRenderer;->setCursorVisible(Z)V
 
     .line 715
-    :cond_0
+    :cond_3a
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->inputControlsView:Lcom/winlator/widget/InputControlsView;
 
     invoke-virtual {v0}, Landroid/view/View;->invalidate()V
@@ -2479,7 +2466,7 @@
 .end method
 
 .method private isGenerateWineprefix()Z
-    .locals 3
+    .registers 4
 
     .line 944
     invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
@@ -2498,7 +2485,7 @@
 .end method
 
 .method private synthetic lambda$changeFrameRatingVisibility$13()V
-    .locals 2
+    .registers 3
 
     .line 1108
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->frameRating:Lcom/winlator/widget/FrameRating;
@@ -2511,7 +2498,7 @@
 .end method
 
 .method private static synthetic lambda$extractDXWrapperFiles$11([Z[ZLjava/io/File;J)Ljava/io/File;
-    .locals 4
+    .registers 9
     .param p0, "hasD3D10DllFile"    # [Z
     .param p1, "hasD3D8DllFile"    # [Z
     .param p2, "destination"    # Ljava/io/File;
@@ -2534,34 +2521,34 @@
 
     const/4 v3, 0x0
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_11
 
     .line 843
     aput-boolean v2, p0, v3
 
-    goto :goto_0
+    goto :goto_1b
 
     .line 845
-    :cond_0
+    :cond_11
     const-string v1, "d3d8.dll"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1b
 
     .line 846
     aput-boolean v2, p1, v3
 
     .line 848
-    :cond_1
-    :goto_0
+    :cond_1b
+    :goto_1b
     return-object p2
 .end method
 
 .method private static synthetic lambda$extractWinComponentFiles$12(Ljava/io/File;J)Ljava/io/File;
-    .locals 2
+    .registers 5
     .param p0, "destination"    # Ljava/io/File;
     .param p1, "size"    # J
 
@@ -2578,7 +2565,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_1c
 
     const-string v1, ".manifest"
 
@@ -2586,7 +2573,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_1c
 
     const-string v1, "_deadbeef"
 
@@ -2594,20 +2581,20 @@
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1f
 
-    :cond_0
+    :cond_1c
     invoke-static {p0}, Lcom/winlator/core/FileUtils;->delete(Ljava/io/File;)Z
 
     .line 915
-    :cond_1
+    :cond_1f
     const/4 v1, 0x0
 
     return-object v1
 .end method
 
 .method private static synthetic lambda$onCreate$0(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
-    .locals 1
+    .registers 3
     .param p0, "view"    # Landroid/view/View;
     .param p1, "windowInsets"    # Landroid/view/WindowInsets;
 
@@ -2622,7 +2609,7 @@
 .end method
 
 .method private synthetic lambda$onCreate$1(Ljava/lang/Integer;)V
-    .locals 3
+    .registers 5
     .param p1, "status"    # Ljava/lang/Integer;
 
     .line 177
@@ -2630,7 +2617,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_1e
 
     .line 178
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
@@ -2656,26 +2643,26 @@
     .line 181
     invoke-static {p0}, Lcom/winlator/core/AppUtils;->restartActivity(Landroid/app/Activity;)V
 
-    goto :goto_0
+    goto :goto_21
 
     .line 183
-    :cond_0
+    :cond_1e
     invoke-virtual {p0}, Landroid/app/Activity;->finish()V
 
     .line 184
-    :goto_0
+    :goto_21
     return-void
 .end method
 
 .method private synthetic lambda$onCreate$2()V
-    .locals 1
+    .registers 2
 
     .line 271
     invoke-direct {p0}, Lcom/winlator/XServerDisplayActivity;->isGenerateWineprefix()Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_f
 
     .line 272
     invoke-direct {p0}, Lcom/winlator/XServerDisplayActivity;->setupWineSystemFiles()V
@@ -2687,7 +2674,7 @@
     invoke-direct {p0}, Lcom/winlator/XServerDisplayActivity;->changeWineAudioDriver()V
 
     .line 276
-    :cond_0
+    :cond_f
     invoke-direct {p0}, Lcom/winlator/XServerDisplayActivity;->setupXEnvironment()V
 
     .line 277
@@ -2695,7 +2682,7 @@
 .end method
 
 .method private synthetic lambda$onNavigationItemSelected$3(Lcom/winlator/renderer/GLRenderer;Ljava/lang/Float;)V
-    .locals 3
+    .registers 6
     .param p1, "renderer"    # Lcom/winlator/renderer/GLRenderer;
     .param p2, "value"    # Ljava/lang/Float;
 
@@ -2734,7 +2721,7 @@
 .end method
 
 .method private synthetic lambda$onNavigationItemSelected$4(Landroid/widget/FrameLayout;)V
-    .locals 1
+    .registers 3
     .param p1, "container"    # Landroid/widget/FrameLayout;
 
     .line 390
@@ -2752,7 +2739,7 @@
 .end method
 
 .method private synthetic lambda$setupUI$6()V
-    .locals 2
+    .registers 3
 
     .line 596
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->drawerLayout:Landroidx/drawerlayout/widget/DrawerLayout;
@@ -2763,19 +2750,19 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_10
 
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->drawerLayout:Landroidx/drawerlayout/widget/DrawerLayout;
 
     invoke-virtual {v0, v1}, Landroidx/drawerlayout/widget/DrawerLayout;->openDrawer(I)V
 
     .line 597
-    :cond_0
+    :cond_10
     return-void
 .end method
 
 .method private synthetic lambda$setupXEnvironment$5(Ljava/lang/Integer;)V
-    .locals 0
+    .registers 2
     .param p1, "status"    # Ljava/lang/Integer;
 
     .line 555
@@ -2785,7 +2772,7 @@
 .end method
 
 .method private synthetic lambda$showInputControlsDialog$10(Landroid/widget/CheckBox;Landroid/widget/CheckBox;Landroid/widget/CheckBox;Landroid/widget/Spinner;)V
-    .locals 3
+    .registers 8
     .param p1, "cbRelativeMouseMovement"    # Landroid/widget/CheckBox;
     .param p2, "cbShowTouchscreenControls"    # Landroid/widget/CheckBox;
     .param p3, "cbWlDirectMapping"    # Landroid/widget/CheckBox;
@@ -2817,16 +2804,16 @@
 
     invoke-virtual {v1, v0}, Lcom/winlator/widget/TouchpadView;->setMoveCursorToTouchpoint(Z)V
 
-    if-eqz v0, :cond_dm
+    if-eqz v0, :cond_1f
 
     const/4 v1, 0x0
 
-    goto :cond_dm_store
+    goto :goto_20
 
-    :cond_dm
+    :cond_1f
     const/4 v1, 0x1
 
-    :cond_dm_store
+    :goto_20
     sput-boolean v1, Lcom/winlator/widget/TouchpadView;->wlTouchDirect:Z
 
     iget-object v1, p0, Lcom/winlator/XServerDisplayActivity;->preferences:Landroid/content/SharedPreferences;
@@ -2847,11 +2834,11 @@
 
     const v2, 0x7f1001c1
 
-    if-eqz v0, :cond_dm_toast
+    if-eqz v0, :cond_3a
 
     move v2, v1
 
-    :cond_dm_toast
+    :cond_3a
     invoke-static {p0, v2}, Lcom/winlator/core/AppUtils;->showToast(Landroid/content/Context;I)Landroid/widget/Toast;
 
     .line 670
@@ -2860,7 +2847,7 @@
     move-result v0
 
     .line 671
-    if-lez v0, :cond_0
+    if-lez v0, :cond_55
 
     .line 672
     iget-object v1, p0, Lcom/winlator/XServerDisplayActivity;->inputControlsManager:Lcom/winlator/inputcontrols/InputControlsManager;
@@ -2879,19 +2866,19 @@
 
     invoke-direct {p0, v1}, Lcom/winlator/XServerDisplayActivity;->showInputControls(Lcom/winlator/inputcontrols/ControlsProfile;)V
 
-    goto :goto_0
+    goto :goto_58
 
     .line 674
-    :cond_0
+    :cond_55
     invoke-direct {p0}, Lcom/winlator/XServerDisplayActivity;->hideInputControls()V
 
     .line 675
-    :goto_0
+    :goto_58
     return-void
 .end method
 
 .method private synthetic lambda$showInputControlsDialog$7(Landroid/widget/Spinner;)V
-    .locals 6
+    .registers 8
     .param p1, "sProfile"    # Landroid/widget/Spinner;
 
     .line 633
@@ -2945,12 +2932,12 @@
     const/4 v3, 0x0
 
     .local v3, "i":I
-    :goto_0
+    :goto_2e
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
     move-result v4
 
-    if-ge v3, v4, :cond_1
+    if-ge v3, v4, :cond_4e
 
     .line 638
     invoke-virtual {v0, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -2967,12 +2954,12 @@
 
     move-result-object v5
 
-    if-ne v4, v5, :cond_0
+    if-ne v4, v5, :cond_44
 
     add-int/lit8 v2, v3, 0x1
 
     .line 640
-    :cond_0
+    :cond_44
     invoke-virtual {v4}, Lcom/winlator/inputcontrols/ControlsProfile;->getName()Ljava/lang/String;
 
     move-result-object v5
@@ -2983,9 +2970,9 @@
     .end local v4    # "profile":Lcom/winlator/inputcontrols/ControlsProfile;
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_2e
 
-    :cond_1
+    :cond_4e
     nop
 
     .line 643
@@ -3006,7 +2993,7 @@
 .end method
 
 .method private synthetic lambda$showInputControlsDialog$8(Ljava/lang/Runnable;)V
-    .locals 2
+    .registers 4
     .param p1, "loadProfileSpinner"    # Ljava/lang/Runnable;
 
     .line 660
@@ -3027,7 +3014,7 @@
 .end method
 
 .method private synthetic lambda$showInputControlsDialog$9(Landroid/widget/Spinner;Ljava/lang/Runnable;Landroid/view/View;)V
-    .locals 4
+    .registers 8
     .param p1, "sProfile"    # Landroid/widget/Spinner;
     .param p2, "loadProfileSpinner"    # Ljava/lang/Runnable;
     .param p3, "v"    # Landroid/view/View;
@@ -3054,7 +3041,7 @@
     invoke-virtual {v1, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
     .line 658
-    if-lez v0, :cond_0
+    if-lez v0, :cond_24
 
     iget-object v2, p0, Lcom/winlator/XServerDisplayActivity;->inputControlsManager:Lcom/winlator/inputcontrols/InputControlsManager;
 
@@ -3072,12 +3059,12 @@
 
     iget v2, v2, Lcom/winlator/inputcontrols/ControlsProfile;->id:I
 
-    goto :goto_0
+    goto :goto_25
 
-    :cond_0
+    :cond_24
     const/4 v2, 0x0
 
-    :goto_0
+    :goto_25
     const-string v3, "selected_profile_id"
 
     invoke-virtual {v1, v3, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
@@ -3099,7 +3086,7 @@
 .end method
 
 .method private varargs restoreBuiltinDllFiles([Ljava/lang/String;)V
-    .locals 11
+    .registers 13
     .param p1, "dlls"    # [Ljava/lang/String;
 
     .line 930
@@ -3159,8 +3146,8 @@
 
     const/4 v7, 0x0
 
-    :goto_0
-    if-ge v7, v6, :cond_0
+    :goto_2f
+    if-ge v7, v6, :cond_50
 
     aget-object v8, p1, v7
 
@@ -3191,15 +3178,15 @@
     .end local v8    # "dll":Ljava/lang/String;
     add-int/lit8 v7, v7, 0x1
 
-    goto :goto_0
+    goto :goto_2f
 
     .line 941
-    :cond_0
+    :cond_50
     return-void
 .end method
 
 .method private setupUI()V
-    .locals 8
+    .registers 9
 
     .line 579
     const v0, 0x7f09005f
@@ -3264,7 +3251,7 @@
 
     const/4 v4, 0x1
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_50
 
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->shortcut:Lcom/winlator/container/Shortcut;
 
@@ -3282,16 +3269,16 @@
 
     move-result v3
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_50
 
     move v3, v4
 
-    goto :goto_0
+    goto :goto_51
 
-    :cond_0
+    :cond_50
     move v3, v2
 
-    :goto_0
+    :goto_51
     invoke-virtual {v1, v3}, Lcom/winlator/renderer/GLRenderer;->setForceWindowsFullscreen(Z)V
 
     .line 587
@@ -3381,16 +3368,16 @@
 
     move-result v3
 
-    if-eqz v3, :cond_dm
+    if-eqz v3, :cond_aa
 
     const/4 v3, 0x0
 
-    goto :cond_dm_store
+    goto :goto_ab
 
-    :cond_dm
+    :cond_aa
     const/4 v3, 0x1
 
-    :cond_dm_store
+    :goto_ab
     sput-boolean v3, Lcom/winlator/widget/TouchpadView;->wlTouchDirect:Z
 
     .line 595
@@ -3413,9 +3400,9 @@
     .line 598
     iget-object v2, p0, Lcom/winlator/XServerDisplayActivity;->touchpadView:Lcom/winlator/widget/TouchpadView;
 
-        iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->touchpadView:Lcom/winlator/widget/TouchpadView;
+    iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->touchpadView:Lcom/winlator/widget/TouchpadView;
 
-invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 600
     new-instance v2, Lcom/winlator/widget/InputControlsView;
@@ -3468,7 +3455,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     .line 607
     iget-object v2, p0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_12c
 
     iget-object v2, p0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
 
@@ -3482,7 +3469,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v4
 
-    if-eq v2, v4, :cond_1
+    if-eq v2, v4, :cond_12c
 
     .line 608
     new-instance v2, Lcom/winlator/widget/FrameRating;
@@ -3519,10 +3506,10 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 614
-    :cond_1
+    :cond_12c
     iget-object v2, p0, Lcom/winlator/XServerDisplayActivity;->shortcut:Lcom/winlator/container/Shortcut;
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_14d
 
     .line 615
     iget-object v2, p0, Lcom/winlator/XServerDisplayActivity;->shortcut:Lcom/winlator/container/Shortcut;
@@ -3539,7 +3526,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v3
 
-    if-nez v3, :cond_2
+    if-nez v3, :cond_14d
 
     .line 617
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->inputControlsManager:Lcom/winlator/inputcontrols/InputControlsManager;
@@ -3554,14 +3541,14 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 618
     .local v3, "profile":Lcom/winlator/inputcontrols/ControlsProfile;
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_14d
 
     invoke-direct {p0, v3}, Lcom/winlator/XServerDisplayActivity;->showInputControls(Lcom/winlator/inputcontrols/ControlsProfile;)V
 
     .line 623
     .end local v2    # "controlsProfile":Ljava/lang/String;
     .end local v3    # "profile":Lcom/winlator/inputcontrols/ControlsProfile;
-    :cond_2
+    :cond_14d
     iget-object v2, p0, Lcom/winlator/XServerDisplayActivity;->drawerLayout:Landroidx/drawerlayout/widget/DrawerLayout;
 
     invoke-static {v1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
@@ -3579,7 +3566,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method private setupWineSystemFiles()V
-    .locals 10
+    .registers 11
 
     .line 442
     invoke-static {p0}, Lcom/winlator/core/AppUtils;->getVersionCode(Landroid/content/Context;)I
@@ -3630,7 +3617,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     const-string v6, "rfsVersion"
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_37
 
     iget-object v4, p0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
 
@@ -3642,12 +3629,12 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_37
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_47
 
     .line 448
-    :cond_0
+    :cond_37
     iget-object v4, p0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
 
     invoke-direct {p0, v4}, Lcom/winlator/XServerDisplayActivity;->applyGeneralPatches(Lcom/winlator/container/Container;)V
@@ -3666,27 +3653,27 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     const/4 v2, 0x1
 
     .line 454
-    :cond_1
+    :cond_47
     invoke-virtual {p0}, Lcom/winlator/XServerDisplayActivity;->verifyUserRegistry()Z
 
     move-result v4
 
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_4e
 
     const/4 v2, 0x1
 
     .line 455
-    :cond_2
+    :cond_4e
     invoke-direct {p0}, Lcom/winlator/XServerDisplayActivity;->extractDXWrapperFiles()Z
 
     move-result v4
 
-    if-eqz v4, :cond_3
+    if-eqz v4, :cond_55
 
     const/4 v2, 0x1
 
     .line 457
-    :cond_3
+    :cond_55
     iget-object v4, p0, Lcom/winlator/XServerDisplayActivity;->wincomponents:Ljava/lang/String;
 
     iget-object v5, p0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
@@ -3701,7 +3688,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v4
 
-    if-nez v4, :cond_4
+    if-nez v4, :cond_70
 
     .line 458
     invoke-direct {p0}, Lcom/winlator/XServerDisplayActivity;->extractWinComponentFiles()V
@@ -3717,7 +3704,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     const/4 v2, 0x1
 
     .line 463
-    :cond_4
+    :cond_70
     iget-object v4, p0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
 
     invoke-virtual {v4}, Lcom/winlator/container/Container;->getDesktopTheme()Ljava/lang/String;
@@ -3758,7 +3745,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v5
 
-    if-nez v5, :cond_5
+    nop
 
     .line 465
     new-instance v5, Lcom/winlator/core/WineThemeManager$ThemeInfo;
@@ -3798,7 +3785,6 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     const/4 v2, 0x1
 
     .line 470
-    :cond_5
     iget-object v5, p0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
 
     invoke-static {p0, v5}, Lcom/winlator/core/WineStartMenuCreator;->create(Landroid/content/Context;Lcom/winlator/container/Container;)V
@@ -3839,12 +3825,12 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v7
 
-    if-eqz v7, :cond_6
+    if-eqz v7, :cond_ed
 
-    if-eqz v3, :cond_7
+    if-eqz v3, :cond_fe
 
     .line 475
-    :cond_6
+    :cond_ed
     iget-object v7, p0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
 
     iget-object v9, p0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
@@ -3864,7 +3850,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     const/4 v2, 0x1
 
     .line 480
-    :cond_7
+    :cond_fe
     const/4 v6, 0x0
 
     iget-object v7, p0, Lcom/winlator/XServerDisplayActivity;->preferences:Landroid/content/SharedPreferences;
@@ -3877,18 +3863,18 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 481
     .local v6, "openAndroidBrowserFromWine":Z
-    if-eqz v6, :cond_8
+    if-eqz v6, :cond_10c
 
     const-string v7, "t"
 
-    goto :goto_0
+    goto :goto_10e
 
-    :cond_8
+    :cond_10c
     const-string v7, "f"
 
     .line 482
     .local v7, "openAndroidBrowserFromWineStr":Ljava/lang/String;
-    :goto_0
+    :goto_10e
     iget-object v8, p0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
 
     const-string v9, "openAndroidBrowserFromWine"
@@ -3901,12 +3887,12 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v8
 
-    if-eqz v8, :cond_9
+    if-eqz v8, :cond_11e
 
-    if-eqz v3, :cond_a
+    if-eqz v3, :cond_129
 
     .line 483
-    :cond_9
+    :cond_11e
     iget-object v8, p0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
 
     invoke-static {v8, v6}, Lcom/winlator/core/WineUtils;->changeBrowsersRegistryKey(Lcom/winlator/container/Container;Z)V
@@ -3920,20 +3906,20 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     const/4 v2, 0x1
 
     .line 488
-    :cond_a
-    if-eqz v2, :cond_b
+    :cond_129
+    if-eqz v2, :cond_130
 
     iget-object v8, p0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
 
     invoke-virtual {v8}, Lcom/winlator/container/Container;->saveData()V
 
     .line 489
-    :cond_b
+    :cond_130
     return-void
 .end method
 
 .method private setupXEnvironment()V
-    .locals 12
+    .registers 13
 
     .line 492
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->rootFS:Lcom/winlator/xenvironment/RootFS;
@@ -4022,13 +4008,13 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     const-string v6, ","
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_72
 
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v7
 
-    if-nez v7, :cond_0
+    if-nez v7, :cond_72
 
     new-instance v7, Ljava/lang/StringBuilder;
 
@@ -4050,12 +4036,12 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result-object v7
 
-    goto :goto_0
+    goto :goto_74
 
-    :cond_0
+    :cond_72
     const-string v7, "-all"
 
-    :goto_0
+    :goto_74
     const-string v8, "WINEDEBUG"
 
     invoke-virtual {v5, v8, v7}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
@@ -4078,7 +4064,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     .local v5, "guestProgramLauncherComponent":Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;
     iget-object v7, p0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
 
-    if-eqz v7, :cond_7
+    if-eqz v7, :cond_127
 
     .line 507
     iget-object v7, p0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
@@ -4093,7 +4079,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v8
 
-    if-ne v7, v8, :cond_1
+    if-ne v7, v8, :cond_a0
 
     iget-object v7, p0, Lcom/winlator/XServerDisplayActivity;->envVars:Lcom/winlator/core/EnvVars;
 
@@ -4102,10 +4088,10 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v7, v8, v3}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
     .line 509
-    :cond_1
+    :cond_a0
     iget-object v7, p0, Lcom/winlator/XServerDisplayActivity;->shortcut:Lcom/winlator/container/Shortcut;
 
-    if-nez v7, :cond_2
+    if-nez v7, :cond_b0
 
     invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
@@ -4117,22 +4103,22 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v7
 
-    if-eqz v7, :cond_3
+    if-eqz v7, :cond_b1
 
-    :cond_2
-    goto :goto_1
+    :cond_b0
+    goto :goto_b4
 
-    :cond_3
+    :cond_b1
     const-string v7, "shell"
 
-    goto :goto_2
+    goto :goto_b6
 
-    :goto_1
+    :goto_b4
     const-string v7, "nogui"
 
     .line 510
     .local v7, "desktopName":Ljava/lang/String;
-    :goto_2
+    :goto_b6
     new-instance v8, Ljava/lang/StringBuilder;
 
     invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
@@ -4183,7 +4169,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     .line 514
     iget-object v8, p0, Lcom/winlator/XServerDisplayActivity;->shortcut:Lcom/winlator/container/Shortcut;
 
-    if-eqz v8, :cond_4
+    if-eqz v8, :cond_fc
 
     iget-object v8, p0, Lcom/winlator/XServerDisplayActivity;->envVars:Lcom/winlator/core/EnvVars;
 
@@ -4198,7 +4184,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v8, v9}, Lcom/winlator/core/EnvVars;->putAll(Ljava/lang/String;)V
 
     .line 515
-    :cond_4
+    :cond_fc
     iget-object v8, p0, Lcom/winlator/XServerDisplayActivity;->envVars:Lcom/winlator/core/EnvVars;
 
     const-string v9, "WINEESYNC"
@@ -4207,17 +4193,17 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v8
 
-    if-nez v8, :cond_5
+    if-nez v8, :cond_10b
 
     iget-object v8, p0, Lcom/winlator/XServerDisplayActivity;->envVars:Lcom/winlator/core/EnvVars;
 
     invoke-virtual {v8, v9, v3}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
     .line 517
-    :cond_5
+    :cond_10b
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->shortcut:Lcom/winlator/container/Shortcut;
 
-    if-eqz v3, :cond_6
+    if-eqz v3, :cond_11e
 
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->shortcut:Lcom/winlator/container/Shortcut;
 
@@ -4233,22 +4219,22 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result-object v3
 
-    goto :goto_3
+    goto :goto_124
 
-    :cond_6
+    :cond_11e
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
 
     invoke-virtual {v3}, Lcom/winlator/container/Container;->getBox64Preset()Ljava/lang/String;
 
     move-result-object v3
 
-    :goto_3
+    :goto_124
     invoke-virtual {v5, v3}, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->setBox64Preset(Ljava/lang/String;)V
 
     .line 520
     .end local v6    # "guestExecutable":Ljava/lang/String;
     .end local v7    # "desktopName":Ljava/lang/String;
-    :cond_7
+    :cond_127
     new-instance v3, Lcom/winlator/xenvironment/XEnvironment;
 
     iget-object v6, p0, Lcom/winlator/XServerDisplayActivity;->rootFS:Lcom/winlator/xenvironment/RootFS;
@@ -4311,7 +4297,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     const/4 v6, 0x1
 
-    if-eqz v3, :cond_8
+    if-eqz v3, :cond_19f
 
     .line 526
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->envVars:Lcom/winlator/core/EnvVars;
@@ -4366,10 +4352,10 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 531
     .end local v3    # "options":Lcom/winlator/alsaserver/ALSAClient$Options;
-    goto :goto_5
+    goto :goto_20e
 
     .line 532
-    :cond_8
+    :cond_19f
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->audioDriver:Ljava/lang/String;
 
     const-string v7, "pulseaudio"
@@ -4378,7 +4364,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v3
 
-    if-eqz v3, :cond_a
+    if-eqz v3, :cond_20e
 
     .line 533
     new-instance v3, Lcom/winlator/xenvironment/components/PulseAudioComponent;
@@ -4422,7 +4408,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     const-string v9, "PULSE_LATENCY_MSEC"
 
-    if-nez v7, :cond_9
+    if-nez v7, :cond_200
 
     .line 537
     iget-object v7, p0, Lcom/winlator/XServerDisplayActivity;->envVars:Lcom/winlator/core/EnvVars;
@@ -4465,10 +4451,10 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     invoke-virtual {v3, v7}, Lcom/winlator/xenvironment/components/PulseAudioComponent;->setPerformanceMode(I)V
 
-    goto :goto_4
+    goto :goto_209
 
     .line 541
-    :cond_9
+    :cond_200
     iget-object v7, p0, Lcom/winlator/XServerDisplayActivity;->envVars:Lcom/winlator/core/EnvVars;
 
     invoke-static {v8}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
@@ -4478,15 +4464,15 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v7, v9, v8}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
     .line 542
-    :goto_4
+    :goto_209
     iget-object v7, p0, Lcom/winlator/XServerDisplayActivity;->environment:Lcom/winlator/xenvironment/XEnvironment;
 
     invoke-virtual {v7, v3}, Lcom/winlator/xenvironment/XEnvironment;->addComponent(Lcom/winlator/xenvironment/EnvironmentComponent;)V
 
     .line 545
     .end local v3    # "pulseAudioComponent":Lcom/winlator/xenvironment/components/PulseAudioComponent;
-    :cond_a
-    :goto_5
+    :cond_20e
+    :goto_20e
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->graphicsDriver:[Ljava/lang/String;
 
     aget-object v3, v3, v4
@@ -4497,7 +4483,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v3
 
-    if-eqz v3, :cond_b
+    if-eqz v3, :cond_234
 
     .line 546
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->graphicsDriverConfig:[Lcom/winlator/core/KeyValueSet;
@@ -4531,7 +4517,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     .line 550
     .end local v3    # "options":Lcom/winlator/xenvironment/components/VortekRendererComponent$Options;
     .end local v4    # "vortekRendererComponent":Lcom/winlator/xenvironment/components/VortekRendererComponent;
-    :cond_b
+    :cond_234
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->graphicsDriver:[Ljava/lang/String;
 
     aget-object v3, v3, v6
@@ -4542,7 +4528,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v3
 
-    if-eqz v3, :cond_c
+    if-eqz v3, :cond_252
 
     .line 551
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->environment:Lcom/winlator/xenvironment/XEnvironment;
@@ -4562,7 +4548,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v3, v4}, Lcom/winlator/xenvironment/XEnvironment;->addComponent(Lcom/winlator/xenvironment/EnvironmentComponent;)V
 
     .line 554
-    :cond_c
+    :cond_252
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->envVars:Lcom/winlator/core/EnvVars;
 
     invoke-virtual {v5, v3}, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->setEnvVars(Lcom/winlator/core/EnvVars;)V
@@ -4584,7 +4570,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v3
 
-    if-eqz v3, :cond_d
+    if-eqz v3, :cond_283
 
     .line 559
     invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
@@ -4604,7 +4590,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     .line 560
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->wineInfo:Lcom/winlator/core/WineInfo;
 
-    if-eqz v3, :cond_d
+    if-eqz v3, :cond_283
 
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->wineInfo:Lcom/winlator/core/WineInfo;
 
@@ -4613,12 +4599,12 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-static {v3, v4}, Lcom/winlator/core/WineInstaller;->generateWineprefix(Lcom/winlator/core/WineInfo;Lcom/winlator/xenvironment/XEnvironment;)V
 
     .line 562
-    :cond_d
+    :cond_283
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->overrideEnvVars:Lcom/winlator/core/EnvVars;
 
     const/4 v4, 0x0
 
-    if-eqz v3, :cond_e
+    if-eqz v3, :cond_291
 
     .line 563
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->envVars:Lcom/winlator/core/EnvVars;
@@ -4631,7 +4617,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     iput-object v4, p0, Lcom/winlator/XServerDisplayActivity;->overrideEnvVars:Lcom/winlator/core/EnvVars;
 
     .line 566
-    :cond_e
+    :cond_291
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->environment:Lcom/winlator/xenvironment/XEnvironment;
 
     invoke-virtual {v3}, Lcom/winlator/xenvironment/XEnvironment;->startEnvironmentComponents()V
@@ -4669,7 +4655,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method private showInputControls(Lcom/winlator/inputcontrols/ControlsProfile;)V
-    .locals 4
+    .registers 6
     .param p1, "profile"    # Lcom/winlator/inputcontrols/ControlsProfile;
 
     .line 681
@@ -4720,7 +4706,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_36
 
     .line 690
     invoke-virtual {v0, v1}, Lcom/winlator/renderer/GLRenderer;->setCursorVisible(Z)V
@@ -4730,10 +4716,10 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     invoke-virtual {v2, v1}, Landroid/view/View;->setEnabled(Z)V
 
-    goto :goto_0
+    goto :goto_3f
 
     .line 694
-    :cond_0
+    :cond_36
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Lcom/winlator/renderer/GLRenderer;->setCursorVisible(Z)V
@@ -4744,7 +4730,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v2, v1}, Landroid/view/View;->setEnabled(Z)V
 
     .line 698
-    :goto_0
+    :goto_3f
     iget-object v1, p0, Lcom/winlator/XServerDisplayActivity;->inputControlsView:Lcom/winlator/widget/InputControlsView;
 
     invoke-virtual {v1}, Landroid/view/View;->invalidate()V
@@ -4754,7 +4740,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method private showInputControlsDialog()V
-    .locals 7
+    .registers 8
 
     .line 627
     new-instance v0, Lcom/winlator/contentdialog/ContentDialog;
@@ -4892,8 +4878,73 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     return-void
 .end method
 
+.method private showTouchpadHelpDialog()V
+    .registers 5
+
+    .line 782
+    new-instance v0, Lcom/winlator/contentdialog/ContentDialog;
+
+    const v1, 0x7f0c00b9
+
+    invoke-direct {v0, p0, v1}, Lcom/winlator/contentdialog/ContentDialog;-><init>(Landroid/content/Context;I)V
+
+    .line 783
+    .local v0, "dialog":Lcom/winlator/contentdialog/ContentDialog;
+    const v1, 0x7f100189
+
+    invoke-virtual {v0, v1}, Lcom/winlator/contentdialog/ContentDialog;->setTitle(I)V
+
+    .line 784
+    const v1, 0x7f0800a8
+
+    invoke-virtual {v0, v1}, Lcom/winlator/contentdialog/ContentDialog;->setIcon(I)V
+
+    .line 785
+    const v1, 0x7f09000c
+
+    invoke-virtual {v0, v1}, Landroid/app/Dialog;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    const/16 v2, 0x8
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
+
+    const v1, 0x7f090061
+
+    invoke-virtual {v0, v1}, Landroid/app/Dialog;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v2
+
+    iget v2, v2, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    int-to-float v2, v2
+
+    const v3, 0x3f19999a    # 0.6f
+
+    mul-float/2addr v2, v3
+
+    float-to-int v2, v2
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setMinimumHeight(I)V
+
+    .line 786
+    invoke-virtual {v0}, Landroid/app/Dialog;->show()V
+
+    .line 787
+    return-void
+.end method
+
 .method private wlAddKeyboardButton()V
-    .locals 9
+    .registers 10
 
     :try_start_0
     const v0, 0x7f09005f
@@ -4904,16 +4955,16 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_c
 
     return-void
 
-    :cond_0
+    :cond_c
     new-instance v1, Landroid/widget/TextView;
 
     invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const-string v2, "⌨"
+    const-string v2, "\u2328"
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -4968,274 +5019,22 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v0, v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     iput-object v1, p0, Lcom/winlator/XServerDisplayActivity;->wlKbButton:Landroid/widget/TextView;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_55
+    .catchall {:try_start_0 .. :try_end_55} :catchall_56
 
-    goto :goto_0
+    goto :goto_57
 
-    :catchall_0
+    :catchall_56
     move-exception v0
 
-    :goto_0
-    return-void
-.end method
-
-
-
-.method public wlHideKeyboard()V
-    .locals 1
-
-    invoke-static {p0}, Lcom/wuyou/WlKeyboardHelper;->hide(Lcom/winlator/XServerDisplayActivity;)V
-
-    return-void
-.end method
-
-.method public wlGetHiddenInput()Lcom/wuyou/WlHiddenEditText;
-    .locals 1
-
-    iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->wlHiddenInput:Landroid/widget/EditText;
-
-    if-nez v0, :cond_0
-
-    const/4 v0, 0x0
-
-    return-object v0
-
-    :cond_0
-    check-cast v0, Lcom/wuyou/WlHiddenEditText;
-
-    return-object v0
-.end method
-
-.method public wlShowKeyboard()V
-    .locals 6
-
-    iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->wlHiddenInput:Landroid/widget/EditText;
-
-    if-nez v0, :cond_1
-
-    new-instance v0, Lcom/wuyou/WlHiddenEditText;
-
-    invoke-direct {v0, p0}, Lcom/wuyou/WlHiddenEditText;-><init>(Landroid/content/Context;)V
-
-    new-instance v1, Lcom/wuyou/WlImeBridgeSink;
-
-    invoke-direct {v1, p0}, Lcom/wuyou/WlImeBridgeSink;-><init>(Lcom/winlator/XServerDisplayActivity;)V
-
-    invoke-virtual {v0, v1}, Lcom/wuyou/WlHiddenEditText;->setTextSink(Lcom/wuyou/WlImeBridge$WlTextSink;)V
-
-    const v2, 0x7f09005f
-
-    invoke-virtual {p0, v2}, Landroidx/appcompat/app/AppCompatActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object v2
-
-    if-nez v2, :cond_0
-
-    return-void
-
-    :cond_0
-    check-cast v2, Landroid/view/ViewGroup;
-
-    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
-
-    const/4 v4, 0x1
-
-    invoke-direct {v3, v4, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v2, v0, v3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    iput-object v0, p0, Lcom/winlator/XServerDisplayActivity;->wlHiddenInput:Landroid/widget/EditText;
-
-    :cond_1
-    iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->wlHiddenInput:Landroid/widget/EditText;
-
-    if-nez v0, :cond_2
-
-    return-void
-
-    :cond_2
-    invoke-virtual {v0}, Landroid/view/View;->requestFocus()Z
-
-    const-string v1, "input_method"
-
-    invoke-virtual {p0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Landroid/view/inputmethod/InputMethodManager;
-
-    if-nez v1, :cond_3
-
-    return-void
-
-    :cond_3
-    const/4 v2, 0x2
-
-    invoke-virtual {v1, v0, v2}, Landroid/view/inputmethod/InputMethodManager;->showSoftInput(Landroid/view/View;I)Z
-
-    move-result v2
-
-    const-string v3, "wuyou_kb.txt"
-
-    new-instance v4, Ljava/lang/StringBuilder;
-
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v5, "showSoftInput="
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-static {v3, v4}, Lcom/wuyou/WlLog;->w(Ljava/lang/String;Ljava/lang/String;)V
-
-    return-void
-.end method
-
-
-
-.method public wlSendText(Ljava/lang/String;)V
-    .locals 4
-    .param p1, "text"    # Ljava/lang/String;
-
-    if-nez p1, :cond_0
-
-    return-void
-
-    :cond_0
-    const-string v0, "wuyou_send.txt"
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "recv len="
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Ljava/lang/String;->length()I
-
-    move-result v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v2, " cp="
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const/4 v2, 0x0
-
-    :cp_loop
-    invoke-virtual {p1}, Ljava/lang/String;->length()I
-
-    move-result v3
-
-    if-ge v2, v3, :cp_done
-
-    invoke-virtual {p1, v2}, Ljava/lang/String;->charAt(I)C
-
-    move-result v3
-
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    const-string v3, "|"
-
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    add-int/lit8 v2, v2, 0x1
-
-    goto :cp_loop
-
-    :cp_done
-    const-string v2, ""
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v0, v1}, Lcom/wuyou/WlLog;->w(Ljava/lang/String;Ljava/lang/String;)V
-
-    iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->xServer:Lcom/winlator/xserver/XServer;
-
-    invoke-static {v0, p1}, Lcom/wuyou/WlTextInjector;->inject(Lcom/winlator/xserver/XServer;Ljava/lang/String;)V
-
-    return-void
-.end method
-
-.method private showTouchpadHelpDialog()V
-    .locals 4
-
-    .line 782
-    new-instance v0, Lcom/winlator/contentdialog/ContentDialog;
-
-    const v1, 0x7f0c00b9
-
-    invoke-direct {v0, p0, v1}, Lcom/winlator/contentdialog/ContentDialog;-><init>(Landroid/content/Context;I)V
-
-    .line 783
-    .local v0, "dialog":Lcom/winlator/contentdialog/ContentDialog;
-    const v1, 0x7f100189
-
-    invoke-virtual {v0, v1}, Lcom/winlator/contentdialog/ContentDialog;->setTitle(I)V
-
-    .line 784
-    const v1, 0x7f0800a8
-
-    invoke-virtual {v0, v1}, Lcom/winlator/contentdialog/ContentDialog;->setIcon(I)V
-
-    .line 785
-    const v1, 0x7f09000c
-
-    invoke-virtual {v0, v1}, Landroid/app/Dialog;->findViewById(I)Landroid/view/View;
-
-    move-result-object v1
-
-    const/16 v2, 0x8
-
-    invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
-
-    const v1, 0x7f090061
-
-    invoke-virtual {v0, v1}, Landroid/app/Dialog;->findViewById(I)Landroid/view/View;
-
-    move-result-object v1
-
-    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-
-    move-result-object v2
-
-    iget v2, v2, Landroid/util/DisplayMetrics;->heightPixels:I
-
-    int-to-float v2, v2
-
-    const v3, 0.6f
-
-    mul-float/2addr v2, v3
-
-    float-to-int v2, v2
-
-    invoke-virtual {v1, v2}, Landroid/view/View;->setMinimumHeight(I)V
-
-    .line 786
-    invoke-virtual {v0}, Landroid/app/Dialog;->show()V
-
-    .line 787
+    :goto_57
     return-void
 .end method
 
 
 # virtual methods
 .method protected attachBaseContext(Landroid/content/Context;)V
-    .locals 1
+    .registers 3
     .param p1, "newBase"    # Landroid/content/Context;
 
     .line 282
@@ -5250,32 +5049,32 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method public changeFrameRatingVisibility(Lcom/winlator/xserver/Window;Z)V
-    .locals 7
+    .registers 10
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "visible"    # Z
 
     .line 1083
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->frameRating:Lcom/winlator/widget/FrameRating;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_5
 
     return-void
 
     .line 1084
-    :cond_0
-    if-eqz p2, :cond_a
+    :cond_5
+    if-eqz p2, :cond_98
 
     .line 1085
     iget v0, p1, Lcom/winlator/xserver/XResource;->id:I
 
     iget v1, p0, Lcom/winlator/XServerDisplayActivity;->frameRatingWindowId:I
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_e
 
     return-void
 
     .line 1086
-    :cond_1
+    :cond_e
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Lcom/winlator/xserver/Window;->getChildAt(I)Lcom/winlator/xserver/Window;
@@ -5290,7 +5089,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v2
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_2c
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->getWidth()S
 
@@ -5298,7 +5097,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     const/16 v3, 0x140
 
-    if-lt v2, v3, :cond_2
+    if-lt v2, v3, :cond_2c
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->getHeight()S
 
@@ -5306,66 +5105,66 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     const/16 v3, 0xa0
 
-    if-lt v2, v3, :cond_2
+    if-lt v2, v3, :cond_2c
 
     const/4 v0, 0x1
 
     .line 1088
     .local v0, "viewable":Z
-    :cond_2
+    :cond_2c
     const/4 v2, 0x0
 
     .line 1089
     .local v2, "frameRatingWindow":Lcom/winlator/xserver/Window;
-    if-eqz v0, :cond_5
+    if-eqz v0, :cond_48
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->isSurface()Z
 
     move-result v3
 
-    if-nez v3, :cond_3
+    if-nez v3, :cond_3d
 
-    if-eqz v1, :cond_5
+    if-eqz v1, :cond_48
 
     invoke-virtual {v1}, Lcom/winlator/xserver/Window;->isSurface()Z
 
     move-result v3
 
-    if-eqz v3, :cond_5
+    if-eqz v3, :cond_48
 
     .line 1090
-    :cond_3
+    :cond_3d
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->isSurface()Z
 
     move-result v3
 
-    if-eqz v3, :cond_4
+    if-eqz v3, :cond_45
 
     move-object v3, p1
 
-    goto :goto_0
+    goto :goto_46
 
-    :cond_4
+    :cond_45
     move-object v3, v1
 
-    :goto_0
+    :goto_46
     move-object v2, v3
 
-    goto :goto_1
+    goto :goto_67
 
     .line 1092
-    :cond_5
+    :cond_48
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->isSurface()Z
 
     move-result v3
 
-    if-eqz v3, :cond_6
+    if-eqz v3, :cond_67
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->isApplicationWindow()Z
 
     move-result v3
 
-    if-nez v3, :cond_6
+    if-nez v3, :cond_67
 
     .line 1093
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->getParent()Lcom/winlator/xserver/Window;
@@ -5374,27 +5173,27 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 1094
     .local v3, "parent":Lcom/winlator/xserver/Window;
-    if-eqz v3, :cond_6
+    if-eqz v3, :cond_67
 
     invoke-virtual {v3}, Lcom/winlator/xserver/Window;->isApplicationWindow()Z
 
     move-result v4
 
-    if-eqz v4, :cond_6
+    if-eqz v4, :cond_67
 
     invoke-virtual {v3}, Lcom/winlator/xserver/Window;->isSurface()Z
 
     move-result v4
 
-    if-nez v4, :cond_6
+    if-nez v4, :cond_67
 
     move-object v2, p1
 
     .line 1097
     .end local v3    # "parent":Lcom/winlator/xserver/Window;
-    :cond_6
-    :goto_1
-    if-eqz v2, :cond_9
+    :cond_67
+    :goto_67
+    if-eqz v2, :cond_97
 
     .line 1098
     iget-object v3, p0, Lcom/winlator/XServerDisplayActivity;->frameRating:Lcom/winlator/widget/FrameRating;
@@ -5405,7 +5204,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     sget-object v4, Lcom/winlator/widget/FrameRating$Mode;->FULL:Lcom/winlator/widget/FrameRating$Mode;
 
-    if-ne v3, v4, :cond_8
+    if-ne v3, v4, :cond_8e
 
     .line 1099
     const/16 v3, 0x4b
@@ -5418,7 +5217,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     .local v3, "gpuInfo":Lcom/winlator/xserver/Property;
     iget-object v4, p0, Lcom/winlator/XServerDisplayActivity;->frameRating:Lcom/winlator/widget/FrameRating;
 
-    if-eqz v3, :cond_7
+    if-eqz v3, :cond_89
 
     new-instance v5, Ljava/lang/String;
 
@@ -5430,17 +5229,17 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     invoke-direct {v5, v6}, Ljava/lang/String;-><init>([B)V
 
-    goto :goto_2
+    goto :goto_8b
 
-    :cond_7
+    :cond_89
     const-string v5, "N/A"
 
-    :goto_2
+    :goto_8b
     invoke-virtual {v4, v5}, Lcom/winlator/widget/FrameRating;->setGPUInfo(Ljava/lang/String;)V
 
     .line 1102
     .end local v3    # "gpuInfo":Lcom/winlator/xserver/Property;
-    :cond_8
+    :cond_8e
     iget v3, v2, Lcom/winlator/xserver/XResource;->id:I
 
     iput v3, p0, Lcom/winlator/XServerDisplayActivity;->frameRatingWindowId:I
@@ -5454,16 +5253,16 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     .end local v0    # "viewable":Z
     .end local v1    # "child":Lcom/winlator/xserver/Window;
     .end local v2    # "frameRatingWindow":Lcom/winlator/xserver/Window;
-    :cond_9
-    goto :goto_3
+    :cond_97
+    goto :goto_a9
 
     .line 1106
-    :cond_a
+    :cond_98
     iget v0, p1, Lcom/winlator/xserver/XResource;->id:I
 
     iget v1, p0, Lcom/winlator/XServerDisplayActivity;->frameRatingWindowId:I
 
-    if-ne v0, v1, :cond_b
+    if-ne v0, v1, :cond_a9
 
     .line 1107
     const/4 v0, -0x1
@@ -5478,13 +5277,13 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {p0, v0}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
     .line 1110
-    :cond_b
-    :goto_3
+    :cond_a9
+    :goto_a9
     return-void
 .end method
 
 .method public dispatchGenericMotionEvent(Landroid/view/MotionEvent;)Z
-    .locals 1
+    .registers 3
     .param p1, "event"    # Landroid/view/MotionEvent;
 
     .line 791
@@ -5494,7 +5293,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_18
 
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->touchpadView:Lcom/winlator/widget/TouchpadView;
 
@@ -5502,27 +5301,27 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_18
 
     invoke-super {p0, p1}, Landroid/app/Activity;->dispatchGenericMotionEvent(Landroid/view/MotionEvent;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_18
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_19
 
-    :cond_0
+    :cond_18
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_19
     return v0
 .end method
 
 .method public dispatchKeyEvent(Landroid/view/KeyEvent;)Z
-    .locals 1
+    .registers 3
     .param p1, "event"    # Landroid/view/KeyEvent;
 
     .line 796
@@ -5532,7 +5331,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_1a
 
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->winHandler:Lcom/winlator/winhandler/WinHandler;
 
@@ -5540,7 +5339,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_1a
 
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->xServer:Lcom/winlator/xserver/XServer;
 
@@ -5550,10 +5349,10 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_2a
 
     .line 797
-    :cond_0
+    :cond_1a
     invoke-virtual {p1}, Landroid/view/InputEvent;->getDevice()Landroid/view/InputDevice;
 
     move-result-object v0
@@ -5562,29 +5361,29 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_2c
 
     invoke-super {p0, p1}, Landroidx/appcompat/app/AppCompatActivity;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_2c
 
-    :cond_1
+    :cond_2a
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_2d
 
-    :cond_2
+    :cond_2c
     const/4 v0, 0x0
 
     .line 796
-    :goto_0
+    :goto_2d
     return v0
 .end method
 
 .method public getContainer()Lcom/winlator/container/Container;
-    .locals 1
+    .registers 2
 
     .line 1006
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
@@ -5593,7 +5392,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method public getDebugDialog()Lcom/winlator/contentdialog/DebugDialog;
-    .locals 1
+    .registers 2
 
     .line 1043
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->debugDialog:Lcom/winlator/contentdialog/DebugDialog;
@@ -5602,7 +5401,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method public getInputControlsView()Lcom/winlator/widget/InputControlsView;
-    .locals 1
+    .registers 2
 
     .line 801
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->inputControlsView:Lcom/winlator/widget/InputControlsView;
@@ -5611,12 +5410,12 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method public getOverrideEnvVars()Lcom/winlator/core/EnvVars;
-    .locals 1
+    .registers 2
 
     .line 1014
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->overrideEnvVars:Lcom/winlator/core/EnvVars;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_b
 
     new-instance v0, Lcom/winlator/core/EnvVars;
 
@@ -5625,14 +5424,14 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     iput-object v0, p0, Lcom/winlator/XServerDisplayActivity;->overrideEnvVars:Lcom/winlator/core/EnvVars;
 
     .line 1015
-    :cond_0
+    :cond_b
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->overrideEnvVars:Lcom/winlator/core/EnvVars;
 
     return-object v0
 .end method
 
 .method public getPreferences()Landroid/content/SharedPreferences;
-    .locals 1
+    .registers 2
 
     .line 423
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->preferences:Landroid/content/SharedPreferences;
@@ -5641,7 +5440,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method public getScreenEffectProfile()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 1047
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->screenEffectProfile:Ljava/lang/String;
@@ -5650,7 +5449,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method public getScreenInfo()Lcom/winlator/xserver/ScreenInfo;
-    .locals 1
+    .registers 2
 
     .line 1027
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->screenInfo:Lcom/winlator/xserver/ScreenInfo;
@@ -5659,7 +5458,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method public getWinHandler()Lcom/winlator/winhandler/WinHandler;
-    .locals 1
+    .registers 2
 
     .line 998
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->winHandler:Lcom/winlator/winhandler/WinHandler;
@@ -5668,7 +5467,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method public getXServer()Lcom/winlator/xserver/XServer;
-    .locals 1
+    .registers 2
 
     .line 994
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->xServer:Lcom/winlator/xserver/XServer;
@@ -5677,7 +5476,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method public getXServerView()Lcom/winlator/widget/XServerView;
-    .locals 1
+    .registers 2
 
     .line 1002
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->xServerView:Lcom/winlator/widget/XServerView;
@@ -5686,7 +5485,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method protected onActivityResult(IILandroid/content/Intent;)V
-    .locals 1
+    .registers 5
     .param p1, "requestCode"    # I
     .param p2, "resultCode"    # I
     .param p3, "data"    # Landroid/content/Intent;
@@ -5697,16 +5496,16 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     .line 288
     const/4 v0, 0x3
 
-    if-ne p1, v0, :cond_0
+    if-ne p1, v0, :cond_15
 
     const/4 v0, -0x1
 
-    if-ne p2, v0, :cond_0
+    if-ne p2, v0, :cond_15
 
     .line 289
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->editInputControlsCallback:Ljava/lang/Runnable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_15
 
     .line 290
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->editInputControlsCallback:Ljava/lang/Runnable;
@@ -5719,17 +5518,17 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     iput-object v0, p0, Lcom/winlator/XServerDisplayActivity;->editInputControlsCallback:Ljava/lang/Runnable;
 
     .line 294
-    :cond_0
+    :cond_15
     return-void
 .end method
 
 .method public onBackPressed()V
-    .locals 2
+    .registers 3
 
     .line 348
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->environment:Lcom/winlator/xenvironment/XEnvironment;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1a
 
     .line 349
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->drawerLayout:Landroidx/drawerlayout/widget/DrawerLayout;
@@ -5740,29 +5539,29 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_15
 
     .line 350
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->drawerLayout:Landroidx/drawerlayout/widget/DrawerLayout;
 
     invoke-virtual {v0, v1}, Landroidx/drawerlayout/widget/DrawerLayout;->openDrawer(I)V
 
-    goto :goto_0
+    goto :goto_1a
 
     .line 352
-    :cond_0
+    :cond_15
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->drawerLayout:Landroidx/drawerlayout/widget/DrawerLayout;
 
     invoke-virtual {v0}, Landroidx/drawerlayout/widget/DrawerLayout;->closeDrawers()V
 
     .line 354
-    :cond_1
-    :goto_0
+    :cond_1a
+    :goto_1a
     return-void
 .end method
 
 .method public onCreate(Landroid/os/Bundle;)V
-    .locals 19
+    .registers 21
     .param p1, "savedInstanceState"    # Landroid/os/Bundle;
 
     invoke-static/range {p0 .. p0}, Lcom/wuyou/WlCrash;->install(Landroid/content/Context;)V
@@ -5817,7 +5616,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 152
     .local v3, "useAndroidClipboardOnWine":Z
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_3a
 
     const-string v4, "clipboard"
 
@@ -5827,12 +5626,12 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     check-cast v4, Landroid/content/ClipboardManager;
 
-    goto :goto_0
+    goto :goto_3b
 
-    :cond_0
+    :cond_3a
     const/4 v4, 0x0
 
-    :goto_0
+    :goto_3b
     iput-object v4, v0, Lcom/winlator/XServerDisplayActivity;->clipboardManager:Landroid/content/ClipboardManager;
 
     .line 154
@@ -5882,7 +5681,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v6
 
-    if-nez v6, :cond_1
+    if-nez v6, :cond_77
 
     iget-object v6, v0, Lcom/winlator/XServerDisplayActivity;->preferences:Landroid/content/SharedPreferences;
 
@@ -5892,23 +5691,23 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v6
 
-    if-lt v6, v1, :cond_2
+    if-lt v6, v1, :cond_78
 
-    :cond_1
-    goto :goto_1
+    :cond_77
+    goto :goto_7a
 
-    :cond_2
+    :cond_78
     move v6, v5
 
-    goto :goto_2
+    goto :goto_7b
 
-    :goto_1
+    :goto_7a
     move v6, v1
 
     .line 161
     .local v6, "enableLogs":Z
-    :goto_2
-    if-eqz v6, :cond_3
+    :goto_7b
+    if-eqz v6, :cond_87
 
     new-instance v7, Lcom/winlator/contentdialog/DebugDialog;
 
@@ -5919,7 +5718,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-static {v7}, Lcom/winlator/core/ProcessHelper;->addDebugCallback(Lcom/winlator/core/Callback;)V
 
     .line 162
-    :cond_3
+    :cond_87
     invoke-virtual {v4}, Lcom/google/android/material/navigation/NavigationView;->getMenu()Landroid/view/Menu;
 
     move-result-object v7
@@ -5951,7 +5750,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     const-string v9, "exec_path"
 
-    if-nez v8, :cond_b
+    if-nez v8, :cond_260
 
     .line 169
     new-instance v8, Lcom/winlator/container/ContainerManager;
@@ -6002,7 +5801,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 174
     .local v10, "wineprefixNeedsUpdate":Z
-    if-eqz v10, :cond_4
+    if-eqz v10, :cond_e4
 
     .line 175
     const v1, 0x7f10019a
@@ -6020,7 +5819,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     return-void
 
     .line 188
-    :cond_4
+    :cond_e4
     new-instance v11, Lcom/winlator/core/Win32AppWorkarounds;
 
     invoke-direct {v11, v0}, Lcom/winlator/core/Win32AppWorkarounds;-><init>(Lcom/winlator/XServerDisplayActivity;)V
@@ -6047,7 +5846,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     sget-object v13, Lcom/winlator/core/WineInfo;->MAIN_WINE_INFO:Lcom/winlator/core/WineInfo;
 
-    if-eq v12, v13, :cond_5
+    if-eq v12, v13, :cond_106
 
     iget-object v12, v0, Lcom/winlator/XServerDisplayActivity;->rootFS:Lcom/winlator/xenvironment/RootFS;
 
@@ -6058,7 +5857,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v12, v13}, Lcom/winlator/xenvironment/RootFS;->setWinePath(Ljava/lang/String;)V
 
     .line 195
-    :cond_5
+    :cond_106
     invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
     move-result-object v12
@@ -6071,13 +5870,13 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 196
     .local v12, "shortcutPath":Ljava/lang/String;
-    if-eqz v12, :cond_6
+    if-eqz v12, :cond_126
 
     invoke-virtual {v12}, Ljava/lang/String;->isEmpty()Z
 
     move-result v13
 
-    if-nez v13, :cond_6
+    if-nez v13, :cond_126
 
     new-instance v13, Lcom/winlator/container/Shortcut;
 
@@ -6092,7 +5891,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     iput-object v13, v0, Lcom/winlator/XServerDisplayActivity;->shortcut:Lcom/winlator/container/Shortcut;
 
     .line 198
-    :cond_6
+    :cond_126
     iget-object v13, v0, Lcom/winlator/XServerDisplayActivity;->container:Lcom/winlator/container/Container;
 
     invoke-virtual {v13}, Lcom/winlator/container/Container;->getGraphicsDriver()Ljava/lang/String;
@@ -6175,7 +5974,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     .line 207
     iget-object v1, v0, Lcom/winlator/XServerDisplayActivity;->shortcut:Lcom/winlator/container/Shortcut;
 
-    if-eqz v1, :cond_9
+    if-eqz v1, :cond_22a
 
     .line 208
     iget-object v1, v0, Lcom/winlator/XServerDisplayActivity;->shortcut:Lcom/winlator/container/Shortcut;
@@ -6342,7 +6141,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v3
 
-    if-nez v3, :cond_7
+    if-nez v3, :cond_20f
 
     iget-object v3, v0, Lcom/winlator/XServerDisplayActivity;->winHandler:Lcom/winlator/winhandler/WinHandler;
 
@@ -6355,7 +6154,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v3, v4}, Lcom/winlator/winhandler/GamepadHandler;->setDInputMapperType(B)V
 
     .line 220
-    :cond_7
+    :cond_20f
     iget-object v3, v0, Lcom/winlator/XServerDisplayActivity;->win32AppWorkarounds:Lcom/winlator/core/Win32AppWorkarounds;
 
     iget-object v4, v0, Lcom/winlator/XServerDisplayActivity;->shortcut:Lcom/winlator/container/Shortcut;
@@ -6366,34 +6165,34 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v4
 
-    if-nez v4, :cond_8
+    if-nez v4, :cond_220
 
     iget-object v4, v0, Lcom/winlator/XServerDisplayActivity;->shortcut:Lcom/winlator/container/Shortcut;
 
     iget-object v4, v4, Lcom/winlator/container/Shortcut;->wmClass:Ljava/lang/String;
 
-    goto :goto_3
+    goto :goto_224
 
-    :cond_8
+    :cond_220
     iget-object v4, v0, Lcom/winlator/XServerDisplayActivity;->shortcut:Lcom/winlator/container/Shortcut;
 
     iget-object v4, v4, Lcom/winlator/container/Shortcut;->path:Ljava/lang/String;
 
-    :goto_3
+    :goto_224
     invoke-virtual {v3, v4}, Lcom/winlator/core/Win32AppWorkarounds;->applyStartupWorkarounds(Ljava/lang/String;)V
 
     .line 221
     .end local v1    # "dinputMapperType":Ljava/lang/String;
     move-object/from16 v1, v16
 
-    goto :goto_4
+    goto :goto_247
 
     .line 223
     .end local v17    # "useAndroidClipboardOnWine":Z
     .end local v18    # "navigationView":Lcom/google/android/material/navigation/NavigationView;
     .restart local v3    # "useAndroidClipboardOnWine":Z
     .restart local v4    # "navigationView":Lcom/google/android/material/navigation/NavigationView;
-    :cond_9
+    :cond_22a
     move/from16 v17, v3
 
     move-object/from16 v18, v4
@@ -6412,7 +6211,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v3
 
-    if-eqz v3, :cond_a
+    if-eqz v3, :cond_245
 
     iget-object v3, v0, Lcom/winlator/XServerDisplayActivity;->win32AppWorkarounds:Lcom/winlator/core/Win32AppWorkarounds;
 
@@ -6428,12 +6227,12 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 227
     .end local v1    # "intent":Landroid/content/Intent;
-    :cond_a
+    :cond_245
     move-object/from16 v1, v16
 
     .end local v16    # "graphicsDriverConfig":Ljava/lang/String;
     .local v1, "graphicsDriverConfig":Ljava/lang/String;
-    :goto_4
+    :goto_247
     invoke-static {v13}, Lcom/winlator/container/GraphicsDrivers;->parseIdentifiers(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v3
@@ -6461,7 +6260,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     iput-object v3, v0, Lcom/winlator/XServerDisplayActivity;->dxwrapperConfig:[Lcom/winlator/core/KeyValueSet;
 
-    goto :goto_5
+    goto :goto_264
 
     .line 168
     .end local v1    # "graphicsDriverConfig":Ljava/lang/String;
@@ -6476,7 +6275,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     .end local v18    # "navigationView":Lcom/google/android/material/navigation/NavigationView;
     .restart local v3    # "useAndroidClipboardOnWine":Z
     .restart local v4    # "navigationView":Lcom/google/android/material/navigation/NavigationView;
-    :cond_b
+    :cond_260
     move/from16 v17, v3
 
     move-object/from16 v18, v4
@@ -6486,7 +6285,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     .end local v4    # "navigationView":Lcom/google/android/material/navigation/NavigationView;
     .restart local v17    # "useAndroidClipboardOnWine":Z
     .restart local v18    # "navigationView":Lcom/google/android/material/navigation/NavigationView;
-    :goto_5
+    :goto_264
     const v1, 0x7f100176
 
     invoke-virtual {v2, v1}, Lcom/winlator/core/PreloaderDialog;->show(I)V
@@ -6517,7 +6316,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     .line 238
     iget-object v1, v0, Lcom/winlator/XServerDisplayActivity;->shortcut:Lcom/winlator/container/Shortcut;
 
-    if-nez v1, :cond_c
+    if-nez v1, :cond_28f
 
     invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
@@ -6527,20 +6326,20 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v1
 
-    if-eqz v1, :cond_d
+    if-eqz v1, :cond_290
 
-    :cond_c
-    goto :goto_6
+    :cond_28f
+    goto :goto_292
 
-    :cond_d
+    :cond_290
     const/4 v1, 0x0
 
-    goto :goto_7
+    goto :goto_293
 
-    :goto_6
+    :goto_292
     const/4 v1, 0x1
 
-    :goto_7
+    :goto_293
     const/4 v3, 0x2
 
     new-array v3, v3, [Z
@@ -6586,7 +6385,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method protected onDestroy()V
-    .locals 1
+    .registers 2
 
     .line 340
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->winHandler:Lcom/winlator/winhandler/WinHandler;
@@ -6596,14 +6395,14 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     .line 341
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->environment:Lcom/winlator/xenvironment/XEnvironment;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->environment:Lcom/winlator/xenvironment/XEnvironment;
 
     invoke-virtual {v0}, Lcom/winlator/xenvironment/XEnvironment;->stopEnvironmentComponents()V
 
     .line 342
-    :cond_0
+    :cond_e
     invoke-static {p0}, Lcom/winlator/services/ForegroundService;->stopSession(Landroid/content/Context;)V
 
     .line 343
@@ -6614,7 +6413,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method public onNavigationItemSelected(Landroid/view/MenuItem;)Z
-    .locals 4
+    .registers 6
     .param p1, "item"    # Landroid/view/MenuItem;
 
     .line 358
@@ -6630,19 +6429,19 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v1
 
-    sparse-switch v1, :sswitch_data_0
+    sparse-switch v1, :sswitch_data_c6
 
-    goto/16 :goto_0
+    goto/16 :goto_c3
 
     .line 413
-    :sswitch_0
+    :sswitch_f
     invoke-direct {p0}, Lcom/winlator/XServerDisplayActivity;->showTouchpadHelpDialog()V
 
     .line 414
-    goto/16 :goto_0
+    goto/16 :goto_c3
 
     .line 369
-    :sswitch_1
+    :sswitch_14
     invoke-virtual {v0}, Lcom/winlator/renderer/GLRenderer;->toggleFullscreen()V
 
     .line 370
@@ -6651,10 +6450,10 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v1}, Landroidx/drawerlayout/widget/DrawerLayout;->closeDrawers()V
 
     .line 371
-    goto/16 :goto_0
+    goto/16 :goto_c3
 
     .line 373
-    :sswitch_2
+    :sswitch_1e
     new-instance v1, Lcom/winlator/winhandler/TaskManagerDialog;
 
     invoke-direct {v1, p0}, Lcom/winlator/winhandler/TaskManagerDialog;-><init>(Lcom/winlator/XServerDisplayActivity;)V
@@ -6667,10 +6466,10 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v1}, Landroidx/drawerlayout/widget/DrawerLayout;->closeDrawers()V
 
     .line 375
-    goto/16 :goto_0
+    goto/16 :goto_c3
 
     .line 398
-    :sswitch_3
+    :sswitch_2d
     new-instance v1, Lcom/winlator/contentdialog/ScreenEffectDialog;
 
     invoke-direct {v1, p0}, Lcom/winlator/contentdialog/ScreenEffectDialog;-><init>(Lcom/winlator/XServerDisplayActivity;)V
@@ -6683,10 +6482,10 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v1}, Landroidx/drawerlayout/widget/DrawerLayout;->closeDrawers()V
 
     .line 400
-    goto/16 :goto_0
+    goto/16 :goto_c3
 
     .line 402
-    :sswitch_4
+    :sswitch_3c
     new-instance v1, Landroid/app/PictureInPictureParams$Builder;
 
     invoke-direct {v1}, Landroid/app/PictureInPictureParams$Builder;-><init>()V
@@ -6717,14 +6516,14 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v2}, Landroidx/drawerlayout/widget/DrawerLayout;->closeDrawers()V
 
     .line 407
-    goto :goto_0
+    goto :goto_c3
 
     .line 381
     .end local v1    # "pipParams":Landroid/app/PictureInPictureParams;
-    :sswitch_5
+    :sswitch_58
     iget-object v1, p0, Lcom/winlator/XServerDisplayActivity;->magnifierView:Lcom/winlator/widget/MagnifierView;
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_8e
 
     .line 382
     const v1, 0x7f09005f
@@ -6777,16 +6576,16 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 395
     .end local v1    # "container":Landroid/widget/FrameLayout;
-    :cond_0
+    :cond_8e
     iget-object v1, p0, Lcom/winlator/XServerDisplayActivity;->drawerLayout:Landroidx/drawerlayout/widget/DrawerLayout;
 
     invoke-virtual {v1}, Landroidx/drawerlayout/widget/DrawerLayout;->closeDrawers()V
 
     .line 396
-    goto :goto_0
+    goto :goto_c3
 
     .line 409
-    :sswitch_6
+    :sswitch_94
     iget-object v1, p0, Lcom/winlator/XServerDisplayActivity;->debugDialog:Lcom/winlator/contentdialog/DebugDialog;
 
     invoke-virtual {v1}, Landroid/app/Dialog;->show()V
@@ -6797,10 +6596,10 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v1}, Landroidx/drawerlayout/widget/DrawerLayout;->closeDrawers()V
 
     .line 411
-    goto :goto_0
+    goto :goto_c3
 
     .line 361
-    :sswitch_7
+    :sswitch_9f
     invoke-virtual {p0}, Lcom/winlator/XServerDisplayActivity;->wlShowKeyboard()V
 
     .line 362
@@ -6809,10 +6608,10 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v1}, Landroidx/drawerlayout/widget/DrawerLayout;->closeDrawers()V
 
     .line 363
-    goto :goto_0
+    goto :goto_c3
 
     .line 365
-    :sswitch_8
+    :sswitch_a8
     invoke-direct {p0}, Lcom/winlator/XServerDisplayActivity;->showInputControlsDialog()V
 
     .line 366
@@ -6821,16 +6620,16 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v1}, Landroidx/drawerlayout/widget/DrawerLayout;->closeDrawers()V
 
     .line 367
-    goto :goto_0
+    goto :goto_c3
 
     .line 416
-    :sswitch_9
+    :sswitch_b1
     invoke-direct {p0}, Lcom/winlator/XServerDisplayActivity;->exit()V
 
-    goto :goto_0
+    goto :goto_c3
 
     .line 377
-    :sswitch_a
+    :sswitch_b5
     new-instance v1, Lcom/winlator/contentdialog/ActiveWindowsDialog;
 
     invoke-direct {v1, p0}, Lcom/winlator/contentdialog/ActiveWindowsDialog;-><init>(Lcom/winlator/XServerDisplayActivity;)V
@@ -6846,31 +6645,31 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     nop
 
     .line 419
-    :goto_0
+    :goto_c3
     const/4 v1, 0x1
 
     return v1
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_c6
     .sparse-switch
-        0x7f0901d6 -> :sswitch_a
-        0x7f0901e2 -> :sswitch_9
-        0x7f0901e6 -> :sswitch_8
-        0x7f0901e8 -> :sswitch_7
-        0x7f0901ea -> :sswitch_6
-        0x7f0901eb -> :sswitch_5
-        0x7f0901ef -> :sswitch_4
-        0x7f0901f3 -> :sswitch_3
-        0x7f0901f6 -> :sswitch_2
-        0x7f0901f7 -> :sswitch_1
-        0x7f0901f8 -> :sswitch_0
+        0x7f0901d6 -> :sswitch_b5
+        0x7f0901e2 -> :sswitch_b1
+        0x7f0901e6 -> :sswitch_a8
+        0x7f0901e8 -> :sswitch_9f
+        0x7f0901ea -> :sswitch_94
+        0x7f0901eb -> :sswitch_58
+        0x7f0901ef -> :sswitch_3c
+        0x7f0901f3 -> :sswitch_2d
+        0x7f0901f6 -> :sswitch_1e
+        0x7f0901f7 -> :sswitch_14
+        0x7f0901f8 -> :sswitch_f
     .end sparse-switch
 .end method
 
 .method public onPause()V
-    .locals 1
+    .registers 2
 
     .line 324
     invoke-static {p0}, Lcom/winlator/services/ForegroundService;->onPauseSession(Landroid/content/Context;)V
@@ -6881,13 +6680,13 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     .line 326
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->environment:Lcom/winlator/xenvironment/XEnvironment;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1a
 
     invoke-virtual {p0}, Landroid/app/Activity;->isInPictureInPictureMode()Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_1a
 
     .line 327
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->environment:Lcom/winlator/xenvironment/XEnvironment;
@@ -6900,12 +6699,12 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v0}, Landroid/opengl/GLSurfaceView;->onPause()V
 
     .line 330
-    :cond_0
+    :cond_1a
     return-void
 .end method
 
 .method public onPictureInPictureModeChanged(ZLandroid/content/res/Configuration;)V
-    .locals 0
+    .registers 3
     .param p1, "isInPictureInPictureMode"    # Z
     .param p2, "newConfig"    # Landroid/content/res/Configuration;
 
@@ -6920,7 +6719,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method public onResume()V
-    .locals 1
+    .registers 2
 
     .line 314
     invoke-super {p0}, Landroidx/fragment/app/FragmentActivity;->onResume()V
@@ -6928,7 +6727,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     .line 315
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->environment:Lcom/winlator/xenvironment/XEnvironment;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_11
 
     .line 316
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->xServerView:Lcom/winlator/widget/XServerView;
@@ -6941,7 +6740,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
     invoke-virtual {v0}, Lcom/winlator/xenvironment/XEnvironment;->onResume()V
 
     .line 319
-    :cond_0
+    :cond_11
     invoke-static {p0}, Lcom/winlator/services/ForegroundService;->onResumeSession(Landroid/content/Context;)V
 
     .line 320
@@ -6949,33 +6748,33 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method public onWindowFocusChanged(Z)V
-    .locals 3
+    .registers 5
     .param p1, "hasFocus"    # Z
 
     .line 298
     invoke-super {p0, p1}, Landroid/app/Activity;->onWindowFocusChanged(Z)V
 
     .line 300
-    if-eqz p1, :cond_1
+    if-eqz p1, :cond_3e
 
     .line 301
     iget-boolean v0, p0, Lcom/winlator/XServerDisplayActivity;->capturePointerOnExternalMouse:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->touchpadView:Lcom/winlator/widget/TouchpadView;
 
     invoke-virtual {v0}, Landroid/view/View;->requestPointerCapture()V
 
     .line 303
-    :cond_0
+    :cond_e
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->winHandler:Lcom/winlator/winhandler/WinHandler;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_3e
 
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->clipboardManager:Landroid/content/ClipboardManager;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_3e
 
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->clipboardManager:Landroid/content/ClipboardManager;
 
@@ -6983,7 +6782,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_3e
 
     .line 304
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->clipboardManager:Landroid/content/ClipboardManager;
@@ -6994,13 +6793,13 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 305
     .local v0, "primaryClip":Landroid/content/ClipData;
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_3e
 
     invoke-virtual {v0}, Landroid/content/ClipData;->getItemCount()I
 
     move-result v1
 
-    if-lez v1, :cond_1
+    if-lez v1, :cond_3e
 
     .line 306
     iget-object v1, p0, Lcom/winlator/XServerDisplayActivity;->winHandler:Lcom/winlator/winhandler/WinHandler;
@@ -7023,12 +6822,12 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 310
     .end local v0    # "primaryClip":Landroid/content/ClipData;
-    :cond_1
+    :cond_3e
     return-void
 .end method
 
 .method public setDXWrapper(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "dxwrapper"    # Ljava/lang/String;
 
     .line 1023
@@ -7039,7 +6838,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method public setScreenEffectProfile(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "screenEffectProfile"    # Ljava/lang/String;
 
     .line 1051
@@ -7050,7 +6849,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method public setScreenInfo(Lcom/winlator/xserver/ScreenInfo;)V
-    .locals 0
+    .registers 2
     .param p1, "screenInfo"    # Lcom/winlator/xserver/ScreenInfo;
 
     .line 1031
@@ -7061,7 +6860,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method public setWinComponents(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "wincomponents"    # Ljava/lang/String;
 
     .line 1039
@@ -7072,7 +6871,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 .end method
 
 .method public verifyUserRegistry()Z
-    .locals 6
+    .registers 7
 
     .line 1113
     new-instance v0, Ljava/io/File;
@@ -7111,7 +6910,7 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_41
 
     .line 1117
     new-instance v2, Lcom/winlator/core/WineRegistryEditor;
@@ -7120,14 +6919,14 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 1118
     .local v2, "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :try_start_0
+    :try_start_28
     const-string v4, "Software\\Wow6432Node\\Wine"
 
     const/4 v5, 0x1
 
     invoke-virtual {v2, v4, v5}, Lcom/winlator/core/WineRegistryEditor;->removeKey(Ljava/lang/String;Z)Z
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_2e
+    .catchall {:try_start_28 .. :try_end_2e} :catchall_37
 
     .line 1119
     invoke-virtual {v2}, Lcom/winlator/core/WineRegistryEditor;->close()V
@@ -7143,28 +6942,211 @@ invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 1117
     .restart local v2    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :catchall_0
+    :catchall_37
     move-exception v3
 
-    :try_start_1
+    :try_start_38
     invoke-virtual {v2}, Lcom/winlator/core/WineRegistryEditor;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_3b
+    .catchall {:try_start_38 .. :try_end_3b} :catchall_3c
 
-    goto :goto_0
+    goto :goto_40
 
-    :catchall_1
+    :catchall_3c
     move-exception v4
 
     invoke-virtual {v3, v4}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_0
+    :goto_40
     throw v3
 
     .line 1124
     .end local v2    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :cond_0
+    :cond_41
     const/4 v2, 0x0
 
     return v2
+.end method
+
+.method public wlGetHiddenInput()Lcom/wuyou/WlHiddenEditText;
+    .registers 2
+
+    iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->wlHiddenInput:Landroid/widget/EditText;
+
+    if-nez v0, :cond_6
+
+    const/4 v0, 0x0
+
+    return-object v0
+
+    :cond_6
+    check-cast v0, Lcom/wuyou/WlHiddenEditText;
+
+    return-object v0
+.end method
+
+.method public wlHideKeyboard()V
+    .registers 2
+
+    invoke-static {p0}, Lcom/wuyou/WlKeyboardHelper;->hide(Lcom/winlator/XServerDisplayActivity;)V
+
+    return-void
+.end method
+
+.method public wlSendText(Ljava/lang/String;)V
+    .registers 6
+    .param p1, "text"    # Ljava/lang/String;
+
+    if-nez p1, :cond_3
+
+    return-void
+
+    :cond_3
+    const-string v0, "wuyou_send.txt"
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "recv len="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v2, " cp="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/4 v2, 0x0
+
+    :goto_1c
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v3
+
+    if-ge v2, v3, :cond_31
+
+    invoke-virtual {p1, v2}, Ljava/lang/String;->charAt(I)C
+
+    move-result v3
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    const-string v3, "|"
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_1c
+
+    :cond_31
+    const-string v2, ""
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/wuyou/WlLog;->w(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->xServer:Lcom/winlator/xserver/XServer;
+
+    invoke-static {v0, p1}, Lcom/wuyou/WlTextInjector;->inject(Lcom/winlator/xserver/XServer;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public wlShowKeyboard()V
+    .registers 7
+
+    iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->wlHiddenInput:Landroid/widget/EditText;
+
+    if-nez v0, :cond_28
+
+    new-instance v0, Lcom/wuyou/WlHiddenEditText;
+
+    invoke-direct {v0, p0}, Lcom/wuyou/WlHiddenEditText;-><init>(Landroid/content/Context;)V
+
+    new-instance v1, Lcom/wuyou/WlImeBridgeSink;
+
+    invoke-direct {v1, p0}, Lcom/wuyou/WlImeBridgeSink;-><init>(Lcom/winlator/XServerDisplayActivity;)V
+
+    invoke-virtual {v0, v1}, Lcom/wuyou/WlHiddenEditText;->setTextSink(Lcom/wuyou/WlImeBridge$WlTextSink;)V
+
+    const v2, 0x7f09005f
+
+    invoke-virtual {p0, v2}, Landroidx/appcompat/app/AppCompatActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v2
+
+    if-nez v2, :cond_1b
+
+    return-void
+
+    :cond_1b
+    check-cast v2, Landroid/view/ViewGroup;
+
+    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v4, 0x1
+
+    invoke-direct {v3, v4, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v2, v0, v3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    iput-object v0, p0, Lcom/winlator/XServerDisplayActivity;->wlHiddenInput:Landroid/widget/EditText;
+
+    :cond_28
+    iget-object v0, p0, Lcom/winlator/XServerDisplayActivity;->wlHiddenInput:Landroid/widget/EditText;
+
+    if-nez v0, :cond_2d
+
+    return-void
+
+    :cond_2d
+    invoke-virtual {v0}, Landroid/view/View;->requestFocus()Z
+
+    const-string v1, "input_method"
+
+    invoke-virtual {p0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/view/inputmethod/InputMethodManager;
+
+    if-nez v1, :cond_3b
+
+    return-void
+
+    :cond_3b
+    const/4 v2, 0x2
+
+    invoke-virtual {v1, v0, v2}, Landroid/view/inputmethod/InputMethodManager;->showSoftInput(Landroid/view/View;I)Z
+
+    move-result v2
+
+    const-string v3, "wuyou_kb.txt"
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "showSoftInput="
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v3, v4}, Lcom/wuyou/WlLog;->w(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
 .end method

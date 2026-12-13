@@ -2782,6 +2782,8 @@
     <public type="id" name="wl_boot_version" id="0x7f0902d7" />
     <public type="id" name="wl_boot_ring" id="0x7f0902d8" />
     <public type="id" name="CBWlSnapToTouch" id="0x7f0902d9" />
+    <public type="id" name="CBWlDirectMapping" id="0x7f0902da" />
+    <public type="id" name="CBWlImeSuggestions" id="0x7f0902db" />
     <public type="integer" name="abc_config_activityDefaultDur" id="0x7f0a0000" />
     <public type="integer" name="abc_config_activityShortDur" id="0x7f0a0001" />
     <public type="integer" name="app_bar_elevation_anim_duration" id="0x7f0a0002" />
@@ -3480,6 +3482,21 @@
     <public type="string" name="wl_empty_containers" id="0x7f1001b9" />
     <public type="string" name="wl_boot_version" id="0x7f1001ba" />
     <public type="string" name="wl_snap_to_touch" id="0x7f1001bb" />
+    <public type="string" name="wl_keyboard_toast" id="0x7f1001bc" />
+    <public type="string" name="touchpad_help_keyboard_title" id="0x7f1001bd" />
+    <public type="string" name="touchpad_help_keyboard_description" id="0x7f1001be" />
+    <public type="string" name="direct_mapping" id="0x7f1001bf" />
+    <public type="string" name="direct_mapping_enabled" id="0x7f1001c0" />
+    <public type="string" name="direct_mapping_disabled" id="0x7f1001c1" />
+    <public type="string" name="wl_containers_empty_title" id="0x7f1001c2" />
+    <public type="string" name="wl_containers_hint" id="0x7f1001c3" />
+    <public type="string" name="wl_containers_title" id="0x7f1001c4" />
+    <public type="string" name="wl_ime_suggestions" id="0x7f1001c5" />
+    <public type="string" name="wl_ime_suggestions_desc" id="0x7f1001c6" />
+    <public type="string" name="wl_section_basic" id="0x7f1001c7" />
+    <public type="string" name="wl_section_desktop" id="0x7f1001c8" />
+    <public type="string" name="wl_section_drives" id="0x7f1001c9" />
+    <public type="string" name="wl_section_runtime" id="0x7f1001ca" />
     <public type="style" name="AlertDialog.AppCompat" id="0x7f110000" />
     <public type="style" name="AlertDialog.AppCompat.Light" id="0x7f110001" />
     <public type="style" name="AndroidThemeColorAccentYellow" id="0x7f110002" />
@@ -4271,6 +4288,7 @@
     <public type="style" name="Animation.Winlator.Activity" id="0x7f110316" />
     <public type="style" name="Animation.Winlator.Dialog" id="0x7f110317" />
     <public type="style" name="Animation.Winlator.Popup" id="0x7f110318" />
+    <public type="style" name="FieldCaption" id="0x7f110319" />
     <public type="style" name="Base.V28.Theme.AppCompat" id="0x7f110097" />
     <public type="style" name="Base.V28.Theme.AppCompat.Light" id="0x7f110098" />
     <public type="xml" name="file_paths" id="0x7f130000" />
@@ -4279,11 +4297,4 @@
     <public type="xml" name="standalone_badge_gravity_bottom_start" id="0x7f130003" />
     <public type="xml" name="standalone_badge_gravity_top_start" id="0x7f130004" />
     <public type="xml" name="standalone_badge_offset" id="0x7f130005" />
-    <public type="string" name="wl_keyboard_toast" id="0x7f1001bc" />
-    <public type="string" name="touchpad_help_keyboard_title" id="0x7f1001bd" />
-    <public type="string" name="touchpad_help_keyboard_description" id="0x7f1001be" />
-    <public type="string" name="direct_mapping" id="0x7f1001bf" />
-    <public type="string" name="direct_mapping_enabled" id="0x7f1001c0" />
-    <public type="string" name="direct_mapping_disabled" id="0x7f1001c1" />
-    <public type="id" name="CBWlDirectMapping" id="0x7f0902da" />
 </resources>

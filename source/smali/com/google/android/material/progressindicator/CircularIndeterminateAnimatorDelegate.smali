@@ -35,7 +35,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 4
+    .registers 4
 
     .line 44
     const/16 v0, 0xa8c
@@ -106,7 +106,7 @@
 .end method
 
 .method public constructor <init>(Lcom/google/android/material/progressindicator/CircularProgressIndicatorSpec;)V
-    .locals 1
+    .registers 3
     .param p1, "spec"    # Lcom/google/android/material/progressindicator/CircularProgressIndicatorSpec;
 
     .line 67
@@ -139,7 +139,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;
 
     .line 34
@@ -149,7 +149,7 @@
 .end method
 
 .method static synthetic access$002(Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;
     .param p1, "x1"    # I
 
@@ -160,7 +160,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;)Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;
 
     .line 34
@@ -170,7 +170,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;)F
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;
 
     .line 34
@@ -182,7 +182,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;)F
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;
 
     .line 34
@@ -194,7 +194,7 @@
 .end method
 
 .method static synthetic access$400(Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;F)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;
     .param p1, "x1"    # F
 
@@ -205,7 +205,7 @@
 .end method
 
 .method private getAnimationFraction()F
-    .locals 1
+    .registers 2
 
     .line 214
     iget v0, p0, Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;->animationFraction:F
@@ -214,7 +214,7 @@
 .end method
 
 .method private getCompleteEndFraction()F
-    .locals 1
+    .registers 2
 
     .line 227
     iget v0, p0, Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;->completeEndFraction:F
@@ -223,21 +223,21 @@
 .end method
 
 .method private maybeInitializeAnimators()V
-    .locals 4
+    .registers 5
 
     .line 85
     const/4 v0, 0x2
 
     iget-object v1, p0, Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;->animator:Landroid/animation/ObjectAnimator;
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_2f
 
     .line 87
     sget-object v1, Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;->ANIMATION_FRACTION:Landroid/util/Property;
 
     new-array v2, v0, [F
 
-    fill-array-data v2, :array_0
+    fill-array-data v2, :array_5a
 
     invoke-static {p0, v1, v2}, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Landroid/util/Property;[F)Landroid/animation/ObjectAnimator;
 
@@ -276,17 +276,17 @@
     invoke-virtual {v1, v2}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
     .line 102
-    :cond_0
+    :cond_2f
     iget-object v1, p0, Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;->completeEndAnimator:Landroid/animation/ObjectAnimator;
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_58
 
     .line 103
     sget-object v1, Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;->COMPLETE_END_FRACTION:Landroid/util/Property;
 
     new-array v0, v0, [F
 
-    fill-array-data v0, :array_1
+    fill-array-data v0, :array_62
 
     invoke-static {p0, v1, v0}, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Landroid/util/Property;[F)Landroid/animation/ObjectAnimator;
 
@@ -318,18 +318,18 @@
     invoke-virtual {v0, v1}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
     .line 116
-    :cond_1
+    :cond_58
     return-void
 
     nop
 
-    :array_0
+    :array_5a
     .array-data 4
         0x0
         0x3f800000    # 1.0f
     .end array-data
 
-    :array_1
+    :array_62
     .array-data 4
         0x0
         0x3f800000    # 1.0f
@@ -337,17 +337,17 @@
 .end method
 
 .method private maybeUpdateSegmentColors(I)V
-    .locals 11
+    .registers 13
     .param p1, "playtime"    # I
 
     .line 182
     const/4 v0, 0x0
 
     .local v0, "cycleIndex":I
-    :goto_0
+    :goto_1
     const/4 v1, 0x4
 
-    if-ge v0, v1, :cond_1
+    if-ge v0, v1, :cond_6d
 
     .line 183
     sget-object v1, Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;->DELAY_TO_FADE_IN_MS:[I
@@ -367,13 +367,13 @@
 
     cmpl-float v2, v1, v2
 
-    if-ltz v2, :cond_0
+    if-ltz v2, :cond_6a
 
     const/high16 v2, 0x3f800000    # 1.0f
 
     cmpg-float v2, v1, v2
 
-    if-gtz v2, :cond_0
+    if-gtz v2, :cond_6a
 
     .line 186
     iget v2, p0, Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;->indicatorColorIndexOffset:I
@@ -478,7 +478,7 @@
     aput v8, v7, v9
 
     .line 198
-    goto :goto_1
+    goto :goto_6d
 
     .line 182
     .end local v1    # "timeFraction":F
@@ -487,20 +487,20 @@
     .end local v4    # "startColor":I
     .end local v5    # "endColor":I
     .end local v6    # "colorFraction":F
-    :cond_0
+    :cond_6a
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_1
 
     .line 201
     .end local v0    # "cycleIndex":I
-    :cond_1
-    :goto_1
+    :cond_6d
+    :goto_6d
     return-void
 .end method
 
 .method private setCompleteEndFraction(F)V
-    .locals 0
+    .registers 2
     .param p1, "fraction"    # F
 
     .line 231
@@ -511,7 +511,7 @@
 .end method
 
 .method private updateSegmentPositions(I)V
-    .locals 9
+    .registers 11
     .param p1, "playtime"    # I
 
     .line 159
@@ -546,10 +546,10 @@
     const/4 v0, 0x0
 
     .local v0, "cycleIndex":I
-    :goto_0
+    :goto_16
     const/4 v1, 0x4
 
-    if-ge v0, v1, :cond_0
+    if-ge v0, v1, :cond_4c
 
     .line 164
     sget-object v1, Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;->DELAY_TO_EXPAND_IN_MS:[I
@@ -614,9 +614,9 @@
     .end local v1    # "fraction":F
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_16
 
-    :cond_0
+    :cond_4c
     nop
 
     .line 174
@@ -670,12 +670,12 @@
 
 # virtual methods
 .method cancelAnimatorImmediately()V
-    .locals 1
+    .registers 2
 
     .line 120
     iget-object v0, p0, Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;->animator:Landroid/animation/ObjectAnimator;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     .line 121
     iget-object v0, p0, Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;->animator:Landroid/animation/ObjectAnimator;
@@ -683,12 +683,12 @@
     invoke-virtual {v0}, Landroid/animation/Animator;->cancel()V
 
     .line 123
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method public invalidateSpecValues()V
-    .locals 0
+    .registers 1
 
     .line 141
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;->resetPropertiesForNewStart()V
@@ -698,7 +698,7 @@
 .end method
 
 .method public registerAnimatorsCompleteCallback(Landroidx/vectordrawable/graphics/drawable/Animatable2Compat$AnimationCallback;)V
-    .locals 0
+    .registers 2
     .param p1, "callback"    # Landroidx/vectordrawable/graphics/drawable/Animatable2Compat$AnimationCallback;
 
     .line 146
@@ -709,7 +709,7 @@
 .end method
 
 .method requestCancelAnimatorAfterCurrentCycle()V
-    .locals 1
+    .registers 2
 
     .line 128
     iget-object v0, p0, Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;->completeEndAnimator:Landroid/animation/ObjectAnimator;
@@ -718,39 +718,39 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     .line 129
     return-void
 
     .line 132
-    :cond_0
+    :cond_9
     iget-object v0, p0, Lcom/google/android/material/progressindicator/IndeterminateAnimatorDelegate;->drawable:Lcom/google/android/material/progressindicator/IndeterminateDrawable;
 
     invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->isVisible()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_17
 
     .line 133
     iget-object v0, p0, Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;->completeEndAnimator:Landroid/animation/ObjectAnimator;
 
     invoke-virtual {v0}, Landroid/animation/ObjectAnimator;->start()V
 
-    goto :goto_0
+    goto :goto_1a
 
     .line 135
-    :cond_1
+    :cond_17
     invoke-virtual {p0}, Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;->cancelAnimatorImmediately()V
 
     .line 137
-    :goto_0
+    :goto_1a
     return-void
 .end method
 
 .method resetPropertiesForNewStart()V
-    .locals 4
+    .registers 5
 
     .line 205
     const/4 v0, 0x0
@@ -789,7 +789,7 @@
 .end method
 
 .method setAnimationFraction(F)V
-    .locals 2
+    .registers 4
     .param p1, "fraction"    # F
 
     .line 219
@@ -821,7 +821,7 @@
 .end method
 
 .method startAnimator()V
-    .locals 1
+    .registers 2
 
     .line 78
     invoke-direct {p0}, Lcom/google/android/material/progressindicator/CircularIndeterminateAnimatorDelegate;->maybeInitializeAnimators()V
@@ -839,7 +839,7 @@
 .end method
 
 .method public unregisterAnimatorsCompleteCallback()V
-    .locals 1
+    .registers 2
 
     .line 151
     const/4 v0, 0x0

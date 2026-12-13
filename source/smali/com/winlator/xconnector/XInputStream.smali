@@ -9,7 +9,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 13
     const-string v0, "winlator"
@@ -21,7 +21,7 @@
 .end method
 
 .method public constructor <init>(II)V
-    .locals 2
+    .registers 5
     .param p1, "clientFd"    # I
     .param p2, "initialCapacity"    # I
 
@@ -103,7 +103,7 @@
 
 # virtual methods
 .method public available()I
-    .locals 2
+    .registers 3
 
     .line 37
     iget-wide v0, p0, Lcom/winlator/xconnector/XInputStream;->nativePtr:J
@@ -116,7 +116,7 @@
 .end method
 
 .method public destroy()V
-    .locals 2
+    .registers 3
 
     .line 89
     iget-wide v0, p0, Lcom/winlator/xconnector/XInputStream;->nativePtr:J
@@ -128,7 +128,7 @@
 .end method
 
 .method public getActivePosition()I
-    .locals 2
+    .registers 3
 
     .line 29
     iget-wide v0, p0, Lcom/winlator/xconnector/XInputStream;->nativePtr:J
@@ -141,7 +141,7 @@
 .end method
 
 .method public getAncillaryFd()I
-    .locals 2
+    .registers 3
 
     .line 25
     iget-wide v0, p0, Lcom/winlator/xconnector/XInputStream;->nativePtr:J
@@ -154,17 +154,17 @@
 .end method
 
 .method public read([B)V
-    .locals 2
+    .registers 4
     .param p1, "result"    # [B
 
     .line 69
     const/4 v0, 0x0
 
     .local v0, "i":I
-    :goto_0
+    :goto_1
     array-length v1, p1
 
-    if-ge v0, v1, :cond_0
+    if-ge v0, v1, :cond_d
 
     invoke-virtual {p0}, Lcom/winlator/xconnector/XInputStream;->readByte()B
 
@@ -174,16 +174,16 @@
 
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_1
 
     .line 70
     .end local v0    # "i":I
-    :cond_0
+    :cond_d
     return-void
 .end method
 
 .method public readByte()B
-    .locals 2
+    .registers 3
 
     .line 41
     iget-wide v0, p0, Lcom/winlator/xconnector/XInputStream;->nativePtr:J
@@ -196,7 +196,7 @@
 .end method
 
 .method public readByteBuffer(I)Ljava/nio/ByteBuffer;
-    .locals 2
+    .registers 4
     .param p1, "length"    # I
 
     .line 73
@@ -210,7 +210,7 @@
 .end method
 
 .method public readInt()I
-    .locals 2
+    .registers 3
 
     .line 57
     iget-wide v0, p0, Lcom/winlator/xconnector/XInputStream;->nativePtr:J
@@ -223,7 +223,7 @@
 .end method
 
 .method public readLong()J
-    .locals 2
+    .registers 3
 
     .line 65
     iget-wide v0, p0, Lcom/winlator/xconnector/XInputStream;->nativePtr:J
@@ -236,7 +236,7 @@
 .end method
 
 .method public readMoreData(Z)I
-    .locals 2
+    .registers 4
     .param p1, "canReceiveAncillaryMessages"    # Z
 
     .line 21
@@ -250,7 +250,7 @@
 .end method
 
 .method public readShort()S
-    .locals 2
+    .registers 3
 
     .line 49
     iget-wide v0, p0, Lcom/winlator/xconnector/XInputStream;->nativePtr:J
@@ -263,7 +263,7 @@
 .end method
 
 .method public readString8(I)Ljava/lang/String;
-    .locals 3
+    .registers 5
     .param p1, "length"    # I
 
     .line 77
@@ -286,7 +286,7 @@
 
     and-int/lit8 v2, v2, 0x3
 
-    if-lez v2, :cond_0
+    if-lez v2, :cond_17
 
     neg-int v2, p1
 
@@ -295,12 +295,12 @@
     invoke-virtual {p0, v2}, Lcom/winlator/xconnector/XInputStream;->skip(I)V
 
     .line 81
-    :cond_0
+    :cond_17
     return-object v1
 .end method
 
 .method public readUnsignedByte()I
-    .locals 2
+    .registers 3
 
     .line 45
     iget-wide v0, p0, Lcom/winlator/xconnector/XInputStream;->nativePtr:J
@@ -317,7 +317,7 @@
 .end method
 
 .method public readUnsignedInt()J
-    .locals 2
+    .registers 3
 
     .line 61
     iget-wide v0, p0, Lcom/winlator/xconnector/XInputStream;->nativePtr:J
@@ -334,7 +334,7 @@
 .end method
 
 .method public readUnsignedShort()I
-    .locals 2
+    .registers 3
 
     .line 53
     iget-wide v0, p0, Lcom/winlator/xconnector/XInputStream;->nativePtr:J
@@ -351,7 +351,7 @@
 .end method
 
 .method public setActivePosition(I)V
-    .locals 2
+    .registers 4
     .param p1, "activePosition"    # I
 
     .line 33
@@ -364,7 +364,7 @@
 .end method
 
 .method public skip(I)V
-    .locals 2
+    .registers 4
     .param p1, "length"    # I
 
     .line 85

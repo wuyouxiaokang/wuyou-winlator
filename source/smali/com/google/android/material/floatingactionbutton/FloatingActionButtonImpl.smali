@@ -99,7 +99,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 4
+    .registers 4
 
     .line 68
     sget-object v0, Lcom/google/android/material/animation/AnimationUtils;->FAST_OUT_LINEAR_IN_INTERPOLATOR:Landroid/animation/TimeInterpolator;
@@ -160,7 +160,7 @@
 .end method
 
 .method constructor <init>(Lcom/google/android/material/floatingactionbutton/FloatingActionButton;Lcom/google/android/material/shadow/ShadowViewDelegate;)V
-    .locals 3
+    .registers 6
     .param p1, "view"    # Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
     .param p2, "shadowViewDelegate"    # Lcom/google/android/material/shadow/ShadowViewDelegate;
 
@@ -339,7 +339,7 @@
 .end method
 
 .method static synthetic access$002(Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;
     .param p1, "x1"    # I
 
@@ -350,7 +350,7 @@
 .end method
 
 .method static synthetic access$102(Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;Landroid/animation/Animator;)Landroid/animation/Animator;
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;
     .param p1, "x1"    # Landroid/animation/Animator;
 
@@ -361,7 +361,7 @@
 .end method
 
 .method static synthetic access$202(Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;F)F
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;
     .param p1, "x1"    # F
 
@@ -372,7 +372,7 @@
 .end method
 
 .method private calculateImageMatrixFromScale(FLandroid/graphics/Matrix;)V
-    .locals 6
+    .registers 9
     .param p1, "scale"    # F
     .param p2, "matrix"    # Landroid/graphics/Matrix;
 
@@ -388,11 +388,11 @@
 
     .line 296
     .local v0, "drawable":Landroid/graphics/drawable/Drawable;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_3c
 
     iget v1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->maxImageSize:I
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_3c
 
     .line 298
     iget-object v1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->tmpRectF1:Landroid/graphics/RectF;
@@ -455,12 +455,12 @@
     .line 307
     .end local v1    # "drawableBounds":Landroid/graphics/RectF;
     .end local v2    # "imageBounds":Landroid/graphics/RectF;
-    :cond_0
+    :cond_3c
     return-void
 .end method
 
 .method private createAnimator(Lcom/google/android/material/animation/MotionSpec;FFF)Landroid/animation/AnimatorSet;
-    .locals 9
+    .registers 14
     .param p1, "spec"    # Lcom/google/android/material/animation/MotionSpec;
     .param p2, "opacity"    # F
     .param p3, "scale"    # F
@@ -616,7 +616,7 @@
 .end method
 
 .method private createElevationAnimator(Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl$ShadowAnimatorImpl;)Landroid/animation/ValueAnimator;
-    .locals 3
+    .registers 5
     .param p1, "impl"    # Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl$ShadowAnimatorImpl;
 
     .line 769
@@ -646,7 +646,7 @@
 
     new-array v1, v1, [F
 
-    fill-array-data v1, :array_0
+    fill-array-data v1, :array_20
 
     invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->setFloatValues([F)V
 
@@ -655,7 +655,7 @@
 
     nop
 
-    :array_0
+    :array_20
     .array-data 4
         0x0
         0x3f800000    # 1.0f
@@ -663,12 +663,12 @@
 .end method
 
 .method private getDefaultHideMotionSpec()Lcom/google/android/material/animation/MotionSpec;
-    .locals 2
+    .registers 3
 
     .line 552
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->defaultHideMotionSpec:Lcom/google/android/material/animation/MotionSpec;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_12
 
     .line 553
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->view:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
@@ -687,7 +687,7 @@
     iput-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->defaultHideMotionSpec:Lcom/google/android/material/animation/MotionSpec;
 
     .line 557
-    :cond_0
+    :cond_12
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->defaultHideMotionSpec:Lcom/google/android/material/animation/MotionSpec;
 
     invoke-static {v0}, Landroidx/core/util/Preconditions;->checkNotNull(Ljava/lang/Object;)Ljava/lang/Object;
@@ -700,12 +700,12 @@
 .end method
 
 .method private getDefaultShowMotionSpec()Lcom/google/android/material/animation/MotionSpec;
-    .locals 2
+    .registers 3
 
     .line 543
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->defaultShowMotionSpec:Lcom/google/android/material/animation/MotionSpec;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_12
 
     .line 544
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->view:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
@@ -724,7 +724,7 @@
     iput-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->defaultShowMotionSpec:Lcom/google/android/material/animation/MotionSpec;
 
     .line 548
-    :cond_0
+    :cond_12
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->defaultShowMotionSpec:Lcom/google/android/material/animation/MotionSpec;
 
     invoke-static {v0}, Landroidx/core/util/Preconditions;->checkNotNull(Ljava/lang/Object;)Ljava/lang/Object;
@@ -737,12 +737,12 @@
 .end method
 
 .method private getOrCreatePreDrawListener()Landroid/view/ViewTreeObserver$OnPreDrawListener;
-    .locals 1
+    .registers 2
 
     .line 728
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->preDrawListener:Landroid/view/ViewTreeObserver$OnPreDrawListener;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_b
 
     .line 729
     new-instance v0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl$5;
@@ -752,14 +752,14 @@
     iput-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->preDrawListener:Landroid/view/ViewTreeObserver$OnPreDrawListener;
 
     .line 739
-    :cond_0
+    :cond_b
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->preDrawListener:Landroid/view/ViewTreeObserver$OnPreDrawListener;
 
     return-object v0
 .end method
 
 .method private shouldAnimateVisibilityChange()Z
-    .locals 1
+    .registers 2
 
     .line 846
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->view:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
@@ -768,7 +768,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->view:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
 
@@ -776,21 +776,21 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_12
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_13
 
-    :cond_0
+    :cond_12
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_13
     return v0
 .end method
 
 .method private workAroundOreoBug(Landroid/animation/ObjectAnimator;)V
-    .locals 2
+    .registers 4
     .param p1, "animator"    # Landroid/animation/ObjectAnimator;
 
     .line 608
@@ -798,13 +798,13 @@
 
     const/16 v1, 0x1a
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_7
 
     .line 609
     return-void
 
     .line 612
-    :cond_0
+    :cond_7
     new-instance v0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl$4;
 
     invoke-direct {v0, p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl$4;-><init>(Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;)V
@@ -818,13 +818,13 @@
 
 # virtual methods
 .method public addOnHideAnimationListener(Landroid/animation/Animator$AnimatorListener;)V
-    .locals 1
+    .registers 3
     .param p1, "listener"    # Landroid/animation/Animator$AnimatorListener;
 
     .line 401
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->hideListeners:Ljava/util/ArrayList;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_b
 
     .line 402
     new-instance v0, Ljava/util/ArrayList;
@@ -834,7 +834,7 @@
     iput-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->hideListeners:Ljava/util/ArrayList;
 
     .line 404
-    :cond_0
+    :cond_b
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->hideListeners:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
@@ -844,13 +844,13 @@
 .end method
 
 .method addOnShowAnimationListener(Landroid/animation/Animator$AnimatorListener;)V
-    .locals 1
+    .registers 3
     .param p1, "listener"    # Landroid/animation/Animator$AnimatorListener;
 
     .line 385
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->showListeners:Ljava/util/ArrayList;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_b
 
     .line 386
     new-instance v0, Ljava/util/ArrayList;
@@ -860,7 +860,7 @@
     iput-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->showListeners:Ljava/util/ArrayList;
 
     .line 388
-    :cond_0
+    :cond_b
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->showListeners:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
@@ -870,13 +870,13 @@
 .end method
 
 .method addTransformationCallback(Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl$InternalTransformationCallback;)V
-    .locals 1
+    .registers 3
     .param p1, "listener"    # Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl$InternalTransformationCallback;
 
     .line 623
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->transformationCallbacks:Ljava/util/ArrayList;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_b
 
     .line 624
     new-instance v0, Ljava/util/ArrayList;
@@ -886,7 +886,7 @@
     iput-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->transformationCallbacks:Ljava/util/ArrayList;
 
     .line 626
-    :cond_0
+    :cond_b
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->transformationCallbacks:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
@@ -896,7 +896,7 @@
 .end method
 
 .method final getContentBackground()Landroid/graphics/drawable/Drawable;
-    .locals 1
+    .registers 2
 
     .line 656
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->contentBackground:Landroid/graphics/drawable/Drawable;
@@ -908,7 +908,7 @@
 .end method
 
 .method getEnsureMinTouchTargetSize()Z
-    .locals 1
+    .registers 2
 
     .line 352
     iget-boolean v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->ensureMinTouchTargetSize:Z
@@ -917,7 +917,7 @@
 .end method
 
 .method final getHideMotionSpec()Lcom/google/android/material/animation/MotionSpec;
-    .locals 1
+    .registers 2
 
     .line 340
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->hideMotionSpec:Lcom/google/android/material/animation/MotionSpec;
@@ -926,7 +926,7 @@
 .end method
 
 .method getHoveredFocusedTranslationZ()F
-    .locals 1
+    .registers 2
 
     .line 250
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->hoveredFocusedTranslationZ:F
@@ -935,13 +935,13 @@
 .end method
 
 .method getPadding(Landroid/graphics/Rect;)V
-    .locals 5
+    .registers 7
     .param p1, "rect"    # Landroid/graphics/Rect;
 
     .line 671
     iget-boolean v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->ensureMinTouchTargetSize:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_10
 
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->minTouchTargetSize:I
 
@@ -956,17 +956,17 @@
 
     div-int/lit8 v0, v0, 0x2
 
-    goto :goto_0
+    goto :goto_11
 
-    :cond_0
+    :cond_10
     const/4 v0, 0x0
 
     .line 675
     .local v0, "minPadding":I
-    :goto_0
+    :goto_11
     iget-boolean v1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shadowPaddingEnabled:Z
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1d
 
     invoke-virtual {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->getElevation()F
 
@@ -976,14 +976,14 @@
 
     add-float/2addr v1, v2
 
-    goto :goto_1
+    goto :goto_1e
 
-    :cond_1
+    :cond_1d
     const/4 v1, 0x0
 
     .line 676
     .local v1, "maxShadowSize":F
-    :goto_1
+    :goto_1e
     float-to-double v2, v1
 
     invoke-static {v2, v3}, Ljava/lang/Math;->ceil(D)D
@@ -1023,7 +1023,7 @@
 .end method
 
 .method getPressedTranslationZ()F
-    .locals 1
+    .registers 2
 
     .line 254
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->pressedTranslationZ:F
@@ -1032,7 +1032,7 @@
 .end method
 
 .method final getShapeAppearance()Lcom/google/android/material/shape/ShapeAppearanceModel;
-    .locals 1
+    .registers 2
 
     .line 326
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shapeAppearance:Lcom/google/android/material/shape/ShapeAppearanceModel;
@@ -1041,7 +1041,7 @@
 .end method
 
 .method final getShowMotionSpec()Lcom/google/android/material/animation/MotionSpec;
-    .locals 1
+    .registers 2
 
     .line 331
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->showMotionSpec:Lcom/google/android/material/animation/MotionSpec;
@@ -1050,7 +1050,7 @@
 .end method
 
 .method hide(Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl$InternalVisibilityChangedListener;Z)V
-    .locals 3
+    .registers 6
     .param p1, "listener"    # Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl$InternalVisibilityChangedListener;
     .param p2, "fromUser"    # Z
 
@@ -1059,16 +1059,16 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     .line 419
     return-void
 
     .line 422
-    :cond_0
+    :cond_7
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->currentAnimator:Landroid/animation/Animator;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_10
 
     .line 423
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->currentAnimator:Landroid/animation/Animator;
@@ -1076,29 +1076,29 @@
     invoke-virtual {v0}, Landroid/animation/Animator;->cancel()V
 
     .line 426
-    :cond_1
+    :cond_10
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shouldAnimateVisibilityChange()Z
 
     move-result v0
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_4e
 
     .line 427
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->hideMotionSpec:Lcom/google/android/material/animation/MotionSpec;
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_1d
 
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->hideMotionSpec:Lcom/google/android/material/animation/MotionSpec;
 
-    goto :goto_0
+    goto :goto_21
 
     .line 429
-    :cond_2
+    :cond_1d
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->getDefaultHideMotionSpec()Lcom/google/android/material/animation/MotionSpec;
 
     move-result-object v0
 
-    :goto_0
+    :goto_21
     nop
 
     .line 428
@@ -1119,7 +1119,7 @@
     .line 464
     iget-object v1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->hideListeners:Ljava/util/ArrayList;
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_4a
 
     .line 465
     iget-object v1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->hideListeners:Ljava/util/ArrayList;
@@ -1128,14 +1128,14 @@
 
     move-result-object v1
 
-    :goto_1
+    :goto_39
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
     nop
 
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_4a
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1149,41 +1149,41 @@
 
     .line 467
     .end local v2    # "l":Landroid/animation/Animator$AnimatorListener;
-    goto :goto_1
+    goto :goto_39
 
     .line 469
-    :cond_3
+    :cond_4a
     invoke-virtual {v0}, Landroid/animation/AnimatorSet;->start()V
 
     .line 470
     .end local v0    # "set":Landroid/animation/AnimatorSet;
-    goto :goto_3
+    goto :goto_5e
 
     .line 472
-    :cond_4
+    :cond_4e
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->view:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
 
-    if-eqz p2, :cond_5
+    if-eqz p2, :cond_55
 
     const/16 v1, 0x8
 
-    goto :goto_2
+    goto :goto_56
 
-    :cond_5
+    :cond_55
     const/4 v1, 0x4
 
-    :goto_2
+    :goto_56
     invoke-virtual {v0, v1, p2}, Lcom/google/android/material/internal/VisibilityAwareImageButton;->internalSetVisibility(IZ)V
 
     .line 473
-    if-eqz p1, :cond_6
+    if-eqz p1, :cond_5e
 
     .line 474
     invoke-interface {p1}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl$InternalVisibilityChangedListener;->onHidden()V
 
     .line 477
-    :cond_6
-    :goto_3
+    :cond_5e
+    :goto_5e
     return-void
 .end method
 
@@ -1191,7 +1191,7 @@
 .end method
 
 .method isOrWillBeHidden()Z
-    .locals 4
+    .registers 5
 
     .line 758
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->view:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
@@ -1204,34 +1204,34 @@
 
     const/4 v2, 0x1
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_10
 
     .line 760
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->animState:I
 
-    if-ne v0, v2, :cond_0
+    if-ne v0, v2, :cond_f
 
     move v1, v2
 
-    :cond_0
+    :cond_f
     return v1
 
     .line 763
-    :cond_1
+    :cond_10
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->animState:I
 
     const/4 v3, 0x2
 
-    if-eq v0, v3, :cond_2
+    if-eq v0, v3, :cond_16
 
     move v1, v2
 
-    :cond_2
+    :cond_16
     return v1
 .end method
 
 .method isOrWillBeShown()Z
-    .locals 4
+    .registers 5
 
     .line 748
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->view:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
@@ -1244,29 +1244,29 @@
 
     const/4 v2, 0x1
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_11
 
     .line 750
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->animState:I
 
     const/4 v3, 0x2
 
-    if-ne v0, v3, :cond_0
+    if-ne v0, v3, :cond_10
 
     move v1, v2
 
-    :cond_0
+    :cond_10
     return v1
 
     .line 753
-    :cond_1
+    :cond_11
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->animState:I
 
-    if-eq v0, v2, :cond_2
+    if-eq v0, v2, :cond_16
 
     move v1, v2
 
-    :cond_2
+    :cond_16
     return v1
 .end method
 
@@ -1274,12 +1274,12 @@
 .end method
 
 .method onAttachedToWindow()V
-    .locals 2
+    .registers 3
 
     .line 697
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_b
 
     .line 698
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->view:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
@@ -1289,12 +1289,12 @@
     invoke-static {v0, v1}, Lcom/google/android/material/shape/MaterialShapeUtils;->setParentAbsoluteElevation(Landroid/view/View;Lcom/google/android/material/shape/MaterialShapeDrawable;)V
 
     .line 701
-    :cond_0
+    :cond_b
     invoke-virtual {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->requirePreDrawListener()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1e
 
     .line 702
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->view:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
@@ -1310,7 +1310,7 @@
     invoke-virtual {v0, v1}, Landroid/view/ViewTreeObserver;->addOnPreDrawListener(Landroid/view/ViewTreeObserver$OnPreDrawListener;)V
 
     .line 704
-    :cond_1
+    :cond_1e
     return-void
 .end method
 
@@ -1318,7 +1318,7 @@
 .end method
 
 .method onDetachedFromWindow()V
-    .locals 2
+    .registers 3
 
     .line 707
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->view:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
@@ -1331,7 +1331,7 @@
     .local v0, "viewTreeObserver":Landroid/view/ViewTreeObserver;
     iget-object v1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->preDrawListener:Landroid/view/ViewTreeObserver$OnPreDrawListener;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_12
 
     .line 709
     iget-object v1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->preDrawListener:Landroid/view/ViewTreeObserver$OnPreDrawListener;
@@ -1344,7 +1344,7 @@
     iput-object v1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->preDrawListener:Landroid/view/ViewTreeObserver$OnPreDrawListener;
 
     .line 712
-    :cond_0
+    :cond_12
     return-void
 .end method
 
@@ -1355,7 +1355,7 @@
 .end method
 
 .method onPaddingUpdated(Landroid/graphics/Rect;)V
-    .locals 7
+    .registers 9
     .param p1, "padding"    # Landroid/graphics/Rect;
 
     .line 682
@@ -1370,7 +1370,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_23
 
     .line 684
     new-instance v0, Landroid/graphics/drawable/InsetDrawable;
@@ -1397,10 +1397,10 @@
 
     .line 687
     .end local v0    # "insetDrawable":Landroid/graphics/drawable/InsetDrawable;
-    goto :goto_0
+    goto :goto_2a
 
     .line 688
-    :cond_0
+    :cond_23
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shadowViewDelegate:Lcom/google/android/material/shadow/ShadowViewDelegate;
 
     iget-object v1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->contentBackground:Landroid/graphics/drawable/Drawable;
@@ -1408,12 +1408,12 @@
     invoke-interface {v0, v1}, Lcom/google/android/material/shadow/ShadowViewDelegate;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 690
-    :goto_0
+    :goto_2a
     return-void
 .end method
 
 .method onPreDraw()V
-    .locals 2
+    .registers 3
 
     .line 719
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->view:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
@@ -1428,7 +1428,7 @@
 
     cmpl-float v1, v1, v0
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_11
 
     .line 721
     iput v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->rotation:F
@@ -1437,17 +1437,17 @@
     invoke-virtual {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->updateFromViewRotation()V
 
     .line 724
-    :cond_0
+    :cond_11
     return-void
 .end method
 
 .method onScaleChanged()V
-    .locals 2
+    .registers 3
 
     .line 647
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->transformationCallbacks:Ljava/util/ArrayList;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1b
 
     .line 648
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->transformationCallbacks:Ljava/util/ArrayList;
@@ -1456,14 +1456,14 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_a
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
     nop
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1b
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1477,20 +1477,20 @@
 
     .line 650
     .end local v1    # "l":Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl$InternalTransformationCallback;
-    goto :goto_0
+    goto :goto_a
 
     .line 652
-    :cond_0
+    :cond_1b
     return-void
 .end method
 
 .method onTranslationChanged()V
-    .locals 2
+    .registers 3
 
     .line 639
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->transformationCallbacks:Ljava/util/ArrayList;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1b
 
     .line 640
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->transformationCallbacks:Ljava/util/ArrayList;
@@ -1499,14 +1499,14 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_a
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
     nop
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1b
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1520,10 +1520,10 @@
 
     .line 642
     .end local v1    # "l":Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl$InternalTransformationCallback;
-    goto :goto_0
+    goto :goto_a
 
     .line 644
-    :cond_0
+    :cond_1b
     return-void
 .end method
 
@@ -1531,13 +1531,13 @@
 .end method
 
 .method setBackgroundTintList(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "tint"    # Landroid/content/res/ColorStateList;
 
     .line 213
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     .line 214
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -1545,10 +1545,10 @@
     invoke-virtual {v0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setTintList(Landroid/content/res/ColorStateList;)V
 
     .line 216
-    :cond_0
+    :cond_9
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->borderDrawable:Lcom/google/android/material/floatingactionbutton/BorderDrawable;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_12
 
     .line 217
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->borderDrawable:Lcom/google/android/material/floatingactionbutton/BorderDrawable;
@@ -1556,18 +1556,18 @@
     invoke-virtual {v0, p1}, Lcom/google/android/material/floatingactionbutton/BorderDrawable;->setBorderTint(Landroid/content/res/ColorStateList;)V
 
     .line 219
-    :cond_1
+    :cond_12
     return-void
 .end method
 
 .method setBackgroundTintMode(Landroid/graphics/PorterDuff$Mode;)V
-    .locals 1
+    .registers 3
     .param p1, "tintMode"    # Landroid/graphics/PorterDuff$Mode;
 
     .line 222
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     .line 223
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -1575,12 +1575,12 @@
     invoke-virtual {v0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setTintMode(Landroid/graphics/PorterDuff$Mode;)V
 
     .line 225
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method final setElevation(F)V
-    .locals 3
+    .registers 5
     .param p1, "elevation"    # F
 
     .line 239
@@ -1588,7 +1588,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_11
 
     .line 240
     iput p1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->elevation:F
@@ -1603,12 +1603,12 @@
     invoke-virtual {p0, v0, v1, v2}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->onElevationsChanged(FFF)V
 
     .line 243
-    :cond_0
+    :cond_11
     return-void
 .end method
 
 .method setEnsureMinTouchTargetSize(Z)V
-    .locals 0
+    .registers 2
     .param p1, "flag"    # Z
 
     .line 356
@@ -1619,7 +1619,7 @@
 .end method
 
 .method final setHideMotionSpec(Lcom/google/android/material/animation/MotionSpec;)V
-    .locals 0
+    .registers 2
     .param p1, "spec"    # Lcom/google/android/material/animation/MotionSpec;
 
     .line 344
@@ -1630,7 +1630,7 @@
 .end method
 
 .method final setHoveredFocusedTranslationZ(F)V
-    .locals 3
+    .registers 5
     .param p1, "translationZ"    # F
 
     .line 258
@@ -1638,7 +1638,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_11
 
     .line 259
     iput p1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->hoveredFocusedTranslationZ:F
@@ -1653,12 +1653,12 @@
     invoke-virtual {p0, v0, v1, v2}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->onElevationsChanged(FFF)V
 
     .line 262
-    :cond_0
+    :cond_11
     return-void
 .end method
 
 .method final setImageMatrixScale(F)V
-    .locals 2
+    .registers 4
     .param p1, "scale"    # F
 
     .line 285
@@ -1681,13 +1681,13 @@
 .end method
 
 .method final setMaxImageSize(I)V
-    .locals 1
+    .registers 3
     .param p1, "maxImageSize"    # I
 
     .line 272
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->maxImageSize:I
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_9
 
     .line 273
     iput p1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->maxImageSize:I
@@ -1696,12 +1696,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->updateImageMatrixScale()V
 
     .line 276
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method setMinTouchTargetSize(I)V
-    .locals 0
+    .registers 2
     .param p1, "minTouchTargetSize"    # I
 
     .line 228
@@ -1712,7 +1712,7 @@
 .end method
 
 .method final setPressedTranslationZ(F)V
-    .locals 3
+    .registers 5
     .param p1, "translationZ"    # F
 
     .line 265
@@ -1720,7 +1720,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_11
 
     .line 266
     iput p1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->pressedTranslationZ:F
@@ -1735,18 +1735,18 @@
     invoke-virtual {p0, v0, v1, v2}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->onElevationsChanged(FFF)V
 
     .line 269
-    :cond_0
+    :cond_11
     return-void
 .end method
 
 .method setRippleColor(Landroid/content/res/ColorStateList;)V
-    .locals 2
+    .registers 4
     .param p1, "rippleColor"    # Landroid/content/res/ColorStateList;
 
     .line 232
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->rippleDrawable:Landroid/graphics/drawable/Drawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_d
 
     .line 233
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->rippleDrawable:Landroid/graphics/drawable/Drawable;
@@ -1760,12 +1760,12 @@
     invoke-static {v0, v1}, Landroidx/core/graphics/drawable/DrawableCompat;->setTintList(Landroid/graphics/drawable/Drawable;Landroid/content/res/ColorStateList;)V
 
     .line 236
-    :cond_0
+    :cond_d
     return-void
 .end method
 
 .method setShadowPaddingEnabled(Z)V
-    .locals 0
+    .registers 2
     .param p1, "shadowPaddingEnabled"    # Z
 
     .line 360
@@ -1779,7 +1779,7 @@
 .end method
 
 .method final setShapeAppearance(Lcom/google/android/material/shape/ShapeAppearanceModel;)V
-    .locals 1
+    .registers 3
     .param p1, "shapeAppearance"    # Lcom/google/android/material/shape/ShapeAppearanceModel;
 
     .line 310
@@ -1788,7 +1788,7 @@
     .line 311
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_b
 
     .line 312
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -1796,12 +1796,12 @@
     invoke-virtual {v0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setShapeAppearanceModel(Lcom/google/android/material/shape/ShapeAppearanceModel;)V
 
     .line 315
-    :cond_0
+    :cond_b
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->rippleDrawable:Landroid/graphics/drawable/Drawable;
 
     instance-of v0, v0, Lcom/google/android/material/shape/Shapeable;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_18
 
     .line 316
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->rippleDrawable:Landroid/graphics/drawable/Drawable;
@@ -1811,10 +1811,10 @@
     invoke-interface {v0, p1}, Lcom/google/android/material/shape/Shapeable;->setShapeAppearanceModel(Lcom/google/android/material/shape/ShapeAppearanceModel;)V
 
     .line 319
-    :cond_1
+    :cond_18
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->borderDrawable:Lcom/google/android/material/floatingactionbutton/BorderDrawable;
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_21
 
     .line 320
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->borderDrawable:Lcom/google/android/material/floatingactionbutton/BorderDrawable;
@@ -1822,12 +1822,12 @@
     invoke-virtual {v0, p1}, Lcom/google/android/material/floatingactionbutton/BorderDrawable;->setShapeAppearanceModel(Lcom/google/android/material/shape/ShapeAppearanceModel;)V
 
     .line 322
-    :cond_2
+    :cond_21
     return-void
 .end method
 
 .method final setShowMotionSpec(Lcom/google/android/material/animation/MotionSpec;)V
-    .locals 0
+    .registers 2
     .param p1, "spec"    # Lcom/google/android/material/animation/MotionSpec;
 
     .line 335
@@ -1841,12 +1841,12 @@
 .end method
 
 .method final shouldExpandBoundsForA11y()Z
-    .locals 2
+    .registers 3
 
     .line 348
     iget-boolean v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->ensureMinTouchTargetSize:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->view:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
 
@@ -1856,25 +1856,25 @@
 
     iget v1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->minTouchTargetSize:I
 
-    if-lt v0, v1, :cond_1
+    if-lt v0, v1, :cond_f
 
-    :cond_0
-    goto :goto_0
+    :cond_e
+    goto :goto_11
 
-    :cond_1
+    :cond_f
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_12
 
-    :goto_0
+    :goto_11
     const/4 v0, 0x1
 
-    :goto_1
+    :goto_12
     return v0
 .end method
 
 .method show(Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl$InternalVisibilityChangedListener;Z)V
-    .locals 3
+    .registers 6
     .param p1, "listener"    # Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl$InternalVisibilityChangedListener;
     .param p2, "fromUser"    # Z
 
@@ -1883,16 +1883,16 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     .line 482
     return-void
 
     .line 485
-    :cond_0
+    :cond_7
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->currentAnimator:Landroid/animation/Animator;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_10
 
     .line 486
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->currentAnimator:Landroid/animation/Animator;
@@ -1900,14 +1900,14 @@
     invoke-virtual {v0}, Landroid/animation/Animator;->cancel()V
 
     .line 489
-    :cond_1
+    :cond_10
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shouldAnimateVisibilityChange()Z
 
     move-result v0
 
     const/high16 v1, 0x3f800000    # 1.0f
 
-    if-eqz v0, :cond_5
+    if-eqz v0, :cond_6a
 
     .line 490
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->view:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
@@ -1916,7 +1916,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_33
 
     .line 492
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->view:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
@@ -1939,22 +1939,22 @@
     invoke-virtual {p0, v2}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->setImageMatrixScale(F)V
 
     .line 498
-    :cond_2
+    :cond_33
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->showMotionSpec:Lcom/google/android/material/animation/MotionSpec;
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_3a
 
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->showMotionSpec:Lcom/google/android/material/animation/MotionSpec;
 
-    goto :goto_0
+    goto :goto_3e
 
     .line 500
-    :cond_3
+    :cond_3a
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->getDefaultShowMotionSpec()Lcom/google/android/material/animation/MotionSpec;
 
     move-result-object v0
 
-    :goto_0
+    :goto_3e
     nop
 
     .line 499
@@ -1973,7 +1973,7 @@
     .line 524
     iget-object v1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->showListeners:Ljava/util/ArrayList;
 
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_66
 
     .line 525
     iget-object v1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->showListeners:Ljava/util/ArrayList;
@@ -1982,14 +1982,14 @@
 
     move-result-object v1
 
-    :goto_1
+    :goto_55
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
     nop
 
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_66
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -2003,18 +2003,18 @@
 
     .line 527
     .end local v2    # "l":Landroid/animation/Animator$AnimatorListener;
-    goto :goto_1
+    goto :goto_55
 
     .line 529
-    :cond_4
+    :cond_66
     invoke-virtual {v0}, Landroid/animation/AnimatorSet;->start()V
 
     .line 530
     .end local v0    # "set":Landroid/animation/AnimatorSet;
-    goto :goto_2
+    goto :goto_87
 
     .line 531
-    :cond_5
+    :cond_6a
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->view:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
 
     const/4 v2, 0x0
@@ -2040,14 +2040,14 @@
     invoke-virtual {p0, v1}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->setImageMatrixScale(F)V
 
     .line 536
-    if-eqz p1, :cond_6
+    if-eqz p1, :cond_87
 
     .line 537
     invoke-interface {p1}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl$InternalVisibilityChangedListener;->onShown()V
 
     .line 540
-    :cond_6
-    :goto_2
+    :cond_87
+    :goto_87
     return-void
 .end method
 
@@ -2055,7 +2055,7 @@
 .end method
 
 .method final updateImageMatrixScale()V
-    .locals 1
+    .registers 2
 
     .line 281
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->imageMatrixScale:F
@@ -2067,7 +2067,7 @@
 .end method
 
 .method final updatePadding()V
-    .locals 6
+    .registers 7
 
     .line 664
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->tmpRect:Landroid/graphics/Rect;
@@ -2097,13 +2097,13 @@
 .end method
 
 .method updateShapeElevation(F)V
-    .locals 1
+    .registers 3
     .param p1, "elevation"    # F
 
     .line 371
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     .line 372
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -2111,6 +2111,6 @@
     invoke-virtual {v0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setElevation(F)V
 
     .line 374
-    :cond_0
+    :cond_9
     return-void
 .end method

@@ -9,7 +9,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$0e4MNQgwWR0mjpxrgGO6icbaHRo(Lcom/winlator/contentdialog/ActiveWindowsDialog;Lcom/winlator/xserver/Window;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/contentdialog/ActiveWindowsDialog;->lambda$loadWindowViews$3(Lcom/winlator/xserver/Window;Landroid/view/View;)V
@@ -18,7 +18,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$ZaMgi2qu4Zfz1oUFCHhzySWt8K0(Lcom/winlator/contentdialog/ActiveWindowsDialog;Lcom/winlator/XServerDisplayActivity;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/contentdialog/ActiveWindowsDialog;->lambda$new$0(Lcom/winlator/XServerDisplayActivity;Landroid/view/View;)V
@@ -27,7 +27,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$fk5kprbzYJkO2tpNcj8c4HSpDEs(Landroid/widget/ImageView;Landroid/graphics/Bitmap;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/contentdialog/ActiveWindowsDialog;->lambda$loadWindowViews$2(Landroid/widget/ImageView;Landroid/graphics/Bitmap;)V
@@ -36,7 +36,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$oPs_izmcpdPMBpEdZVa3KsUA5ug(Landroid/widget/ImageView;Landroid/graphics/Bitmap;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/contentdialog/ActiveWindowsDialog;->lambda$loadWindowViews$1(Landroid/widget/ImageView;Landroid/graphics/Bitmap;)V
@@ -45,7 +45,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/XServerDisplayActivity;)V
-    .locals 2
+    .registers 4
     .param p1, "activity"    # Lcom/winlator/XServerDisplayActivity;
 
     .line 28
@@ -110,7 +110,7 @@
 .end method
 
 .method private collectActiveWindows()Ljava/util/ArrayList;
-    .locals 5
+    .registers 6
 
     .line 117
     iget-object v0, p0, Lcom/winlator/contentdialog/ActiveWindowsDialog;->activity:Lcom/winlator/XServerDisplayActivity;
@@ -141,51 +141,51 @@
 
     .line 121
     .local v2, "lock":Lcom/winlator/xserver/XLock;
-    :try_start_0
+    :try_start_17
     iget-object v3, v0, Lcom/winlator/xserver/XServer;->windowManager:Lcom/winlator/xserver/WindowManager;
 
     iget-object v3, v3, Lcom/winlator/xserver/WindowManager;->rootWindow:Lcom/winlator/xserver/Window;
 
     invoke-direct {p0, v3, v1}, Lcom/winlator/contentdialog/ActiveWindowsDialog;->collectActiveWindows(Lcom/winlator/xserver/Window;Ljava/util/ArrayList;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_1e
+    .catchall {:try_start_17 .. :try_end_1e} :catchall_24
 
     .line 122
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_23
 
     invoke-interface {v2}, Lcom/winlator/xserver/XLock;->close()V
 
     .line 124
     .end local v2    # "lock":Lcom/winlator/xserver/XLock;
-    :cond_0
+    :cond_23
     return-object v1
 
     .line 120
     .restart local v2    # "lock":Lcom/winlator/xserver/XLock;
-    :catchall_0
+    :catchall_24
     move-exception v3
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_2f
 
-    :try_start_1
+    :try_start_27
     invoke-interface {v2}, Lcom/winlator/xserver/XLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_2a
+    .catchall {:try_start_27 .. :try_end_2a} :catchall_2b
 
-    goto :goto_0
+    goto :goto_2f
 
-    :catchall_1
+    :catchall_2b
     move-exception v4
 
     invoke-virtual {v3, v4}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_1
-    :goto_0
+    :cond_2f
+    :goto_2f
     throw v3
 .end method
 
 .method private collectActiveWindows(Lcom/winlator/xserver/Window;Ljava/util/ArrayList;)V
-    .locals 3
+    .registers 6
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 104
@@ -194,12 +194,12 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_7
 
     return-void
 
     .line 106
-    :cond_0
+    :cond_7
     iget-object v0, p0, Lcom/winlator/contentdialog/ActiveWindowsDialog;->activity:Lcom/winlator/XServerDisplayActivity;
 
     invoke-virtual {v0}, Lcom/winlator/XServerDisplayActivity;->getXServer()Lcom/winlator/xserver/XServer;
@@ -212,13 +212,13 @@
 
     iget-object v1, v1, Lcom/winlator/xserver/WindowManager;->rootWindow:Lcom/winlator/xserver/Window;
 
-    if-eq p1, v1, :cond_1
+    if-eq p1, v1, :cond_23
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->isDesktopWindow()Z
 
     move-result v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_23
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->getName()Ljava/lang/String;
 
@@ -228,21 +228,21 @@
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_29
 
-    :cond_1
+    :cond_23
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->isSurface()Z
 
     move-result v1
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_2c
 
     .line 108
-    :cond_2
+    :cond_29
     invoke-virtual {p2, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 111
-    :cond_3
+    :cond_2c
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->getChildren()Ljava/util/List;
 
     move-result-object v1
@@ -251,12 +251,12 @@
 
     move-result-object v1
 
-    :goto_0
+    :goto_34
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_44
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -270,15 +270,15 @@
 
     .line 113
     .end local v2    # "child":Lcom/winlator/xserver/Window;
-    goto :goto_0
+    goto :goto_34
 
     .line 114
-    :cond_4
+    :cond_44
     return-void
 .end method
 
 .method private static synthetic lambda$loadWindowViews$1(Landroid/widget/ImageView;Landroid/graphics/Bitmap;)V
-    .locals 0
+    .registers 2
     .param p0, "ivWindow"    # Landroid/widget/ImageView;
     .param p1, "bitmap"    # Landroid/graphics/Bitmap;
 
@@ -289,7 +289,7 @@
 .end method
 
 .method private static synthetic lambda$loadWindowViews$2(Landroid/widget/ImageView;Landroid/graphics/Bitmap;)V
-    .locals 1
+    .registers 3
     .param p0, "ivWindow"    # Landroid/widget/ImageView;
     .param p1, "bitmap"    # Landroid/graphics/Bitmap;
 
@@ -304,7 +304,7 @@
 .end method
 
 .method private synthetic lambda$loadWindowViews$3(Lcom/winlator/xserver/Window;Landroid/view/View;)V
-    .locals 4
+    .registers 7
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "v"    # Landroid/view/View;
 
@@ -333,7 +333,7 @@
 .end method
 
 .method private synthetic lambda$new$0(Lcom/winlator/XServerDisplayActivity;Landroid/view/View;)V
-    .locals 1
+    .registers 4
     .param p1, "activity"    # Lcom/winlator/XServerDisplayActivity;
     .param p2, "v"    # Landroid/view/View;
 
@@ -352,7 +352,7 @@
 .end method
 
 .method private loadWindowViews(Ljava/util/ArrayList;)V
-    .locals 23
+    .registers 25
 
     .line 47
     .local p1, "windows":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Lcom/winlator/xserver/Window;>;"
@@ -364,7 +364,7 @@
 
     const/4 v2, 0x0
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_14
 
     .line 48
     const v1, 0x7f0900eb
@@ -379,7 +379,7 @@
     return-void
 
     .line 52
-    :cond_0
+    :cond_14
     iget-object v1, v0, Lcom/winlator/contentdialog/ActiveWindowsDialog;->activity:Lcom/winlator/XServerDisplayActivity;
 
     invoke-virtual {v1}, Lcom/winlator/XServerDisplayActivity;->getXServer()Lcom/winlator/xserver/XServer;
@@ -442,8 +442,8 @@
     sub-int/2addr v8, v9
 
     .local v8, "i":I
-    :goto_0
-    if-ltz v8, :cond_5
+    :goto_43
+    if-ltz v8, :cond_126
 
     .line 62
     move-object/from16 v10, p1
@@ -510,13 +510,13 @@
 
     move-result v18
 
-    if-eqz v18, :cond_1
+    if-eqz v18, :cond_81
 
     invoke-virtual {v12}, Lcom/winlator/xserver/Window;->getName()Ljava/lang/String;
 
     move-result-object v17
 
-    :cond_1
+    :cond_81
     move-object/from16 v2, v17
 
     .line 71
@@ -537,7 +537,7 @@
 
     .line 74
     .local v2, "icon":Landroid/graphics/Bitmap;
-    if-nez v2, :cond_2
+    if-nez v2, :cond_99
 
     move-object/from16 v19, v2
 
@@ -551,13 +551,13 @@
 
     .end local v19    # "icon":Landroid/graphics/Bitmap;
     .restart local v2    # "icon":Landroid/graphics/Bitmap;
-    goto :goto_1
+    goto :goto_9b
 
-    :cond_2
+    :cond_99
     move-object/from16 v19, v2
 
     .line 76
-    :goto_1
+    :goto_9b
     move-object/from16 v19, v1
 
     .end local v1    # "xServer":Lcom/winlator/xserver/XServer;
@@ -567,17 +567,17 @@
     invoke-virtual {v14, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     .line 77
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_a8
 
     invoke-virtual {v14, v2}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
     .line 79
-    :cond_3
+    :cond_a8
     invoke-virtual {v11}, Lcom/winlator/xserver/Window;->isIconic()Z
 
     move-result v1
 
-    if-nez v1, :cond_4
+    if-nez v1, :cond_e6
 
     .line 80
     invoke-virtual {v11}, Lcom/winlator/xserver/Window;->getContent()Lcom/winlator/xserver/Drawable;
@@ -657,7 +657,7 @@
     .end local v2    # "scaledSize":[I
     const/4 v2, 0x0
 
-    goto :goto_2
+    goto :goto_112
 
     .line 88
     .end local v16    # "ivIcon":Landroid/widget/ImageView;
@@ -668,7 +668,7 @@
     .restart local v5    # "inflater":Landroid/view/LayoutInflater;
     .restart local v12    # "parent":Lcom/winlator/xserver/Window;
     .restart local v14    # "ivIcon":Landroid/widget/ImageView;
-    :cond_4
+    :cond_e6
     move-object/from16 v20, v2
 
     move-object/from16 v21, v5
@@ -723,7 +723,7 @@
     invoke-virtual {v15, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 94
-    :goto_2
+    :goto_112
     new-instance v1, Lcom/winlator/contentdialog/ActiveWindowsDialog$$ExternalSyntheticLambda2;
 
     invoke-direct {v1, v0, v11}, Lcom/winlator/contentdialog/ActiveWindowsDialog$$ExternalSyntheticLambda2;-><init>(Lcom/winlator/contentdialog/ActiveWindowsDialog;Lcom/winlator/xserver/Window;)V
@@ -750,13 +750,13 @@
 
     move-object/from16 v5, v21
 
-    goto/16 :goto_0
+    goto/16 :goto_43
 
     .end local v19    # "xServer":Lcom/winlator/xserver/XServer;
     .end local v21    # "inflater":Landroid/view/LayoutInflater;
     .local v1, "xServer":Lcom/winlator/xserver/XServer;
     .restart local v5    # "inflater":Landroid/view/LayoutInflater;
-    :cond_5
+    :cond_126
     nop
 
     .line 101

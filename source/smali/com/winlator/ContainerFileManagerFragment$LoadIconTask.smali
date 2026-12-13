@@ -26,7 +26,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$TKsVQNt9CD4X2eeHGxEazbOiOzs(Lcom/winlator/ContainerFileManagerFragment$LoadIconTask;Ljava/lang/Object;Landroid/widget/ImageView;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/ContainerFileManagerFragment$LoadIconTask;->lambda$loadAsync$0(Ljava/lang/Object;Landroid/widget/ImageView;)V
@@ -35,7 +35,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$zwy44dk7Bm72SAjMyhHs5Om6x34(Lcom/winlator/ContainerFileManagerFragment$LoadIconTask;Lcom/winlator/container/FileInfo;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/ContainerFileManagerFragment$LoadIconTask;->lambda$loadAsync$1(Lcom/winlator/container/FileInfo;)V
@@ -44,7 +44,7 @@
 .end method
 
 .method private constructor <init>(Lcom/winlator/ContainerFileManagerFragment;Landroid/widget/ImageView;)V
-    .locals 1
+    .registers 4
     .param p1, "fragment"    # Lcom/winlator/ContainerFileManagerFragment;
     .param p2, "imageView"    # Landroid/widget/ImageView;
 
@@ -78,7 +78,7 @@
 .end method
 
 .method synthetic constructor <init>(Lcom/winlator/ContainerFileManagerFragment;Landroid/widget/ImageView;Lcom/winlator/ContainerFileManagerFragment$1;)V
-    .locals 0
+    .registers 4
     .param p1, "x0"    # Lcom/winlator/ContainerFileManagerFragment;
     .param p2, "x1"    # Landroid/widget/ImageView;
     .param p3, "x2"    # Lcom/winlator/ContainerFileManagerFragment$1;
@@ -90,22 +90,22 @@
 .end method
 
 .method private synthetic lambda$loadAsync$0(Ljava/lang/Object;Landroid/widget/ImageView;)V
-    .locals 1
+    .registers 4
     .param p1, "icon"    # Ljava/lang/Object;
     .param p2, "imageView"    # Landroid/widget/ImageView;
 
     .line 228
     iget-boolean v0, p0, Lcom/winlator/ContainerFileManagerFragment$LoadIconTask;->canceled:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_5
 
     return-void
 
     .line 229
-    :cond_0
+    :cond_5
     instance-of v0, p1, Landroid/graphics/Bitmap;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_10
 
     .line 230
     move-object v0, p1
@@ -114,10 +114,10 @@
 
     invoke-virtual {p2, v0}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
-    goto :goto_0
+    goto :goto_1a
 
     .line 232
-    :cond_1
+    :cond_10
     move-object v0, p1
 
     check-cast v0, Ljava/lang/Integer;
@@ -129,12 +129,12 @@
     invoke-virtual {p2, v0}, Landroid/widget/ImageView;->setImageResource(I)V
 
     .line 233
-    :goto_0
+    :goto_1a
     return-void
 .end method
 
 .method private synthetic lambda$loadAsync$1(Lcom/winlator/container/FileInfo;)V
-    .locals 3
+    .registers 5
     .param p1, "file"    # Lcom/winlator/container/FileInfo;
 
     .line 224
@@ -156,11 +156,11 @@
 
     .line 226
     .local v1, "imageView":Landroid/widget/ImageView;
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1c
 
     iget-boolean v2, p0, Lcom/winlator/ContainerFileManagerFragment$LoadIconTask;->canceled:Z
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_1c
 
     .line 227
     new-instance v2, Lcom/winlator/ContainerFileManagerFragment$LoadIconTask$$ExternalSyntheticLambda1;
@@ -170,14 +170,14 @@
     invoke-virtual {v1, v2}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
     .line 235
-    :cond_0
+    :cond_1c
     return-void
 .end method
 
 
 # virtual methods
 .method public cancel()V
-    .locals 1
+    .registers 2
 
     .line 239
     const/4 v0, 0x1
@@ -189,7 +189,7 @@
 .end method
 
 .method public loadAsync(Lcom/winlator/container/FileInfo;)V
-    .locals 2
+    .registers 4
     .param p1, "file"    # Lcom/winlator/container/FileInfo;
 
     .line 223

@@ -16,7 +16,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Lcom/winlator/xenvironment/RootFS;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "rootFS"    # Lcom/winlator/xenvironment/RootFS;
 
@@ -43,7 +43,7 @@
 
 # virtual methods
 .method public addComponent(Lcom/winlator/xenvironment/EnvironmentComponent;)V
-    .locals 1
+    .registers 3
     .param p1, "environmentComponent"    # Lcom/winlator/xenvironment/EnvironmentComponent;
 
     .line 30
@@ -59,7 +59,7 @@
 .end method
 
 .method public getComponent(Ljava/lang/Class;)Lcom/winlator/xenvironment/EnvironmentComponent;
-    .locals 3
+    .registers 5
 
     .line 35
     .local p1, "componentClass":Ljava/lang/Class;, "Ljava/lang/Class<TT;>;"
@@ -69,12 +69,12 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_6
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1a
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -88,24 +88,24 @@
 
     move-result-object v2
 
-    if-ne v2, p1, :cond_0
+    if-ne v2, p1, :cond_19
 
     return-object v1
 
     .line 37
     .end local v1    # "component":Lcom/winlator/xenvironment/EnvironmentComponent;
-    :cond_0
-    goto :goto_0
+    :cond_19
+    goto :goto_6
 
     .line 38
-    :cond_1
+    :cond_1a
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method public getContext()Landroid/content/Context;
-    .locals 1
+    .registers 2
 
     .line 22
     iget-object v0, p0, Lcom/winlator/xenvironment/XEnvironment;->context:Landroid/content/Context;
@@ -114,7 +114,7 @@
 .end method
 
 .method public getRootFS()Lcom/winlator/xenvironment/RootFS;
-    .locals 1
+    .registers 2
 
     .line 26
     iget-object v0, p0, Lcom/winlator/xenvironment/XEnvironment;->rootFS:Lcom/winlator/xenvironment/RootFS;
@@ -123,7 +123,7 @@
 .end method
 
 .method public getTmpDir()Ljava/io/File;
-    .locals 3
+    .registers 4
 
     .line 47
     new-instance v0, Ljava/io/File;
@@ -144,7 +144,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_1b
 
     .line 49
     invoke-virtual {v0}, Ljava/io/File;->mkdirs()Z
@@ -155,12 +155,12 @@
     invoke-static {v0, v1}, Lcom/winlator/core/FileUtils;->chmod(Ljava/io/File;I)V
 
     .line 52
-    :cond_0
+    :cond_1b
     return-object v0
 .end method
 
 .method public iterator()Ljava/util/Iterator;
-    .locals 1
+    .registers 2
 
     .line 43
     iget-object v0, p0, Lcom/winlator/xenvironment/XEnvironment;->components:Ljava/util/ArrayList;
@@ -173,19 +173,19 @@
 .end method
 
 .method public onPause()V
-    .locals 2
+    .registers 3
 
     .line 65
     invoke-virtual {p0}, Lcom/winlator/xenvironment/XEnvironment;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
 
-    :goto_0
+    :goto_4
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_14
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -197,27 +197,27 @@
     invoke-virtual {v1}, Lcom/winlator/xenvironment/EnvironmentComponent;->onPause()V
 
     .end local v1    # "environmentComponent":Lcom/winlator/xenvironment/EnvironmentComponent;
-    goto :goto_0
+    goto :goto_4
 
     .line 66
-    :cond_0
+    :cond_14
     return-void
 .end method
 
 .method public onResume()V
-    .locals 2
+    .registers 3
 
     .line 69
     invoke-virtual {p0}, Lcom/winlator/xenvironment/XEnvironment;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
 
-    :goto_0
+    :goto_4
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_14
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -229,15 +229,15 @@
     invoke-virtual {v1}, Lcom/winlator/xenvironment/EnvironmentComponent;->onResume()V
 
     .end local v1    # "environmentComponent":Lcom/winlator/xenvironment/EnvironmentComponent;
-    goto :goto_0
+    goto :goto_4
 
     .line 70
-    :cond_0
+    :cond_14
     return-void
 .end method
 
 .method public startEnvironmentComponents()V
-    .locals 2
+    .registers 3
 
     .line 56
     invoke-virtual {p0}, Lcom/winlator/xenvironment/XEnvironment;->getTmpDir()Ljava/io/File;
@@ -251,12 +251,12 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_b
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1b
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -268,27 +268,27 @@
     invoke-virtual {v1}, Lcom/winlator/xenvironment/EnvironmentComponent;->start()V
 
     .end local v1    # "environmentComponent":Lcom/winlator/xenvironment/EnvironmentComponent;
-    goto :goto_0
+    goto :goto_b
 
     .line 58
-    :cond_0
+    :cond_1b
     return-void
 .end method
 
 .method public stopEnvironmentComponents()V
-    .locals 2
+    .registers 3
 
     .line 61
     invoke-virtual {p0}, Lcom/winlator/xenvironment/XEnvironment;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
 
-    :goto_0
+    :goto_4
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_14
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -300,9 +300,9 @@
     invoke-virtual {v1}, Lcom/winlator/xenvironment/EnvironmentComponent;->stop()V
 
     .end local v1    # "environmentComponent":Lcom/winlator/xenvironment/EnvironmentComponent;
-    goto :goto_0
+    goto :goto_4
 
     .line 62
-    :cond_0
+    :cond_14
     return-void
 .end method

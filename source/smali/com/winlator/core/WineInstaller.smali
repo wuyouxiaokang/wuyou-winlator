@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$6c1QqqVFx6kKMWVCKP-7mH96Mic(Ljava/lang/Integer;Landroid/app/Activity;Ljava/io/File;Lcom/winlator/core/PreloaderDialog;Ljava/io/File;Lcom/winlator/core/WineInfo;)V
-    .locals 0
+    .registers 6
 
     .line 0
     invoke-static/range {p0 .. p5}, Lcom/winlator/core/WineInstaller;->lambda$generateWineprefix$0(Ljava/lang/Integer;Landroid/app/Activity;Ljava/io/File;Lcom/winlator/core/PreloaderDialog;Ljava/io/File;Lcom/winlator/core/WineInfo;)V
@@ -14,7 +14,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$Mm8Q9yf4OjaINEf5xsAXTsYnUdk(Landroid/app/Activity;Ljava/io/File;Lcom/winlator/core/PreloaderDialog;Ljava/io/File;Lcom/winlator/core/WineInfo;Ljava/lang/Integer;)V
-    .locals 0
+    .registers 6
 
     .line 0
     invoke-static/range {p0 .. p5}, Lcom/winlator/core/WineInstaller;->lambda$generateWineprefix$1(Landroid/app/Activity;Ljava/io/File;Lcom/winlator/core/PreloaderDialog;Ljava/io/File;Lcom/winlator/core/WineInfo;Ljava/lang/Integer;)V
@@ -23,7 +23,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$e2FDqQySjx9aesHkKm59OxGP_WM(Ljava/util/concurrent/atomic/AtomicReference;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/core/WineInstaller;->lambda$findWineVersionAsync$3(Ljava/util/concurrent/atomic/AtomicReference;Ljava/lang/String;Ljava/lang/String;)V
@@ -32,7 +32,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$tFZUJw-tfVynBxnDL4xqqT1pJBs(Lcom/winlator/core/Callback;Ljava/util/concurrent/atomic/AtomicReference;Lcom/winlator/core/Callback;Ljava/lang/Integer;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-static {p0, p1, p2, p3}, Lcom/winlator/core/WineInstaller;->lambda$findWineVersionAsync$4(Lcom/winlator/core/Callback;Ljava/util/concurrent/atomic/AtomicReference;Lcom/winlator/core/Callback;Ljava/lang/Integer;)V
@@ -41,7 +41,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$yrcHvAieoJ2soynfhc_owQyzsDI(Landroid/content/Context;Landroid/net/Uri;Lcom/winlator/core/Callback;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/core/WineInstaller;->lambda$extractWineFileForInstallAsync$2(Landroid/content/Context;Landroid/net/Uri;Lcom/winlator/core/Callback;)V
@@ -50,7 +50,7 @@
 .end method
 
 .method public static extractWineFileForInstallAsync(Landroid/content/Context;Landroid/net/Uri;Lcom/winlator/core/Callback;)V
-    .locals 2
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "uri"    # Landroid/net/Uri;
 
@@ -71,7 +71,7 @@
 .end method
 
 .method public static findWineVersionAsync(Landroid/content/Context;Ljava/io/File;Lcom/winlator/core/Callback;)V
-    .locals 18
+    .registers 21
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "wineDir"    # Ljava/io/File;
 
@@ -81,45 +81,45 @@
 
     const/4 v1, 0x0
 
-    if-eqz p1, :cond_10
+    if-eqz p1, :cond_107
 
     invoke-virtual/range {p1 .. p1}, Ljava/io/File;->isDirectory()Z
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_f
 
     move-object/from16 v15, p0
 
-    goto/16 :goto_5
+    goto/16 :goto_109
 
     .line 98
-    :cond_0
+    :cond_f
     invoke-virtual/range {p1 .. p1}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object v2
 
     .line 99
     .local v2, "files":[Ljava/io/File;
-    if-eqz v2, :cond_f
+    if-eqz v2, :cond_101
 
     array-length v3, v2
 
-    if-nez v3, :cond_1
+    if-nez v3, :cond_1c
 
     move-object/from16 v15, p0
 
-    goto/16 :goto_4
+    goto/16 :goto_103
 
     .line 104
-    :cond_1
+    :cond_1c
     array-length v3, v2
 
     const/4 v4, 0x1
 
     const/4 v5, 0x0
 
-    if-ne v3, v4, :cond_4
+    if-ne v3, v4, :cond_3c
 
     .line 105
     aget-object v3, v2, v5
@@ -128,7 +128,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_2
+    if-nez v3, :cond_2d
 
     .line 106
     invoke-interface {v0, v1}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
@@ -137,7 +137,7 @@
     return-void
 
     .line 109
-    :cond_2
+    :cond_2d
     aget-object v3, v2, v5
 
     .line 110
@@ -148,14 +148,14 @@
     move-result-object v2
 
     .line 111
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_38
 
     array-length v6, v2
 
-    if-nez v6, :cond_5
+    if-nez v6, :cond_3e
 
     .line 112
-    :cond_3
+    :cond_38
     invoke-interface {v0, v1}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
 
     .line 113
@@ -164,13 +164,13 @@
     .line 104
     .end local v3    # "wineDir":Ljava/io/File;
     .restart local p1    # "wineDir":Ljava/io/File;
-    :cond_4
+    :cond_3c
     move-object/from16 v3, p1
 
     .line 117
     .end local p1    # "wineDir":Ljava/io/File;
     .restart local v3    # "wineDir":Ljava/io/File;
-    :cond_5
+    :cond_3e
     const/4 v6, 0x0
 
     .line 118
@@ -179,10 +179,10 @@
 
     move v8, v5
 
-    :goto_0
+    :goto_41
     nop
 
-    if-ge v8, v7, :cond_7
+    if-ge v8, v7, :cond_5d
 
     aget-object v9, v2, v8
 
@@ -192,7 +192,7 @@
 
     move-result v10
 
-    if-eqz v10, :cond_6
+    if-eqz v10, :cond_5a
 
     invoke-virtual {v9}, Ljava/io/File;->getName()Ljava/lang/String;
 
@@ -204,25 +204,25 @@
 
     move-result v10
 
-    if-eqz v10, :cond_6
+    if-eqz v10, :cond_5a
 
     .line 120
     move-object v6, v9
 
     .line 121
-    goto :goto_1
+    goto :goto_5d
 
     .line 118
     .end local v9    # "file":Ljava/io/File;
-    :cond_6
+    :cond_5a
     add-int/lit8 v8, v8, 0x1
 
-    goto :goto_0
+    goto :goto_41
 
     .line 125
-    :cond_7
-    :goto_1
-    if-nez v6, :cond_8
+    :cond_5d
+    :goto_5d
+    if-nez v6, :cond_63
 
     .line 126
     invoke-interface {v0, v1}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
@@ -231,7 +231,7 @@
     return-void
 
     .line 130
-    :cond_8
+    :cond_63
     new-instance v7, Ljava/io/File;
 
     const-string v8, "wine"
@@ -252,7 +252,7 @@
 
     move-result v9
 
-    if-nez v9, :cond_9
+    if-nez v9, :cond_7b
 
     .line 134
     invoke-interface {v0, v1}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
@@ -261,36 +261,36 @@
     return-void
 
     .line 138
-    :cond_9
+    :cond_7b
     invoke-virtual {v8}, Ljava/io/File;->isFile()Z
 
     move-result v9
 
-    if-eqz v9, :cond_a
+    if-eqz v9, :cond_87
 
     invoke-static {v8}, Lcom/winlator/core/ElfHelper;->is64Bit(Ljava/io/File;)Z
 
     move-result v9
 
-    if-nez v9, :cond_c
+    if-nez v9, :cond_8f
 
-    :cond_a
+    :cond_87
     invoke-static {v7}, Lcom/winlator/core/ElfHelper;->is64Bit(Ljava/io/File;)Z
 
     move-result v9
 
-    if-eqz v9, :cond_b
+    if-eqz v9, :cond_8e
 
-    goto :goto_2
+    goto :goto_8f
 
-    :cond_b
+    :cond_8e
     move v4, v5
 
     .line 139
     .local v4, "is64Bit":Z
-    :cond_c
-    :goto_2
-    if-nez v4, :cond_d
+    :cond_8f
+    :goto_8f
+    if-nez v4, :cond_95
 
     .line 140
     invoke-interface {v0, v1}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
@@ -299,7 +299,7 @@
     return-void
 
     .line 144
-    :cond_d
+    :cond_95
     invoke-static/range {p0 .. p0}, Lcom/winlator/xenvironment/RootFS;->find(Landroid/content/Context;)Lcom/winlator/xenvironment/RootFS;
 
     move-result-object v1
@@ -316,22 +316,22 @@
 
     move-result v9
 
-    if-eqz v9, :cond_e
+    if-eqz v9, :cond_a8
 
     invoke-virtual {v8}, Ljava/io/File;->getPath()Ljava/lang/String;
 
     move-result-object v9
 
-    goto :goto_3
+    goto :goto_ac
 
-    :cond_e
+    :cond_a8
     invoke-virtual {v7}, Ljava/io/File;->getPath()Ljava/lang/String;
 
     move-result-object v9
 
     .line 147
     .local v9, "wineBinPath":Ljava/lang/String;
-    :goto_3
+    :goto_ac
     invoke-virtual {v3}, Ljava/io/File;->getPath()Ljava/lang/String;
 
     move-result-object v10
@@ -444,11 +444,11 @@
     .end local v17    # "files":[Ljava/io/File;
     .local v2, "files":[Ljava/io/File;
     .local p1, "wineDir":Ljava/io/File;
-    :cond_f
+    :cond_101
     move-object/from16 v15, p0
 
     .line 100
-    :goto_4
+    :goto_103
     invoke-interface {v0, v1}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
 
     .line 101
@@ -456,11 +456,11 @@
 
     .line 94
     .end local v2    # "files":[Ljava/io/File;
-    :cond_10
+    :cond_107
     move-object/from16 v15, p0
 
     .line 95
-    :goto_5
+    :goto_109
     invoke-interface {v0, v1}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
 
     .line 96
@@ -468,7 +468,7 @@
 .end method
 
 .method public static generateWineprefix(Lcom/winlator/core/WineInfo;Lcom/winlator/xenvironment/XEnvironment;)V
-    .locals 14
+    .registers 16
     .param p0, "wineInfo"    # Lcom/winlator/core/WineInfo;
     .param p1, "environment"    # Lcom/winlator/xenvironment/XEnvironment;
 
@@ -518,12 +518,12 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_28
 
     invoke-static {v10}, Lcom/winlator/core/FileUtils;->delete(Ljava/io/File;)Z
 
     .line 32
-    :cond_0
+    :cond_28
     invoke-virtual {v10}, Ljava/io/File;->mkdirs()Z
 
     .line 34
@@ -597,7 +597,7 @@
 .end method
 
 .method public static getInstalledWineInfos(Landroid/content/Context;)Ljava/util/ArrayList;
-    .locals 8
+    .registers 9
     .param p0, "context"    # Landroid/content/Context;
 
     .line 178
@@ -628,17 +628,17 @@
 
     .line 183
     .local v2, "files":[Ljava/io/File;
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_35
 
     .line 184
     array-length v3, v2
 
     const/4 v4, 0x0
 
-    :goto_0
+    :goto_1a
     nop
 
-    if-ge v4, v3, :cond_1
+    if-ge v4, v3, :cond_35
 
     aget-object v5, v2, v4
 
@@ -656,7 +656,7 @@
 
     move-result v7
 
-    if-eqz v7, :cond_0
+    if-eqz v7, :cond_32
 
     invoke-static {p0, v6}, Lcom/winlator/core/WineInfo;->fromIdentifier(Landroid/content/Context;Ljava/lang/String;)Lcom/winlator/core/WineInfo;
 
@@ -667,18 +667,18 @@
     .line 184
     .end local v5    # "file":Ljava/io/File;
     .end local v6    # "name":Ljava/lang/String;
-    :cond_0
+    :cond_32
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_0
+    goto :goto_1a
 
     .line 190
-    :cond_1
+    :cond_35
     return-object v0
 .end method
 
 .method private static synthetic lambda$extractWineFileForInstallAsync$2(Landroid/content/Context;Landroid/net/Uri;Lcom/winlator/core/Callback;)V
-    .locals 3
+    .registers 6
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "uri"    # Landroid/net/Uri;
     .param p2, "callback"    # Lcom/winlator/core/Callback;
@@ -714,33 +714,33 @@
 
     .line 88
     .local v1, "success":Z
-    if-nez v1, :cond_0
+    if-nez v1, :cond_20
 
     invoke-static {v0}, Lcom/winlator/core/FileUtils;->delete(Ljava/io/File;)Z
 
     .line 89
-    :cond_0
-    if-eqz p2, :cond_2
+    :cond_20
+    if-eqz p2, :cond_2a
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_26
 
     move-object v2, v0
 
-    goto :goto_0
+    goto :goto_27
 
-    :cond_1
+    :cond_26
     const/4 v2, 0x0
 
-    :goto_0
+    :goto_27
     invoke-interface {p2, v2}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
 
     .line 90
-    :cond_2
+    :cond_2a
     return-void
 .end method
 
 .method private static synthetic lambda$findWineVersionAsync$3(Ljava/util/concurrent/atomic/AtomicReference;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 5
+    .registers 8
     .param p0, "wineInfoRef"    # Ljava/util/concurrent/atomic/AtomicReference;
     .param p1, "winePath"    # Ljava/lang/String;
     .param p2, "line"    # Ljava/lang/String;
@@ -766,7 +766,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_2a
 
     .line 154
     const/4 v3, 0x1
@@ -781,20 +781,20 @@
 
     move-result v4
 
-    if-lt v4, v1, :cond_0
+    if-lt v4, v1, :cond_21
 
     invoke-virtual {v2, v1}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
     move-result-object v1
 
-    goto :goto_0
+    goto :goto_22
 
-    :cond_0
+    :cond_21
     const/4 v1, 0x0
 
     .line 156
     .local v1, "subversion":Ljava/lang/String;
-    :goto_0
+    :goto_22
     new-instance v4, Lcom/winlator/core/WineInfo;
 
     invoke-direct {v4, v3, v1, p1}, Lcom/winlator/core/WineInfo;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
@@ -804,12 +804,12 @@
     .line 158
     .end local v1    # "subversion":Ljava/lang/String;
     .end local v3    # "version":Ljava/lang/String;
-    :cond_1
+    :cond_2a
     return-void
 .end method
 
 .method private static synthetic lambda$findWineVersionAsync$4(Lcom/winlator/core/Callback;Ljava/util/concurrent/atomic/AtomicReference;Lcom/winlator/core/Callback;Ljava/lang/Integer;)V
-    .locals 1
+    .registers 5
     .param p0, "callback"    # Lcom/winlator/core/Callback;
     .param p1, "wineInfoRef"    # Ljava/util/concurrent/atomic/AtomicReference;
     .param p2, "debugCallback"    # Lcom/winlator/core/Callback;
@@ -832,7 +832,7 @@
 .end method
 
 .method private static synthetic lambda$generateWineprefix$0(Ljava/lang/Integer;Landroid/app/Activity;Ljava/io/File;Lcom/winlator/core/PreloaderDialog;Ljava/io/File;Lcom/winlator/core/WineInfo;)V
-    .locals 8
+    .registers 14
     .param p0, "status"    # Ljava/lang/Integer;
     .param p1, "activity"    # Landroid/app/Activity;
     .param p2, "installedWineDir"    # Ljava/io/File;
@@ -847,7 +847,7 @@
 
     const-string v1, "/preinstall"
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_1a
 
     .line 44
     const v0, 0x7f100197
@@ -868,7 +868,7 @@
     return-void
 
     .line 50
-    :cond_0
+    :cond_1a
     const v0, 0x7f1000ba
 
     invoke-virtual {p3, v0}, Lcom/winlator/core/PreloaderDialog;->showOnUiThread(I)V
@@ -899,17 +899,17 @@
 
     .line 55
     .local v2, "userFiles":[Ljava/io/File;
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_58
 
     .line 56
     array-length v3, v2
 
     const/4 v4, 0x0
 
-    :goto_0
+    :goto_3b
     nop
 
-    if-ge v4, v3, :cond_2
+    if-ge v4, v3, :cond_58
 
     aget-object v5, v2, v4
 
@@ -919,7 +919,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_1
+    if-eqz v6, :cond_55
 
     .line 58
     invoke-virtual {v5}, Ljava/io/File;->getPath()Ljava/lang/String;
@@ -940,13 +940,13 @@
     .line 56
     .end local v5    # "userFile":Ljava/io/File;
     .end local v6    # "path":Ljava/lang/String;
-    :cond_1
+    :cond_55
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_0
+    goto :goto_3b
 
     .line 65
-    :cond_2
+    :cond_58
     new-instance v3, Ljava/io/File;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -1002,7 +1002,7 @@
 
     nop
 
-    if-eqz v4, :cond_3
+    if-eqz v4, :cond_ab
 
     new-instance v4, Ljava/io/File;
 
@@ -1023,14 +1023,14 @@
 
     move-result v4
 
-    if-nez v4, :cond_4
+    if-nez v4, :cond_ae
 
     .line 70
-    :cond_3
+    :cond_ab
     invoke-virtual {v3}, Ljava/io/File;->delete()Z
 
     .line 73
-    :cond_4
+    :cond_ae
     new-instance v4, Ljava/io/File;
 
     invoke-direct {v4, p2, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
@@ -1059,7 +1059,7 @@
 .end method
 
 .method private static synthetic lambda$generateWineprefix$1(Landroid/app/Activity;Ljava/io/File;Lcom/winlator/core/PreloaderDialog;Ljava/io/File;Lcom/winlator/core/WineInfo;Ljava/lang/Integer;)V
-    .locals 9
+    .registers 15
     .param p0, "activity"    # Landroid/app/Activity;
     .param p1, "installedWineDir"    # Ljava/io/File;
     .param p2, "preloaderDialog"    # Lcom/winlator/core/PreloaderDialog;

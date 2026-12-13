@@ -23,7 +23,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/textfield/ClearTextEndIconDelegate;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/google/android/material/textfield/ClearTextEndIconDelegate;
 
     .line 118
@@ -37,7 +37,7 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 2
+    .registers 4
     .param p1, "v"    # Landroid/view/View;
 
     .line 121
@@ -55,13 +55,13 @@
 
     .line 122
     .local v0, "text":Landroid/text/Editable;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_11
 
     .line 123
     invoke-interface {v0}, Landroid/text/Editable;->clear()V
 
     .line 126
-    :cond_0
+    :cond_11
     iget-object v1, p0, Lcom/google/android/material/textfield/ClearTextEndIconDelegate$5;->this$0:Lcom/google/android/material/textfield/ClearTextEndIconDelegate;
 
     iget-object v1, v1, Lcom/google/android/material/textfield/EndIconDelegate;->textInputLayout:Lcom/google/android/material/textfield/TextInputLayout;

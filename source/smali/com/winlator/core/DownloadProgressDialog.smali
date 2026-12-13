@@ -11,7 +11,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$oZiL2jI4p1887I3STLl2z6JBz2Q(Ljava/lang/Runnable;Landroid/view/View;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/core/DownloadProgressDialog;->lambda$show$0(Ljava/lang/Runnable;Landroid/view/View;)V
@@ -20,7 +20,7 @@
 .end method
 
 .method public constructor <init>(Landroid/app/Activity;)V
-    .locals 0
+    .registers 2
     .param p1, "activity"    # Landroid/app/Activity;
 
     .line 18
@@ -34,17 +34,17 @@
 .end method
 
 .method private create()V
-    .locals 3
+    .registers 4
 
     .line 23
     iget-object v0, p0, Lcom/winlator/core/DownloadProgressDialog;->dialog:Landroid/app/Dialog;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_5
 
     return-void
 
     .line 24
-    :cond_0
+    :cond_5
     new-instance v0, Landroid/app/Dialog;
 
     iget-object v1, p0, Lcom/winlator/core/DownloadProgressDialog;->activity:Landroid/app/Activity;
@@ -90,7 +90,7 @@
 
     .line 31
     .local v0, "window":Landroid/view/Window;
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_3c
 
     .line 32
     const/16 v1, 0x10
@@ -103,12 +103,12 @@
     invoke-virtual {v0, v1}, Landroid/view/Window;->clearFlags(I)V
 
     .line 35
-    :cond_1
+    :cond_3c
     return-void
 .end method
 
 .method private static synthetic lambda$show$0(Ljava/lang/Runnable;Landroid/view/View;)V
-    .locals 0
+    .registers 2
     .param p0, "onCancelCallback"    # Ljava/lang/Runnable;
     .param p1, "v"    # Landroid/view/View;
 
@@ -121,29 +121,29 @@
 
 # virtual methods
 .method public close()V
-    .locals 1
+    .registers 2
 
     .line 73
     :try_start_0
     iget-object v0, p0, Lcom/winlator/core/DownloadProgressDialog;->dialog:Landroid/app/Dialog;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_b
 
     .line 74
     iget-object v0, p0, Lcom/winlator/core/DownloadProgressDialog;->dialog:Landroid/app/Dialog;
 
     invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_9
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_9} :catch_a
 
-    goto :goto_0
+    goto :goto_b
 
     .line 77
-    :catch_0
+    :catch_a
     move-exception v0
 
-    :cond_0
-    :goto_0
+    :cond_b
+    :goto_b
     nop
 
     .line 78
@@ -151,7 +151,7 @@
 .end method
 
 .method public closeOnUiThread()V
-    .locals 2
+    .registers 3
 
     .line 81
     iget-object v0, p0, Lcom/winlator/core/DownloadProgressDialog;->activity:Landroid/app/Activity;
@@ -167,12 +167,12 @@
 .end method
 
 .method public isShowing()Z
-    .locals 1
+    .registers 2
 
     .line 85
     iget-object v0, p0, Lcom/winlator/core/DownloadProgressDialog;->dialog:Landroid/app/Dialog;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     iget-object v0, p0, Lcom/winlator/core/DownloadProgressDialog;->dialog:Landroid/app/Dialog;
 
@@ -180,32 +180,32 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_0
+    :cond_e
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_f
     return v0
 .end method
 
 .method public setProgress(I)V
-    .locals 3
+    .registers 5
     .param p1, "progress"    # I
 
     .line 65
     iget-object v0, p0, Lcom/winlator/core/DownloadProgressDialog;->dialog:Landroid/app/Dialog;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_5
 
     return-void
 
     .line 66
-    :cond_0
+    :cond_5
     const/4 v0, 0x0
 
     const/16 v1, 0x64
@@ -259,7 +259,7 @@
 .end method
 
 .method public show(I)V
-    .locals 1
+    .registers 3
     .param p1, "textResId"    # I
 
     .line 42
@@ -272,7 +272,7 @@
 .end method
 
 .method public show(ILjava/lang/Runnable;)V
-    .locals 3
+    .registers 6
     .param p1, "textResId"    # I
     .param p2, "onCancelCallback"    # Ljava/lang/Runnable;
 
@@ -281,24 +281,24 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     return-void
 
     .line 51
-    :cond_0
+    :cond_7
     invoke-virtual {p0}, Lcom/winlator/core/DownloadProgressDialog;->close()V
 
     .line 52
     iget-object v0, p0, Lcom/winlator/core/DownloadProgressDialog;->dialog:Landroid/app/Dialog;
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_11
 
     invoke-direct {p0}, Lcom/winlator/core/DownloadProgressDialog;->create()V
 
     .line 54
-    :cond_1
-    if-lez p1, :cond_2
+    :cond_11
+    if-lez p1, :cond_21
 
     iget-object v0, p0, Lcom/winlator/core/DownloadProgressDialog;->dialog:Landroid/app/Dialog;
 
@@ -313,13 +313,13 @@
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(I)V
 
     .line 56
-    :cond_2
+    :cond_21
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Lcom/winlator/core/DownloadProgressDialog;->setProgress(I)V
 
     .line 57
-    if-eqz p2, :cond_3
+    if-eqz p2, :cond_44
 
     .line 58
     iget-object v1, p0, Lcom/winlator/core/DownloadProgressDialog;->dialog:Landroid/app/Dialog;
@@ -348,7 +348,7 @@
     invoke-virtual {v1, v0}, Landroid/view/View;->setVisibility(I)V
 
     .line 61
-    :cond_3
+    :cond_44
     iget-object v0, p0, Lcom/winlator/core/DownloadProgressDialog;->dialog:Landroid/app/Dialog;
 
     invoke-virtual {v0}, Landroid/app/Dialog;->show()V
@@ -358,7 +358,7 @@
 .end method
 
 .method public show(Ljava/lang/Runnable;)V
-    .locals 1
+    .registers 3
     .param p1, "onCancelCallback"    # Ljava/lang/Runnable;
 
     .line 46

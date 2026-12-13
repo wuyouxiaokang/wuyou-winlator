@@ -19,7 +19,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 2
+    .registers 2
 
     .line 43
     invoke-static {}, Lcom/google/android/material/datepicker/UtcDates;->getUtcCalendar()Ljava/util/Calendar;
@@ -38,7 +38,7 @@
 .end method
 
 .method constructor <init>(Lcom/google/android/material/datepicker/Month;Lcom/google/android/material/datepicker/DateSelector;Lcom/google/android/material/datepicker/CalendarConstraints;)V
-    .locals 1
+    .registers 5
     .param p1, "month"    # Lcom/google/android/material/datepicker/Month;
     .param p3, "calendarConstraints"    # Lcom/google/android/material/datepicker/CalendarConstraints;
 
@@ -67,13 +67,13 @@
 .end method
 
 .method private initializeStyles(Landroid/content/Context;)V
-    .locals 1
+    .registers 3
     .param p1, "context"    # Landroid/content/Context;
 
     .line 199
     iget-object v0, p0, Lcom/google/android/material/datepicker/MonthAdapter;->calendarStyle:Lcom/google/android/material/datepicker/CalendarStyle;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_b
 
     .line 200
     new-instance v0, Lcom/google/android/material/datepicker/CalendarStyle;
@@ -83,12 +83,12 @@
     iput-object v0, p0, Lcom/google/android/material/datepicker/MonthAdapter;->calendarStyle:Lcom/google/android/material/datepicker/CalendarStyle;
 
     .line 202
-    :cond_0
+    :cond_b
     return-void
 .end method
 
 .method private isSelected(J)Z
-    .locals 0
+    .registers 3
     .param p1, "date"    # J
 
     .line 190
@@ -100,18 +100,18 @@
 .end method
 
 .method private updateSelectedState(Landroid/widget/TextView;J)V
-    .locals 2
+    .registers 6
     .param p1, "day"    # Landroid/widget/TextView;
     .param p2, "date"    # J
 
     .line 169
-    if-nez p1, :cond_0
+    if-nez p1, :cond_3
 
     .line 170
     return-void
 
     .line 173
-    :cond_0
+    :cond_3
     iget-object v0, p0, Lcom/google/android/material/datepicker/MonthAdapter;->calendarConstraints:Lcom/google/android/material/datepicker/CalendarConstraints;
 
     invoke-virtual {v0}, Lcom/google/android/material/datepicker/CalendarConstraints;->getDateValidator()Lcom/google/android/material/datepicker/CalendarConstraints$DateValidator;
@@ -122,7 +122,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_34
 
     .line 174
     const/4 v0, 0x1
@@ -134,7 +134,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1e
 
     .line 176
     iget-object v0, p0, Lcom/google/android/material/datepicker/MonthAdapter;->calendarStyle:Lcom/google/android/material/datepicker/CalendarStyle;
@@ -142,11 +142,11 @@
     iget-object v0, v0, Lcom/google/android/material/datepicker/CalendarStyle;->selectedDay:Lcom/google/android/material/datepicker/CalendarItemStyle;
 
     .local v0, "style":Lcom/google/android/material/datepicker/CalendarItemStyle;
-    goto :goto_0
+    goto :goto_3c
 
     .line 177
     .end local v0    # "style":Lcom/google/android/material/datepicker/CalendarItemStyle;
-    :cond_1
+    :cond_1e
     invoke-static {}, Lcom/google/android/material/datepicker/UtcDates;->getTodayCalendar()Ljava/util/Calendar;
 
     move-result-object v0
@@ -157,7 +157,7 @@
 
     cmp-long v0, v0, p2
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_2f
 
     .line 178
     iget-object v0, p0, Lcom/google/android/material/datepicker/MonthAdapter;->calendarStyle:Lcom/google/android/material/datepicker/CalendarStyle;
@@ -165,21 +165,21 @@
     iget-object v0, v0, Lcom/google/android/material/datepicker/CalendarStyle;->todayDay:Lcom/google/android/material/datepicker/CalendarItemStyle;
 
     .restart local v0    # "style":Lcom/google/android/material/datepicker/CalendarItemStyle;
-    goto :goto_0
+    goto :goto_3c
 
     .line 180
     .end local v0    # "style":Lcom/google/android/material/datepicker/CalendarItemStyle;
-    :cond_2
+    :cond_2f
     iget-object v0, p0, Lcom/google/android/material/datepicker/MonthAdapter;->calendarStyle:Lcom/google/android/material/datepicker/CalendarStyle;
 
     iget-object v0, v0, Lcom/google/android/material/datepicker/CalendarStyle;->day:Lcom/google/android/material/datepicker/CalendarItemStyle;
 
     .restart local v0    # "style":Lcom/google/android/material/datepicker/CalendarItemStyle;
-    goto :goto_0
+    goto :goto_3c
 
     .line 183
     .end local v0    # "style":Lcom/google/android/material/datepicker/CalendarItemStyle;
-    :cond_3
+    :cond_34
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setEnabled(Z)V
@@ -191,7 +191,7 @@
 
     .line 186
     .restart local v0    # "style":Lcom/google/android/material/datepicker/CalendarItemStyle;
-    :goto_0
+    :goto_3c
     invoke-virtual {v0, p1}, Lcom/google/android/material/datepicker/CalendarItemStyle;->styleItem(Landroid/widget/TextView;)V
 
     .line 187
@@ -199,7 +199,7 @@
 .end method
 
 .method private updateSelectedStateForDate(Lcom/google/android/material/datepicker/MaterialCalendarGridView;J)V
-    .locals 3
+    .registers 7
     .param p1, "monthGrid"    # Lcom/google/android/material/datepicker/MaterialCalendarGridView;
     .param p2, "date"    # J
 
@@ -214,7 +214,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_29
 
     .line 159
     iget-object v0, p0, Lcom/google/android/material/datepicker/MonthAdapter;->month:Lcom/google/android/material/datepicker/Month;
@@ -254,14 +254,14 @@
 
     .line 166
     .end local v0    # "day":I
-    :cond_0
+    :cond_29
     return-void
 .end method
 
 
 # virtual methods
 .method dayToPosition(I)I
-    .locals 2
+    .registers 4
     .param p1, "day"    # I
 
     .line 239
@@ -279,7 +279,7 @@
 .end method
 
 .method firstPositionInMonth()I
-    .locals 1
+    .registers 2
 
     .line 212
     iget-object v0, p0, Lcom/google/android/material/datepicker/MonthAdapter;->month:Lcom/google/android/material/datepicker/Month;
@@ -292,7 +292,7 @@
 .end method
 
 .method public getCount()I
-    .locals 2
+    .registers 3
 
     .line 100
     iget-object v0, p0, Lcom/google/android/material/datepicker/MonthAdapter;->month:Lcom/google/android/material/datepicker/Month;
@@ -309,7 +309,7 @@
 .end method
 
 .method public getItem(I)Ljava/lang/Long;
-    .locals 2
+    .registers 4
     .param p1, "position"    # I
 
     .line 79
@@ -319,19 +319,19 @@
 
     move-result v0
 
-    if-lt p1, v0, :cond_0
+    if-lt p1, v0, :cond_e
 
     invoke-virtual {p0}, Lcom/google/android/material/datepicker/MonthAdapter;->lastPositionInMonth()I
 
     move-result v0
 
-    if-le p1, v0, :cond_1
+    if-le p1, v0, :cond_f
 
-    :cond_0
-    goto :goto_0
+    :cond_e
+    goto :goto_1e
 
     .line 82
-    :cond_1
+    :cond_f
     iget-object v0, p0, Lcom/google/android/material/datepicker/MonthAdapter;->month:Lcom/google/android/material/datepicker/Month;
 
     invoke-virtual {p0, p1}, Lcom/google/android/material/datepicker/MonthAdapter;->positionToDay(I)I
@@ -349,14 +349,14 @@
     return-object v0
 
     .line 80
-    :goto_0
+    :goto_1e
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method public bridge synthetic getItem(I)Ljava/lang/Object;
-    .locals 0
+    .registers 2
 
     .line 38
     invoke-virtual {p0, p1}, Lcom/google/android/material/datepicker/MonthAdapter;->getItem(I)Ljava/lang/Long;
@@ -367,7 +367,7 @@
 .end method
 
 .method public getItemId(I)J
-    .locals 2
+    .registers 4
     .param p1, "position"    # I
 
     .line 87
@@ -383,7 +383,7 @@
 .end method
 
 .method public bridge synthetic getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
-    .locals 0
+    .registers 4
 
     .line 38
     invoke-virtual {p0, p1, p2, p3}, Lcom/google/android/material/datepicker/MonthAdapter;->getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/widget/TextView;
@@ -394,7 +394,7 @@
 .end method
 
 .method public getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/widget/TextView;
-    .locals 9
+    .registers 13
     .param p1, "position"    # I
     .param p2, "convertView"    # Landroid/view/View;
     .param p3, "parent"    # Landroid/view/ViewGroup;
@@ -415,7 +415,7 @@
     .local v0, "day":Landroid/widget/TextView;
     const/4 v1, 0x0
 
-    if-nez p2, :cond_0
+    if-nez p2, :cond_1e
 
     .line 109
     invoke-virtual {p3}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -440,7 +440,7 @@
 
     .line 112
     .end local v2    # "layoutInflater":Landroid/view/LayoutInflater;
-    :cond_0
+    :cond_1e
     invoke-virtual {p0}, Lcom/google/android/material/datepicker/MonthAdapter;->firstPositionInMonth()I
 
     move-result v2
@@ -449,19 +449,19 @@
 
     .line 113
     .local v2, "offsetPosition":I
-    if-ltz v2, :cond_1
+    if-ltz v2, :cond_2c
 
     iget-object v3, p0, Lcom/google/android/material/datepicker/MonthAdapter;->month:Lcom/google/android/material/datepicker/Month;
 
     iget v3, v3, Lcom/google/android/material/datepicker/Month;->daysInMonth:I
 
-    if-lt v2, v3, :cond_2
+    if-lt v2, v3, :cond_2d
 
-    :cond_1
-    goto :goto_1
+    :cond_2c
+    goto :goto_78
 
     .line 117
-    :cond_2
+    :cond_2d
     add-int/lit8 v3, v2, 0x1
 
     .line 119
@@ -518,7 +518,7 @@
 
     iget v8, v8, Lcom/google/android/material/datepicker/Month;->year:I
 
-    if-ne v7, v8, :cond_3
+    if-ne v7, v8, :cond_69
 
     .line 124
     invoke-static {v5, v6}, Lcom/google/android/material/datepicker/DateStrings;->getMonthDayOfWeekDay(J)Ljava/lang/String;
@@ -527,10 +527,10 @@
 
     invoke-virtual {v0, v7}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    goto :goto_0
+    goto :goto_70
 
     .line 126
-    :cond_3
+    :cond_69
     invoke-static {v5, v6}, Lcom/google/android/material/datepicker/DateStrings;->getYearMonthDayOfWeekDay(J)Ljava/lang/String;
 
     move-result-object v7
@@ -538,7 +538,7 @@
     invoke-virtual {v0, v7}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
 
     .line 128
-    :goto_0
+    :goto_70
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
     .line 129
@@ -546,13 +546,13 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEnabled(Z)V
 
-    goto :goto_2
+    goto :goto_80
 
     .line 114
     .end local v3    # "dayNumber":I
     .end local v4    # "locale":Ljava/util/Locale;
     .end local v5    # "dayInMillis":J
-    :goto_1
+    :goto_78
     const/16 v3, 0x8
 
     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
@@ -561,20 +561,20 @@
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEnabled(Z)V
 
     .line 132
-    :goto_2
+    :goto_80
     invoke-virtual {p0, p1}, Lcom/google/android/material/datepicker/MonthAdapter;->getItem(I)Ljava/lang/Long;
 
     move-result-object v1
 
     .line 133
     .local v1, "date":Ljava/lang/Long;
-    if-nez v1, :cond_4
+    if-nez v1, :cond_87
 
     .line 134
     return-object v0
 
     .line 136
-    :cond_4
+    :cond_87
     invoke-virtual {v1}, Ljava/lang/Long;->longValue()J
 
     move-result-wide v3
@@ -586,7 +586,7 @@
 .end method
 
 .method public hasStableIds()Z
-    .locals 1
+    .registers 2
 
     .line 65
     const/4 v0, 0x1
@@ -595,7 +595,7 @@
 .end method
 
 .method isFirstInRow(I)Z
-    .locals 1
+    .registers 3
     .param p1, "position"    # I
 
     .line 253
@@ -605,21 +605,21 @@
 
     rem-int v0, p1, v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_a
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_a
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_b
     return v0
 .end method
 
 .method isLastInRow(I)Z
-    .locals 2
+    .registers 4
     .param p1, "position"    # I
 
     .line 261
@@ -631,21 +631,21 @@
 
     rem-int/2addr v0, v1
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_b
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_c
 
-    :cond_0
+    :cond_b
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_c
     return v0
 .end method
 
 .method lastPositionInMonth()I
-    .locals 2
+    .registers 3
 
     .line 223
     iget-object v0, p0, Lcom/google/android/material/datepicker/MonthAdapter;->month:Lcom/google/android/material/datepicker/Month;
@@ -666,7 +666,7 @@
 .end method
 
 .method positionToDay(I)I
-    .locals 1
+    .registers 3
     .param p1, "position"    # I
 
     .line 234
@@ -684,7 +684,7 @@
 .end method
 
 .method public updateSelectedStates(Lcom/google/android/material/datepicker/MaterialCalendarGridView;)V
-    .locals 4
+    .registers 6
     .param p1, "monthGrid"    # Lcom/google/android/material/datepicker/MaterialCalendarGridView;
 
     .line 142
@@ -694,12 +694,12 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_6
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1a
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -717,10 +717,10 @@
 
     .line 144
     .end local v1    # "date":Ljava/lang/Long;
-    goto :goto_0
+    goto :goto_6
 
     .line 147
-    :cond_0
+    :cond_1a
     nop
 
     .line 154
@@ -728,7 +728,7 @@
 .end method
 
 .method withinMonth(I)Z
-    .locals 1
+    .registers 3
     .param p1, "position"    # I
 
     .line 245
@@ -736,21 +736,21 @@
 
     move-result v0
 
-    if-lt p1, v0, :cond_0
+    if-lt p1, v0, :cond_e
 
     invoke-virtual {p0}, Lcom/google/android/material/datepicker/MonthAdapter;->lastPositionInMonth()I
 
     move-result v0
 
-    if-gt p1, v0, :cond_0
+    if-gt p1, v0, :cond_e
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_0
+    :cond_e
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_f
     return v0
 .end method

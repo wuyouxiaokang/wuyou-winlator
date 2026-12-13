@@ -27,7 +27,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/google/android/material/tabs/TabLayout;)V
-    .locals 1
+    .registers 3
     .param p1, "tabLayout"    # Lcom/google/android/material/tabs/TabLayout;
 
     .line 3339
@@ -47,7 +47,7 @@
 
 # virtual methods
 .method reset()V
-    .locals 1
+    .registers 2
 
     .line 3384
     const/4 v0, 0x0

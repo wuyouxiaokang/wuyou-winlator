@@ -25,7 +25,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/Drawable;)V
-    .locals 2
+    .registers 4
     .param p1, "owner"    # Lcom/winlator/xserver/Drawable;
 
     .line 22
@@ -75,7 +75,7 @@
 
 # virtual methods
 .method public allocateTexture(SSLjava/nio/ByteBuffer;)V
-    .locals 11
+    .registers 15
     .param p1, "width"    # S
     .param p2, "height"    # S
     .param p3, "data"    # Ljava/nio/ByteBuffer;
@@ -103,7 +103,7 @@
     invoke-static {v1, v0}, Landroid/opengl/GLES20;->glBindTexture(II)V
 
     .line 46
-    if-eqz p3, :cond_0
+    if-eqz p3, :cond_28
 
     .line 47
     iget v4, p0, Lcom/winlator/renderer/Texture;->format:I
@@ -127,7 +127,7 @@
     invoke-static/range {v2 .. v10}, Landroid/opengl/GLES20;->glTexImage2D(IIIIIIIILjava/nio/Buffer;)V
 
     .line 50
-    :cond_0
+    :cond_28
     invoke-virtual {p0}, Lcom/winlator/renderer/Texture;->setTextureParameters()V
 
     .line 51
@@ -140,7 +140,7 @@
 .end method
 
 .method public copyFromReadBuffer(SS)V
-    .locals 10
+    .registers 13
     .param p1, "width"    # S
     .param p2, "height"    # S
 
@@ -149,14 +149,14 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_a
 
     const/4 v0, 0x0
 
     invoke-virtual {p0, p1, p2, v0}, Lcom/winlator/renderer/Texture;->allocateTexture(SSLjava/nio/ByteBuffer;)V
 
     .line 154
-    :cond_0
+    :cond_a
     iget v0, p0, Lcom/winlator/renderer/Texture;->textureId:I
 
     const/16 v1, 0xde1
@@ -195,7 +195,7 @@
 .end method
 
 .method public copyFromSource(Lcom/winlator/renderer/Texture;)V
-    .locals 20
+    .registers 22
     .param p1, "source"    # Lcom/winlator/renderer/Texture;
 
     .line 142
@@ -209,7 +209,7 @@
 
     const/4 v3, 0x0
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_16
 
     iget-object v2, v1, Lcom/winlator/renderer/Texture;->owner:Lcom/winlator/xserver/Drawable;
 
@@ -222,12 +222,12 @@
     invoke-virtual {v1, v2, v4, v3}, Lcom/winlator/renderer/Texture;->allocateTexture(SSLjava/nio/ByteBuffer;)V
 
     .line 143
-    :cond_0
+    :cond_16
     invoke-virtual/range {p0 .. p0}, Lcom/winlator/renderer/Texture;->isAllocated()Z
 
     move-result v2
 
-    if-nez v2, :cond_1
+    if-nez v2, :cond_27
 
     iget-object v2, v1, Lcom/winlator/renderer/Texture;->owner:Lcom/winlator/xserver/Drawable;
 
@@ -240,7 +240,7 @@
     invoke-virtual {v0, v2, v4, v3}, Lcom/winlator/renderer/Texture;->allocateTexture(SSLjava/nio/ByteBuffer;)V
 
     .line 144
-    :cond_1
+    :cond_27
     iget v5, v1, Lcom/winlator/renderer/Texture;->textureId:I
 
     iget v11, v0, Lcom/winlator/renderer/Texture;->textureId:I
@@ -289,12 +289,12 @@
 .end method
 
 .method public destroy()V
-    .locals 3
+    .registers 4
 
     .line 161
     iget v0, p0, Lcom/winlator/renderer/Texture;->textureId:I
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_11
 
     .line 162
     iget v0, p0, Lcom/winlator/renderer/Texture;->textureId:I
@@ -316,12 +316,12 @@
 
     .line 166
     .end local v0    # "textureIds":[I
-    :cond_0
+    :cond_11
     return-void
 .end method
 
 .method protected generateTextureId()V
-    .locals 3
+    .registers 4
 
     .line 27
     const/4 v0, 0x1
@@ -344,7 +344,7 @@
 .end method
 
 .method public getOwner()Lcom/winlator/xserver/Drawable;
-    .locals 1
+    .registers 2
 
     .line 55
     iget-object v0, p0, Lcom/winlator/renderer/Texture;->owner:Lcom/winlator/xserver/Drawable;
@@ -353,7 +353,7 @@
 .end method
 
 .method public getTextureId()I
-    .locals 1
+    .registers 2
 
     .line 138
     iget v0, p0, Lcom/winlator/renderer/Texture;->textureId:I
@@ -362,26 +362,26 @@
 .end method
 
 .method public isAllocated()Z
-    .locals 1
+    .registers 2
 
     .line 134
     iget v0, p0, Lcom/winlator/renderer/Texture;->textureId:I
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_6
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_7
 
-    :cond_0
+    :cond_6
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_7
     return v0
 .end method
 
 .method public isFlipY()Z
-    .locals 1
+    .registers 2
 
     .line 63
     iget-boolean v0, p0, Lcom/winlator/renderer/Texture;->flipY:Z
@@ -390,7 +390,7 @@
 .end method
 
 .method public setFlipY(Z)V
-    .locals 0
+    .registers 2
     .param p1, "flipY"    # Z
 
     .line 67
@@ -401,7 +401,7 @@
 .end method
 
 .method public setNeedsUpdate(Z)V
-    .locals 0
+    .registers 2
     .param p1, "needsUpdate"    # Z
 
     .line 115
@@ -412,7 +412,7 @@
 .end method
 
 .method public setOwner(Lcom/winlator/xserver/Drawable;)V
-    .locals 0
+    .registers 2
     .param p1, "owner"    # Lcom/winlator/xserver/Drawable;
 
     .line 59
@@ -423,7 +423,7 @@
 .end method
 
 .method protected setTextureParameters()V
-    .locals 3
+    .registers 4
 
     .line 33
     const/16 v0, 0x2802
@@ -460,12 +460,12 @@
 .end method
 
 .method public updateFromDrawable()V
-    .locals 11
+    .registers 12
 
     .line 119
     iget-object v0, p0, Lcom/winlator/renderer/Texture;->owner:Lcom/winlator/xserver/Drawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     iget-object v0, p0, Lcom/winlator/renderer/Texture;->owner:Lcom/winlator/xserver/Drawable;
 
@@ -473,13 +473,13 @@
 
     move-result-object v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_d
 
-    :cond_0
-    goto :goto_1
+    :cond_c
+    goto :goto_4c
 
     .line 121
-    :cond_1
+    :cond_d
     iget-object v0, p0, Lcom/winlator/renderer/Texture;->owner:Lcom/winlator/xserver/Drawable;
 
     invoke-virtual {v0}, Lcom/winlator/xserver/Drawable;->getData()Ljava/nio/ByteBuffer;
@@ -492,7 +492,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_25
 
     .line 123
     iget-object v1, p0, Lcom/winlator/renderer/Texture;->owner:Lcom/winlator/xserver/Drawable;
@@ -505,13 +505,13 @@
 
     invoke-virtual {p0, v1, v2, v0}, Lcom/winlator/renderer/Texture;->allocateTexture(SSLjava/nio/ByteBuffer;)V
 
-    goto :goto_0
+    goto :goto_4b
 
     .line 125
-    :cond_2
+    :cond_25
     iget-boolean v1, p0, Lcom/winlator/renderer/Texture;->needsUpdate:Z
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_4b
 
     .line 126
     iget v1, p0, Lcom/winlator/renderer/Texture;->textureId:I
@@ -554,12 +554,12 @@
     iput-boolean v1, p0, Lcom/winlator/renderer/Texture;->needsUpdate:Z
 
     .line 131
-    :cond_3
-    :goto_0
+    :cond_4b
+    :goto_4b
     return-void
 
     .line 119
     .end local v0    # "data":Ljava/nio/ByteBuffer;
-    :goto_1
+    :goto_4c
     return-void
 .end method

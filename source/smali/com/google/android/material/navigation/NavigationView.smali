@@ -38,7 +38,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 100
     const v0, 0x10100a0
@@ -67,7 +67,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -81,7 +81,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 11
+    .registers 15
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -149,7 +149,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_3f
 
     .line 143
     sget v2, Lcom/google/android/material/R$styleable;->NavigationView_android_background:I
@@ -161,12 +161,12 @@
     invoke-static {p0, v2}, Landroidx/core/view/ViewCompat;->setBackground(Landroid/view/View;Landroid/graphics/drawable/Drawable;)V
 
     .line 148
-    :cond_0
+    :cond_3f
     invoke-virtual {p0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
 
     move-result-object v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_4d
 
     invoke-virtual {p0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
 
@@ -174,10 +174,10 @@
 
     instance-of v2, v2, Landroid/graphics/drawable/ColorDrawable;
 
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_78
 
     .line 149
-    :cond_1
+    :cond_4d
     sget v2, Lcom/google/android/material/navigation/NavigationView;->DEF_STYLE_RES:I
 
     .line 150
@@ -205,7 +205,7 @@
     .local v4, "materialShapeDrawable":Lcom/google/android/material/shape/MaterialShapeDrawable;
     instance-of v5, v3, Landroid/graphics/drawable/ColorDrawable;
 
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_72
 
     .line 154
     move-object v5, v3
@@ -225,7 +225,7 @@
     invoke-virtual {v4, v5}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setFillColor(Landroid/content/res/ColorStateList;)V
 
     .line 157
-    :cond_2
+    :cond_72
     invoke-virtual {v4, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->initializeElevationOverlay(Landroid/content/Context;)V
 
     .line 158
@@ -235,14 +235,14 @@
     .end local v2    # "shapeAppearanceModel":Lcom/google/android/material/shape/ShapeAppearanceModel;
     .end local v3    # "orig":Landroid/graphics/drawable/Drawable;
     .end local v4    # "materialShapeDrawable":Lcom/google/android/material/shape/MaterialShapeDrawable;
-    :cond_3
+    :cond_78
     sget v2, Lcom/google/android/material/R$styleable;->NavigationView_elevation:I
 
     invoke-virtual {v1, v2}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
 
     move-result v2
 
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_8a
 
     .line 162
     sget v2, Lcom/google/android/material/R$styleable;->NavigationView_elevation:I
@@ -256,7 +256,7 @@
     invoke-virtual {p0, v2}, Lcom/google/android/material/navigation/NavigationView;->setElevation(F)V
 
     .line 164
-    :cond_4
+    :cond_8a
     sget v2, Lcom/google/android/material/R$styleable;->NavigationView_android_fitsSystemWindows:I
 
     invoke-virtual {v1, v2, v0}, Landroidx/appcompat/widget/TintTypedArray;->getBoolean(IZ)Z
@@ -281,7 +281,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_5
+    if-eqz v2, :cond_aa
 
     .line 170
     sget v2, Lcom/google/android/material/R$styleable;->NavigationView_itemIconTint:I
@@ -291,11 +291,11 @@
     move-result-object v2
 
     .local v2, "itemIconTint":Landroid/content/res/ColorStateList;
-    goto :goto_0
+    goto :goto_b1
 
     .line 172
     .end local v2    # "itemIconTint":Landroid/content/res/ColorStateList;
-    :cond_5
+    :cond_aa
     const v2, 0x1010038
 
     invoke-direct {p0, v2}, Lcom/google/android/material/navigation/NavigationView;->createDefaultColorStateList(I)Landroid/content/res/ColorStateList;
@@ -304,7 +304,7 @@
 
     .line 175
     .restart local v2    # "itemIconTint":Landroid/content/res/ColorStateList;
-    :goto_0
+    :goto_b1
     const/4 v3, 0x0
 
     .line 176
@@ -319,7 +319,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_6
+    if-eqz v5, :cond_c2
 
     .line 178
     sget v5, Lcom/google/android/material/R$styleable;->NavigationView_itemTextAppearance:I
@@ -332,14 +332,14 @@
     const/4 v3, 0x1
 
     .line 182
-    :cond_6
+    :cond_c2
     sget v5, Lcom/google/android/material/R$styleable;->NavigationView_itemIconSize:I
 
     invoke-virtual {v1, v5}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
 
     move-result v5
 
-    if-eqz v5, :cond_7
+    if-eqz v5, :cond_d3
 
     .line 183
     sget v5, Lcom/google/android/material/R$styleable;->NavigationView_itemIconSize:I
@@ -351,7 +351,7 @@
     invoke-virtual {p0, v5}, Lcom/google/android/material/navigation/NavigationView;->setItemIconSize(I)V
 
     .line 186
-    :cond_7
+    :cond_d3
     const/4 v5, 0x0
 
     .line 187
@@ -362,7 +362,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_8
+    if-eqz v6, :cond_e2
 
     .line 188
     sget v6, Lcom/google/android/material/R$styleable;->NavigationView_itemTextColor:I
@@ -372,10 +372,10 @@
     move-result-object v5
 
     .line 191
-    :cond_8
-    if-nez v3, :cond_9
+    :cond_e2
+    if-nez v3, :cond_ed
 
-    if-nez v5, :cond_9
+    if-nez v5, :cond_ed
 
     .line 193
     const v6, 0x1010036
@@ -385,7 +385,7 @@
     move-result-object v5
 
     .line 196
-    :cond_9
+    :cond_ed
     sget v6, Lcom/google/android/material/R$styleable;->NavigationView_itemBackground:I
 
     invoke-virtual {v1, v6}, Landroidx/appcompat/widget/TintTypedArray;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -394,13 +394,13 @@
 
     .line 199
     .local v6, "itemBackground":Landroid/graphics/drawable/Drawable;
-    if-nez v6, :cond_a
+    if-nez v6, :cond_ff
 
     invoke-direct {p0, v1}, Lcom/google/android/material/navigation/NavigationView;->hasShapeAppearance(Landroidx/appcompat/widget/TintTypedArray;)Z
 
     move-result v7
 
-    if-eqz v7, :cond_a
+    if-eqz v7, :cond_ff
 
     .line 200
     invoke-direct {p0, v1}, Lcom/google/android/material/navigation/NavigationView;->createDefaultItemBackground(Landroidx/appcompat/widget/TintTypedArray;)Landroid/graphics/drawable/Drawable;
@@ -408,14 +408,14 @@
     move-result-object v6
 
     .line 203
-    :cond_a
+    :cond_ff
     sget v7, Lcom/google/android/material/R$styleable;->NavigationView_itemHorizontalPadding:I
 
     invoke-virtual {v1, v7}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
 
     move-result v7
 
-    if-eqz v7, :cond_b
+    if-eqz v7, :cond_112
 
     .line 204
     sget v7, Lcom/google/android/material/R$styleable;->NavigationView_itemHorizontalPadding:I
@@ -433,7 +433,7 @@
 
     .line 208
     .end local v7    # "itemHorizontalPadding":I
-    :cond_b
+    :cond_112
     sget v7, Lcom/google/android/material/R$styleable;->NavigationView_itemIconPadding:I
 
     .line 209
@@ -489,7 +489,7 @@
     invoke-virtual {v8, v9}, Lcom/google/android/material/internal/NavigationMenuPresenter;->setOverScrollMode(I)V
 
     .line 227
-    if-eqz v3, :cond_c
+    if-eqz v3, :cond_14d
 
     .line 228
     iget-object v8, p0, Lcom/google/android/material/navigation/NavigationView;->presenter:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -497,7 +497,7 @@
     invoke-virtual {v8, v4}, Lcom/google/android/material/internal/NavigationMenuPresenter;->setItemTextAppearance(I)V
 
     .line 230
-    :cond_c
+    :cond_14d
     iget-object v8, p0, Lcom/google/android/material/navigation/NavigationView;->presenter:Lcom/google/android/material/internal/NavigationMenuPresenter;
 
     invoke-virtual {v8, v5}, Lcom/google/android/material/internal/NavigationMenuPresenter;->setItemTextColor(Landroid/content/res/ColorStateList;)V
@@ -537,7 +537,7 @@
 
     move-result v8
 
-    if-eqz v8, :cond_d
+    if-eqz v8, :cond_17f
 
     .line 237
     sget v8, Lcom/google/android/material/R$styleable;->NavigationView_menu:I
@@ -549,14 +549,14 @@
     invoke-virtual {p0, v8}, Lcom/google/android/material/navigation/NavigationView;->inflateMenu(I)V
 
     .line 240
-    :cond_d
+    :cond_17f
     sget v8, Lcom/google/android/material/R$styleable;->NavigationView_headerLayout:I
 
     invoke-virtual {v1, v8}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
 
     move-result v8
 
-    if-eqz v8, :cond_e
+    if-eqz v8, :cond_190
 
     .line 241
     sget v8, Lcom/google/android/material/R$styleable;->NavigationView_headerLayout:I
@@ -568,7 +568,7 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/navigation/NavigationView;->inflateHeaderView(I)Landroid/view/View;
 
     .line 244
-    :cond_e
+    :cond_190
     invoke-virtual {v1}, Landroidx/appcompat/widget/TintTypedArray;->recycle()V
 
     .line 246
@@ -579,7 +579,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/google/android/material/navigation/NavigationView;)[I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/navigation/NavigationView;
 
     .line 98
@@ -589,7 +589,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/google/android/material/navigation/NavigationView;)Lcom/google/android/material/internal/NavigationMenuPresenter;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/navigation/NavigationView;
 
     .line 98
@@ -599,7 +599,7 @@
 .end method
 
 .method private createDefaultColorStateList(I)Landroid/content/res/ColorStateList;
-    .locals 8
+    .registers 10
     .param p1, "baseColorThemeAttr"    # I
 
     .line 643
@@ -625,13 +625,13 @@
 
     const/4 v3, 0x0
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_16
 
     .line 645
     return-object v3
 
     .line 647
-    :cond_0
+    :cond_16
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -660,13 +660,13 @@
 
     move-result v2
 
-    if-nez v2, :cond_1
+    if-nez v2, :cond_31
 
     .line 651
     return-object v3
 
     .line 653
-    :cond_1
+    :cond_31
     iget v2, v0, Landroid/util/TypedValue;->data:I
 
     .line 654
@@ -707,7 +707,7 @@
 .end method
 
 .method private final createDefaultItemBackground(Landroidx/appcompat/widget/TintTypedArray;)Landroid/graphics/drawable/Drawable;
-    .locals 14
+    .registers 16
     .param p1, "a"    # Landroidx/appcompat/widget/TintTypedArray;
 
     .line 285
@@ -821,12 +821,12 @@
 .end method
 
 .method private getMenuInflater()Landroid/view/MenuInflater;
-    .locals 2
+    .registers 3
 
     .line 635
     iget-object v0, p0, Lcom/google/android/material/navigation/NavigationView;->menuInflater:Landroid/view/MenuInflater;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_f
 
     .line 636
     new-instance v0, Landroidx/appcompat/view/SupportMenuInflater;
@@ -840,14 +840,14 @@
     iput-object v0, p0, Lcom/google/android/material/navigation/NavigationView;->menuInflater:Landroid/view/MenuInflater;
 
     .line 638
-    :cond_0
+    :cond_f
     iget-object v0, p0, Lcom/google/android/material/navigation/NavigationView;->menuInflater:Landroid/view/MenuInflater;
 
     return-object v0
 .end method
 
 .method private hasShapeAppearance(Landroidx/appcompat/widget/TintTypedArray;)Z
-    .locals 1
+    .registers 3
     .param p1, "a"    # Landroidx/appcompat/widget/TintTypedArray;
 
     .line 258
@@ -859,7 +859,7 @@
 
     nop
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_14
 
     sget v0, Lcom/google/android/material/R$styleable;->NavigationView_itemShapeAppearanceOverlay:I
 
@@ -868,26 +868,26 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
-    goto :goto_0
+    goto :goto_14
 
-    :cond_0
+    :cond_12
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_15
 
-    :cond_1
-    :goto_0
+    :cond_14
+    :goto_14
     const/4 v0, 0x1
 
     .line 258
-    :goto_1
+    :goto_15
     return v0
 .end method
 
 .method private setupInsetScrimsListener()V
-    .locals 2
+    .registers 3
 
     .line 678
     new-instance v0, Lcom/google/android/material/navigation/NavigationView$2;
@@ -913,7 +913,7 @@
 
 # virtual methods
 .method public getCheckedItem()Landroid/view/MenuItem;
-    .locals 1
+    .registers 2
 
     .line 594
     iget-object v0, p0, Lcom/google/android/material/navigation/NavigationView;->presenter:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -926,7 +926,7 @@
 .end method
 
 .method public getHeaderCount()I
-    .locals 1
+    .registers 2
 
     .line 414
     iget-object v0, p0, Lcom/google/android/material/navigation/NavigationView;->presenter:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -939,7 +939,7 @@
 .end method
 
 .method public getItemBackground()Landroid/graphics/drawable/Drawable;
-    .locals 1
+    .registers 2
 
     .line 478
     iget-object v0, p0, Lcom/google/android/material/navigation/NavigationView;->presenter:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -952,7 +952,7 @@
 .end method
 
 .method public getItemHorizontalPadding()I
-    .locals 1
+    .registers 2
 
     .line 510
     iget-object v0, p0, Lcom/google/android/material/navigation/NavigationView;->presenter:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -965,7 +965,7 @@
 .end method
 
 .method public getItemIconPadding()I
-    .locals 1
+    .registers 2
 
     .line 541
     iget-object v0, p0, Lcom/google/android/material/navigation/NavigationView;->presenter:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -978,7 +978,7 @@
 .end method
 
 .method public getItemIconTintList()Landroid/content/res/ColorStateList;
-    .locals 1
+    .registers 2
 
     .line 436
     iget-object v0, p0, Lcom/google/android/material/navigation/NavigationView;->presenter:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -991,7 +991,7 @@
 .end method
 
 .method public getItemMaxLines()I
-    .locals 1
+    .registers 2
 
     .line 631
     iget-object v0, p0, Lcom/google/android/material/navigation/NavigationView;->presenter:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -1004,7 +1004,7 @@
 .end method
 
 .method public getItemTextColor()Landroid/content/res/ColorStateList;
-    .locals 1
+    .registers 2
 
     .line 457
     iget-object v0, p0, Lcom/google/android/material/navigation/NavigationView;->presenter:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -1017,7 +1017,7 @@
 .end method
 
 .method public getMenu()Landroid/view/Menu;
-    .locals 1
+    .registers 2
 
     .line 377
     iget-object v0, p0, Lcom/google/android/material/navigation/NavigationView;->menu:Lcom/google/android/material/internal/NavigationMenu;
@@ -1026,7 +1026,7 @@
 .end method
 
 .method public inflateHeaderView(I)Landroid/view/View;
-    .locals 1
+    .registers 3
     .param p1, "res"    # I
 
     .line 387
@@ -1040,7 +1040,7 @@
 .end method
 
 .method public inflateMenu(I)V
-    .locals 2
+    .registers 4
     .param p1, "resId"    # I
 
     .line 368
@@ -1076,7 +1076,7 @@
 .end method
 
 .method protected onAttachedToWindow()V
-    .locals 0
+    .registers 1
 
     .line 264
     invoke-super {p0}, Lcom/google/android/material/internal/ScrimInsetsFrameLayout;->onAttachedToWindow()V
@@ -1089,7 +1089,7 @@
 .end method
 
 .method protected onDetachedFromWindow()V
-    .locals 2
+    .registers 3
 
     .line 664
     invoke-super {p0}, Lcom/google/android/material/internal/ScrimInsetsFrameLayout;->onDetachedFromWindow()V
@@ -1111,7 +1111,7 @@
 .end method
 
 .method protected onInsetsChanged(Landroidx/core/view/WindowInsetsCompat;)V
-    .locals 1
+    .registers 3
     .param p1, "insets"    # Landroidx/core/view/WindowInsetsCompat;
 
     .line 357
@@ -1124,7 +1124,7 @@
 .end method
 
 .method protected onMeasure(II)V
-    .locals 3
+    .registers 6
     .param p1, "widthSpec"    # I
     .param p2, "heightSpec"    # I
 
@@ -1135,26 +1135,26 @@
 
     const/high16 v1, 0x40000000    # 2.0f
 
-    sparse-switch v0, :sswitch_data_0
+    sparse-switch v0, :sswitch_data_26
 
-    goto :goto_0
+    goto :goto_22
 
     .line 339
-    :sswitch_0
-    goto :goto_0
+    :sswitch_a
+    goto :goto_22
 
     .line 346
-    :sswitch_1
+    :sswitch_b
     iget v0, p0, Lcom/google/android/material/navigation/NavigationView;->maxWidth:I
 
     invoke-static {v0, v1}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
 
     move-result p1
 
-    goto :goto_0
+    goto :goto_22
 
     .line 341
-    :sswitch_2
+    :sswitch_12
     nop
 
     .line 343
@@ -1177,28 +1177,28 @@
     nop
 
     .line 350
-    :goto_0
+    :goto_22
     invoke-super {p0, p1, p2}, Landroid/view/View;->onMeasure(II)V
 
     .line 351
     return-void
 
-    :sswitch_data_0
+    :sswitch_data_26
     .sparse-switch
-        -0x80000000 -> :sswitch_2
-        0x0 -> :sswitch_1
-        0x40000000 -> :sswitch_0
+        -0x80000000 -> :sswitch_12
+        0x0 -> :sswitch_b
+        0x40000000 -> :sswitch_a
     .end sparse-switch
 .end method
 
 .method protected onRestoreInstanceState(Landroid/os/Parcelable;)V
-    .locals 3
+    .registers 5
     .param p1, "savedState"    # Landroid/os/Parcelable;
 
     .line 315
     instance-of v0, p1, Lcom/google/android/material/navigation/NavigationView$SavedState;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_8
 
     .line 316
     invoke-super {p0, p1}, Landroid/view/View;->onRestoreInstanceState(Landroid/os/Parcelable;)V
@@ -1207,7 +1207,7 @@
     return-void
 
     .line 319
-    :cond_0
+    :cond_8
     move-object v0, p1
 
     check-cast v0, Lcom/google/android/material/navigation/NavigationView$SavedState;
@@ -1232,7 +1232,7 @@
 .end method
 
 .method protected onSaveInstanceState()Landroid/os/Parcelable;
-    .locals 4
+    .registers 5
 
     .line 306
     invoke-super {p0}, Landroid/view/View;->onSaveInstanceState()Landroid/os/Parcelable;
@@ -1265,7 +1265,7 @@
 .end method
 
 .method public setCheckedItem(I)V
-    .locals 3
+    .registers 5
     .param p1, "id"    # I
 
     .line 570
@@ -1277,7 +1277,7 @@
 
     .line 571
     .local v0, "item":Landroid/view/MenuItem;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_10
 
     .line 572
     iget-object v1, p0, Lcom/google/android/material/navigation/NavigationView;->presenter:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -1289,12 +1289,12 @@
     invoke-virtual {v1, v2}, Lcom/google/android/material/internal/NavigationMenuPresenter;->setCheckedItem(Landroidx/appcompat/view/menu/MenuItemImpl;)V
 
     .line 574
-    :cond_0
+    :cond_10
     return-void
 .end method
 
 .method public setCheckedItem(Landroid/view/MenuItem;)V
-    .locals 3
+    .registers 5
     .param p1, "checkedItem"    # Landroid/view/MenuItem;
 
     .line 582
@@ -1310,7 +1310,7 @@
 
     .line 583
     .local v0, "item":Landroid/view/MenuItem;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_15
 
     .line 584
     iget-object v1, p0, Lcom/google/android/material/navigation/NavigationView;->presenter:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -1325,7 +1325,7 @@
     return-void
 
     .line 586
-    :cond_0
+    :cond_15
     new-instance v1, Ljava/lang/IllegalArgumentException;
 
     const-string v2, "Called setCheckedItem(MenuItem) with an item that is not in the current menu."
@@ -1336,7 +1336,7 @@
 .end method
 
 .method public setElevation(F)V
-    .locals 0
+    .registers 2
     .param p1, "elevation"    # F
 
     .line 271
@@ -1353,7 +1353,7 @@
 .end method
 
 .method public setItemBackground(Landroid/graphics/drawable/Drawable;)V
-    .locals 1
+    .registers 3
     .param p1, "itemBackground"    # Landroid/graphics/drawable/Drawable;
 
     .line 499
@@ -1366,7 +1366,7 @@
 .end method
 
 .method public setItemBackgroundResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "resId"    # I
 
     .line 489
@@ -1385,7 +1385,7 @@
 .end method
 
 .method public setItemHorizontalPadding(I)V
-    .locals 1
+    .registers 3
     .param p1, "padding"    # I
 
     .line 520
@@ -1398,7 +1398,7 @@
 .end method
 
 .method public setItemHorizontalPaddingResource(I)V
-    .locals 2
+    .registers 4
     .param p1, "paddingResource"    # I
 
     .line 530
@@ -1419,7 +1419,7 @@
 .end method
 
 .method public setItemIconPadding(I)V
-    .locals 1
+    .registers 3
     .param p1, "padding"    # I
 
     .line 551
@@ -1432,7 +1432,7 @@
 .end method
 
 .method public setItemIconPaddingResource(I)V
-    .locals 2
+    .registers 4
     .param p1, "paddingResource"    # I
 
     .line 561
@@ -1453,7 +1453,7 @@
 .end method
 
 .method public setItemIconSize(I)V
-    .locals 1
+    .registers 3
     .param p1, "iconSize"    # I
 
     .line 613
@@ -1466,7 +1466,7 @@
 .end method
 
 .method public setItemIconTintList(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "tint"    # Landroid/content/res/ColorStateList;
 
     .line 446
@@ -1479,7 +1479,7 @@
 .end method
 
 .method public setItemMaxLines(I)V
-    .locals 1
+    .registers 3
     .param p1, "itemMaxLines"    # I
 
     .line 622
@@ -1492,7 +1492,7 @@
 .end method
 
 .method public setItemTextAppearance(I)V
-    .locals 1
+    .registers 3
     .param p1, "resId"    # I
 
     .line 603
@@ -1505,7 +1505,7 @@
 .end method
 
 .method public setItemTextColor(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "textColor"    # Landroid/content/res/ColorStateList;
 
     .line 467
@@ -1518,7 +1518,7 @@
 .end method
 
 .method public setNavigationItemSelectedListener(Lcom/google/android/material/navigation/NavigationView$OnNavigationItemSelectedListener;)V
-    .locals 0
+    .registers 2
     .param p1, "listener"    # Lcom/google/android/material/navigation/NavigationView$OnNavigationItemSelectedListener;
 
     .line 331
@@ -1529,7 +1529,7 @@
 .end method
 
 .method public setOverScrollMode(I)V
-    .locals 1
+    .registers 3
     .param p1, "overScrollMode"    # I
 
     .line 251
@@ -1538,7 +1538,7 @@
     .line 252
     iget-object v0, p0, Lcom/google/android/material/navigation/NavigationView;->presenter:Lcom/google/android/material/internal/NavigationMenuPresenter;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     .line 253
     iget-object v0, p0, Lcom/google/android/material/navigation/NavigationView;->presenter:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -1546,6 +1546,6 @@
     invoke-virtual {v0, p1}, Lcom/google/android/material/internal/NavigationMenuPresenter;->setOverScrollMode(I)V
 
     .line 255
-    :cond_0
+    :cond_c
     return-void
 .end method

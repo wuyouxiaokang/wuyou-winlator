@@ -9,7 +9,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     const-string v0, "wuyou-cjk-6"
 
@@ -19,7 +19,7 @@
 .end method
 
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -27,19 +27,19 @@
 .end method
 
 .method public static apply(Landroid/content/Context;Lcom/winlator/container/Container;)V
-    .locals 8
+    .registers 10
 
-    if-nez p0, :cond_0
-
-    return-void
-
-    :cond_0
-    if-nez p1, :cond_1
+    if-nez p0, :cond_3
 
     return-void
 
-    :cond_1
-    :try_start_0
+    :cond_3
+    if-nez p1, :cond_6
+
+    return-void
+
+    :cond_6
+    :try_start_6
     invoke-virtual {p1}, Lcom/winlator/container/Container;->getRootDir()Ljava/io/File;
 
     move-result-object v0
@@ -62,7 +62,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_2b
 
     invoke-static {v2}, Lcom/winlator/core/FileUtils;->readString(Ljava/io/File;)Ljava/lang/String;
 
@@ -72,11 +72,11 @@
 
     move-result v4
 
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_2b
 
-    goto :goto_0
+    goto :goto_55
 
-    :cond_2
+    :cond_2b
     invoke-static {p0, v1}, Lcom/wuyou/CjkFontFix;->installFonts(Landroid/content/Context;Ljava/io/File;)Z
 
     move-result v7
@@ -105,40 +105,40 @@
 
     move-result v5
 
-    if-eqz v4, :cond_3
+    if-eqz v4, :cond_50
 
-    if-nez v5, :cond_3
+    if-nez v5, :cond_50
 
-    if-eqz v7, :cond_3
+    if-eqz v7, :cond_50
 
     invoke-static {v2, v3}, Lcom/winlator/core/FileUtils;->writeString(Ljava/io/File;Ljava/lang/String;)Z
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_50
+    .catchall {:try_start_6 .. :try_end_50} :catchall_51
 
-    :cond_3
-    goto :goto_0
+    :cond_50
+    goto :goto_55
 
-    :catchall_0
+    :catchall_51
     move-exception v0
 
     invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
 
-    :goto_0
+    :goto_55
     return-void
 .end method
 
 .method private static installFonts(Landroid/content/Context;Ljava/io/File;)Z
-    .locals 9
+    .registers 11
 
     invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_9
 
     invoke-virtual {p1}, Ljava/io/File;->mkdirs()Z
 
-    :cond_0
+    :cond_9
     const/4 v0, 0x2
 
     new-array v0, v0, [Ljava/lang/String;
@@ -159,8 +159,8 @@
 
     const/4 v2, 0x0
 
-    :goto_0
-    if-ge v2, v1, :cond_2
+    :goto_18
+    if-ge v2, v1, :cond_4f
 
     aget-object v3, v0, v2
 
@@ -172,7 +172,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_1
+    if-eqz v5, :cond_33
 
     invoke-virtual {v4}, Ljava/io/File;->length()J
 
@@ -182,11 +182,11 @@
 
     cmp-long v5, v5, v7
 
-    if-lez v5, :cond_1
+    if-lez v5, :cond_33
 
-    goto :goto_1
+    goto :goto_4c
 
-    :cond_1
+    :cond_33
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -207,50 +207,50 @@
 
     invoke-static {p0, v5, v6}, Lcom/winlator/core/FileUtils;->copy(Landroid/content/Context;Ljava/lang/String;Ljava/io/File;)V
 
-    :goto_1
+    :goto_4c
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_18
 
-    :cond_2
+    :cond_4f
     const/4 v0, 0x1
 
     return v0
 .end method
 
 .method private static patchReg(Ljava/io/File;Z)Z
-    .locals 4
+    .registers 6
 
     invoke-virtual {p0}, Ljava/io/File;->isFile()Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_8
 
     const/4 v0, 0x0
 
     return v0
 
-    :cond_0
+    :cond_8
     new-instance v0, Lcom/winlator/core/WineRegistryEditor;
 
     invoke-direct {v0, p0}, Lcom/winlator/core/WineRegistryEditor;-><init>(Ljava/io/File;)V
 
-    :try_start_0
+    :try_start_d
     invoke-static {v0}, Lcom/wuyou/CjkFontFix;->putFonts(Lcom/winlator/core/WineRegistryEditor;)V
 
     invoke-static {v0}, Lcom/wuyou/CjkFontFix;->putSubstitutes(Lcom/winlator/core/WineRegistryEditor;)V
 
     invoke-static {v0}, Lcom/wuyou/CjkFontFix;->putSystemLinks(Lcom/winlator/core/WineRegistryEditor;)V
 
-    if-eqz p1, :cond_1
+    if-eqz p1, :cond_1b
 
     invoke-static {v0}, Lcom/wuyou/CjkFontFix;->patchThemeFonts(Lcom/winlator/core/WineRegistryEditor;)V
 
-    :cond_1
+    :cond_1b
     invoke-static {v0}, Lcom/wuyou/CjkFontFix;->patchReplacements(Lcom/winlator/core/WineRegistryEditor;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_1e
+    .catchall {:try_start_d .. :try_end_1e} :catchall_23
 
     invoke-virtual {v0}, Lcom/winlator/core/WineRegistryEditor;->close()V
 
@@ -258,7 +258,7 @@
 
     return v0
 
-    :catchall_0
+    :catchall_23
     move-exception v1
 
     invoke-virtual {v0}, Lcom/winlator/core/WineRegistryEditor;->close()V
@@ -267,7 +267,7 @@
 .end method
 
 .method private static patchReplacements(Lcom/winlator/core/WineRegistryEditor;)V
-    .locals 8
+    .registers 9
 
     const-string v0, "Software\\Wine\\Fonts\\Replacements"
 
@@ -359,8 +359,8 @@
 
     const/4 v5, 0x0
 
-    :goto_0
-    if-ge v5, v4, :cond_0
+    :goto_50
+    if-ge v5, v4, :cond_5a
 
     aget-object v6, v3, v5
 
@@ -368,14 +368,14 @@
 
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_0
+    goto :goto_50
 
-    :cond_0
+    :cond_5a
     return-void
 .end method
 
 .method private static patchThemeFonts(Lcom/winlator/core/WineRegistryEditor;)V
-    .locals 3
+    .registers 4
 
     const-string v0, "Control Panel\\Desktop\\WindowMetrics"
 
@@ -425,7 +425,7 @@
 .end method
 
 .method private static putFonts(Lcom/winlator/core/WineRegistryEditor;)V
-    .locals 4
+    .registers 5
 
     const-string v0, "C:\\windows\\Fonts\\wqy-microhei.ttf"
 
@@ -499,7 +499,7 @@
 .end method
 
 .method private static putSubstitutes(Lcom/winlator/core/WineRegistryEditor;)V
-    .locals 3
+    .registers 4
 
     const-string v0, "Software\\Microsoft\\Windows NT\\CurrentVersion\\FontSubstitutes"
 
@@ -545,7 +545,7 @@
 .end method
 
 .method private static putSystemLinks(Lcom/winlator/core/WineRegistryEditor;)V
-    .locals 3
+    .registers 4
 
     const-string v0, "Software\\Microsoft\\Windows NT\\CurrentVersion\\FontLink\\SystemLink"
 

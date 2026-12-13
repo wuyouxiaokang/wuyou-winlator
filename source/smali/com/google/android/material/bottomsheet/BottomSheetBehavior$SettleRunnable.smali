@@ -29,7 +29,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;Landroid/view/View;I)V
-    .locals 0
+    .registers 4
     .param p2, "view"    # Landroid/view/View;
     .param p3, "targetState"    # I
 
@@ -50,7 +50,7 @@
 .end method
 
 .method static synthetic access$800(Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;
 
     .line 1651
@@ -60,7 +60,7 @@
 .end method
 
 .method static synthetic access$802(Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;Z)Z
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;
     .param p1, "x1"    # Z
 
@@ -73,7 +73,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 2
+    .registers 3
 
     .line 1666
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>.SettleRunnable;"
@@ -81,7 +81,7 @@
 
     iget-object v0, v0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewDragHelper:Landroidx/customview/widget/ViewDragHelper;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_17
 
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;->this$0:Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
@@ -93,17 +93,17 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_17
 
     .line 1667
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;->view:Landroid/view/View;
 
     invoke-static {v0, p0}, Landroidx/core/view/ViewCompat;->postOnAnimation(Landroid/view/View;Ljava/lang/Runnable;)V
 
-    goto :goto_0
+    goto :goto_1e
 
     .line 1669
-    :cond_0
+    :cond_17
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;->this$0:Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;->targetState:I
@@ -111,7 +111,7 @@
     invoke-virtual {v0, v1}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->setStateInternal(I)V
 
     .line 1671
-    :goto_0
+    :goto_1e
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;->isPosted:Z

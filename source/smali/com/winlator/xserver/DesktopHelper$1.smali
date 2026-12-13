@@ -23,7 +23,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/xserver/XServer;)V
-    .locals 0
+    .registers 2
 
     .line 14
     iput-object p1, p0, Lcom/winlator/xserver/DesktopHelper$1;->val$xServer:Lcom/winlator/xserver/XServer;
@@ -36,12 +36,13 @@
 
 # virtual methods
 .method public onPointerButtonPress(Lcom/winlator/xserver/Pointer$Button;)V
-    .locals 1
+    .registers 3
     .param p1, "button"    # Lcom/winlator/xserver/Pointer$Button;
 
     .line 17
     iget-object v0, p0, Lcom/winlator/xserver/DesktopHelper$1;->val$xServer:Lcom/winlator/xserver/XServer;
 
+    # invokes: Lcom/winlator/xserver/DesktopHelper;->updateFocusedWindow(Lcom/winlator/xserver/XServer;)V
     invoke-static {v0}, Lcom/winlator/xserver/DesktopHelper;->access$000(Lcom/winlator/xserver/XServer;)V
 
     .line 18

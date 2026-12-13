@@ -41,7 +41,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$05rWXrC8OKKO5rSvKRVxOXgfCG4()V
-    .locals 0
+    .registers 0
 
     .line 0
     invoke-static {}, Lcom/winlator/services/ForegroundService;->lambda$onTaskRemoved$1()V
@@ -50,7 +50,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$P4yyT0_rd-EmoUN4-tgjUZQHbOU()V
-    .locals 0
+    .registers 0
 
     .line 0
     invoke-static {}, Lcom/winlator/services/ForegroundService;->lambda$onTaskRemoved$2()V
@@ -59,7 +59,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$eP8sl4dsRzsfzORiIk1dK90NGVY()V
-    .locals 0
+    .registers 0
 
     .line 0
     invoke-static {}, Lcom/winlator/services/ForegroundService;->lambda$onTaskRemoved$0()V
@@ -68,7 +68,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 2
+    .registers 2
 
     .line 38
     new-instance v0, Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -109,7 +109,7 @@
 .end method
 
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 31
     invoke-direct {p0}, Landroid/app/Service;-><init>()V
@@ -130,7 +130,7 @@
 .end method
 
 .method static synthetic access$002(Z)Z
-    .locals 0
+    .registers 1
     .param p0, "x0"    # Z
 
     .line 31
@@ -140,7 +140,7 @@
 .end method
 
 .method static synthetic access$100(Landroid/content/Context;)V
-    .locals 0
+    .registers 1
     .param p0, "x0"    # Landroid/content/Context;
 
     .line 31
@@ -150,7 +150,7 @@
 .end method
 
 .method static synthetic access$202(Z)Z
-    .locals 0
+    .registers 1
     .param p0, "x0"    # Z
 
     .line 31
@@ -160,7 +160,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/winlator/services/ForegroundService;)V
-    .locals 0
+    .registers 1
     .param p0, "x0"    # Lcom/winlator/services/ForegroundService;
 
     .line 31
@@ -170,7 +170,7 @@
 .end method
 
 .method static synthetic access$400(Lcom/winlator/services/ForegroundService;)V
-    .locals 0
+    .registers 1
     .param p0, "x0"    # Lcom/winlator/services/ForegroundService;
 
     .line 31
@@ -180,25 +180,25 @@
 .end method
 
 .method private acquireWakeLock()V
-    .locals 3
+    .registers 4
 
     .line 385
     iget-object v0, p0, Lcom/winlator/services/ForegroundService;->wakeLock:Landroid/os/PowerManager$WakeLock;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_5
 
     return-void
 
     .line 386
-    :cond_0
+    :cond_5
     sget-object v0, Lcom/winlator/services/ForegroundService;->prefs:Landroid/content/SharedPreferences;
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_a
 
     return-void
 
     .line 387
-    :cond_1
+    :cond_a
     sget-object v0, Lcom/winlator/services/ForegroundService;->prefs:Landroid/content/SharedPreferences;
 
     const-string v1, "enable_background_wakelock"
@@ -209,19 +209,19 @@
 
     move-result v0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_16
 
     return-void
 
     .line 388
-    :cond_2
+    :cond_16
     iget-object v0, p0, Lcom/winlator/services/ForegroundService;->wakeLock:Landroid/os/PowerManager$WakeLock;
 
     invoke-virtual {v0}, Landroid/os/PowerManager$WakeLock;->isHeld()Z
 
     move-result v0
 
-    if-nez v0, :cond_3
+    if-nez v0, :cond_2a
 
     .line 389
     iget-object v0, p0, Lcom/winlator/services/ForegroundService;->wakeLock:Landroid/os/PowerManager$WakeLock;
@@ -236,12 +236,12 @@
     invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 392
-    :cond_3
+    :cond_2a
     return-void
 .end method
 
 .method private ensureForeground()V
-    .locals 8
+    .registers 9
 
     .line 275
     sget-object v0, Lcom/winlator/services/ForegroundService;->sessionActive:Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -252,23 +252,23 @@
 
     .line 278
     .local v0, "containerActive":Z
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     const-class v1, Lcom/winlator/XServerDisplayActivity;
 
-    :goto_0
+    :goto_a
     move-object v7, v1
 
-    goto :goto_1
+    goto :goto_f
 
-    :cond_0
+    :cond_c
     const-class v1, Lcom/winlator/MainActivity;
 
-    goto :goto_0
+    goto :goto_a
 
     .line 280
     .local v7, "targetActivity":Ljava/lang/Class;, "Ljava/lang/Class<*>;"
-    :goto_1
+    :goto_f
     iget-object v2, p0, Lcom/winlator/services/ForegroundService;->notificationUtils:Lcom/winlator/services/NotificationUtils;
 
     .line 281
@@ -293,7 +293,7 @@
 
     const/4 v3, -0x1
 
-    if-ne v2, v3, :cond_1
+    if-ne v2, v3, :cond_2b
 
     .line 290
     const-string v2, "winlator.FGS"
@@ -305,22 +305,22 @@
     iput v2, p0, Lcom/winlator/services/ForegroundService;->notificationId:I
 
     .line 295
-    :cond_1
-    :try_start_0
+    :cond_2b
+    :try_start_2b
     sget-object v2, Lcom/winlator/services/ForegroundService;->serviceRunning:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
 
     move-result v2
 
-    if-nez v2, :cond_3
+    if-nez v2, :cond_48
 
     .line 296
     sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v3, 0x1d
 
-    if-lt v2, v3, :cond_2
+    if-lt v2, v3, :cond_42
 
     .line 297
     iget v2, p0, Lcom/winlator/services/ForegroundService;->notificationId:I
@@ -329,38 +329,38 @@
 
     invoke-static {p0, v2, v1, v3}, Lcom/winlator/services/ForegroundService$$ExternalSyntheticApiModelOutline0;->m(Lcom/winlator/services/ForegroundService;ILandroid/app/Notification;I)V
 
-    goto :goto_2
+    goto :goto_4f
 
     .line 306
-    :catch_0
+    :catch_40
     move-exception v2
 
-    goto :goto_3
+    goto :goto_50
 
     .line 300
-    :cond_2
+    :cond_42
     iget v2, p0, Lcom/winlator/services/ForegroundService;->notificationId:I
 
     invoke-virtual {p0, v2, v1}, Landroid/app/Service;->startForeground(ILandroid/app/Notification;)V
 
-    goto :goto_2
+    goto :goto_4f
 
     .line 304
-    :cond_3
+    :cond_48
     iget-object v2, p0, Lcom/winlator/services/ForegroundService;->notificationUtils:Lcom/winlator/services/NotificationUtils;
 
     iget v3, p0, Lcom/winlator/services/ForegroundService;->notificationId:I
 
     invoke-virtual {v2, v3, v1}, Lcom/winlator/services/NotificationUtils;->notify(ILandroid/app/Notification;)V
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_4f
+    .catch Ljava/lang/Exception; {:try_start_2b .. :try_end_4f} :catch_40
 
     .line 308
-    :goto_2
-    goto :goto_4
+    :goto_4f
+    goto :goto_58
 
     .line 306
-    :goto_3
+    :goto_50
     nop
 
     .line 307
@@ -373,63 +373,63 @@
 
     .line 309
     .end local v2    # "e":Ljava/lang/Exception;
-    :goto_4
+    :goto_58
     return-void
 .end method
 
 .method private static getNotificationContent()Ljava/lang/String;
-    .locals 2
+    .registers 2
 
     .line 373
     sget-object v0, Lcom/winlator/services/ForegroundService;->instance:Lcom/winlator/services/ForegroundService;
 
     .line 374
     .local v0, "svc":Lcom/winlator/services/ForegroundService;
-    if-nez v0, :cond_0
+    if-nez v0, :cond_7
 
     const-string v1, "Winlator is running in the background"
 
     return-object v1
 
     .line 376
-    :cond_0
+    :cond_7
     sget-object v1, Lcom/winlator/services/ForegroundService;->sessionActive:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
 
     move-result v1
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_2f
 
     .line 377
     sget-boolean v1, Lcom/winlator/services/ForegroundService;->isSessionInBackground:Z
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_27
 
     invoke-static {}, Lcom/winlator/services/ForegroundService;->isDeviceLocked()Z
 
     move-result v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_1f
 
     invoke-static {}, Lcom/winlator/services/ForegroundService;->isInPictureInPictureMode()Z
 
     move-result v1
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_27
 
     .line 378
-    :cond_1
+    :cond_1f
     const v1, 0x7f1000b4
 
     invoke-virtual {v0, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 
     move-result-object v1
 
-    goto :goto_0
+    goto :goto_2e
 
     .line 379
-    :cond_2
+    :cond_27
     const v1, 0x7f1000b5
 
     invoke-virtual {v0, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
@@ -437,11 +437,11 @@
     move-result-object v1
 
     .line 377
-    :goto_0
+    :goto_2e
     return-object v1
 
     .line 381
-    :cond_3
+    :cond_2f
     const v1, 0x7f1000b6
 
     invoke-virtual {v0, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
@@ -452,7 +452,7 @@
 .end method
 
 .method private static hasReason()Z
-    .locals 1
+    .registers 1
 
     .line 166
     sget-object v0, Lcom/winlator/services/ForegroundService;->sessionActive:Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -465,7 +465,7 @@
 .end method
 
 .method public static isDeviceLocked()Z
-    .locals 1
+    .registers 1
 
     .line 141
     sget-boolean v0, Lcom/winlator/services/ForegroundService;->isScreenLocked:Z
@@ -474,7 +474,7 @@
 .end method
 
 .method private static isInPictureInPictureMode()Z
-    .locals 1
+    .registers 1
 
     .line 134
     sget-object v0, Lcom/winlator/services/ForegroundService;->appInPipMode:Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -487,7 +487,7 @@
 .end method
 
 .method private static synthetic lambda$onTaskRemoved$0()V
-    .locals 1
+    .registers 1
 
     .line 335
     invoke-static {}, Landroid/os/Process;->myPid()I
@@ -500,7 +500,7 @@
 .end method
 
 .method private static synthetic lambda$onTaskRemoved$1()V
-    .locals 4
+    .registers 4
 
     .line 329
     sget-object v0, Lcom/winlator/services/ForegroundService;->serviceRunning:Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -512,7 +512,7 @@
     .line 330
     sget-object v0, Lcom/winlator/services/ForegroundService;->instance:Lcom/winlator/services/ForegroundService;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 331
     sget-object v0, Lcom/winlator/services/ForegroundService;->instance:Lcom/winlator/services/ForegroundService;
@@ -525,7 +525,7 @@
     invoke-virtual {v0}, Landroid/app/Service;->stopSelf()V
 
     .line 334
-    :cond_0
+    :cond_14
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -547,7 +547,7 @@
 .end method
 
 .method private static synthetic lambda$onTaskRemoved$2()V
-    .locals 2
+    .registers 2
 
     .line 328
     new-instance v0, Landroid/os/Handler;
@@ -568,16 +568,16 @@
 .end method
 
 .method public static onPauseSession(Landroid/content/Context;)V
-    .locals 2
+    .registers 3
     .param p0, "ctx"    # Landroid/content/Context;
 
     .line 84
-    if-nez p0, :cond_0
+    if-nez p0, :cond_3
 
     return-void
 
     .line 85
-    :cond_0
+    :cond_3
     sget-object v0, Lcom/winlator/services/ForegroundService;->sessionActive:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
@@ -586,7 +586,7 @@
 
     const-string v1, "FGService"
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_13
 
     .line 86
     const-string v0, "onPauseSession called with no active session; ignoring"
@@ -597,7 +597,7 @@
     return-void
 
     .line 89
-    :cond_1
+    :cond_13
     const/4 v0, 0x1
 
     sput-boolean v0, Lcom/winlator/services/ForegroundService;->isSessionInBackground:Z
@@ -615,16 +615,16 @@
 .end method
 
 .method public static onResumeSession(Landroid/content/Context;)V
-    .locals 2
+    .registers 3
     .param p0, "ctx"    # Landroid/content/Context;
 
     .line 95
-    if-nez p0, :cond_0
+    if-nez p0, :cond_3
 
     return-void
 
     .line 96
-    :cond_0
+    :cond_3
     sget-object v0, Lcom/winlator/services/ForegroundService;->sessionActive:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
@@ -633,7 +633,7 @@
 
     const-string v1, "FGService"
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_13
 
     .line 97
     const-string v0, "onResumeSession called with no active session; ignoring"
@@ -644,7 +644,7 @@
     return-void
 
     .line 100
-    :cond_1
+    :cond_13
     const/4 v0, 0x0
 
     sput-boolean v0, Lcom/winlator/services/ForegroundService;->isSessionInBackground:Z
@@ -657,7 +657,7 @@
     .line 102
     sget-object v0, Lcom/winlator/services/ForegroundService;->instance:Lcom/winlator/services/ForegroundService;
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_24
 
     .line 103
     sget-object v0, Lcom/winlator/services/ForegroundService;->instance:Lcom/winlator/services/ForegroundService;
@@ -665,7 +665,7 @@
     invoke-direct {v0}, Lcom/winlator/services/ForegroundService;->releaseWakeLock()V
 
     .line 105
-    :cond_2
+    :cond_24
     invoke-static {p0}, Lcom/winlator/services/ForegroundService;->updateForegroundState(Landroid/content/Context;)V
 
     .line 106
@@ -673,12 +673,12 @@
 .end method
 
 .method private releaseWakeLock()V
-    .locals 2
+    .registers 3
 
     .line 395
     iget-object v0, p0, Lcom/winlator/services/ForegroundService;->wakeLock:Landroid/os/PowerManager$WakeLock;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_18
 
     iget-object v0, p0, Lcom/winlator/services/ForegroundService;->wakeLock:Landroid/os/PowerManager$WakeLock;
 
@@ -686,7 +686,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_18
 
     .line 396
     iget-object v0, p0, Lcom/winlator/services/ForegroundService;->wakeLock:Landroid/os/PowerManager$WakeLock;
@@ -701,12 +701,12 @@
     invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 399
-    :cond_0
+    :cond_18
     return-void
 .end method
 
 .method public static setPipMode(Z)V
-    .locals 2
+    .registers 3
     .param p0, "inPip"    # Z
 
     .line 126
@@ -717,7 +717,7 @@
     .line 127
     sget-object v0, Lcom/winlator/services/ForegroundService;->instance:Lcom/winlator/services/ForegroundService;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_24
 
     .line 128
     sget-object v0, Lcom/winlator/services/ForegroundService;->instance:Lcom/winlator/services/ForegroundService;
@@ -744,21 +744,21 @@
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 131
-    :cond_0
+    :cond_24
     return-void
 .end method
 
 .method public static startSession(Landroid/content/Context;)V
-    .locals 4
+    .registers 5
     .param p0, "ctx"    # Landroid/content/Context;
 
     .line 64
-    if-nez p0, :cond_0
+    if-nez p0, :cond_3
 
     return-void
 
     .line 65
-    :cond_0
+    :cond_3
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v0
@@ -774,7 +774,7 @@
 
     const-string v1, "FGService"
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_35
 
     .line 67
     sget-object v0, Lcom/winlator/services/ForegroundService;->prefs:Landroid/content/SharedPreferences;
@@ -787,7 +787,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_24
 
     .line 68
     const-string v0, "startSession called with background protection disabled; ignoring"
@@ -798,7 +798,7 @@
     return-void
 
     .line 77
-    :cond_1
+    :cond_24
     sget-object v0, Lcom/winlator/services/ForegroundService;->sessionActive:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v2, 0x1
@@ -820,7 +820,7 @@
     return-void
 
     .line 73
-    :cond_2
+    :cond_35
     const-string v0, "startSession called with null SharedPreferences; aborting protection"
 
     invoke-static {v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
@@ -830,21 +830,21 @@
 .end method
 
 .method private stopForegroundCompat()V
-    .locals 3
+    .registers 4
 
     .line 313
     const/4 v0, 0x1
 
-    :try_start_0
+    :try_start_1
     invoke-virtual {p0, v0}, Landroid/app/Service;->stopForeground(I)V
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_4
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_4} :catch_5
 
     .line 316
-    goto :goto_0
+    goto :goto_d
 
     .line 314
-    :catch_0
+    :catch_5
     move-exception v0
 
     .line 315
@@ -857,21 +857,21 @@
 
     .line 317
     .end local v0    # "e":Ljava/lang/Exception;
-    :goto_0
+    :goto_d
     return-void
 .end method
 
 .method public static stopSession(Landroid/content/Context;)V
-    .locals 3
+    .registers 4
     .param p0, "ctx"    # Landroid/content/Context;
 
     .line 109
-    if-nez p0, :cond_0
+    if-nez p0, :cond_3
 
     return-void
 
     .line 110
-    :cond_0
+    :cond_3
     sget-object v0, Lcom/winlator/services/ForegroundService;->sessionActive:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v1, 0x1
@@ -882,18 +882,18 @@
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_e
 
     return-void
 
     .line 111
-    :cond_1
+    :cond_e
     sput-boolean v2, Lcom/winlator/services/ForegroundService;->isSessionInBackground:Z
 
     .line 112
     sget-object v0, Lcom/winlator/services/ForegroundService;->instance:Lcom/winlator/services/ForegroundService;
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_19
 
     .line 113
     sget-object v0, Lcom/winlator/services/ForegroundService;->instance:Lcom/winlator/services/ForegroundService;
@@ -901,7 +901,7 @@
     invoke-direct {v0}, Lcom/winlator/services/ForegroundService;->releaseWakeLock()V
 
     .line 115
-    :cond_2
+    :cond_19
     invoke-static {p0}, Lcom/winlator/services/ForegroundService;->updateForegroundState(Landroid/content/Context;)V
 
     .line 116
@@ -944,7 +944,7 @@
 .end method
 
 .method private static declared-synchronized updateForegroundState(Landroid/content/Context;)V
-    .locals 7
+    .registers 8
     .param p0, "ctx"    # Landroid/content/Context;
 
     const-class v0, Lcom/winlator/services/ForegroundService;
@@ -952,7 +952,7 @@
     monitor-enter v0
 
     .line 170
-    :try_start_0
+    :try_start_3
     sget-object v1, Lcom/winlator/services/ForegroundService;->instance:Lcom/winlator/services/ForegroundService;
 
     .line 172
@@ -961,32 +961,32 @@
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_34
 
     .line 173
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_17
 
     sget-boolean v2, Lcom/winlator/services/ForegroundService;->serviceStopping:Z
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_17
 
     .line 174
     invoke-direct {v1}, Lcom/winlator/services/ForegroundService;->ensureForeground()V
 
-    goto :goto_1
+    goto :goto_4c
 
     .line 169
     .end local v1    # "svc":Lcom/winlator/services/ForegroundService;
     .end local p0    # "ctx":Landroid/content/Context;
-    :catchall_0
+    :catchall_15
     move-exception p0
 
-    goto :goto_2
+    goto :goto_4e
 
     .line 176
     .restart local v1    # "svc":Lcom/winlator/services/ForegroundService;
     .restart local p0    # "ctx":Landroid/content/Context;
-    :cond_0
+    :cond_17
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v2
@@ -1001,29 +1001,29 @@
 
     .line 178
     .local v3, "intent":Landroid/content/Intent;
-    const-string v4, "com.winlator.action.ENSURE_FOREGROUND"
+    const-string v4, "com.wuyou.wl.action.ENSURE_FOREGROUND"
 
     invoke-virtual {v3, v4}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_27
+    .catchall {:try_start_3 .. :try_end_27} :catchall_15
 
     .line 180
-    :try_start_1
+    :try_start_27
     invoke-static {v2, v3}, Landroidx/core/content/ContextCompat;->startForegroundService(Landroid/content/Context;Landroid/content/Intent;)V
-    :try_end_1
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_2a
+    .catch Ljava/lang/Exception; {:try_start_27 .. :try_end_2a} :catch_2b
+    .catchall {:try_start_27 .. :try_end_2a} :catchall_15
 
     .line 183
-    goto :goto_0
+    goto :goto_33
 
     .line 181
-    :catch_0
+    :catch_2b
     move-exception v4
 
     .line 182
     .local v4, "e":Ljava/lang/Exception;
-    :try_start_2
+    :try_start_2c
     const-string v5, "FGService"
 
     const-string v6, "Failed to start foreground services"
@@ -1034,12 +1034,12 @@
     .end local v2    # "app":Landroid/content/Context;
     .end local v3    # "intent":Landroid/content/Intent;
     .end local v4    # "e":Ljava/lang/Exception;
-    :goto_0
-    goto :goto_1
+    :goto_33
+    goto :goto_4c
 
     .line 185
-    :cond_1
-    if-eqz v1, :cond_2
+    :cond_34
+    if-eqz v1, :cond_4c
 
     .line 186
     const-string v2, "FGService"
@@ -1065,12 +1065,12 @@
 
     .line 190
     invoke-virtual {v1}, Landroid/app/Service;->stopSelf()V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    :try_end_4c
+    .catchall {:try_start_2c .. :try_end_4c} :catchall_15
 
     .line 192
-    :cond_2
-    :goto_1
+    :cond_4c
+    :goto_4c
     monitor-exit v0
 
     return-void
@@ -1078,7 +1078,7 @@
     .line 169
     .end local v1    # "svc":Lcom/winlator/services/ForegroundService;
     .end local p0    # "ctx":Landroid/content/Context;
-    :goto_2
+    :goto_4e
     monitor-exit v0
 
     throw p0
@@ -1087,7 +1087,7 @@
 
 # virtual methods
 .method public onBind(Landroid/content/Intent;)Landroid/os/IBinder;
-    .locals 1
+    .registers 3
     .param p1, "intent"    # Landroid/content/Intent;
 
     .line 367
@@ -1097,7 +1097,7 @@
 .end method
 
 .method public onCreate()V
-    .locals 5
+    .registers 6
 
     .line 197
     invoke-super {p0}, Landroid/app/Service;->onCreate()V
@@ -1126,7 +1126,7 @@
     .local v0, "pm":Landroid/os/PowerManager;
     const/4 v1, 0x1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_27
 
     .line 203
     const-string v2, "Winlator:ForegroundService"
@@ -1145,7 +1145,7 @@
     invoke-virtual {v2, v3}, Landroid/os/PowerManager$WakeLock;->setReferenceCounted(Z)V
 
     .line 210
-    :cond_0
+    :cond_27
     sput-object p0, Lcom/winlator/services/ForegroundService;->instance:Lcom/winlator/services/ForegroundService;
 
     .line 213
@@ -1257,7 +1257,7 @@
 .end method
 
 .method public onDestroy()V
-    .locals 3
+    .registers 4
 
     .line 341
     const/4 v0, 0x0
@@ -1298,30 +1298,30 @@
     .line 352
     iget-object v1, p0, Lcom/winlator/services/ForegroundService;->screenStateReceiver:Landroid/content/BroadcastReceiver;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_2a
 
     .line 353
-    :try_start_0
+    :try_start_21
     iget-object v1, p0, Lcom/winlator/services/ForegroundService;->screenStateReceiver:Landroid/content/BroadcastReceiver;
 
     invoke-virtual {p0, v1}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_26
+    .catch Ljava/lang/Exception; {:try_start_21 .. :try_end_26} :catch_27
 
-    goto :goto_0
+    goto :goto_28
 
-    :catch_0
+    :catch_27
     move-exception v1
 
     .line 354
-    :goto_0
+    :goto_28
     iput-object v0, p0, Lcom/winlator/services/ForegroundService;->screenStateReceiver:Landroid/content/BroadcastReceiver;
 
     .line 357
-    :cond_0
+    :cond_2a
     iget-object v0, p0, Lcom/winlator/services/ForegroundService;->notificationUtils:Lcom/winlator/services/NotificationUtils;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_35
 
     .line 358
     iget-object v0, p0, Lcom/winlator/services/ForegroundService;->notificationUtils:Lcom/winlator/services/NotificationUtils;
@@ -1331,7 +1331,7 @@
     invoke-virtual {v0, v1}, Lcom/winlator/services/NotificationUtils;->cancel(I)V
 
     .line 361
-    :cond_1
+    :cond_35
     invoke-super {p0}, Landroid/app/Service;->onDestroy()V
 
     .line 362
@@ -1339,7 +1339,7 @@
 .end method
 
 .method public onStartCommand(Landroid/content/Intent;II)I
-    .locals 4
+    .registers 8
     .param p1, "intent"    # Landroid/content/Intent;
     .param p2, "flags"    # I
     .param p3, "startId"    # I
@@ -1364,7 +1364,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_26
 
     .line 265
     const-string v1, "FGService"
@@ -1388,14 +1388,14 @@
     invoke-virtual {v1, v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 
     .line 271
-    :cond_0
+    :cond_26
     const/4 v0, 0x2
 
     return v0
 .end method
 
 .method public onTaskRemoved(Landroid/content/Intent;)V
-    .locals 3
+    .registers 5
     .param p1, "rootIntent"    # Landroid/content/Intent;
 
     .line 322

@@ -24,7 +24,7 @@
 
 # direct methods
 .method private constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 17
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -33,7 +33,7 @@
 .end method
 
 .method synthetic constructor <init>(Lcom/winlator/sysvshm/SysVSharedMemory$1;)V
-    .locals 0
+    .registers 2
     .param p1, "x0"    # Lcom/winlator/sysvshm/SysVSharedMemory$1;
 
     .line 17
@@ -43,7 +43,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/winlator/sysvshm/SysVSharedMemory$SHMemory;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/sysvshm/SysVSharedMemory$SHMemory;
 
     .line 17
@@ -53,7 +53,7 @@
 .end method
 
 .method static synthetic access$002(Lcom/winlator/sysvshm/SysVSharedMemory$SHMemory;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/sysvshm/SysVSharedMemory$SHMemory;
     .param p1, "x1"    # I
 
@@ -64,7 +64,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/winlator/sysvshm/SysVSharedMemory$SHMemory;)J
-    .locals 2
+    .registers 3
     .param p0, "x0"    # Lcom/winlator/sysvshm/SysVSharedMemory$SHMemory;
 
     .line 17
@@ -74,7 +74,7 @@
 .end method
 
 .method static synthetic access$202(Lcom/winlator/sysvshm/SysVSharedMemory$SHMemory;J)J
-    .locals 0
+    .registers 3
     .param p0, "x0"    # Lcom/winlator/sysvshm/SysVSharedMemory$SHMemory;
     .param p1, "x1"    # J
 
@@ -85,7 +85,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/winlator/sysvshm/SysVSharedMemory$SHMemory;)Ljava/nio/ByteBuffer;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/sysvshm/SysVSharedMemory$SHMemory;
 
     .line 17
@@ -95,7 +95,7 @@
 .end method
 
 .method static synthetic access$302(Lcom/winlator/sysvshm/SysVSharedMemory$SHMemory;Ljava/nio/ByteBuffer;)Ljava/nio/ByteBuffer;
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/sysvshm/SysVSharedMemory$SHMemory;
     .param p1, "x1"    # Ljava/nio/ByteBuffer;
 

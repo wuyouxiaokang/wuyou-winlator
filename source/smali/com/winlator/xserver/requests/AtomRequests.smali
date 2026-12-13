@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static getAtomName(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 6
+    .registers 9
     .param p0, "client"    # Lcom/winlator/xserver/XClient;
     .param p1, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p2, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -17,7 +17,7 @@
 
     .line 36
     .local v0, "id":I
-    if-ltz v0, :cond_2
+    if-ltz v0, :cond_48
 
     .line 38
     invoke-static {v0}, Lcom/winlator/xserver/Atom;->getName(I)Ljava/lang/String;
@@ -40,7 +40,7 @@
     .local v3, "lock":Lcom/winlator/xconnector/XStreamLock;
     const/4 v4, 0x1
 
-    :try_start_0
+    :try_start_13
     invoke-virtual {p2, v4}, Lcom/winlator/xconnector/XOutputStream;->writeByte(B)V
 
     .line 43
@@ -78,47 +78,47 @@
 
     .line 48
     invoke-virtual {p2, v1}, Lcom/winlator/xconnector/XOutputStream;->writeString8(Ljava/lang/String;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_36
+    .catchall {:try_start_13 .. :try_end_36} :catchall_3c
 
     .line 49
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_3b
 
     invoke-interface {v3}, Lcom/winlator/xconnector/XStreamLock;->close()V
 
     .line 50
     .end local v3    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :cond_0
+    :cond_3b
     return-void
 
     .line 41
     .restart local v3    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :catchall_0
+    :catchall_3c
     move-exception v4
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_47
 
-    :try_start_1
+    :try_start_3f
     invoke-interface {v3}, Lcom/winlator/xconnector/XStreamLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_42
+    .catchall {:try_start_3f .. :try_end_42} :catchall_43
 
-    goto :goto_0
+    goto :goto_47
 
-    :catchall_1
+    :catchall_43
     move-exception v5
 
     invoke-virtual {v4, v5}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_1
-    :goto_0
+    :cond_47
+    :goto_47
     throw v4
 
     .line 36
     .end local v1    # "name":Ljava/lang/String;
     .end local v2    # "length":I
     .end local v3    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :cond_2
+    :cond_48
     new-instance v1, Lcom/winlator/xserver/errors/BadAtom;
 
     invoke-direct {v1, v0}, Lcom/winlator/xserver/errors/BadAtom;-><init>(I)V
@@ -127,7 +127,7 @@
 .end method
 
 .method public static internAtom(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 7
+    .registers 10
     .param p0, "client"    # Lcom/winlator/xserver/XClient;
     .param p1, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p2, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -141,18 +141,18 @@
 
     const/4 v2, 0x1
 
-    if-ne v0, v2, :cond_0
+    if-ne v0, v2, :cond_a
 
     move v0, v2
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_a
     move v0, v1
 
     .line 18
     .local v0, "onlyIfExists":Z
-    :goto_0
+    :goto_b
     invoke-virtual {p1}, Lcom/winlator/xconnector/XInputStream;->readShort()S
 
     move-result v3
@@ -170,23 +170,23 @@
 
     .line 21
     .local v4, "name":Ljava/lang/String;
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1e
 
     invoke-static {v4}, Lcom/winlator/xserver/Atom;->getId(Ljava/lang/String;)I
 
     move-result v5
 
-    goto :goto_1
+    goto :goto_22
 
-    :cond_1
+    :cond_1e
     invoke-static {v4}, Lcom/winlator/xserver/Atom;->internAtom(Ljava/lang/String;)I
 
     move-result v5
 
     .line 22
     .local v5, "id":I
-    :goto_1
-    if-ltz v5, :cond_4
+    :goto_22
+    if-ltz v5, :cond_52
 
     .line 24
     invoke-virtual {p2}, Lcom/winlator/xconnector/XOutputStream;->lock()Lcom/winlator/xconnector/XStreamLock;
@@ -195,7 +195,7 @@
 
     .line 25
     .local v6, "lock":Lcom/winlator/xconnector/XStreamLock;
-    :try_start_0
+    :try_start_28
     invoke-virtual {p2, v2}, Lcom/winlator/xconnector/XOutputStream;->writeByte(B)V
 
     .line 26
@@ -218,45 +218,45 @@
     const/16 v1, 0x14
 
     invoke-virtual {p2, v1}, Lcom/winlator/xconnector/XOutputStream;->writePad(I)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_40
+    .catchall {:try_start_28 .. :try_end_40} :catchall_46
 
     .line 31
-    if-eqz v6, :cond_2
+    if-eqz v6, :cond_45
 
     invoke-interface {v6}, Lcom/winlator/xconnector/XStreamLock;->close()V
 
     .line 32
     .end local v6    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :cond_2
+    :cond_45
     return-void
 
     .line 24
     .restart local v6    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :catchall_0
+    :catchall_46
     move-exception v1
 
-    if-eqz v6, :cond_3
+    if-eqz v6, :cond_51
 
-    :try_start_1
+    :try_start_49
     invoke-interface {v6}, Lcom/winlator/xconnector/XStreamLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_4c
+    .catchall {:try_start_49 .. :try_end_4c} :catchall_4d
 
-    goto :goto_2
+    goto :goto_51
 
-    :catchall_1
+    :catchall_4d
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_3
-    :goto_2
+    :cond_51
+    :goto_51
     throw v1
 
     .line 22
     .end local v6    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :cond_4
+    :cond_52
     new-instance v1, Lcom/winlator/xserver/errors/BadAtom;
 
     invoke-direct {v1, v5}, Lcom/winlator/xserver/errors/BadAtom;-><init>(I)V

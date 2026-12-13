@@ -22,7 +22,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 14
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -31,7 +31,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/winlator/xserver/SelectionManager$Selection;)Lcom/winlator/xserver/XClient;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/xserver/SelectionManager$Selection;
 
     .line 14
@@ -41,7 +41,7 @@
 .end method
 
 .method static synthetic access$002(Lcom/winlator/xserver/SelectionManager$Selection;Lcom/winlator/xserver/XClient;)Lcom/winlator/xserver/XClient;
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/xserver/SelectionManager$Selection;
     .param p1, "x1"    # Lcom/winlator/xserver/XClient;
 

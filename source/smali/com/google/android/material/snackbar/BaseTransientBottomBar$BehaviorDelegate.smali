@@ -5,7 +5,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/google/android/material/behavior/SwipeDismissBehavior;)V
-    .locals 1
+    .registers 3
 
     .line 1327
     .local p1, "behavior":Lcom/google/android/material/behavior/SwipeDismissBehavior;, "Lcom/google/android/material/behavior/SwipeDismissBehavior<*>;"
@@ -33,7 +33,7 @@
 
 # virtual methods
 .method public canSwipeDismissView(Landroid/view/View;)Z
-    .locals 1
+    .registers 3
     .param p1, "child"    # Landroid/view/View;
 
     .line 1339
@@ -43,7 +43,7 @@
 .end method
 
 .method public onInterceptTouchEvent(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/MotionEvent;)V
-    .locals 3
+    .registers 7
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "event"    # Landroid/view/MotionEvent;
@@ -55,13 +55,13 @@
 
     const/4 v1, 0x0
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_2a
 
-    :pswitch_0
-    goto :goto_0
+    :pswitch_8
+    goto :goto_28
 
     .line 1354
-    :pswitch_1
+    :pswitch_9
     invoke-static {}, Lcom/google/android/material/snackbar/SnackbarManager;->getInstance()Lcom/google/android/material/snackbar/SnackbarManager;
 
     move-result-object v0
@@ -69,10 +69,10 @@
     invoke-virtual {v0, v1}, Lcom/google/android/material/snackbar/SnackbarManager;->restoreTimeoutIfPaused(Lcom/google/android/material/snackbar/SnackbarManager$Callback;)V
 
     .line 1355
-    goto :goto_0
+    goto :goto_28
 
     .line 1348
-    :pswitch_2
+    :pswitch_11
     invoke-virtual {p3}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
@@ -89,7 +89,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_28
 
     .line 1349
     invoke-static {}, Lcom/google/android/material/snackbar/SnackbarManager;->getInstance()Lcom/google/android/material/snackbar/SnackbarManager;
@@ -99,17 +99,17 @@
     invoke-virtual {v0, v1}, Lcom/google/android/material/snackbar/SnackbarManager;->pauseTimeout(Lcom/google/android/material/snackbar/SnackbarManager$Callback;)V
 
     .line 1359
-    :cond_0
-    :goto_0
+    :cond_28
+    :goto_28
     return-void
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_2a
     .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-        :pswitch_1
+        :pswitch_11
+        :pswitch_9
+        :pswitch_8
+        :pswitch_9
     .end packed-switch
 .end method

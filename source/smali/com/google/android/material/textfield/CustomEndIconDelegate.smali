@@ -5,7 +5,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/textfield/TextInputLayout;)V
-    .locals 0
+    .registers 2
     .param p1, "textInputLayout"    # Lcom/google/android/material/textfield/TextInputLayout;
 
     .line 27
@@ -18,7 +18,7 @@
 
 # virtual methods
 .method initialize()V
-    .locals 2
+    .registers 3
 
     .line 32
     iget-object v0, p0, Lcom/google/android/material/textfield/EndIconDelegate;->textInputLayout:Lcom/google/android/material/textfield/TextInputLayout;

@@ -13,7 +13,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/floatingactionbutton/FloatingActionButton;Lcom/google/android/material/shadow/ShadowViewDelegate;)V
-    .locals 0
+    .registers 3
     .param p1, "view"    # Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
     .param p2, "shadowViewDelegate"    # Lcom/google/android/material/shadow/ShadowViewDelegate;
 
@@ -25,7 +25,7 @@
 .end method
 
 .method private createElevationAnimator(FF)Landroid/animation/Animator;
-    .locals 8
+    .registers 11
     .param p1, "elevation"    # F
     .param p2, "translationZ"    # F
 
@@ -97,7 +97,7 @@
 
 # virtual methods
 .method createBorderDrawable(ILandroid/content/res/ColorStateList;)Lcom/google/android/material/floatingactionbutton/BorderDrawable;
-    .locals 6
+    .registers 9
     .param p1, "borderWidth"    # I
     .param p2, "backgroundTint"    # Landroid/content/res/ColorStateList;
 
@@ -168,7 +168,7 @@
 .end method
 
 .method createShapeDrawable()Lcom/google/android/material/shape/MaterialShapeDrawable;
-    .locals 2
+    .registers 3
 
     .line 231
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shapeAppearance:Lcom/google/android/material/shape/ShapeAppearanceModel;
@@ -189,7 +189,7 @@
 .end method
 
 .method public getElevation()F
-    .locals 1
+    .registers 2
 
     .line 167
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->view:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
@@ -202,7 +202,7 @@
 .end method
 
 .method getPadding(Landroid/graphics/Rect;)V
-    .locals 2
+    .registers 4
     .param p1, "rect"    # Landroid/graphics/Rect;
 
     .line 237
@@ -212,20 +212,20 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     .line 238
     invoke-super {p0, p1}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->getPadding(Landroid/graphics/Rect;)V
 
-    goto :goto_0
+    goto :goto_25
 
     .line 239
-    :cond_0
+    :cond_c
     invoke-virtual {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shouldExpandBoundsForA11y()Z
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_21
 
     .line 240
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->minTouchTargetSize:I
@@ -246,21 +246,21 @@
 
     .line 242
     .end local v0    # "minPadding":I
-    goto :goto_0
+    goto :goto_25
 
     .line 243
-    :cond_1
+    :cond_21
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0, v0, v0, v0}, Landroid/graphics/Rect;->set(IIII)V
 
     .line 245
-    :goto_0
+    :goto_25
     return-void
 .end method
 
 .method initializeBackgroundDrawable(Landroid/content/res/ColorStateList;Landroid/graphics/PorterDuff$Mode;Landroid/content/res/ColorStateList;I)V
-    .locals 4
+    .registers 9
     .param p1, "backgroundTint"    # Landroid/content/res/ColorStateList;
     .param p2, "backgroundTintMode"    # Landroid/graphics/PorterDuff$Mode;
     .param p3, "rippleColor"    # Landroid/content/res/ColorStateList;
@@ -279,7 +279,7 @@
     invoke-virtual {v0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setTintList(Landroid/content/res/ColorStateList;)V
 
     .line 65
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_12
 
     .line 66
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -287,7 +287,7 @@
     invoke-virtual {v0, p2}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setTintMode(Landroid/graphics/PorterDuff$Mode;)V
 
     .line 68
-    :cond_0
+    :cond_12
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
 
     iget-object v1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->view:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
@@ -301,7 +301,7 @@
     .line 71
     const/4 v0, 0x0
 
-    if-lez p4, :cond_1
+    if-lez p4, :cond_40
 
     .line 72
     invoke-virtual {p0, p4, p1}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImplLollipop;->createBorderDrawable(ILandroid/content/res/ColorStateList;)Lcom/google/android/material/floatingactionbutton/BorderDrawable;
@@ -337,11 +337,11 @@
     invoke-direct {v1, v2}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
 
     .local v1, "rippleContent":Landroid/graphics/drawable/Drawable;
-    goto :goto_0
+    goto :goto_44
 
     .line 76
     .end local v1    # "rippleContent":Landroid/graphics/drawable/Drawable;
-    :cond_1
+    :cond_40
     iput-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->borderDrawable:Lcom/google/android/material/floatingactionbutton/BorderDrawable;
 
     .line 77
@@ -349,7 +349,7 @@
 
     .line 80
     .restart local v1    # "rippleContent":Landroid/graphics/drawable/Drawable;
-    :goto_0
+    :goto_44
     new-instance v2, Landroid/graphics/drawable/RippleDrawable;
 
     .line 82
@@ -371,14 +371,14 @@
 .end method
 
 .method jumpDrawableToCurrentState()V
-    .locals 0
+    .registers 1
 
     .line 202
     return-void
 .end method
 
 .method onCompatShadowChanged()V
-    .locals 0
+    .registers 1
 
     .line 172
     invoke-virtual {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->updatePadding()V
@@ -388,7 +388,7 @@
 .end method
 
 .method onDrawableStateChanged([I)V
-    .locals 0
+    .registers 2
     .param p1, "state"    # [I
 
     .line 182
@@ -399,7 +399,7 @@
 .end method
 
 .method onElevationsChanged(FFF)V
-    .locals 8
+    .registers 12
     .param p1, "elevation"    # F
     .param p2, "hoveredFocusedTranslationZ"    # F
     .param p3, "pressedTranslationZ"    # F
@@ -566,18 +566,18 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_8e
 
     .line 150
     invoke-virtual {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->updatePadding()V
 
     .line 152
-    :cond_0
+    :cond_8e
     return-void
 .end method
 
 .method requirePreDrawListener()Z
-    .locals 1
+    .registers 2
 
     .line 211
     const/4 v0, 0x0
@@ -586,7 +586,7 @@
 .end method
 
 .method setRippleColor(Landroid/content/res/ColorStateList;)V
-    .locals 2
+    .registers 4
     .param p1, "rippleColor"    # Landroid/content/res/ColorStateList;
 
     .line 89
@@ -594,7 +594,7 @@
 
     instance-of v0, v0, Landroid/graphics/drawable/RippleDrawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
     .line 90
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->rippleDrawable:Landroid/graphics/drawable/Drawable;
@@ -608,19 +608,19 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/RippleDrawable;->setColor(Landroid/content/res/ColorStateList;)V
 
-    goto :goto_0
+    goto :goto_15
 
     .line 93
-    :cond_0
+    :cond_12
     invoke-super {p0, p1}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->setRippleColor(Landroid/content/res/ColorStateList;)V
 
     .line 95
-    :goto_0
+    :goto_15
     return-void
 .end method
 
 .method shouldAddPadding()Z
-    .locals 1
+    .registers 2
 
     .line 177
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shadowViewDelegate:Lcom/google/android/material/shadow/ShadowViewDelegate;
@@ -629,31 +629,31 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_e
 
     invoke-virtual {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->shouldExpandBoundsForA11y()Z
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_f
 
-    :cond_0
-    goto :goto_0
+    :cond_e
+    goto :goto_11
 
-    :cond_1
+    :cond_f
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_12
 
-    :goto_0
+    :goto_11
     const/4 v0, 0x1
 
-    :goto_1
+    :goto_12
     return v0
 .end method
 
 .method updateFromViewRotation()V
-    .locals 0
+    .registers 1
 
     .line 207
     return-void

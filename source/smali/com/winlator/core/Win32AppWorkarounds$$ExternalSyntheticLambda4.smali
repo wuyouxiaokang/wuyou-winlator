@@ -8,7 +8,7 @@
 
 # direct methods
 .method public synthetic constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -19,7 +19,7 @@
 
 # virtual methods
 .method public final getValue()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 0
     invoke-static {}, Lcom/winlator/core/Win32AppWorkarounds;->$r8$lambda$77YYzCNsEeUkxWmVoqn9d45IUyQ()Ljava/lang/String;

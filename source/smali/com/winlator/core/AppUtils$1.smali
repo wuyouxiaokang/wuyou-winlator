@@ -23,7 +23,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/core/Callback;)V
-    .locals 0
+    .registers 2
 
     .line 317
     iput-object p1, p0, Lcom/winlator/core/AppUtils$1;->val$tabSelectedCallback:Lcom/winlator/core/Callback;
@@ -36,7 +36,7 @@
 
 # virtual methods
 .method public onTabReselected(Lcom/google/android/material/tabs/TabLayout$Tab;)V
-    .locals 2
+    .registers 4
     .param p1, "tab"    # Lcom/google/android/material/tabs/TabLayout$Tab;
 
     .line 328
@@ -57,7 +57,7 @@
 .end method
 
 .method public onTabSelected(Lcom/google/android/material/tabs/TabLayout$Tab;)V
-    .locals 2
+    .registers 4
     .param p1, "tab"    # Lcom/google/android/material/tabs/TabLayout$Tab;
 
     .line 320
@@ -78,7 +78,7 @@
 .end method
 
 .method public onTabUnselected(Lcom/google/android/material/tabs/TabLayout$Tab;)V
-    .locals 0
+    .registers 2
     .param p1, "tab"    # Lcom/google/android/material/tabs/TabLayout$Tab;
 
     .line 324

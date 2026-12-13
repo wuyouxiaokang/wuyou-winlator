@@ -30,7 +30,7 @@
 
 # direct methods
 .method private constructor <init>(Ljava/io/File;)V
-    .locals 1
+    .registers 3
     .param p1, "peFile"    # Ljava/io/File;
 
     .line 265
@@ -52,7 +52,7 @@
 .end method
 
 .method static synthetic access$600(Ljava/nio/ByteBuffer;)Ljava/lang/String;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Ljava/nio/ByteBuffer;
 
     .line 22
@@ -64,7 +64,7 @@
 .end method
 
 .method private decodeIcon(IZLjava/util/ArrayList;)Landroid/graphics/Bitmap;
-    .locals 21
+    .registers 25
     .param p1, "iconIndex"    # I
     .param p2, "largeIcon"    # Z
 
@@ -79,12 +79,12 @@
     const/4 v3, 0x0
 
     .local v3, "i":I
-    :goto_0
+    :goto_7
     invoke-virtual/range {p3 .. p3}, Ljava/util/ArrayList;->size()I
 
     move-result v4
 
-    if-ge v3, v4, :cond_b
+    if-ge v3, v4, :cond_bb
 
     .line 368
     move-object/from16 v4, p3
@@ -97,6 +97,7 @@
 
     .line 369
     .local v5, "dataEntry":Lcom/winlator/win32/PEParser$ImageResourceDataEntry;
+    # getter for: Lcom/winlator/win32/PEParser$ImageResourceDataEntry;->offsetToData:I
     invoke-static {v5}, Lcom/winlator/win32/PEParser$ImageResourceDataEntry;->access$1600(Lcom/winlator/win32/PEParser$ImageResourceDataEntry;)I
 
     move-result v6
@@ -111,6 +112,7 @@
 
     .line 371
     .local v6, "fileOffset":I
+    # getter for: Lcom/winlator/win32/PEParser$ImageResourceDataEntry;->size:I
     invoke-static {v5}, Lcom/winlator/win32/PEParser$ImageResourceDataEntry;->access$1700(Lcom/winlator/win32/PEParser$ImageResourceDataEntry;)I
 
     move-result v7
@@ -121,7 +123,7 @@
 
     .line 372
     .local v7, "iconData":Ljava/nio/ByteBuffer;
-    if-eqz v7, :cond_a
+    if-eqz v7, :cond_b7
 
     .line 373
     invoke-static {v7}, Lcom/winlator/core/ImageUtils;->isPNGData(Ljava/nio/ByteBuffer;)Z
@@ -134,7 +136,7 @@
 
     const/4 v11, 0x1
 
-    if-eqz v8, :cond_4
+    if-eqz v8, :cond_67
 
     .line 374
     new-instance v8, Landroid/graphics/BitmapFactory$Options;
@@ -157,41 +159,41 @@
     invoke-static {v12, v10, v13, v8}, Landroid/graphics/BitmapFactory;->decodeByteArray([BIILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
 
     .line 378
-    if-ltz v1, :cond_1
+    if-ltz v1, :cond_4c
 
-    if-ne v3, v1, :cond_0
+    if-ne v3, v1, :cond_4a
 
-    :goto_1
-    goto :goto_3
+    :goto_49
+    goto :goto_56
 
-    :cond_0
+    :cond_4a
     move v11, v10
 
-    goto :goto_3
+    goto :goto_56
 
-    :cond_1
+    :cond_4c
     iget v12, v8, Landroid/graphics/BitmapFactory$Options;->outWidth:I
 
-    if-lt v12, v9, :cond_2
+    if-lt v12, v9, :cond_52
 
     move v9, v11
 
-    goto :goto_2
+    goto :goto_53
 
-    :cond_2
+    :cond_52
     move v9, v10
 
-    :goto_2
-    if-ne v2, v9, :cond_0
+    :goto_53
+    if-ne v2, v9, :cond_4a
 
-    goto :goto_1
+    goto :goto_49
 
-    :goto_3
+    :goto_56
     move v9, v11
 
     .line 379
     .local v9, "success":Z
-    if-eqz v9, :cond_3
+    if-eqz v9, :cond_66
 
     invoke-virtual {v7}, Ljava/nio/ByteBuffer;->array()[B
 
@@ -210,11 +212,11 @@
     .line 380
     .end local v8    # "options":Landroid/graphics/BitmapFactory$Options;
     .end local v9    # "success":Z
-    :cond_3
-    goto :goto_8
+    :cond_66
+    goto :goto_b7
 
     .line 382
-    :cond_4
+    :cond_67
     invoke-virtual {v7}, Ljava/nio/ByteBuffer;->getInt()I
 
     move-result v8
@@ -277,55 +279,55 @@
     .local v20, "clrUsed":I
     const/16 v10, 0x8
 
-    if-ne v15, v10, :cond_6
+    if-ne v15, v10, :cond_98
 
-    if-nez v16, :cond_5
+    if-nez v16, :cond_97
 
-    if-eqz v20, :cond_6
+    if-eqz v20, :cond_98
 
-    :cond_5
-    goto :goto_8
+    :cond_97
+    goto :goto_b7
 
     .line 395
-    :cond_6
-    if-ltz v1, :cond_7
+    :cond_98
+    if-ltz v1, :cond_9d
 
-    if-ne v3, v1, :cond_9
+    if-ne v3, v1, :cond_a9
 
-    :goto_4
-    goto :goto_6
+    :goto_9c
+    goto :goto_a5
 
-    :cond_7
-    if-lt v12, v9, :cond_8
+    :cond_9d
+    if-lt v12, v9, :cond_a1
 
     move v9, v11
 
-    goto :goto_5
+    goto :goto_a2
 
-    :cond_8
+    :cond_a1
     const/4 v9, 0x0
 
-    :goto_5
-    if-ne v2, v9, :cond_9
+    :goto_a2
+    if-ne v2, v9, :cond_a9
 
-    goto :goto_4
+    goto :goto_9c
 
-    :goto_6
-    if-lt v15, v10, :cond_9
+    :goto_a5
+    if-lt v15, v10, :cond_a9
 
     move v10, v11
 
-    goto :goto_7
+    goto :goto_aa
 
-    :cond_9
+    :cond_a9
     const/4 v10, 0x0
 
-    :goto_7
+    :goto_aa
     move v9, v10
 
     .line 396
     .restart local v9    # "success":Z
-    if-eqz v9, :cond_a
+    if-eqz v9, :cond_b7
 
     .line 397
     invoke-virtual {v7, v8}, Ljava/nio/ByteBuffer;->position(I)Ljava/nio/Buffer;
@@ -337,7 +339,7 @@
 
     .line 399
     .local v10, "bitmap":Landroid/graphics/Bitmap;
-    if-eqz v10, :cond_a
+    if-eqz v10, :cond_b7
 
     return-object v10
 
@@ -357,13 +359,13 @@
     .end local v18    # "xPelsPerMeter":I
     .end local v19    # "yPelsPerMeter":I
     .end local v20    # "clrUsed":I
-    :cond_a
-    :goto_8
+    :cond_b7
+    :goto_b7
     add-int/lit8 v3, v3, 0x1
 
-    goto/16 :goto_0
+    goto/16 :goto_7
 
-    :cond_b
+    :cond_bb
     move-object/from16 v4, p3
 
     .line 405
@@ -374,7 +376,7 @@
 .end method
 
 .method private extractIcon(I)Landroid/graphics/Bitmap;
-    .locals 6
+    .registers 8
     .param p1, "iconIndex"    # I
 
     .line 409
@@ -386,12 +388,12 @@
 
     const/4 v1, 0x0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_a
 
     return-object v1
 
     .line 411
-    :cond_0
+    :cond_a
     const/4 v0, 0x3
 
     invoke-direct {p0, v0}, Lcom/winlator/win32/PEParser;->readImageResourceDirectory(B)Lcom/winlator/win32/PEParser$ImageResourceDirectory;
@@ -400,12 +402,12 @@
 
     .line 412
     .local v0, "rootDirectory":Lcom/winlator/win32/PEParser$ImageResourceDirectory;
-    if-nez v0, :cond_1
+    if-nez v0, :cond_12
 
     return-object v1
 
     .line 413
-    :cond_1
+    :cond_12
     invoke-direct {p0, v0}, Lcom/winlator/win32/PEParser;->readImageResourceDataEntries(Lcom/winlator/win32/PEParser$ImageResourceDirectory;)Ljava/util/ArrayList;
 
     move-result-object v2
@@ -414,7 +416,7 @@
     .local v2, "dataEntries":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Lcom/winlator/win32/PEParser$ImageResourceDataEntry;>;"
     const/4 v3, 0x1
 
-    if-ltz p1, :cond_2
+    if-ltz p1, :cond_1e
 
     .line 416
     invoke-direct {p0, p1, v3, v2}, Lcom/winlator/win32/PEParser;->decodeIcon(IZLjava/util/ArrayList;)Landroid/graphics/Bitmap;
@@ -424,7 +426,7 @@
     return-object v1
 
     .line 419
-    :cond_2
+    :cond_1e
     const/4 v4, -0x1
 
     invoke-direct {p0, v4, v3, v2}, Lcom/winlator/win32/PEParser;->decodeIcon(IZLjava/util/ArrayList;)Landroid/graphics/Bitmap;
@@ -433,12 +435,12 @@
 
     .line 420
     .local v3, "bitmap":Landroid/graphics/Bitmap;
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_26
 
     return-object v3
 
     .line 422
-    :cond_3
+    :cond_26
     const/4 v5, 0x0
 
     invoke-direct {p0, v4, v5, v2}, Lcom/winlator/win32/PEParser;->decodeIcon(IZLjava/util/ArrayList;)Landroid/graphics/Bitmap;
@@ -446,18 +448,18 @@
     move-result-object v3
 
     .line 423
-    if-eqz v3, :cond_4
+    if-eqz v3, :cond_2e
 
     return-object v3
 
     .line 426
     .end local v3    # "bitmap":Landroid/graphics/Bitmap;
-    :cond_4
+    :cond_2e
     return-object v1
 .end method
 
 .method public static extractIcon(Ljava/io/File;)Landroid/graphics/Bitmap;
-    .locals 1
+    .registers 2
     .param p0, "peFile"    # Ljava/io/File;
 
     .line 498
@@ -471,7 +473,7 @@
 .end method
 
 .method public static extractIcon(Ljava/io/File;I)Landroid/graphics/Bitmap;
-    .locals 1
+    .registers 3
     .param p0, "peFile"    # Ljava/io/File;
     .param p1, "iconIndex"    # I
 
@@ -488,7 +490,7 @@
 .end method
 
 .method public static getFileVersionInfo(Ljava/io/File;)Lcom/winlator/win32/PEParser$FileVersionInfo;
-    .locals 17
+    .registers 18
     .param p0, "peFile"    # Ljava/io/File;
 
     .line 430
@@ -498,12 +500,12 @@
 
     const/4 v1, 0x0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_8
 
     return-object v1
 
     .line 432
-    :cond_0
+    :cond_8
     new-instance v0, Lcom/winlator/win32/PEParser;
 
     move-object/from16 v2, p0
@@ -520,12 +522,12 @@
 
     .line 434
     .local v3, "rootDirectory":Lcom/winlator/win32/PEParser$ImageResourceDirectory;
-    if-nez v3, :cond_1
+    if-nez v3, :cond_18
 
     return-object v1
 
     .line 435
-    :cond_1
+    :cond_18
     invoke-direct {v0, v3}, Lcom/winlator/win32/PEParser;->readImageResourceDataEntries(Lcom/winlator/win32/PEParser$ImageResourceDirectory;)Ljava/util/ArrayList;
 
     move-result-object v4
@@ -538,12 +540,12 @@
 
     const/4 v6, 0x1
 
-    if-eq v5, v6, :cond_2
+    if-eq v5, v6, :cond_24
 
     return-object v1
 
     .line 438
-    :cond_2
+    :cond_24
     const/4 v5, 0x0
 
     invoke-virtual {v4, v5}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -554,6 +556,7 @@
 
     .line 439
     .local v7, "dataEntry":Lcom/winlator/win32/PEParser$ImageResourceDataEntry;
+    # getter for: Lcom/winlator/win32/PEParser$ImageResourceDataEntry;->offsetToData:I
     invoke-static {v7}, Lcom/winlator/win32/PEParser$ImageResourceDataEntry;->access$1600(Lcom/winlator/win32/PEParser$ImageResourceDataEntry;)I
 
     move-result v8
@@ -568,6 +571,7 @@
 
     .line 440
     .local v8, "fileOffset":I
+    # getter for: Lcom/winlator/win32/PEParser$ImageResourceDataEntry;->size:I
     invoke-static {v7}, Lcom/winlator/win32/PEParser$ImageResourceDataEntry;->access$1700(Lcom/winlator/win32/PEParser$ImageResourceDataEntry;)I
 
     move-result v9
@@ -578,23 +582,24 @@
 
     .line 441
     .local v9, "resourceData":Ljava/nio/ByteBuffer;
-    if-nez v9, :cond_3
+    if-nez v9, :cond_40
 
     return-object v1
 
     .line 443
-    :cond_3
+    :cond_40
     new-instance v10, Lcom/winlator/win32/PEParser$VSVersionInfo;
 
     invoke-direct {v10, v9, v1}, Lcom/winlator/win32/PEParser$VSVersionInfo;-><init>(Ljava/nio/ByteBuffer;Lcom/winlator/win32/PEParser$1;)V
 
     .line 445
     .local v10, "versionInfo":Lcom/winlator/win32/PEParser$VSVersionInfo;
+    # getter for: Lcom/winlator/win32/PEParser$VSVersionInfo;->stringFileInfo:Lcom/winlator/win32/PEParser$StringFileInfo;
     invoke-static {v10}, Lcom/winlator/win32/PEParser$VSVersionInfo;->access$1900(Lcom/winlator/win32/PEParser$VSVersionInfo;)Lcom/winlator/win32/PEParser$StringFileInfo;
 
     move-result-object v11
 
-    if-eqz v11, :cond_8
+    if-eqz v11, :cond_190
 
     .line 446
     const-string v1, "0409"
@@ -607,10 +612,12 @@
 
     .line 448
     .local v11, "fileVersionInfo":Lcom/winlator/win32/PEParser$FileVersionInfo;
+    # getter for: Lcom/winlator/win32/PEParser$VSVersionInfo;->stringFileInfo:Lcom/winlator/win32/PEParser$StringFileInfo;
     invoke-static {v10}, Lcom/winlator/win32/PEParser$VSVersionInfo;->access$1900(Lcom/winlator/win32/PEParser$VSVersionInfo;)Lcom/winlator/win32/PEParser$StringFileInfo;
 
     move-result-object v12
 
+    # getter for: Lcom/winlator/win32/PEParser$StringFileInfo;->stringTables:Ljava/util/ArrayList;
     invoke-static {v12}, Lcom/winlator/win32/PEParser$StringFileInfo;->access$2000(Lcom/winlator/win32/PEParser$StringFileInfo;)Ljava/util/ArrayList;
 
     move-result-object v12
@@ -619,12 +626,12 @@
 
     move-result-object v12
 
-    :goto_0
+    :goto_5e
     invoke-interface {v12}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v13
 
-    if-eqz v13, :cond_7
+    if-eqz v13, :cond_18f
 
     invoke-interface {v12}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -634,6 +641,7 @@
 
     .line 449
     .local v13, "stringTable":Lcom/winlator/win32/PEParser$StringTable;
+    # getter for: Lcom/winlator/win32/PEParser$StringTable;->key:Ljava/lang/String;
     invoke-static {v13}, Lcom/winlator/win32/PEParser$StringTable;->access$2100(Lcom/winlator/win32/PEParser$StringTable;)Ljava/lang/String;
 
     move-result-object v14
@@ -644,8 +652,9 @@
 
     move-result v14
 
-    if-nez v14, :cond_4
+    if-nez v14, :cond_8e
 
+    # getter for: Lcom/winlator/win32/PEParser$StringTable;->key:Ljava/lang/String;
     invoke-static {v13}, Lcom/winlator/win32/PEParser$StringTable;->access$2100(Lcom/winlator/win32/PEParser$StringTable;)Ljava/lang/String;
 
     move-result-object v14
@@ -656,8 +665,9 @@
 
     move-result v14
 
-    if-nez v14, :cond_4
+    if-nez v14, :cond_8e
 
+    # getter for: Lcom/winlator/win32/PEParser$StringTable;->key:Ljava/lang/String;
     invoke-static {v13}, Lcom/winlator/win32/PEParser$StringTable;->access$2100(Lcom/winlator/win32/PEParser$StringTable;)Ljava/lang/String;
 
     move-result-object v14
@@ -668,10 +678,11 @@
 
     move-result v14
 
-    if-eqz v14, :cond_6
+    if-eqz v14, :cond_18b
 
     .line 450
-    :cond_4
+    :cond_8e
+    # getter for: Lcom/winlator/win32/PEParser$StringTable;->stringHdrs:Ljava/util/ArrayList;
     invoke-static {v13}, Lcom/winlator/win32/PEParser$StringTable;->access$2200(Lcom/winlator/win32/PEParser$StringTable;)Ljava/util/ArrayList;
 
     move-result-object v14
@@ -680,14 +691,14 @@
 
     move-result-object v14
 
-    :goto_1
+    :goto_96
     invoke-interface {v14}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v15
 
     nop
 
-    if-eqz v15, :cond_6
+    if-eqz v15, :cond_18b
 
     invoke-interface {v14}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -697,6 +708,7 @@
 
     .line 451
     .local v15, "stringHdr":Lcom/winlator/win32/PEParser$StringHdr;
+    # getter for: Lcom/winlator/win32/PEParser$StringHdr;->key:Ljava/lang/String;
     invoke-static {v15}, Lcom/winlator/win32/PEParser$StringHdr;->access$2300(Lcom/winlator/win32/PEParser$StringHdr;)Ljava/lang/String;
 
     move-result-object v5
@@ -705,187 +717,189 @@
 
     move-result v16
 
-    sparse-switch v16, :sswitch_data_0
+    sparse-switch v16, :sswitch_data_192
 
-    :cond_5
-    goto/16 :goto_2
+    :cond_ae
+    goto/16 :goto_12e
 
-    :sswitch_0
+    :sswitch_b0
     const-string v6, "LegalTrademarks"
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_5
+    if-eqz v5, :cond_ae
 
     const/4 v5, 0x6
 
-    goto/16 :goto_3
+    goto/16 :goto_12f
 
-    :sswitch_1
+    :sswitch_bb
     const-string v6, "OriginalFilename"
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_5
+    if-eqz v5, :cond_ae
 
     const/4 v5, 0x7
 
-    goto/16 :goto_3
+    goto/16 :goto_12f
 
-    :sswitch_2
+    :sswitch_c6
     const-string v6, "CompanyName"
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_5
+    if-eqz v5, :cond_ae
 
     const/4 v5, 0x1
 
-    goto :goto_3
+    goto :goto_12f
 
-    :sswitch_3
+    :sswitch_d0
     const-string v6, "PrivateBuild"
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_5
+    if-eqz v5, :cond_ae
 
     const/16 v5, 0x8
 
-    goto :goto_3
+    goto :goto_12f
 
-    :sswitch_4
+    :sswitch_db
     const-string v6, "SpecialBuildprivate"
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_5
+    if-eqz v5, :cond_ae
 
     const/16 v5, 0xb
 
-    goto :goto_3
+    goto :goto_12f
 
-    :sswitch_5
+    :sswitch_e6
     const-string v6, "ProductName"
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_5
+    if-eqz v5, :cond_ae
 
     const/16 v5, 0x9
 
-    goto :goto_3
+    goto :goto_12f
 
-    :sswitch_6
+    :sswitch_f1
     const-string v6, "InternalName"
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_5
+    if-eqz v5, :cond_ae
 
     const/4 v5, 0x4
 
-    goto :goto_3
+    goto :goto_12f
 
-    :sswitch_7
+    :sswitch_fb
     const-string v6, "FileVersion"
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_5
+    if-eqz v5, :cond_ae
 
     const/4 v5, 0x3
 
-    goto :goto_3
+    goto :goto_12f
 
-    :sswitch_8
+    :sswitch_105
     const-string v6, "Comments"
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_5
+    if-eqz v5, :cond_ae
 
     const/4 v5, 0x0
 
-    goto :goto_3
+    goto :goto_12f
 
-    :sswitch_9
+    :sswitch_10f
     const-string v6, "FileDescription"
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_5
+    if-eqz v5, :cond_ae
 
     const/4 v5, 0x2
 
-    goto :goto_3
+    goto :goto_12f
 
-    :sswitch_a
+    :sswitch_119
     const-string v6, "ProductVersion"
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_5
+    if-eqz v5, :cond_ae
 
     const/16 v5, 0xa
 
-    goto :goto_3
+    goto :goto_12f
 
-    :sswitch_b
+    :sswitch_124
     const-string v6, "LegalCopyright"
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_5
+    if-eqz v5, :cond_ae
 
     const/4 v5, 0x5
 
-    goto :goto_3
+    goto :goto_12f
 
-    :goto_2
+    :goto_12e
     const/4 v5, -0x1
 
-    :goto_3
-    packed-switch v5, :pswitch_data_0
+    :goto_12f
+    packed-switch v5, :pswitch_data_1c4
 
-    goto :goto_4
+    goto :goto_187
 
     .line 486
-    :pswitch_0
+    :pswitch_133
+    # getter for: Lcom/winlator/win32/PEParser$StringHdr;->value:Ljava/lang/String;
     invoke-static {v15}, Lcom/winlator/win32/PEParser$StringHdr;->access$2400(Lcom/winlator/win32/PEParser$StringHdr;)Ljava/lang/String;
 
     move-result-object v5
 
     iput-object v5, v11, Lcom/winlator/win32/PEParser$FileVersionInfo;->SpecialBuildprivate:Ljava/lang/String;
 
-    goto :goto_4
+    goto :goto_187
 
     .line 483
-    :pswitch_1
+    :pswitch_13a
+    # getter for: Lcom/winlator/win32/PEParser$StringHdr;->value:Ljava/lang/String;
     invoke-static {v15}, Lcom/winlator/win32/PEParser$StringHdr;->access$2400(Lcom/winlator/win32/PEParser$StringHdr;)Ljava/lang/String;
 
     move-result-object v5
@@ -893,10 +907,11 @@
     iput-object v5, v11, Lcom/winlator/win32/PEParser$FileVersionInfo;->ProductVersion:Ljava/lang/String;
 
     .line 484
-    goto :goto_4
+    goto :goto_187
 
     .line 480
-    :pswitch_2
+    :pswitch_141
+    # getter for: Lcom/winlator/win32/PEParser$StringHdr;->value:Ljava/lang/String;
     invoke-static {v15}, Lcom/winlator/win32/PEParser$StringHdr;->access$2400(Lcom/winlator/win32/PEParser$StringHdr;)Ljava/lang/String;
 
     move-result-object v5
@@ -904,10 +919,11 @@
     iput-object v5, v11, Lcom/winlator/win32/PEParser$FileVersionInfo;->ProductName:Ljava/lang/String;
 
     .line 481
-    goto :goto_4
+    goto :goto_187
 
     .line 477
-    :pswitch_3
+    :pswitch_148
+    # getter for: Lcom/winlator/win32/PEParser$StringHdr;->value:Ljava/lang/String;
     invoke-static {v15}, Lcom/winlator/win32/PEParser$StringHdr;->access$2400(Lcom/winlator/win32/PEParser$StringHdr;)Ljava/lang/String;
 
     move-result-object v5
@@ -915,10 +931,11 @@
     iput-object v5, v11, Lcom/winlator/win32/PEParser$FileVersionInfo;->PrivateBuild:Ljava/lang/String;
 
     .line 478
-    goto :goto_4
+    goto :goto_187
 
     .line 474
-    :pswitch_4
+    :pswitch_14f
+    # getter for: Lcom/winlator/win32/PEParser$StringHdr;->value:Ljava/lang/String;
     invoke-static {v15}, Lcom/winlator/win32/PEParser$StringHdr;->access$2400(Lcom/winlator/win32/PEParser$StringHdr;)Ljava/lang/String;
 
     move-result-object v5
@@ -926,10 +943,11 @@
     iput-object v5, v11, Lcom/winlator/win32/PEParser$FileVersionInfo;->OriginalFilename:Ljava/lang/String;
 
     .line 475
-    goto :goto_4
+    goto :goto_187
 
     .line 471
-    :pswitch_5
+    :pswitch_156
+    # getter for: Lcom/winlator/win32/PEParser$StringHdr;->value:Ljava/lang/String;
     invoke-static {v15}, Lcom/winlator/win32/PEParser$StringHdr;->access$2400(Lcom/winlator/win32/PEParser$StringHdr;)Ljava/lang/String;
 
     move-result-object v5
@@ -937,10 +955,11 @@
     iput-object v5, v11, Lcom/winlator/win32/PEParser$FileVersionInfo;->LegalTrademarks:Ljava/lang/String;
 
     .line 472
-    goto :goto_4
+    goto :goto_187
 
     .line 468
-    :pswitch_6
+    :pswitch_15d
+    # getter for: Lcom/winlator/win32/PEParser$StringHdr;->value:Ljava/lang/String;
     invoke-static {v15}, Lcom/winlator/win32/PEParser$StringHdr;->access$2400(Lcom/winlator/win32/PEParser$StringHdr;)Ljava/lang/String;
 
     move-result-object v5
@@ -948,10 +967,11 @@
     iput-object v5, v11, Lcom/winlator/win32/PEParser$FileVersionInfo;->LegalCopyright:Ljava/lang/String;
 
     .line 469
-    goto :goto_4
+    goto :goto_187
 
     .line 465
-    :pswitch_7
+    :pswitch_164
+    # getter for: Lcom/winlator/win32/PEParser$StringHdr;->value:Ljava/lang/String;
     invoke-static {v15}, Lcom/winlator/win32/PEParser$StringHdr;->access$2400(Lcom/winlator/win32/PEParser$StringHdr;)Ljava/lang/String;
 
     move-result-object v5
@@ -959,10 +979,11 @@
     iput-object v5, v11, Lcom/winlator/win32/PEParser$FileVersionInfo;->InternalName:Ljava/lang/String;
 
     .line 466
-    goto :goto_4
+    goto :goto_187
 
     .line 462
-    :pswitch_8
+    :pswitch_16b
+    # getter for: Lcom/winlator/win32/PEParser$StringHdr;->value:Ljava/lang/String;
     invoke-static {v15}, Lcom/winlator/win32/PEParser$StringHdr;->access$2400(Lcom/winlator/win32/PEParser$StringHdr;)Ljava/lang/String;
 
     move-result-object v5
@@ -970,10 +991,11 @@
     iput-object v5, v11, Lcom/winlator/win32/PEParser$FileVersionInfo;->FileVersion:Ljava/lang/String;
 
     .line 463
-    goto :goto_4
+    goto :goto_187
 
     .line 459
-    :pswitch_9
+    :pswitch_172
+    # getter for: Lcom/winlator/win32/PEParser$StringHdr;->value:Ljava/lang/String;
     invoke-static {v15}, Lcom/winlator/win32/PEParser$StringHdr;->access$2400(Lcom/winlator/win32/PEParser$StringHdr;)Ljava/lang/String;
 
     move-result-object v5
@@ -981,10 +1003,11 @@
     iput-object v5, v11, Lcom/winlator/win32/PEParser$FileVersionInfo;->FileDescription:Ljava/lang/String;
 
     .line 460
-    goto :goto_4
+    goto :goto_187
 
     .line 456
-    :pswitch_a
+    :pswitch_179
+    # getter for: Lcom/winlator/win32/PEParser$StringHdr;->value:Ljava/lang/String;
     invoke-static {v15}, Lcom/winlator/win32/PEParser$StringHdr;->access$2400(Lcom/winlator/win32/PEParser$StringHdr;)Ljava/lang/String;
 
     move-result-object v5
@@ -992,10 +1015,11 @@
     iput-object v5, v11, Lcom/winlator/win32/PEParser$FileVersionInfo;->CompanyName:Ljava/lang/String;
 
     .line 457
-    goto :goto_4
+    goto :goto_187
 
     .line 453
-    :pswitch_b
+    :pswitch_180
+    # getter for: Lcom/winlator/win32/PEParser$StringHdr;->value:Ljava/lang/String;
     invoke-static {v15}, Lcom/winlator/win32/PEParser$StringHdr;->access$2400(Lcom/winlator/win32/PEParser$StringHdr;)Ljava/lang/String;
 
     move-result-object v5
@@ -1007,69 +1031,69 @@
 
     .line 489
     .end local v15    # "stringHdr":Lcom/winlator/win32/PEParser$StringHdr;
-    :goto_4
+    :goto_187
     const/4 v5, 0x0
 
     const/4 v6, 0x1
 
-    goto/16 :goto_1
+    goto/16 :goto_96
 
     .line 491
     .end local v13    # "stringTable":Lcom/winlator/win32/PEParser$StringTable;
-    :cond_6
+    :cond_18b
     const/4 v5, 0x0
 
     const/4 v6, 0x1
 
-    goto/16 :goto_0
+    goto/16 :goto_5e
 
     .line 492
-    :cond_7
+    :cond_18f
     return-object v11
 
     .line 494
     .end local v1    # "englishLangID":Ljava/lang/String;
     .end local v11    # "fileVersionInfo":Lcom/winlator/win32/PEParser$FileVersionInfo;
-    :cond_8
+    :cond_190
     return-object v1
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_192
     .sparse-switch
-        -0x742202d2 -> :sswitch_b
-        -0x2ebde6f7 -> :sswitch_a
-        -0x250d1740 -> :sswitch_9
-        -0x200dbdec -> :sswitch_8
-        -0x16747c64 -> :sswitch_7
-        0x5046308 -> :sswitch_6
-        0xa7e53fa -> :sswitch_5
-        0x1453f68e -> :sswitch_4
-        0x43dcfecb -> :sswitch_3
-        0x45194c88 -> :sswitch_2
-        0x514b2318 -> :sswitch_1
-        0x6281c3db -> :sswitch_0
+        -0x742202d2 -> :sswitch_124
+        -0x2ebde6f7 -> :sswitch_119
+        -0x250d1740 -> :sswitch_10f
+        -0x200dbdec -> :sswitch_105
+        -0x16747c64 -> :sswitch_fb
+        0x5046308 -> :sswitch_f1
+        0xa7e53fa -> :sswitch_e6
+        0x1453f68e -> :sswitch_db
+        0x43dcfecb -> :sswitch_d0
+        0x45194c88 -> :sswitch_c6
+        0x514b2318 -> :sswitch_bb
+        0x6281c3db -> :sswitch_b0
     .end sparse-switch
 
-    :pswitch_data_0
+    :pswitch_data_1c4
     .packed-switch 0x0
-        :pswitch_b
-        :pswitch_a
-        :pswitch_9
-        :pswitch_8
-        :pswitch_7
-        :pswitch_6
-        :pswitch_5
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_180
+        :pswitch_179
+        :pswitch_172
+        :pswitch_16b
+        :pswitch_164
+        :pswitch_15d
+        :pswitch_156
+        :pswitch_14f
+        :pswitch_148
+        :pswitch_141
+        :pswitch_13a
+        :pswitch_133
     .end packed-switch
 .end method
 
 .method private readImageResourceDataEntries(Lcom/winlator/win32/PEParser$ImageResourceDirectory;)Ljava/util/ArrayList;
-    .locals 6
+    .registers 8
     .param p1, "rootDirectory"    # Lcom/winlator/win32/PEParser$ImageResourceDirectory;
 
     .line 348
@@ -1088,12 +1112,12 @@
     invoke-virtual {v1, p1}, Ljava/util/Stack;->push(Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 351
-    :goto_0
+    :goto_d
     invoke-virtual {v1}, Ljava/util/AbstractCollection;->isEmpty()Z
 
     move-result v2
 
-    if-nez v2, :cond_3
+    if-nez v2, :cond_49
 
     .line 352
     invoke-virtual {v1}, Ljava/util/Stack;->pop()Ljava/lang/Object;
@@ -1104,6 +1128,7 @@
 
     .line 354
     .local v2, "directory":Lcom/winlator/win32/PEParser$ImageResourceDirectory;
+    # getter for: Lcom/winlator/win32/PEParser$ImageResourceDirectory;->entries:Ljava/util/ArrayList;
     invoke-static {v2}, Lcom/winlator/win32/PEParser$ImageResourceDirectory;->access$1500(Lcom/winlator/win32/PEParser$ImageResourceDirectory;)Ljava/util/ArrayList;
 
     move-result-object v3
@@ -1112,14 +1137,14 @@
 
     move-result-object v3
 
-    :goto_1
+    :goto_21
     invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v4
 
     nop
 
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_48
 
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1131,26 +1156,27 @@
     .local v4, "entry":Lcom/winlator/win32/PEParser$ImageResourceEntry;
     instance-of v5, v4, Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_3d
 
     .line 356
     move-object v5, v4
 
     check-cast v5, Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;
 
+    # getter for: Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;->directory:Lcom/winlator/win32/PEParser$ImageResourceDirectory;
     invoke-static {v5}, Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;->access$400(Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;)Lcom/winlator/win32/PEParser$ImageResourceDirectory;
 
     move-result-object v5
 
     invoke-virtual {v1, v5}, Ljava/util/Stack;->push(Ljava/lang/Object;)Ljava/lang/Object;
 
-    goto :goto_2
+    goto :goto_47
 
     .line 358
-    :cond_0
+    :cond_3d
     instance-of v5, v4, Lcom/winlator/win32/PEParser$ImageResourceDataEntry;
 
-    if-eqz v5, :cond_1
+    if-eqz v5, :cond_47
 
     .line 359
     move-object v5, v4
@@ -1161,22 +1187,22 @@
 
     .line 361
     .end local v4    # "entry":Lcom/winlator/win32/PEParser$ImageResourceEntry;
-    :cond_1
-    :goto_2
-    goto :goto_1
+    :cond_47
+    :goto_47
+    goto :goto_21
 
     .line 362
     .end local v2    # "directory":Lcom/winlator/win32/PEParser$ImageResourceDirectory;
-    :cond_2
-    goto :goto_0
+    :cond_48
+    goto :goto_d
 
     .line 363
-    :cond_3
+    :cond_49
     return-object v0
 .end method
 
 .method private readImageResourceDirectory(B)Lcom/winlator/win32/PEParser$ImageResourceDirectory;
-    .locals 17
+    .registers 19
     .param p1, "type"    # B
 
     .line 283
@@ -1184,7 +1210,7 @@
 
     const/4 v2, 0x0
 
-    :try_start_0
+    :try_start_3
     new-instance v0, Ljava/io/BufferedInputStream;
 
     new-instance v3, Ljava/io/FileInputStream;
@@ -1196,8 +1222,8 @@
     const/high16 v4, 0x10000
 
     invoke-direct {v0, v3, v4}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;I)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_11
+    .catch Ljava/io/IOException; {:try_start_3 .. :try_end_11} :catch_34
 
     move-object v3, v0
 
@@ -1209,7 +1235,7 @@
     .local v0, "filePosition":I
     const/16 v4, 0x40
 
-    :try_start_1
+    :try_start_15
     invoke-static {v4}, Ljava/nio/ByteBuffer;->allocate(I)Ljava/nio/ByteBuffer;
 
     move-result-object v4
@@ -1236,20 +1262,20 @@
     invoke-virtual {v4}, Ljava/nio/ByteBuffer;->getShort()S
 
     move-result v5
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_2c
+    .catchall {:try_start_15 .. :try_end_2c} :catchall_c7
 
     .line 290
     .local v5, "magicNumber":S
     const/16 v6, 0x5a4d
 
-    if-eq v5, v6, :cond_0
+    if-eq v5, v6, :cond_39
 
     .line 341
-    :try_start_2
+    :try_start_30
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
-    :try_end_2
-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
+    :try_end_33
+    .catch Ljava/io/IOException; {:try_start_30 .. :try_end_33} :catch_34
 
     .line 290
     return-object v2
@@ -1259,22 +1285,22 @@
     .end local v3    # "inStream":Ljava/io/InputStream;
     .end local v4    # "dosHeader":Ljava/nio/ByteBuffer;
     .end local v5    # "magicNumber":S
-    :catch_0
+    :catch_34
     move-exception v0
 
     move/from16 v15, p1
 
-    goto/16 :goto_5
+    goto/16 :goto_118
 
     .line 292
     .restart local v0    # "filePosition":I
     .restart local v3    # "inStream":Ljava/io/InputStream;
     .restart local v4    # "dosHeader":Ljava/nio/ByteBuffer;
     .restart local v5    # "magicNumber":S
-    :cond_0
+    :cond_39
     const/16 v6, 0x3c
 
-    :try_start_3
+    :try_start_3b
     invoke-virtual {v4, v6}, Ljava/nio/ByteBuffer;->position(I)Ljava/nio/Buffer;
 
     .line 293
@@ -1393,8 +1419,8 @@
     const/4 v15, 0x0
 
     .local v15, "i":B
-    :goto_0
-    if-ge v15, v9, :cond_2
+    :goto_95
+    if-ge v15, v9, :cond_d3
 
     .line 316
     invoke-virtual {v13, v11}, Ljava/nio/ByteBuffer;->position(I)Ljava/nio/Buffer;
@@ -1426,7 +1452,7 @@
 
     move-result v11
 
-    if-eqz v11, :cond_1
+    if-eqz v11, :cond_cc
 
     .line 323
     invoke-virtual {v13}, Ljava/nio/ByteBuffer;->getInt()I
@@ -1453,7 +1479,7 @@
     iput v11, v1, Lcom/winlator/win32/PEParser;->resourcesOffset:I
 
     .line 327
-    goto :goto_2
+    goto :goto_d3
 
     .line 283
     .end local v0    # "filePosition":I
@@ -1469,15 +1495,15 @@
     .end local v13    # "sectionHeader":Ljava/nio/ByteBuffer;
     .end local v14    # "nameBytes":[B
     .end local v15    # "i":B
-    :catchall_0
+    :catchall_c7
     move-exception v0
 
     move/from16 v15, p1
 
-    :goto_1
+    :goto_ca
     move-object v1, v0
 
-    goto :goto_3
+    goto :goto_10e
 
     .line 322
     .restart local v0    # "filePosition":I
@@ -1493,7 +1519,7 @@
     .restart local v13    # "sectionHeader":Ljava/nio/ByteBuffer;
     .restart local v14    # "nameBytes":[B
     .restart local v15    # "i":B
-    :cond_1
+    :cond_cc
     nop
 
     .line 315
@@ -1506,15 +1532,15 @@
 
     const/4 v11, 0x0
 
-    goto :goto_0
+    goto :goto_95
 
     .line 331
     .end local v15    # "i":B
-    :cond_2
-    :goto_2
+    :cond_d3
+    :goto_d3
     iget v2, v1, Lcom/winlator/win32/PEParser;->resourcesOffset:I
 
-    if-lez v2, :cond_3
+    if-lez v2, :cond_107
 
     .line 332
     iget v2, v1, Lcom/winlator/win32/PEParser;->resourcesOffset:I
@@ -1558,20 +1584,20 @@
 
     .line 337
     new-instance v11, Lcom/winlator/win32/PEParser$ImageResourceDirectory;
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+    :try_end_f9
+    .catchall {:try_start_3b .. :try_end_f9} :catchall_c7
 
     move/from16 v15, p1
 
     const/4 v1, 0x0
 
-    :try_start_4
+    :try_start_fc
     invoke-direct {v11, v15, v2, v0, v1}, Lcom/winlator/win32/PEParser$ImageResourceDirectory;-><init>(BLjava/nio/ByteBuffer;ILcom/winlator/win32/PEParser$1;)V
-    :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_1
+    :try_end_ff
+    .catchall {:try_start_fc .. :try_end_ff} :catchall_105
 
     .line 341
-    :try_start_5
+    :try_start_ff
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
 
     .line 337
@@ -1591,17 +1617,17 @@
     .end local v13    # "sectionHeader":Ljava/nio/ByteBuffer;
     .end local v14    # "nameBytes":[B
     .end local v16    # "filePosition":I
-    :catch_1
+    :catch_103
     move-exception v0
 
-    goto :goto_5
+    goto :goto_118
 
     .line 283
     .restart local v3    # "inStream":Ljava/io/InputStream;
-    :catchall_1
+    :catchall_105
     move-exception v0
 
-    goto :goto_1
+    goto :goto_ca
 
     .line 340
     .restart local v0    # "filePosition":I
@@ -1615,13 +1641,13 @@
     .restart local v12    # "resourcesSize":I
     .restart local v13    # "sectionHeader":Ljava/nio/ByteBuffer;
     .restart local v14    # "nameBytes":[B
-    :cond_3
+    :cond_107
     move/from16 v15, p1
 
     .line 341
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
-    :try_end_5
-    .catch Ljava/io/IOException; {:try_start_5 .. :try_end_5} :catch_1
+    :try_end_10c
+    .catch Ljava/io/IOException; {:try_start_ff .. :try_end_10c} :catch_103
 
     .line 340
     const/4 v1, 0x0
@@ -1640,32 +1666,32 @@
     .end local v12    # "resourcesSize":I
     .end local v13    # "sectionHeader":Ljava/nio/ByteBuffer;
     .end local v14    # "nameBytes":[B
-    :goto_3
-    :try_start_6
+    :goto_10e
+    :try_start_10e
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
-    :try_end_6
-    .catchall {:try_start_6 .. :try_end_6} :catchall_2
+    :try_end_111
+    .catchall {:try_start_10e .. :try_end_111} :catchall_112
 
-    goto :goto_4
+    goto :goto_117
 
-    :catchall_2
+    :catchall_112
     move-exception v0
 
     move-object v2, v0
 
-    :try_start_7
+    :try_start_114
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local p1    # "type":B
-    :goto_4
+    :goto_117
     throw v1
-    :try_end_7
-    .catch Ljava/io/IOException; {:try_start_7 .. :try_end_7} :catch_1
+    :try_end_118
+    .catch Ljava/io/IOException; {:try_start_114 .. :try_end_118} :catch_103
 
     .line 342
     .end local v3    # "inStream":Ljava/io/InputStream;
     .restart local p1    # "type":B
-    :goto_5
+    :goto_118
     nop
 
     .line 343
@@ -1676,14 +1702,14 @@
 .end method
 
 .method private readResourceData(II)Ljava/nio/ByteBuffer;
-    .locals 6
+    .registers 9
     .param p1, "dataOffset"    # I
     .param p2, "dataSize"    # I
 
     .line 270
     const/4 v0, 0x0
 
-    :try_start_0
+    :try_start_1
     new-instance v1, Ljava/io/BufferedInputStream;
 
     new-instance v2, Ljava/io/FileInputStream;
@@ -1695,12 +1721,12 @@
     const/high16 v3, 0x10000
 
     invoke-direct {v1, v2, v3}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;I)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_f
+    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_f} :catch_2d
 
     .line 271
     .local v1, "inStream":Ljava/io/InputStream;
-    :try_start_1
+    :try_start_f
     new-array v2, p2, [B
 
     .line 272
@@ -1716,7 +1742,7 @@
     .local v3, "bytesRead":I
     const/4 v4, -0x1
 
-    if-eq v3, v4, :cond_0
+    if-eq v3, v4, :cond_28
 
     invoke-static {v2}, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
 
@@ -1727,31 +1753,31 @@
     invoke-virtual {v4, v5}, Ljava/nio/ByteBuffer;->order(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
 
     move-result-object v4
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_25
+    .catchall {:try_start_f .. :try_end_25} :catchall_26
 
-    goto :goto_0
+    goto :goto_29
 
     .line 270
     .end local v2    # "bytes":[B
     .end local v3    # "bytesRead":I
-    :catchall_0
+    :catchall_26
     move-exception v2
 
-    goto :goto_1
+    goto :goto_2f
 
     .line 275
     .restart local v2    # "bytes":[B
     .restart local v3    # "bytesRead":I
-    :cond_0
+    :cond_28
     move-object v4, v0
 
     .line 276
-    :goto_0
-    :try_start_2
+    :goto_29
+    :try_start_29
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
-    :try_end_2
-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
+    :try_end_2c
+    .catch Ljava/io/IOException; {:try_start_29 .. :try_end_2c} :catch_2d
 
     .line 275
     return-object v4
@@ -1760,39 +1786,39 @@
     .end local v1    # "inStream":Ljava/io/InputStream;
     .end local v2    # "bytes":[B
     .end local v3    # "bytesRead":I
-    :catch_0
+    :catch_2d
     move-exception v1
 
-    goto :goto_3
+    goto :goto_38
 
     .line 270
     .restart local v1    # "inStream":Ljava/io/InputStream;
-    :goto_1
-    :try_start_3
+    :goto_2f
+    :try_start_2f
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_32
+    .catchall {:try_start_2f .. :try_end_32} :catchall_33
 
-    goto :goto_2
+    goto :goto_37
 
-    :catchall_1
+    :catchall_33
     move-exception v3
 
-    :try_start_4
+    :try_start_34
     invoke-virtual {v2, v3}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local p1    # "dataOffset":I
     .end local p2    # "dataSize":I
-    :goto_2
+    :goto_37
     throw v2
-    :try_end_4
-    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_38
+    .catch Ljava/io/IOException; {:try_start_34 .. :try_end_38} :catch_2d
 
     .line 277
     .end local v1    # "inStream":Ljava/io/InputStream;
     .restart local p1    # "dataOffset":I
     .restart local p2    # "dataSize":I
-    :goto_3
+    :goto_38
     nop
 
     .line 278
@@ -1801,7 +1827,7 @@
 .end method
 
 .method private static readUnicodeString(Ljava/nio/ByteBuffer;)Ljava/lang/String;
-    .locals 5
+    .registers 6
     .param p0, "data"    # Ljava/nio/ByteBuffer;
 
     .line 152
@@ -1819,7 +1845,7 @@
 
     .line 154
     .local v0, "stringBuf":Ljava/nio/ByteBuffer;
-    :goto_0
+    :goto_c
     invoke-virtual {p0}, Ljava/nio/ByteBuffer;->getShort()S
 
     move-result v1
@@ -1827,14 +1853,14 @@
     move v2, v1
 
     .local v2, "value":S
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_17
 
     invoke-virtual {v0, v2}, Ljava/nio/ByteBuffer;->putShort(S)Ljava/nio/ByteBuffer;
 
-    goto :goto_0
+    goto :goto_c
 
     .line 155
-    :cond_0
+    :cond_17
     new-instance v1, Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/nio/ByteBuffer;->array()[B

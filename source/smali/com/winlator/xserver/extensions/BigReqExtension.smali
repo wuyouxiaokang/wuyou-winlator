@@ -5,7 +5,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/XServer;B)V
-    .locals 0
+    .registers 3
     .param p1, "xServer"    # Lcom/winlator/xserver/XServer;
     .param p2, "majorOpcode"    # B
 
@@ -19,7 +19,7 @@
 
 # virtual methods
 .method public getName()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 22
     const-string v0, "BIG-REQUESTS"
@@ -28,7 +28,7 @@
 .end method
 
 .method public handleRequest(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 3
+    .registers 7
     .param p1, "client"    # Lcom/winlator/xserver/XClient;
     .param p2, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p3, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -42,7 +42,7 @@
     .local v0, "lock":Lcom/winlator/xconnector/XStreamLock;
     const/4 v1, 0x1
 
-    :try_start_0
+    :try_start_5
     invoke-virtual {p3, v1}, Lcom/winlator/xconnector/XOutputStream;->writeByte(B)V
 
     .line 29
@@ -69,39 +69,39 @@
     const/16 v1, 0x14
 
     invoke-virtual {p3, v1}, Lcom/winlator/xconnector/XOutputStream;->writePad(I)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_21
+    .catchall {:try_start_5 .. :try_end_21} :catchall_27
 
     .line 34
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_26
 
     invoke-interface {v0}, Lcom/winlator/xconnector/XStreamLock;->close()V
 
     .line 35
     .end local v0    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :cond_0
+    :cond_26
     return-void
 
     .line 27
     .restart local v0    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :catchall_0
+    :catchall_27
     move-exception v1
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_32
 
-    :try_start_1
+    :try_start_2a
     invoke-interface {v0}, Lcom/winlator/xconnector/XStreamLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_2d
+    .catchall {:try_start_2a .. :try_end_2d} :catchall_2e
 
-    goto :goto_0
+    goto :goto_32
 
-    :catchall_1
+    :catchall_2e
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_1
-    :goto_0
+    :cond_32
+    :goto_32
     throw v1
 .end method

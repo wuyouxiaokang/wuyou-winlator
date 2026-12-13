@@ -33,7 +33,7 @@
 
 # direct methods
 .method public constructor <init>(IZIIIII)V
-    .locals 1
+    .registers 9
     .param p1, "id"    # I
     .param p2, "displayable"    # Z
     .param p3, "depth"    # I

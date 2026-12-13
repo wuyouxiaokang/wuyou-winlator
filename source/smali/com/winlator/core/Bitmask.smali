@@ -12,7 +12,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 10
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -27,7 +27,7 @@
 .end method
 
 .method public constructor <init>(I)V
-    .locals 1
+    .registers 3
     .param p1, "bits"    # I
 
     .line 12
@@ -46,7 +46,7 @@
 .end method
 
 .method public constructor <init>([I)V
-    .locals 3
+    .registers 5
     .param p1, "flags"    # [I
 
     .line 16
@@ -60,8 +60,8 @@
     .line 17
     array-length v1, p1
 
-    :goto_0
-    if-ge v0, v1, :cond_0
+    :goto_7
+    if-ge v0, v1, :cond_11
 
     aget v2, p1, v0
 
@@ -71,17 +71,17 @@
     .end local v2    # "flag":I
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_7
 
     .line 18
-    :cond_0
+    :cond_11
     return-void
 .end method
 
 
 # virtual methods
 .method public getBits()I
-    .locals 1
+    .registers 2
 
     .line 48
     iget v0, p0, Lcom/winlator/core/Bitmask;->bits:I
@@ -90,7 +90,7 @@
 .end method
 
 .method public hashCode()I
-    .locals 1
+    .registers 2
 
     .line 76
     iget v0, p0, Lcom/winlator/core/Bitmask;->bits:I
@@ -99,7 +99,7 @@
 .end method
 
 .method public intersects(Lcom/winlator/core/Bitmask;)Z
-    .locals 2
+    .registers 4
     .param p1, "mask"    # Lcom/winlator/core/Bitmask;
 
     .line 25
@@ -109,40 +109,40 @@
 
     and-int/2addr v0, v1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_a
 
-    :cond_0
+    :cond_9
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_a
     return v0
 .end method
 
 .method public isEmpty()Z
-    .locals 1
+    .registers 2
 
     .line 44
     iget v0, p0, Lcom/winlator/core/Bitmask;->bits:I
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_6
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_7
 
-    :cond_0
+    :cond_6
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_7
     return v0
 .end method
 
 .method public isSet(I)Z
-    .locals 1
+    .registers 3
     .param p1, "flag"    # I
 
     .line 21
@@ -150,21 +150,21 @@
 
     and-int/2addr v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_7
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_8
     return v0
 .end method
 
 .method public iterator()Ljava/util/Iterator;
-    .locals 2
+    .registers 3
 
     .line 58
     iget v0, p0, Lcom/winlator/core/Bitmask;->bits:I
@@ -183,7 +183,7 @@
 .end method
 
 .method public join(Lcom/winlator/core/Bitmask;)V
-    .locals 2
+    .registers 4
     .param p1, "mask"    # Lcom/winlator/core/Bitmask;
 
     .line 52
@@ -200,7 +200,7 @@
 .end method
 
 .method public set(I)V
-    .locals 1
+    .registers 3
     .param p1, "flag"    # I
 
     .line 29
@@ -215,29 +215,29 @@
 .end method
 
 .method public set(IZ)V
-    .locals 0
+    .registers 3
     .param p1, "flag"    # I
     .param p2, "value"    # Z
 
     .line 33
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_6
 
     .line 34
     invoke-virtual {p0, p1}, Lcom/winlator/core/Bitmask;->set(I)V
 
-    goto :goto_0
+    goto :goto_9
 
     .line 36
-    :cond_0
+    :cond_6
     invoke-virtual {p0, p1}, Lcom/winlator/core/Bitmask;->unset(I)V
 
     .line 37
-    :goto_0
+    :goto_9
     return-void
 .end method
 
 .method public toString()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 82
     iget v0, p0, Lcom/winlator/core/Bitmask;->bits:I
@@ -250,7 +250,7 @@
 .end method
 
 .method public unset(I)V
-    .locals 2
+    .registers 4
     .param p1, "flag"    # I
 
     .line 40

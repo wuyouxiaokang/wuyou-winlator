@@ -9,7 +9,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/Drawable;)V
-    .locals 1
+    .registers 3
     .param p1, "drawable"    # Lcom/winlator/xserver/Drawable;
 
     .line 11
@@ -30,11 +30,11 @@
 
 # virtual methods
 .method public toBitmap(Lcom/winlator/xserver/Pixmap;)Landroid/graphics/Bitmap;
-    .locals 4
+    .registers 6
     .param p1, "maskPixmap"    # Lcom/winlator/xserver/Pixmap;
 
     .line 16
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_9
 
     iget-object v0, p1, Lcom/winlator/xserver/Pixmap;->drawable:Lcom/winlator/xserver/Drawable;
 
@@ -42,14 +42,14 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_a
 
-    :cond_0
+    :cond_9
     const/4 v0, 0x0
 
     .line 17
     .local v0, "maskData":Ljava/nio/ByteBuffer;
-    :goto_0
+    :goto_a
     iget-object v1, p0, Lcom/winlator/xserver/Pixmap;->drawable:Lcom/winlator/xserver/Drawable;
 
     iget-short v1, v1, Lcom/winlator/xserver/Drawable;->width:S

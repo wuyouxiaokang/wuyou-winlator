@@ -8,7 +8,7 @@
 
 # direct methods
 .method public synthetic constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -19,7 +19,7 @@
 
 # virtual methods
 .method public final onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p1, p2}, Lcom/winlator/XServerDisplayActivity;->$r8$lambda$7cjbKYT-AeN0E2c9eYC6syw0avM(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;

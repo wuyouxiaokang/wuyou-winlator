@@ -14,7 +14,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 16
     const-string v0, "winlator"
@@ -26,7 +26,7 @@
 .end method
 
 .method public constructor <init>(II)V
-    .locals 2
+    .registers 5
     .param p1, "clientFd"    # I
     .param p2, "initialCapacity"    # I
 
@@ -108,7 +108,7 @@
 
 # virtual methods
 .method public close()V
-    .locals 2
+    .registers 3
 
     .line 117
     :try_start_0
@@ -117,10 +117,10 @@
     invoke-static {v0, v1}, Lcom/winlator/xconnector/XOutputStream;->sendData(J)Z
 
     move-result v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_6
+    .catchall {:try_start_0 .. :try_end_6} :catchall_17
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     .line 120
     iget-object v0, p0, Lcom/winlator/xconnector/XOutputStream;->lock:Ljava/util/concurrent/locks/ReentrantLock;
@@ -134,8 +134,8 @@
     return-void
 
     .line 117
-    :cond_0
-    :try_start_1
+    :cond_f
+    :try_start_f
     new-instance v0, Ljava/io/IOException;
 
     const-string v1, "Failed to send data."
@@ -143,11 +143,11 @@
     invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw v0
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_17
+    .catchall {:try_start_f .. :try_end_17} :catchall_17
 
     .line 120
-    :catchall_0
+    :catchall_17
     move-exception v0
 
     iget-object v1, p0, Lcom/winlator/xconnector/XOutputStream;->lock:Ljava/util/concurrent/locks/ReentrantLock;
@@ -159,7 +159,7 @@
 .end method
 
 .method public destroy()V
-    .locals 2
+    .registers 3
 
     .line 111
     iget-wide v0, p0, Lcom/winlator/xconnector/XOutputStream;->nativePtr:J
@@ -171,7 +171,7 @@
 .end method
 
 .method public length()I
-    .locals 2
+    .registers 3
 
     .line 125
     iget-wide v0, p0, Lcom/winlator/xconnector/XOutputStream;->nativePtr:J
@@ -184,7 +184,7 @@
 .end method
 
 .method public lock()Lcom/winlator/xconnector/XStreamLock;
-    .locals 1
+    .registers 2
 
     .line 106
     iget-object v0, p0, Lcom/winlator/xconnector/XOutputStream;->lock:Ljava/util/concurrent/locks/ReentrantLock;
@@ -196,7 +196,7 @@
 .end method
 
 .method public setAncillaryFd(I)V
-    .locals 2
+    .registers 4
     .param p1, "ancillaryFd"    # I
 
     .line 24
@@ -209,7 +209,7 @@
 .end method
 
 .method public write(Ljava/nio/ByteBuffer;)V
-    .locals 5
+    .registers 7
     .param p1, "data"    # Ljava/nio/ByteBuffer;
 
     .line 81
@@ -217,7 +217,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 82
     iget-wide v0, p0, Lcom/winlator/xconnector/XOutputStream;->nativePtr:J
@@ -232,10 +232,10 @@
 
     invoke-static {v0, v1, p1, v2, v3}, Lcom/winlator/xconnector/XOutputStream;->writeByteBuffer(JLjava/nio/ByteBuffer;II)V
 
-    goto :goto_1
+    goto :goto_2a
 
     .line 85
-    :cond_0
+    :cond_14
     invoke-virtual {p1}, Ljava/nio/Buffer;->position()I
 
     move-result v0
@@ -246,8 +246,8 @@
     move-result v1
 
     .local v1, "length":I
-    :goto_0
-    if-ge v0, v1, :cond_1
+    :goto_1c
+    if-ge v0, v1, :cond_2a
 
     .line 86
     iget-wide v2, p0, Lcom/winlator/xconnector/XOutputStream;->nativePtr:J
@@ -261,18 +261,18 @@
     .line 85
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_1c
 
     .line 89
     .end local v0    # "i":I
     .end local v1    # "length":I
-    :cond_1
-    :goto_1
+    :cond_2a
+    :goto_2a
     return-void
 .end method
 
 .method public write([B)V
-    .locals 2
+    .registers 4
     .param p1, "data"    # [B
 
     .line 51
@@ -287,7 +287,7 @@
 .end method
 
 .method public write([BII)V
-    .locals 4
+    .registers 8
     .param p1, "data"    # [B
     .param p2, "offset"    # I
     .param p3, "length"    # I
@@ -296,8 +296,8 @@
     move v0, p2
 
     .local v0, "i":I
-    :goto_0
-    if-ge v0, p3, :cond_0
+    :goto_1
+    if-ge v0, p3, :cond_d
 
     iget-wide v1, p0, Lcom/winlator/xconnector/XOutputStream;->nativePtr:J
 
@@ -307,16 +307,16 @@
 
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_1
 
     .line 56
     .end local v0    # "i":I
-    :cond_0
+    :cond_d
     return-void
 .end method
 
 .method public writeByte(B)V
-    .locals 2
+    .registers 4
     .param p1, "value"    # B
 
     .line 28
@@ -329,7 +329,7 @@
 .end method
 
 .method public writeFP3232(F)V
-    .locals 4
+    .registers 6
     .param p1, "value"    # F
 
     .line 97
@@ -370,7 +370,7 @@
 .end method
 
 .method public writeInt(I)V
-    .locals 2
+    .registers 4
     .param p1, "value"    # I
 
     .line 36
@@ -383,7 +383,7 @@
 .end method
 
 .method public writeIntAt(II)V
-    .locals 6
+    .registers 9
     .param p1, "position"    # I
     .param p2, "value"    # I
 
@@ -443,7 +443,7 @@
 .end method
 
 .method public writeLong(J)V
-    .locals 2
+    .registers 5
     .param p1, "value"    # J
 
     .line 40
@@ -456,7 +456,7 @@
 .end method
 
 .method public writePad(I)V
-    .locals 2
+    .registers 4
     .param p1, "length"    # I
 
     .line 92
@@ -469,7 +469,7 @@
 .end method
 
 .method public writeShort(S)V
-    .locals 2
+    .registers 4
     .param p1, "value"    # S
 
     .line 32
@@ -482,7 +482,7 @@
 .end method
 
 .method public writeShortAt(IS)V
-    .locals 4
+    .registers 7
     .param p1, "position"    # I
     .param p2, "value"    # S
 
@@ -522,7 +522,7 @@
 .end method
 
 .method public writeString8(Ljava/lang/String;)V
-    .locals 2
+    .registers 4
     .param p1, "str"    # Ljava/lang/String;
 
     .line 44
@@ -547,11 +547,11 @@
     invoke-virtual {p0, v0}, Lcom/winlator/xconnector/XOutputStream;->write([B)V
 
     .line 47
-    if-lez v1, :cond_0
+    if-lez v1, :cond_15
 
     invoke-virtual {p0, v1}, Lcom/winlator/xconnector/XOutputStream;->writePad(I)V
 
     .line 48
-    :cond_0
+    :cond_15
     return-void
 .end method

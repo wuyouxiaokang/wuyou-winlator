@@ -24,7 +24,7 @@
 
 # direct methods
 .method constructor <init>([Ljava/io/File;Z)V
-    .locals 0
+    .registers 3
     .param p1, "files"    # [Ljava/io/File;
     .param p2, "cutMode"    # Z
 

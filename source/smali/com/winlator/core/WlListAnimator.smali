@@ -18,7 +18,7 @@
 
 # direct methods
 .method public constructor <init>(Landroidx/recyclerview/widget/RecyclerView;)V
-    .locals 0
+    .registers 2
     .param p1, "recyclerView"    # Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -29,15 +29,15 @@
 .end method
 
 .method private animateRows()V
-    .locals 12
+    .registers 13
 
     iget-object v0, p0, Lcom/winlator/core/WlListAnimator;->recyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_5
 
     return-void
 
-    :cond_0
+    :cond_5
     invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -46,20 +46,20 @@
 
     move-result v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_10
 
     return-void
 
-    :cond_1
+    :cond_10
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v1
 
-    if-gtz v1, :cond_2
+    if-gtz v1, :cond_17
 
     return-void
 
-    :cond_2
+    :cond_17
     invoke-virtual {v0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -76,18 +76,18 @@
 
     const/4 v3, 0x0
 
-    :goto_0
-    if-ge v3, v1, :cond_4
+    :goto_25
+    if-ge v3, v1, :cond_67
 
     invoke-virtual {v0, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v4
 
-    if-nez v4, :cond_3
+    if-nez v4, :cond_2e
 
-    goto :goto_1
+    goto :goto_67
 
-    :cond_3
+    :cond_2e
     const/4 v5, 0x0
 
     invoke-virtual {v4, v5}, Landroid/view/View;->setAlpha(F)V
@@ -142,20 +142,20 @@
 
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_25
 
-    :cond_4
-    :goto_1
+    :cond_67
+    :goto_67
     return-void
 .end method
 
 .method private static animationsEnabled(Landroid/content/Context;)Z
-    .locals 3
+    .registers 4
     .param p0, "context"    # Landroid/content/Context;
 
     const/4 v0, 0x1
 
-    :try_start_0
+    :try_start_1
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v1
@@ -170,31 +170,31 @@
 
     cmpl-float v1, v1, v2
 
-    if-lez v1, :cond_0
+    if-lez v1, :cond_11
 
-    goto :goto_0
+    goto :goto_12
 
-    :cond_0
+    :cond_11
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_12
     return v0
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_13
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_13} :catch_13
 
-    :catch_0
+    :catch_13
     return v0
 .end method
 
 .method public static play(Landroidx/recyclerview/widget/RecyclerView;)V
-    .locals 2
+    .registers 3
     .param p0, "recyclerView"    # Landroidx/recyclerview/widget/RecyclerView;
 
-    if-nez p0, :cond_0
+    if-nez p0, :cond_3
 
     return-void
 
-    :cond_0
+    :cond_3
     new-instance v0, Lcom/winlator/core/WlListAnimator;
 
     invoke-direct {v0, p0}, Lcom/winlator/core/WlListAnimator;-><init>(Landroidx/recyclerview/widget/RecyclerView;)V
@@ -209,7 +209,7 @@
 
 # virtual methods
 .method public onLayoutChange(Landroid/view/View;IIIIIIII)V
-    .locals 0
+    .registers 10
     .param p1, "view"    # Landroid/view/View;
 
     invoke-virtual {p1, p0}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V

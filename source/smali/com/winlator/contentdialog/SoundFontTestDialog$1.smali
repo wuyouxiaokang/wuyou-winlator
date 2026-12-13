@@ -29,7 +29,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/contentdialog/SoundFontTestDialog;[ILcom/winlator/winhandler/MIDIHandler;Landroid/widget/Spinner;)V
-    .locals 0
+    .registers 5
     .param p1, "this$0"    # Lcom/winlator/contentdialog/SoundFontTestDialog;
 
     .line 29
@@ -49,7 +49,7 @@
 
 # virtual methods
 .method public onItemSelected(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
-    .locals 3
+    .registers 9
     .param p2, "view"    # Landroid/view/View;
     .param p3, "position"    # I
     .param p4, "id"    # J
@@ -62,16 +62,16 @@
 
     const/4 v2, 0x0
 
-    if-ne p3, v1, :cond_0
+    if-ne p3, v1, :cond_9
 
     const/16 v1, 0x9
 
-    goto :goto_0
+    goto :goto_a
 
-    :cond_0
+    :cond_9
     move v1, v2
 
-    :goto_0
+    :goto_a
     aput v1, v0, v2
 
     .line 33
@@ -94,7 +94,7 @@
 .end method
 
 .method public onNothingSelected(Landroid/widget/AdapterView;)V
-    .locals 0
+    .registers 2
 
     .line 37
     .local p1, "adapterView":Landroid/widget/AdapterView;, "Landroid/widget/AdapterView<*>;"

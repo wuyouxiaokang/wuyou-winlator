@@ -22,7 +22,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$25MSDdlv35Uj05Oq6vZh-miSfmI(Lcom/winlator/ContainerFileManagerFragment;Ljava/lang/String;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/ContainerFileManagerFragment;->lambda$createFolder$0(Ljava/lang/String;)V
@@ -31,7 +31,7 @@
 .end method
 
 .method public constructor <init>(I)V
-    .locals 1
+    .registers 3
     .param p1, "containerId"    # I
 
     .line 51
@@ -44,7 +44,7 @@
 .end method
 
 .method public constructor <init>(ILjava/lang/String;)V
-    .locals 0
+    .registers 3
     .param p1, "containerId"    # I
     .param p2, "startPath"    # Ljava/lang/String;
 
@@ -62,7 +62,7 @@
 .end method
 
 .method static synthetic access$700(Lcom/winlator/ContainerFileManagerFragment;)Lcom/winlator/container/Container;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ContainerFileManagerFragment;
 
     .line 45
@@ -72,7 +72,7 @@
 .end method
 
 .method static synthetic access$800(Lcom/winlator/ContainerFileManagerFragment;Lcom/winlator/container/FileInfo;Z)V
-    .locals 0
+    .registers 3
     .param p0, "x0"    # Lcom/winlator/ContainerFileManagerFragment;
     .param p1, "x1"    # Lcom/winlator/container/FileInfo;
     .param p2, "x2"    # Z
@@ -84,7 +84,7 @@
 .end method
 
 .method static synthetic access$900(Lcom/winlator/ContainerFileManagerFragment;Lcom/winlator/container/FileInfo;)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ContainerFileManagerFragment;
     .param p1, "x1"    # Lcom/winlator/container/FileInfo;
 
@@ -95,7 +95,7 @@
 .end method
 
 .method private addFavorite(Lcom/winlator/container/FileInfo;)V
-    .locals 6
+    .registers 8
     .param p1, "file"    # Lcom/winlator/container/FileInfo;
 
     .line 112
@@ -153,7 +153,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_1
+    if-nez v3, :cond_5e
 
     .line 117
     new-instance v3, Lcom/winlator/win32/MSLink$LinkInfo;
@@ -177,16 +177,16 @@
 
     sget-object v5, Lcom/winlator/container/FileInfo$Type;->DIRECTORY:Lcom/winlator/container/FileInfo$Type;
 
-    if-ne v4, v5, :cond_0
+    if-ne v4, v5, :cond_4f
 
     const/4 v4, 0x1
 
-    goto :goto_0
+    goto :goto_50
 
-    :cond_0
+    :cond_4f
     const/4 v4, 0x0
 
-    :goto_0
+    :goto_50
     iput-boolean v4, v3, Lcom/winlator/win32/MSLink$LinkInfo;->isDirectory:Z
 
     .line 120
@@ -196,7 +196,7 @@
 
     .line 121
     .local v4, "success":Z
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_5e
 
     const v5, 0x7f1000b8
 
@@ -205,12 +205,12 @@
     .line 123
     .end local v3    # "linkInfo":Lcom/winlator/win32/MSLink$LinkInfo;
     .end local v4    # "success":Z
-    :cond_1
+    :cond_5e
     return-void
 .end method
 
 .method private createFolder()V
-    .locals 4
+    .registers 5
 
     .line 90
     invoke-virtual {p0}, Lcom/winlator/BaseFileManagerFragment;->clearClipboard()V
@@ -222,12 +222,12 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     return-void
 
     .line 93
-    :cond_0
+    :cond_c
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -247,7 +247,7 @@
 .end method
 
 .method private getCurrentWorkingPath()Ljava/lang/String;
-    .locals 4
+    .registers 5
 
     .line 179
     iget-object v0, p0, Lcom/winlator/BaseFileManagerFragment;->folderStack:Ljava/util/Stack;
@@ -256,7 +256,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_3
+    if-nez v0, :cond_41
 
     .line 180
     new-instance v0, Ljava/lang/StringBuilder;
@@ -268,7 +268,7 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_e
     iget-object v2, p0, Lcom/winlator/BaseFileManagerFragment;->folderStack:Ljava/util/Stack;
 
     invoke-virtual {v2}, Ljava/util/AbstractCollection;->size()I
@@ -277,15 +277,15 @@
 
     const-string v3, "\\"
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_2f
 
     .line 182
-    if-lez v1, :cond_0
+    if-lez v1, :cond_1d
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 183
-    :cond_0
+    :cond_1d
     iget-object v2, p0, Lcom/winlator/BaseFileManagerFragment;->folderStack:Ljava/util/Stack;
 
     invoke-virtual {v2, v1}, Ljava/util/Vector;->elementAt(I)Ljava/lang/Object;
@@ -303,9 +303,9 @@
     .line 181
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_e
 
-    :cond_1
+    :cond_2f
     nop
 
     .line 186
@@ -318,12 +318,12 @@
 
     const/4 v2, 0x1
 
-    if-ne v1, v2, :cond_2
+    if-ne v1, v2, :cond_3c
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 187
-    :cond_2
+    :cond_3c
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v1
@@ -332,14 +332,14 @@
 
     .line 189
     .end local v0    # "sb":Ljava/lang/StringBuilder;
-    :cond_3
+    :cond_41
     const-string v0, ""
 
     return-object v0
 .end method
 
 .method private instantiateClipboard(Lcom/winlator/container/FileInfo;Z)V
-    .locals 3
+    .registers 6
     .param p1, "file"    # Lcom/winlator/container/FileInfo;
     .param p2, "cutMode"    # Z
 
@@ -375,7 +375,7 @@
 .end method
 
 .method private synthetic lambda$createFolder$0(Ljava/lang/String;)V
-    .locals 3
+    .registers 5
     .param p1, "name"    # Ljava/lang/String;
 
     .line 94
@@ -401,7 +401,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_22
 
     .line 96
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
@@ -412,22 +412,22 @@
 
     invoke-static {v1, v2}, Lcom/winlator/core/AppUtils;->showToast(Landroid/content/Context;I)Landroid/widget/Toast;
 
-    goto :goto_0
+    goto :goto_28
 
     .line 99
-    :cond_0
+    :cond_22
     invoke-virtual {v0}, Ljava/io/File;->mkdir()Z
 
     .line 100
     invoke-virtual {p0}, Lcom/winlator/ContainerFileManagerFragment;->refreshContent()V
 
     .line 102
-    :goto_0
+    :goto_28
     return-void
 .end method
 
 .method private setCurrentWorkingPath(Ljava/lang/String;)V
-    .locals 9
+    .registers 11
     .param p1, "dosPath"    # Ljava/lang/String;
 
     .line 159
@@ -457,8 +457,8 @@
 
     const/4 v3, 0x0
 
-    :goto_0
-    if-ge v3, v2, :cond_2
+    :goto_13
+    if-ge v3, v2, :cond_74
 
     aget-object v4, v0, v3
 
@@ -468,7 +468,7 @@
 
     move-result v5
 
-    if-nez v5, :cond_1
+    if-nez v5, :cond_71
 
     .line 166
     new-instance v5, Ljava/lang/StringBuilder;
@@ -494,7 +494,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_4f
 
     const-string v5, "[A-Za-z]:"
 
@@ -502,7 +502,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_4f
 
     .line 168
     iget-object v5, p0, Lcom/winlator/BaseFileManagerFragment;->folderStack:Ljava/util/Stack;
@@ -517,10 +517,10 @@
 
     invoke-virtual {v5, v6}, Ljava/util/Stack;->push(Ljava/lang/Object;)Ljava/lang/Object;
 
-    goto :goto_1
+    goto :goto_5d
 
     .line 170
-    :cond_0
+    :cond_4f
     iget-object v5, p0, Lcom/winlator/BaseFileManagerFragment;->folderStack:Ljava/util/Stack;
 
     new-instance v6, Lcom/winlator/container/FileInfo;
@@ -534,7 +534,7 @@
     invoke-virtual {v5, v6}, Ljava/util/Stack;->push(Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 171
-    :goto_1
+    :goto_5d
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -553,13 +553,13 @@
 
     .line 164
     .end local v4    # "name":Ljava/lang/String;
-    :cond_1
+    :cond_71
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_13
 
     .line 175
-    :cond_2
+    :cond_74
     invoke-direct {p0}, Lcom/winlator/ContainerFileManagerFragment;->updateActionBarTitle()V
 
     .line 176
@@ -567,7 +567,7 @@
 .end method
 
 .method private updateActionBarTitle()V
-    .locals 3
+    .registers 4
 
     .line 193
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
@@ -590,7 +590,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_20
 
     .line 197
     const v2, 0x7f080091
@@ -604,10 +604,10 @@
 
     invoke-virtual {v1, v2}, Landroidx/appcompat/app/ActionBar;->setTitle(Ljava/lang/CharSequence;)V
 
-    goto :goto_0
+    goto :goto_2d
 
     .line 201
-    :cond_0
+    :cond_20
     const v2, 0x7f080095
 
     invoke-virtual {v1, v2}, Landroidx/appcompat/app/ActionBar;->setHomeAsUpIndicator(I)V
@@ -620,14 +620,14 @@
     invoke-virtual {v1, v2}, Landroidx/appcompat/app/ActionBar;->setTitle(Ljava/lang/CharSequence;)V
 
     .line 204
-    :goto_0
+    :goto_2d
     return-void
 .end method
 
 
 # virtual methods
 .method protected getHomeTitle()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 208
     iget-object v0, p0, Lcom/winlator/ContainerFileManagerFragment;->container:Lcom/winlator/container/Container;
@@ -640,7 +640,7 @@
 .end method
 
 .method public getIconForFile(Lcom/winlator/container/FileInfo;)Ljava/lang/Object;
-    .locals 6
+    .registers 8
     .param p1, "file"    # Lcom/winlator/container/FileInfo;
 
     .line 393
@@ -656,7 +656,7 @@
     move-result-object v2
 
     .line 393
-    if-ne v0, v1, :cond_2
+    if-ne v0, v1, :cond_60
 
     .line 394
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
@@ -691,7 +691,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_39
 
     .line 396
     const v1, 0x7f080071
@@ -703,7 +703,7 @@
     return-object v1
 
     .line 398
-    :cond_0
+    :cond_39
     iget-object v1, p1, Lcom/winlator/container/FileInfo;->path:Ljava/lang/String;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -728,7 +728,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_5f
 
     .line 399
     const v1, 0x7f080072
@@ -740,17 +740,17 @@
     return-object v1
 
     .line 401
-    :cond_1
+    :cond_5f
     return-object v2
 
     .line 403
     .end local v0    # "context":Landroid/content/Context;
-    :cond_2
+    :cond_60
     iget-object v0, p1, Lcom/winlator/container/FileInfo;->type:Lcom/winlator/container/FileInfo$Type;
 
     sget-object v1, Lcom/winlator/container/FileInfo$Type;->DRIVE:Lcom/winlator/container/FileInfo$Type;
 
-    if-ne v0, v1, :cond_3
+    if-ne v0, v1, :cond_6e
 
     .line 404
     const v0, 0x7f08006b
@@ -762,7 +762,7 @@
     return-object v0
 
     .line 407
-    :cond_3
+    :cond_6e
     iget-object v0, p1, Lcom/winlator/container/FileInfo;->path:Ljava/lang/String;
 
     invoke-static {v0}, Lcom/winlator/core/FileUtils;->getExtension(Ljava/lang/String;)Ljava/lang/String;
@@ -775,120 +775,120 @@
 
     move-result v1
 
-    sparse-switch v1, :sswitch_data_0
+    sparse-switch v1, :sswitch_data_12a
 
-    :cond_4
-    goto :goto_0
+    :cond_7b
+    goto :goto_ae
 
-    :sswitch_0
+    :sswitch_7c
     const-string v1, "lnk"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_7b
 
     const/4 v1, 0x4
 
-    goto :goto_1
+    goto :goto_af
 
-    :sswitch_1
+    :sswitch_86
     const-string v1, "ico"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_7b
 
     const/4 v1, 0x2
 
-    goto :goto_1
+    goto :goto_af
 
-    :sswitch_2
+    :sswitch_90
     const-string v1, "exe"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_7b
 
     const/4 v1, 0x0
 
-    goto :goto_1
+    goto :goto_af
 
-    :sswitch_3
+    :sswitch_9a
     const-string v1, "dll"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_7b
 
     const/4 v1, 0x3
 
-    goto :goto_1
+    goto :goto_af
 
-    :sswitch_4
+    :sswitch_a4
     const-string v1, "bat"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_7b
 
     const/4 v1, 0x1
 
-    goto :goto_1
+    goto :goto_af
 
-    :goto_0
+    :goto_ae
     const/4 v1, -0x1
 
-    :goto_1
+    :goto_af
     const v3, 0x7f08006f
 
-    packed-switch v1, :pswitch_data_0
+    packed-switch v1, :pswitch_data_140
 
-    goto :goto_4
+    goto :goto_10b
 
     .line 425
-    :pswitch_0
+    :pswitch_b6
     invoke-virtual {p1}, Lcom/winlator/container/FileInfo;->getLinkinfo()Lcom/winlator/win32/MSLink$LinkInfo;
 
     move-result-object v1
 
     .line 426
     .local v1, "linkInfo":Lcom/winlator/win32/MSLink$LinkInfo;
-    if-eqz v1, :cond_8
+    if-eqz v1, :cond_f0
 
     .line 427
     iget-boolean v3, v1, Lcom/winlator/win32/MSLink$LinkInfo;->isDirectory:Z
 
-    if-eqz v3, :cond_5
+    if-eqz v3, :cond_c1
 
     .line 428
     return-object v2
 
     .line 431
-    :cond_5
+    :cond_c1
     iget-object v2, v1, Lcom/winlator/win32/MSLink$LinkInfo;->iconLocation:Ljava/lang/String;
 
-    if-eqz v2, :cond_6
+    if-eqz v2, :cond_c8
 
     iget-object v2, v1, Lcom/winlator/win32/MSLink$LinkInfo;->iconLocation:Ljava/lang/String;
 
-    goto :goto_2
+    goto :goto_ca
 
-    :cond_6
+    :cond_c8
     iget-object v2, v1, Lcom/winlator/win32/MSLink$LinkInfo;->targetPath:Ljava/lang/String;
 
     .line 432
     .local v2, "targetPath":Ljava/lang/String;
-    :goto_2
+    :goto_ca
     iget-object v3, p0, Lcom/winlator/ContainerFileManagerFragment;->container:Lcom/winlator/container/Container;
 
     invoke-static {v2, v3}, Lcom/winlator/core/WineUtils;->dosToUnixPath(Ljava/lang/String;Lcom/winlator/container/Container;)Ljava/lang/String;
@@ -902,7 +902,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_7
+    if-eqz v3, :cond_e2
 
     .line 436
     new-instance v3, Ljava/io/File;
@@ -914,11 +914,11 @@
     move-result-object v3
 
     .local v3, "bitmap":Landroid/graphics/Bitmap;
-    goto :goto_3
+    goto :goto_ed
 
     .line 438
     .end local v3    # "bitmap":Landroid/graphics/Bitmap;
-    :cond_7
+    :cond_e2
     new-instance v3, Ljava/io/File;
 
     invoke-direct {v3, v2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
@@ -931,15 +931,15 @@
 
     .line 439
     .restart local v3    # "bitmap":Landroid/graphics/Bitmap;
-    :goto_3
-    if-eqz v3, :cond_8
+    :goto_ed
+    if-eqz v3, :cond_f0
 
     return-object v3
 
     .line 442
     .end local v2    # "targetPath":Ljava/lang/String;
     .end local v3    # "bitmap":Landroid/graphics/Bitmap;
-    :cond_8
+    :cond_f0
     const v2, 0x7f08006e
 
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -950,7 +950,7 @@
 
     .line 423
     .end local v1    # "linkInfo":Lcom/winlator/win32/MSLink$LinkInfo;
-    :pswitch_1
+    :pswitch_f8
     const v1, 0x7f08006d
 
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -960,7 +960,7 @@
     return-object v1
 
     .line 418
-    :pswitch_2
+    :pswitch_100
     invoke-virtual {p1}, Lcom/winlator/container/FileInfo;->toFile()Ljava/io/File;
 
     move-result-object v1
@@ -971,14 +971,14 @@
 
     .line 419
     .local v1, "bitmap":Landroid/graphics/Bitmap;
-    if-eqz v1, :cond_9
+    if-eqz v1, :cond_10b
 
     return-object v1
 
     .line 446
     .end local v1    # "bitmap":Landroid/graphics/Bitmap;
-    :cond_9
-    :goto_4
+    :cond_10b
+    :goto_10b
     const v1, 0x7f08006c
 
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -988,7 +988,7 @@
     return-object v1
 
     .line 415
-    :pswitch_3
+    :pswitch_113
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v1
@@ -996,7 +996,7 @@
     return-object v1
 
     .line 411
-    :pswitch_4
+    :pswitch_118
     invoke-virtual {p1}, Lcom/winlator/container/FileInfo;->toFile()Ljava/io/File;
 
     move-result-object v1
@@ -1007,43 +1007,43 @@
 
     .line 412
     .restart local v1    # "bitmap":Landroid/graphics/Bitmap;
-    if-eqz v1, :cond_a
+    if-eqz v1, :cond_124
 
     move-object v2, v1
 
-    goto :goto_5
+    goto :goto_128
 
-    :cond_a
+    :cond_124
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v2
 
-    :goto_5
+    :goto_128
     return-object v2
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_12a
     .sparse-switch
-        0x17c15 -> :sswitch_4
-        0x184e4 -> :sswitch_3
-        0x18a12 -> :sswitch_2
-        0x19695 -> :sswitch_1
-        0x1a329 -> :sswitch_0
+        0x17c15 -> :sswitch_a4
+        0x184e4 -> :sswitch_9a
+        0x18a12 -> :sswitch_90
+        0x19695 -> :sswitch_86
+        0x1a329 -> :sswitch_7c
     .end sparse-switch
 
-    :pswitch_data_0
+    :pswitch_data_140
     .packed-switch 0x0
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_118
+        :pswitch_113
+        :pswitch_100
+        :pswitch_f8
+        :pswitch_b6
     .end packed-switch
 .end method
 
 .method public onCreate(Landroid/os/Bundle;)V
-    .locals 3
+    .registers 5
     .param p1, "savedInstanceState"    # Landroid/os/Bundle;
 
     .line 61
@@ -1080,7 +1080,7 @@
     .line 66
     iget-object v0, p0, Lcom/winlator/ContainerFileManagerFragment;->startPath:Ljava/lang/String;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_2f
 
     .line 67
     iget-object v0, p0, Lcom/winlator/ContainerFileManagerFragment;->startPath:Ljava/lang/String;
@@ -1099,12 +1099,12 @@
     iput-object v0, p0, Lcom/winlator/ContainerFileManagerFragment;->startPath:Ljava/lang/String;
 
     .line 70
-    :cond_0
+    :cond_2f
     return-void
 .end method
 
 .method public onCreateOptionsMenu(Landroid/view/Menu;Landroid/view/MenuInflater;)V
-    .locals 1
+    .registers 4
     .param p1, "menu"    # Landroid/view/Menu;
     .param p2, "menuInflater"    # Landroid/view/MenuInflater;
 
@@ -1127,7 +1127,7 @@
 .end method
 
 .method public onOptionsItemSelected(Landroid/view/MenuItem;)Z
-    .locals 5
+    .registers 7
     .param p1, "menuItem"    # Landroid/view/MenuItem;
 
     .line 139
@@ -1139,7 +1139,7 @@
     .local v0, "itemId":I
     const/4 v1, 0x1
 
-    sparse-switch v0, :sswitch_data_0
+    sparse-switch v0, :sswitch_data_42
 
     .line 154
     invoke-super {p0, p1}, Landroidx/fragment/app/Fragment;->onOptionsItemSelected(Landroid/view/MenuItem;)Z
@@ -1149,21 +1149,21 @@
     return v1
 
     .line 146
-    :sswitch_0
+    :sswitch_d
     iget-object v2, p0, Lcom/winlator/BaseFileManagerFragment;->viewStyle:Lcom/winlator/BaseFileManagerFragment$ViewStyle;
 
     sget-object v3, Lcom/winlator/BaseFileManagerFragment$ViewStyle;->GRID:Lcom/winlator/BaseFileManagerFragment$ViewStyle;
 
-    if-ne v2, v3, :cond_0
+    if-ne v2, v3, :cond_16
 
     sget-object v2, Lcom/winlator/BaseFileManagerFragment$ViewStyle;->LIST:Lcom/winlator/BaseFileManagerFragment$ViewStyle;
 
-    goto :goto_0
+    goto :goto_18
 
-    :cond_0
+    :cond_16
     sget-object v2, Lcom/winlator/BaseFileManagerFragment$ViewStyle;->GRID:Lcom/winlator/BaseFileManagerFragment$ViewStyle;
 
-    :goto_0
+    :goto_18
     invoke-virtual {p0, v2}, Lcom/winlator/BaseFileManagerFragment;->setViewStyle(Lcom/winlator/BaseFileManagerFragment$ViewStyle;)V
 
     .line 147
@@ -1194,14 +1194,14 @@
     return v1
 
     .line 151
-    :sswitch_1
+    :sswitch_34
     invoke-direct {p0}, Lcom/winlator/ContainerFileManagerFragment;->createFolder()V
 
     .line 152
     return v1
 
     .line 142
-    :sswitch_2
+    :sswitch_38
     iget-object v2, p0, Lcom/winlator/BaseFileManagerFragment;->folderStack:Ljava/util/Stack;
 
     invoke-virtual {v2}, Ljava/util/AbstractCollection;->clear()V
@@ -1214,16 +1214,16 @@
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_42
     .sparse-switch
-        0x7f0901e4 -> :sswitch_2
-        0x7f0901ec -> :sswitch_1
-        0x7f0901f9 -> :sswitch_0
+        0x7f0901e4 -> :sswitch_38
+        0x7f0901ec -> :sswitch_34
+        0x7f0901f9 -> :sswitch_d
     .end sparse-switch
 .end method
 
 .method protected pasteFiles()V
-    .locals 2
+    .registers 3
 
     .line 127
     iget-object v0, p0, Lcom/winlator/BaseFileManagerFragment;->folderStack:Ljava/util/Stack;
@@ -1232,7 +1232,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_16
 
     .line 128
     invoke-virtual {p0}, Lcom/winlator/BaseFileManagerFragment;->clearClipboard()V
@@ -1250,7 +1250,7 @@
     return-void
 
     .line 133
-    :cond_0
+    :cond_16
     iget-object v0, p0, Lcom/winlator/BaseFileManagerFragment;->clipboard:Lcom/winlator/BaseFileManagerFragment$Clipboard;
 
     iget-object v1, p0, Lcom/winlator/BaseFileManagerFragment;->folderStack:Ljava/util/Stack;
@@ -1275,7 +1275,7 @@
 .end method
 
 .method public refreshContent()V
-    .locals 4
+    .registers 5
 
     .line 74
     invoke-super {p0}, Lcom/winlator/BaseFileManagerFragment;->refreshContent()V
@@ -1287,7 +1287,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_14
 
     iget-object v0, p0, Lcom/winlator/BaseFileManagerFragment;->folderStack:Ljava/util/Stack;
 
@@ -1297,14 +1297,14 @@
 
     check-cast v0, Lcom/winlator/container/FileInfo;
 
-    goto :goto_0
+    goto :goto_15
 
-    :cond_0
+    :cond_14
     const/4 v0, 0x0
 
     .line 77
     .local v0, "parent":Lcom/winlator/container/FileInfo;
-    :goto_0
+    :goto_15
     iget-object v1, p0, Lcom/winlator/BaseFileManagerFragment;->manager:Lcom/winlator/container/ContainerManager;
 
     iget-object v2, p0, Lcom/winlator/ContainerFileManagerFragment;->container:Lcom/winlator/container/Container;
@@ -1330,16 +1330,16 @@
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_31
 
     const/4 v3, 0x0
 
-    goto :goto_1
+    goto :goto_33
 
-    :cond_1
+    :cond_31
     const/16 v3, 0x8
 
-    :goto_1
+    :goto_33
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
     .line 80

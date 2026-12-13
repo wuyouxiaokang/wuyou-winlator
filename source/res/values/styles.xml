@@ -39,21 +39,21 @@
     </style>
     <style name="AppThemeDark" parent="@style/AppThemeBase">
         <item name="android:windowBackground">@drawable/wl_root_background</item>
-        <item name="android:colorControlHighlight">#33a9d6f0</item>
-        <item name="android:statusBarColor">#ff06080c</item>
-        <item name="android:navigationBarColor">#ff06080c</item>
-        <item name="android:colorEdgeEffect">#ff4ad2e0</item>
-        <item name="colorAccent">#ff4ad2e0</item>
-        <item name="colorControlNormal">#ff7d90a6</item>
-        <item name="colorError">#ffff5470</item>
-        <item name="colorPrimary">#ff131b28</item>
-        <item name="colorPrimaryDark">#ff06080c</item>
-        <item name="colorPrimarySurface">#ff0e1520</item>
-        <item name="colorPrimaryText">#ffe8f1fa</item>
-        <item name="colorPrimaryVariant">#ff2a3a50</item>
-        <item name="colorSecondarySurface">#ff18212f</item>
-        <item name="colorSecondaryText">#ff93a7bc</item>
-        <item name="colorSecondaryVariant">#ff243146</item>
+        <item name="android:colorControlHighlight">#26f5f5f5</item>
+        <item name="android:statusBarColor">#ff0e0e0e</item>
+        <item name="android:navigationBarColor">#ff0e0e0e</item>
+        <item name="android:colorEdgeEffect">#fff5f5f5</item>
+        <item name="colorAccent">#fff5f5f5</item>
+        <item name="colorControlNormal">#ffa8a8a8</item>
+        <item name="colorError">#ffff6b6b</item>
+        <item name="colorPrimary">#ff1a1a1a</item>
+        <item name="colorPrimaryDark">#ff0e0e0e</item>
+        <item name="colorPrimarySurface">#ff0e0e0e</item>
+        <item name="colorPrimaryText">#fff2f2f2</item>
+        <item name="colorPrimaryVariant">#ff2e2e2e</item>
+        <item name="colorSecondarySurface">#ff1a1a1a</item>
+        <item name="colorSecondaryText">#ffa8a8a8</item>
+        <item name="colorSecondaryVariant">#ff232323</item>
         <item name="panelBackground">@drawable/wl_panel_background</item>
         <item name="popupMenuBackground">@drawable/wl_dialog_background</item>
         <item name="preloaderBackground">@drawable/wl_preloader_background</item>
@@ -72,21 +72,23 @@
     </style>
     <style name="AppThemeLight" parent="@style/AppThemeBase">
         <item name="android:windowBackground">@drawable/wl_root_background_light</item>
-        <item name="android:colorControlHighlight">#222aa8c4</item>
-        <item name="android:statusBarColor">#fff4f7fb</item>
-        <item name="android:navigationBarColor">#fff4f7fb</item>
-        <item name="android:colorEdgeEffect">#ff2aa8c4</item>
-        <item name="colorAccent">#ff0e7a94</item>
-        <item name="colorControlNormal">#ffb9c7d6</item>
-        <item name="colorError">#ffd81b60</item>
-        <item name="colorPrimary">#fff7fafd</item>
-        <item name="colorPrimaryDark">#ffe4ecf4</item>
-        <item name="colorPrimarySurface">#fff4f7fb</item>
-        <item name="colorPrimaryText">#ff16202e</item>
-        <item name="colorPrimaryVariant">#ffc7d6e5</item>
+        <item name="android:colorControlHighlight">#1a151515</item>
+        <item name="android:statusBarColor">#fff6f6f6</item>
+        <item name="android:navigationBarColor">#fff6f6f6</item>
+        <item name="android:colorEdgeEffect">#ff151515</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="colorAccent">#ff151515</item>
+        <item name="colorControlNormal">#ff585858</item>
+        <item name="colorError">#ffb3261e</item>
+        <item name="colorPrimary">#ffffffff</item>
+        <item name="colorPrimaryDark">#fff6f6f6</item>
+        <item name="colorPrimarySurface">#fff6f6f6</item>
+        <item name="colorPrimaryText">#ff1a1a1a</item>
+        <item name="colorPrimaryVariant">#ffdedede</item>
         <item name="colorSecondarySurface">#ffffffff</item>
-        <item name="colorSecondaryText">#ff5a6b80</item>
-        <item name="colorSecondaryVariant">#ffd9e3ee</item>
+        <item name="colorSecondaryText">#ff585858</item>
+        <item name="colorSecondaryVariant">#ffefefef</item>
         <item name="panelBackground">@drawable/wl_panel_background_light</item>
         <item name="popupMenuBackground">@drawable/wl_dialog_background_light</item>
         <item name="preloaderBackground">@drawable/wl_preloader_background_light</item>
@@ -1706,16 +1708,19 @@
     </style>
     <style name="Base.Widget.MaterialComponents.TextView" parent="@style/Widget.AppCompat.TextView" />
     <style name="BaseButton">
-        <item name="android:textSize">16.0sp</item>
+        <item name="android:textSize">13.0sp</item>
         <item name="android:gravity">center</item>
         <item name="android:paddingLeft">24.0dip</item>
         <item name="android:paddingRight">24.0dip</item>
         <item name="android:focusable">true</item>
         <item name="android:clickable">true</item>
         <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">42.0dip</item>
+        <item name="android:layout_height">48.0dip</item>
+        <item name="android:minWidth">60.0dip</item>
+        <item name="android:minHeight">48.0dip</item>
         <item name="android:lines">1</item>
         <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
     <style name="BaseImageButton">
         <item name="android:gravity">center</item>
@@ -1745,16 +1750,15 @@
         <item name="switchPreferenceStyle">@style/Preference.SwitchPreference.Material</item>
     </style>
     <style name="ButtonNeutral" parent="@style/BaseButton">
-        <item name="android:textSize">15.0sp</item>
+        <item name="android:textSize">13.0sp</item>
         <item name="android:textColor">?colorPrimaryText</item>
         <item name="android:background">@drawable/wl_button_neutral</item>
     </style>
     <style name="ButtonPositive" parent="@style/BaseButton">
-        <item name="android:textSize">15.0sp</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">13.0sp</item>
         <item name="android:textColor">#ffffffff</item>
         <item name="android:background">@drawable/wl_button_positive</item>
-        <item name="android:letterSpacing">0.03</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
     <style name="CardView" parent="@style/Base.CardView">
         <item name="cardBackgroundColor">?android:colorBackgroundFloating</item>
@@ -1811,7 +1815,7 @@
     </style>
     <style name="EmptyTheme" />
     <style name="FieldSeparator">
-        <item name="android:background">#174ad2e0</item>
+        <item name="android:background">#ffe3e6eb</item>
         <item name="android:layout_width">fill_parent</item>
         <item name="android:layout_height">1.0dip</item>
         <item name="android:layout_marginTop">12.0dip</item>
@@ -1820,26 +1824,25 @@
     <style name="FieldSet">
         <item name="android:orientation">vertical</item>
         <item name="android:background">?panelBackground</item>
-        <item name="android:paddingLeft">16.0dip</item>
+        <item name="android:paddingLeft">18.0dip</item>
         <item name="android:paddingTop">18.0dip</item>
-        <item name="android:paddingRight">16.0dip</item>
-        <item name="android:paddingBottom">16.0dip</item>
+        <item name="android:paddingRight">18.0dip</item>
+        <item name="android:paddingBottom">18.0dip</item>
         <item name="android:layout_width">fill_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">12.0dip</item>
+        <item name="android:layout_marginTop">26.0dip</item>
     </style>
     <style name="FieldSetLabel">
-        <item name="android:textSize">13.0sp</item>
+        <item name="android:textSize">12.0sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">#ff4ad2e0</item>
+        <item name="android:textColor">?colorAccent</item>
         <item name="android:orientation">vertical</item>
-        <item name="android:background">?colorPrimarySurface</item>
-        <item name="android:paddingLeft">10.0dip</item>
-        <item name="android:paddingRight">10.0dip</item>
+                <item name="android:paddingLeft">0.0dip</item>
+        <item name="android:paddingRight">0.0dip</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginLeft">20.0dip</item>
-        <item name="android:layout_marginTop">-9.0dip</item>
+        <item name="android:layout_marginTop">0.0dip</item>
         <item name="android:letterSpacing">0.06</item>
     </style>
     <style name="HelpButton">
@@ -1850,7 +1853,7 @@
         <item name="tint">?colorAccent</item>
     </style>
     <style name="HorizontalLine">
-        <item name="android:background">#1f4ad2e0</item>
+        <item name="android:background">#ffe3e6eb</item>
         <item name="android:layout_width">fill_parent</item>
         <item name="android:layout_height">1.0dip</item>
         <item name="android:layout_marginTop">10.0dip</item>
@@ -2293,12 +2296,12 @@
         <item name="android:layout_height">30.0dip</item>
     </style>
     <style name="TableHeadBottomLine">
-        <item name="android:background">#ff4ad2e0</item>
+        <item name="android:background">#ff151515</item>
         <item name="android:layout_width">fill_parent</item>
         <item name="android:layout_height">1.0dip</item>
     </style>
     <style name="TableHeadRightLine">
-        <item name="android:background">#ff4ad2e0</item>
+        <item name="android:background">#ff151515</item>
     </style>
     <style name="Test.ShapeAppearanceOverlay.MaterialComponents.MaterialCalendar.Day" parent="">
         <item name="cornerFamily">rounded</item>
@@ -2884,7 +2887,7 @@
         <item name="android:layout_height">wrap_content</item>
     </style>
     <style name="VerticalLine">
-        <item name="android:background">#1f4ad2e0</item>
+        <item name="android:background">#1f151515</item>
         <item name="android:layout_width">1.0dip</item>
         <item name="android:layout_height">fill_parent</item>
         <item name="android:layout_marginLeft">8.0dip</item>
@@ -3764,5 +3767,13 @@
     <style name="Animation.Winlator.Popup" parent="@android:style/Animation">
         <item name="android:windowEnterAnimation">@anim/wl_popup_enter</item>
         <item name="android:windowExitAnimation">@anim/wl_popup_exit</item>
+    </style>
+    <style name="FieldCaption">
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textColor">?colorSecondaryText</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">6.0dip</item>
+        <item name="android:letterSpacing">0.01</item>
     </style>
 </resources>

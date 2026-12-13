@@ -44,7 +44,7 @@
 
 # direct methods
 .method private constructor <init>(Ljava/nio/ByteBuffer;)V
-    .locals 1
+    .registers 3
     .param p1, "data"    # Ljava/nio/ByteBuffer;
 
     .line 134
@@ -146,7 +146,7 @@
 .end method
 
 .method synthetic constructor <init>(Ljava/nio/ByteBuffer;Lcom/winlator/win32/PEParser$1;)V
-    .locals 0
+    .registers 3
     .param p1, "x0"    # Ljava/nio/ByteBuffer;
     .param p2, "x1"    # Lcom/winlator/win32/PEParser$1;
 
@@ -157,7 +157,7 @@
 .end method
 
 .method static synthetic access$1200(Lcom/winlator/win32/PEParser$VSFixedFileInfo;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/win32/PEParser$VSFixedFileInfo;
 
     .line 119

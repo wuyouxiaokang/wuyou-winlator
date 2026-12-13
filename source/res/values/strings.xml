@@ -450,4 +450,13 @@
     <string name="direct_mapping">Direct Mapping</string>
     <string name="direct_mapping_enabled">Direct mapping enabled</string>
     <string name="direct_mapping_disabled">Direct mapping disabled</string>
+    <string name="wl_containers_empty_title">还没有容器</string>
+    <string name="wl_containers_hint">管理你的 Windows 环境与启动配置</string>
+    <string name="wl_containers_title">容器</string>
+    <string name="wl_ime_suggestions">IME Suggestions (Experimental)</string>
+    <string name="wl_ime_suggestions_desc">Lets the IME read input context for prediction and autocorrect. Keep off when typing commands or passwords.</string>
+    <string name="wl_section_basic">基本信息</string>
+    <string name="wl_section_desktop">桌面</string>
+    <string name="wl_section_drives">驱动器</string>
+    <string name="wl_section_runtime">运行环境</string>
 </resources>

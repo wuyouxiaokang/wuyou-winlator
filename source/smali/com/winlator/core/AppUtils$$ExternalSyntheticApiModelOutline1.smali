@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static bridge synthetic m(Landroid/view/View;)Landroid/view/WindowInsetsController;
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-virtual {p0}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;

@@ -59,7 +59,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 28
     const-string v0, "latin1"
@@ -74,7 +74,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/XServerDisplayActivity;Lcom/winlator/xserver/ScreenInfo;)V
-    .locals 6
+    .registers 9
     .param p1, "activity"    # Lcom/winlator/XServerDisplayActivity;
     .param p2, "screenInfo"    # Lcom/winlator/xserver/ScreenInfo;
 
@@ -141,8 +141,8 @@
 
     array-length v2, v1
 
-    :goto_0
-    if-ge v0, v2, :cond_0
+    :goto_36
+    if-ge v0, v2, :cond_47
 
     aget-object v3, v1, v0
 
@@ -158,10 +158,10 @@
     .end local v3    # "lockable":Lcom/winlator/xserver/XServer$Lockable;
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_36
 
     .line 56
-    :cond_0
+    :cond_47
     new-instance v0, Lcom/winlator/xserver/PixmapManager;
 
     invoke-direct {v0}, Lcom/winlator/xserver/PixmapManager;-><init>()V
@@ -231,7 +231,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/winlator/xserver/XServer;)Ljava/util/EnumMap;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/xserver/XServer;
 
     .line 23
@@ -241,7 +241,7 @@
 .end method
 
 .method private setupExtensions()[Lcom/winlator/xserver/extensions/Extension;
-    .locals 13
+    .registers 14
 
     .line 199
     const/16 v0, -0x64
@@ -392,8 +392,8 @@
     .local v3, "nextErrorId":S
     array-length v4, v0
 
-    :goto_0
-    if-ge v12, v4, :cond_2
+    :goto_70
+    if-ge v12, v4, :cond_90
 
     aget-object v5, v0, v12
 
@@ -411,7 +411,7 @@
 
     .line 217
     .local v7, "errorCount":B
-    if-lez v6, :cond_0
+    if-lez v6, :cond_85
 
     .line 218
     int-to-byte v8, v1
@@ -424,8 +424,8 @@
     int-to-short v1, v8
 
     .line 221
-    :cond_0
-    if-lez v7, :cond_1
+    :cond_85
+    if-lez v7, :cond_8e
 
     .line 222
     int-to-byte v8, v3
@@ -441,20 +441,20 @@
     .end local v5    # "extension":Lcom/winlator/xserver/extensions/Extension;
     .end local v6    # "eventCount":B
     .end local v7    # "errorCount":B
-    :cond_1
+    :cond_8e
     add-int/2addr v12, v2
 
-    goto :goto_0
+    goto :goto_70
 
     .line 226
-    :cond_2
+    :cond_90
     return-object v0
 .end method
 
 
 # virtual methods
 .method public debugPrint(Ljava/lang/String;)V
-    .locals 3
+    .registers 5
     .param p1, "line"    # Ljava/lang/String;
 
     .line 242
@@ -466,7 +466,7 @@
 
     .line 243
     .local v0, "debugDialog":Lcom/winlator/contentdialog/DebugDialog;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1c
 
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -485,12 +485,12 @@
     invoke-virtual {v0, v1}, Lcom/winlator/contentdialog/DebugDialog;->call(Ljava/lang/String;)V
 
     .line 244
-    :cond_0
+    :cond_1c
     return-void
 .end method
 
 .method public getExtension(B)Lcom/winlator/xserver/extensions/Extension;
-    .locals 2
+    .registers 4
     .param p1, "opcode"    # B
 
     .line 230
@@ -506,7 +506,7 @@
 .end method
 
 .method public getExtension(Ljava/lang/Class;)Lcom/winlator/xserver/extensions/Extension;
-    .locals 5
+    .registers 7
 
     .line 235
     .local p1, "extensionClass":Ljava/lang/Class;, "Ljava/lang/Class<TT;>;"
@@ -516,8 +516,8 @@
 
     const/4 v2, 0x0
 
-    :goto_0
-    if-ge v2, v1, :cond_1
+    :goto_4
+    if-ge v2, v1, :cond_12
 
     aget-object v3, v0, v2
 
@@ -527,26 +527,26 @@
 
     move-result-object v4
 
-    if-ne v4, p1, :cond_0
+    if-ne v4, p1, :cond_f
 
     return-object v3
 
     .line 235
     .end local v3    # "extension":Lcom/winlator/xserver/extensions/Extension;
-    :cond_0
+    :cond_f
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_4
 
     .line 238
-    :cond_1
+    :cond_12
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method public getExtensionByName(Ljava/lang/String;)Lcom/winlator/xserver/extensions/Extension;
-    .locals 5
+    .registers 7
     .param p1, "name"    # Ljava/lang/String;
 
     .line 144
@@ -556,8 +556,8 @@
 
     const/4 v2, 0x0
 
-    :goto_0
-    if-ge v2, v1, :cond_1
+    :goto_4
+    if-ge v2, v1, :cond_16
 
     aget-object v3, v0, v2
 
@@ -570,25 +570,25 @@
 
     move-result v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_13
 
     return-object v3
 
     .end local v3    # "extension":Lcom/winlator/xserver/extensions/Extension;
-    :cond_0
+    :cond_13
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_4
 
     .line 145
-    :cond_1
+    :cond_16
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method public getRenderer()Lcom/winlator/renderer/GLRenderer;
-    .locals 1
+    .registers 2
 
     .line 78
     iget-object v0, p0, Lcom/winlator/xserver/XServer;->renderer:Lcom/winlator/renderer/GLRenderer;
@@ -597,7 +597,7 @@
 .end method
 
 .method public getSHMSegmentManager()Lcom/winlator/xserver/SHMSegmentManager;
-    .locals 1
+    .registers 2
 
     .line 94
     iget-object v0, p0, Lcom/winlator/xserver/XServer;->shmSegmentManager:Lcom/winlator/xserver/SHMSegmentManager;
@@ -606,7 +606,7 @@
 .end method
 
 .method public getWinHandler()Lcom/winlator/winhandler/WinHandler;
-    .locals 1
+    .registers 2
 
     .line 86
     iget-object v0, p0, Lcom/winlator/xserver/XServer;->winHandler:Lcom/winlator/winhandler/WinHandler;
@@ -615,7 +615,7 @@
 .end method
 
 .method public injectKeyPress(Lcom/winlator/xserver/XKeycode;)V
-    .locals 1
+    .registers 3
     .param p1, "xKeycode"    # Lcom/winlator/xserver/XKeycode;
 
     .line 183
@@ -628,7 +628,7 @@
 .end method
 
 .method public injectKeyPress(Lcom/winlator/xserver/XKeycode;I)V
-    .locals 3
+    .registers 6
     .param p1, "xKeycode"    # Lcom/winlator/xserver/XKeycode;
     .param p2, "keysym"    # I
 
@@ -647,51 +647,51 @@
 
     .line 188
     .local v0, "lock":Lcom/winlator/xserver/XLock;
-    :try_start_0
+    :try_start_c
     iget-object v1, p0, Lcom/winlator/xserver/XServer;->keyboard:Lcom/winlator/xserver/Keyboard;
 
     iget-byte v2, p1, Lcom/winlator/xserver/XKeycode;->id:B
 
     invoke-virtual {v1, v2, p2}, Lcom/winlator/xserver/Keyboard;->setKeyPress(BI)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_13
+    .catchall {:try_start_c .. :try_end_13} :catchall_19
 
     .line 189
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_18
 
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
 
     .line 190
     .end local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :cond_0
+    :cond_18
     return-void
 
     .line 187
     .restart local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :catchall_0
+    :catchall_19
     move-exception v1
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_24
 
-    :try_start_1
+    :try_start_1c
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_1f
+    .catchall {:try_start_1c .. :try_end_1f} :catchall_20
 
-    goto :goto_0
+    goto :goto_24
 
-    :catchall_1
+    :catchall_20
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_1
-    :goto_0
+    :cond_24
+    :goto_24
     throw v1
 .end method
 
 .method public injectKeyRelease(Lcom/winlator/xserver/XKeycode;)V
-    .locals 3
+    .registers 5
     .param p1, "xKeycode"    # Lcom/winlator/xserver/XKeycode;
 
     .line 193
@@ -709,51 +709,51 @@
 
     .line 194
     .local v0, "lock":Lcom/winlator/xserver/XLock;
-    :try_start_0
+    :try_start_c
     iget-object v1, p0, Lcom/winlator/xserver/XServer;->keyboard:Lcom/winlator/xserver/Keyboard;
 
     iget-byte v2, p1, Lcom/winlator/xserver/XKeycode;->id:B
 
     invoke-virtual {v1, v2}, Lcom/winlator/xserver/Keyboard;->setKeyRelease(B)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_13
+    .catchall {:try_start_c .. :try_end_13} :catchall_19
 
     .line 195
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_18
 
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
 
     .line 196
     .end local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :cond_0
+    :cond_18
     return-void
 
     .line 193
     .restart local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :catchall_0
+    :catchall_19
     move-exception v1
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_24
 
-    :try_start_1
+    :try_start_1c
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_1f
+    .catchall {:try_start_1c .. :try_end_1f} :catchall_20
 
-    goto :goto_0
+    goto :goto_24
 
-    :catchall_1
+    :catchall_20
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_1
-    :goto_0
+    :cond_24
+    :goto_24
     throw v1
 .end method
 
 .method public injectPointerButtonPress(Lcom/winlator/xserver/Pointer$Button;)V
-    .locals 4
+    .registers 6
     .param p1, "buttonCode"    # Lcom/winlator/xserver/Pointer$Button;
 
     .line 165
@@ -771,7 +771,7 @@
 
     .line 166
     .local v0, "lock":Lcom/winlator/xserver/XLock;
-    :try_start_0
+    :try_start_c
     iget-object v1, p0, Lcom/winlator/xserver/XServer;->pointer:Lcom/winlator/xserver/Pointer;
 
     const/4 v2, 0x1
@@ -789,61 +789,61 @@
 
     .line 169
     .local v1, "xInputExtension":Lcom/winlator/xserver/extensions/XInputExtension;
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_26
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Pointer$Button;->code()B
 
     move-result v3
 
     invoke-virtual {v1, v3, v2}, Lcom/winlator/xserver/extensions/XInputExtension;->sendRawButtonState(IZ)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_23
+    .catchall {:try_start_c .. :try_end_23} :catchall_24
 
-    goto :goto_0
+    goto :goto_26
 
     .line 165
     .end local v1    # "xInputExtension":Lcom/winlator/xserver/extensions/XInputExtension;
-    :catchall_0
+    :catchall_24
     move-exception v1
 
-    goto :goto_1
+    goto :goto_2c
 
     .line 170
-    :cond_0
-    :goto_0
-    if-eqz v0, :cond_1
+    :cond_26
+    :goto_26
+    if-eqz v0, :cond_2b
 
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
 
     .line 171
     .end local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :cond_1
+    :cond_2b
     return-void
 
     .line 165
     .restart local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :goto_1
-    if-eqz v0, :cond_2
+    :goto_2c
+    if-eqz v0, :cond_36
 
-    :try_start_1
+    :try_start_2e
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_31
+    .catchall {:try_start_2e .. :try_end_31} :catchall_32
 
-    goto :goto_2
+    goto :goto_36
 
-    :catchall_1
+    :catchall_32
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_2
-    :goto_2
+    :cond_36
+    :goto_36
     throw v1
 .end method
 
 .method public injectPointerButtonRelease(Lcom/winlator/xserver/Pointer$Button;)V
-    .locals 4
+    .registers 6
     .param p1, "buttonCode"    # Lcom/winlator/xserver/Pointer$Button;
 
     .line 174
@@ -861,7 +861,7 @@
 
     .line 175
     .local v0, "lock":Lcom/winlator/xserver/XLock;
-    :try_start_0
+    :try_start_c
     iget-object v1, p0, Lcom/winlator/xserver/XServer;->pointer:Lcom/winlator/xserver/Pointer;
 
     const/4 v2, 0x0
@@ -879,61 +879,61 @@
 
     .line 178
     .local v1, "xInputExtension":Lcom/winlator/xserver/extensions/XInputExtension;
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_26
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Pointer$Button;->code()B
 
     move-result v3
 
     invoke-virtual {v1, v3, v2}, Lcom/winlator/xserver/extensions/XInputExtension;->sendRawButtonState(IZ)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_23
+    .catchall {:try_start_c .. :try_end_23} :catchall_24
 
-    goto :goto_0
+    goto :goto_26
 
     .line 174
     .end local v1    # "xInputExtension":Lcom/winlator/xserver/extensions/XInputExtension;
-    :catchall_0
+    :catchall_24
     move-exception v1
 
-    goto :goto_1
+    goto :goto_2c
 
     .line 179
-    :cond_0
-    :goto_0
-    if-eqz v0, :cond_1
+    :cond_26
+    :goto_26
+    if-eqz v0, :cond_2b
 
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
 
     .line 180
     .end local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :cond_1
+    :cond_2b
     return-void
 
     .line 174
     .restart local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :goto_1
-    if-eqz v0, :cond_2
+    :goto_2c
+    if-eqz v0, :cond_36
 
-    :try_start_1
+    :try_start_2e
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_31
+    .catchall {:try_start_2e .. :try_end_31} :catchall_32
 
-    goto :goto_2
+    goto :goto_36
 
-    :catchall_1
+    :catchall_32
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_2
-    :goto_2
+    :cond_36
+    :goto_36
     throw v1
 .end method
 
 .method public injectPointerMove(II)V
-    .locals 3
+    .registers 6
     .param p1, "x"    # I
     .param p2, "y"    # I
 
@@ -952,49 +952,49 @@
 
     .line 150
     .local v0, "lock":Lcom/winlator/xserver/XLock;
-    :try_start_0
+    :try_start_c
     iget-object v1, p0, Lcom/winlator/xserver/XServer;->pointer:Lcom/winlator/xserver/Pointer;
 
     invoke-virtual {v1, p1, p2}, Lcom/winlator/xserver/Pointer;->setPosition(II)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_11
+    .catchall {:try_start_c .. :try_end_11} :catchall_17
 
     .line 151
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_16
 
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
 
     .line 152
     .end local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :cond_0
+    :cond_16
     return-void
 
     .line 149
     .restart local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :catchall_0
+    :catchall_17
     move-exception v1
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_22
 
-    :try_start_1
+    :try_start_1a
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_1d
+    .catchall {:try_start_1a .. :try_end_1d} :catchall_1e
 
-    goto :goto_0
+    goto :goto_22
 
-    :catchall_1
+    :catchall_1e
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_1
-    :goto_0
+    :cond_22
+    :goto_22
     throw v1
 .end method
 
 .method public injectPointerMoveDelta(II)V
-    .locals 4
+    .registers 7
     .param p1, "dx"    # I
     .param p2, "dy"    # I
 
@@ -1013,7 +1013,7 @@
 
     .line 156
     .local v0, "lock":Lcom/winlator/xserver/XLock;
-    :try_start_0
+    :try_start_c
     iget-object v1, p0, Lcom/winlator/xserver/XServer;->pointer:Lcom/winlator/xserver/Pointer;
 
     iget-object v2, p0, Lcom/winlator/xserver/XServer;->pointer:Lcom/winlator/xserver/Pointer;
@@ -1050,61 +1050,61 @@
 
     .line 160
     .local v1, "xInputExtension":Lcom/winlator/xserver/extensions/XInputExtension;
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_36
 
     int-to-float v2, p1
 
     int-to-float v3, p2
 
     invoke-virtual {v1, v2, v3}, Lcom/winlator/xserver/extensions/XInputExtension;->sendRawMotion(FF)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_33
+    .catchall {:try_start_c .. :try_end_33} :catchall_34
 
-    goto :goto_0
+    goto :goto_36
 
     .line 155
     .end local v1    # "xInputExtension":Lcom/winlator/xserver/extensions/XInputExtension;
-    :catchall_0
+    :catchall_34
     move-exception v1
 
-    goto :goto_1
+    goto :goto_3c
 
     .line 161
-    :cond_0
-    :goto_0
-    if-eqz v0, :cond_1
+    :cond_36
+    :goto_36
+    if-eqz v0, :cond_3b
 
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
 
     .line 162
     .end local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :cond_1
+    :cond_3b
     return-void
 
     .line 155
     .restart local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :goto_1
-    if-eqz v0, :cond_2
+    :goto_3c
+    if-eqz v0, :cond_46
 
-    :try_start_1
+    :try_start_3e
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_41
+    .catchall {:try_start_3e .. :try_end_41} :catchall_42
 
-    goto :goto_2
+    goto :goto_46
 
-    :catchall_1
+    :catchall_42
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_2
-    :goto_2
+    :cond_46
+    :goto_46
     throw v1
 .end method
 
 .method public isRelativeMouseMovement()Z
-    .locals 1
+    .registers 2
 
     .line 69
     iget-boolean v0, p0, Lcom/winlator/xserver/XServer;->relativeMouseMovement:Z
@@ -1113,7 +1113,7 @@
 .end method
 
 .method public lock(Lcom/winlator/xserver/XServer$Lockable;)Lcom/winlator/xserver/XLock;
-    .locals 2
+    .registers 4
     .param p1, "lockable"    # Lcom/winlator/xserver/XServer$Lockable;
 
     .line 132
@@ -1127,7 +1127,7 @@
 .end method
 
 .method public varargs lock([Lcom/winlator/xserver/XServer$Lockable;)Lcom/winlator/xserver/XLock;
-    .locals 2
+    .registers 4
     .param p1, "lockables"    # [Lcom/winlator/xserver/XServer$Lockable;
 
     .line 136
@@ -1141,7 +1141,7 @@
 .end method
 
 .method public lockAll()Lcom/winlator/xserver/XLock;
-    .locals 3
+    .registers 4
 
     .line 140
     new-instance v0, Lcom/winlator/xserver/XServer$MultiXLock;
@@ -1158,7 +1158,7 @@
 .end method
 
 .method public setRelativeMouseMovement(Z)V
-    .locals 0
+    .registers 2
     .param p1, "relativeMouseMovement"    # Z
 
     .line 73
@@ -1172,7 +1172,7 @@
 .end method
 
 .method public setRenderer(Lcom/winlator/renderer/GLRenderer;)V
-    .locals 0
+    .registers 2
     .param p1, "renderer"    # Lcom/winlator/renderer/GLRenderer;
 
     .line 82
@@ -1183,7 +1183,7 @@
 .end method
 
 .method public setSHMSegmentManager(Lcom/winlator/xserver/SHMSegmentManager;)V
-    .locals 0
+    .registers 2
     .param p1, "shmSegmentManager"    # Lcom/winlator/xserver/SHMSegmentManager;
 
     .line 98
@@ -1194,7 +1194,7 @@
 .end method
 
 .method public setWinHandler(Lcom/winlator/winhandler/WinHandler;)V
-    .locals 0
+    .registers 2
     .param p1, "winHandler"    # Lcom/winlator/winhandler/WinHandler;
 
     .line 90

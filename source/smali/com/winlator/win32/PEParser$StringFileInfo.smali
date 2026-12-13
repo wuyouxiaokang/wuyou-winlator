@@ -28,7 +28,7 @@
 
 # direct methods
 .method private constructor <init>(Ljava/nio/ByteBuffer;)V
-    .locals 5
+    .registers 7
     .param p1, "data"    # Ljava/nio/ByteBuffer;
 
     .line 218
@@ -69,6 +69,7 @@
     iput-short v1, p0, Lcom/winlator/win32/PEParser$StringFileInfo;->type:S
 
     .line 223
+    # invokes: Lcom/winlator/win32/PEParser;->readUnicodeString(Ljava/nio/ByteBuffer;)Ljava/lang/String;
     invoke-static {p1}, Lcom/winlator/win32/PEParser;->access$600(Ljava/nio/ByteBuffer;)Ljava/lang/String;
 
     move-result-object v1
@@ -84,12 +85,12 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_31
 
     return-void
 
     .line 225
-    :cond_0
+    :cond_31
     invoke-virtual {p1}, Ljava/nio/Buffer;->position()I
 
     move-result v1
@@ -100,20 +101,20 @@
     .local v1, "offset":I
     and-int/lit8 v2, v1, 0x3
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_3d
 
     invoke-virtual {p1}, Ljava/nio/ByteBuffer;->getShort()S
 
     .line 227
-    :cond_1
+    :cond_3d
     iget-short v2, p0, Lcom/winlator/win32/PEParser$StringFileInfo;->length:S
 
     sub-int/2addr v2, v1
 
     .line 229
     .local v2, "remaining":I
-    :goto_0
-    if-lez v2, :cond_2
+    :goto_40
+    if-lez v2, :cond_53
 
     .line 230
     new-instance v3, Lcom/winlator/win32/PEParser$StringTable;
@@ -129,6 +130,7 @@
     invoke-virtual {v4, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 232
+    # getter for: Lcom/winlator/win32/PEParser$StringTable;->length:S
     invoke-static {v3}, Lcom/winlator/win32/PEParser$StringTable;->access$1000(Lcom/winlator/win32/PEParser$StringTable;)S
 
     move-result v4
@@ -137,25 +139,25 @@
 
     .line 233
     .end local v3    # "stringTable":Lcom/winlator/win32/PEParser$StringTable;
-    goto :goto_0
+    goto :goto_40
 
     .line 234
-    :cond_2
+    :cond_53
     iget-short v3, p0, Lcom/winlator/win32/PEParser$StringFileInfo;->length:S
 
     and-int/lit8 v3, v3, 0x3
 
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_5c
 
     invoke-virtual {p1}, Ljava/nio/ByteBuffer;->getShort()S
 
     .line 235
-    :cond_3
+    :cond_5c
     return-void
 .end method
 
 .method synthetic constructor <init>(Ljava/nio/ByteBuffer;Lcom/winlator/win32/PEParser$1;)V
-    .locals 0
+    .registers 3
     .param p1, "x0"    # Ljava/nio/ByteBuffer;
     .param p2, "x1"    # Lcom/winlator/win32/PEParser$1;
 
@@ -166,7 +168,7 @@
 .end method
 
 .method static synthetic access$2000(Lcom/winlator/win32/PEParser$StringFileInfo;)Ljava/util/ArrayList;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/win32/PEParser$StringFileInfo;
 
     .line 211

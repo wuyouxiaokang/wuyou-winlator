@@ -28,7 +28,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$N--l2D15WJ5xfatR3u2r-Cu9CyM(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;Lcom/winlator/container/Shortcut;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;->lambda$showListItemMenu$3(Lcom/winlator/container/Shortcut;)V
@@ -37,7 +37,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$WFqj21PS_mxtflvZ6yeK9xfoqK8(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;Lcom/winlator/container/Shortcut;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;->lambda$onBindViewHolder$1(Lcom/winlator/container/Shortcut;Landroid/view/View;)V
@@ -46,7 +46,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$oqB6qiAT0O2PwfNse5xbrycg-fA(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;Lcom/winlator/container/Shortcut;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;->lambda$onBindViewHolder$2(Lcom/winlator/container/Shortcut;Landroid/view/View;)V
@@ -55,7 +55,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$u--O9uEVx0MOCGLSEffPg7FzUXs(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;Lcom/winlator/container/Shortcut;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;->lambda$onBindViewHolder$0(Lcom/winlator/container/Shortcut;Landroid/view/View;)V
@@ -64,7 +64,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$umzkim_cEomi3NUTihQ9n54xdko(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;Lcom/winlator/container/Shortcut;Landroid/content/Context;Landroid/view/MenuItem;)Z
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;->lambda$showListItemMenu$4(Lcom/winlator/container/Shortcut;Landroid/content/Context;Landroid/view/MenuItem;)Z
@@ -75,7 +75,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/ShortcutsFragment;Ljava/util/List;)V
-    .locals 0
+    .registers 3
 
     .line 141
     .local p2, "data":Ljava/util/List;, "Ljava/util/List<Lcom/winlator/container/Shortcut;>;"
@@ -91,7 +91,7 @@
 .end method
 
 .method private synthetic lambda$onBindViewHolder$0(Lcom/winlator/container/Shortcut;Landroid/view/View;)V
-    .locals 0
+    .registers 3
     .param p1, "item"    # Lcom/winlator/container/Shortcut;
     .param p2, "v"    # Landroid/view/View;
 
@@ -102,7 +102,7 @@
 .end method
 
 .method private synthetic lambda$onBindViewHolder$1(Lcom/winlator/container/Shortcut;Landroid/view/View;)V
-    .locals 0
+    .registers 3
     .param p1, "item"    # Lcom/winlator/container/Shortcut;
     .param p2, "v"    # Landroid/view/View;
 
@@ -113,7 +113,7 @@
 .end method
 
 .method private synthetic lambda$onBindViewHolder$2(Lcom/winlator/container/Shortcut;Landroid/view/View;)V
-    .locals 0
+    .registers 3
     .param p1, "item"    # Lcom/winlator/container/Shortcut;
     .param p2, "v"    # Landroid/view/View;
 
@@ -124,7 +124,7 @@
 .end method
 
 .method private synthetic lambda$showListItemMenu$3(Lcom/winlator/container/Shortcut;)V
-    .locals 1
+    .registers 3
     .param p1, "shortcut"    # Lcom/winlator/container/Shortcut;
 
     .line 206
@@ -140,7 +140,7 @@
 .end method
 
 .method private synthetic lambda$showListItemMenu$4(Lcom/winlator/container/Shortcut;Landroid/content/Context;Landroid/view/MenuItem;)Z
-    .locals 4
+    .registers 8
     .param p1, "shortcut"    # Lcom/winlator/container/Shortcut;
     .param p2, "context"    # Landroid/content/Context;
     .param p3, "menuItem"    # Landroid/view/MenuItem;
@@ -154,12 +154,12 @@
     .local v0, "itemId":I
     const/4 v1, 0x1
 
-    sparse-switch v0, :sswitch_data_0
+    sparse-switch v0, :sswitch_data_3a
 
-    goto :goto_1
+    goto :goto_38
 
     .line 196
-    :sswitch_0
+    :sswitch_9
     iget-object v2, p0, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;->this$0:Lcom/winlator/ShortcutsFragment;
 
     invoke-virtual {v2}, Lcom/winlator/BaseFileManagerFragment;->clearClipboard()V
@@ -174,10 +174,10 @@
     invoke-virtual {v2}, Landroid/app/Dialog;->show()V
 
     .line 198
-    goto :goto_1
+    goto :goto_38
 
     .line 204
-    :sswitch_1
+    :sswitch_19
     iget-object v2, p0, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;->this$0:Lcom/winlator/ShortcutsFragment;
 
     invoke-virtual {v2}, Lcom/winlator/BaseFileManagerFragment;->clearClipboard()V
@@ -191,46 +191,47 @@
 
     invoke-static {p2, v3, v2}, Lcom/winlator/contentdialog/ContentDialog;->confirm(Landroid/content/Context;ILjava/lang/Runnable;)V
 
-    goto :goto_1
+    goto :goto_38
 
     .line 201
-    :sswitch_2
+    :sswitch_2a
     iget-object v2, p0, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;->this$0:Lcom/winlator/ShortcutsFragment;
 
     const v3, 0x7f0901dc
 
-    if-ne v0, v3, :cond_0
+    if-ne v0, v3, :cond_33
 
     move v3, v1
 
-    goto :goto_0
+    goto :goto_34
 
-    :cond_0
+    :cond_33
     const/4 v3, 0x0
 
-    :goto_0
+    :goto_34
+    # invokes: Lcom/winlator/ShortcutsFragment;->instantiateClipboard(Lcom/winlator/container/Shortcut;Z)V
     invoke-static {v2, p1, v3}, Lcom/winlator/ShortcutsFragment;->access$600(Lcom/winlator/ShortcutsFragment;Lcom/winlator/container/Shortcut;Z)V
 
     .line 202
     nop
 
     .line 211
-    :goto_1
+    :goto_38
     return v1
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_3a
     .sparse-switch
-        0x7f0901db -> :sswitch_2
-        0x7f0901dc -> :sswitch_2
-        0x7f0901f1 -> :sswitch_1
-        0x7f0901f4 -> :sswitch_0
+        0x7f0901db -> :sswitch_2a
+        0x7f0901dc -> :sswitch_2a
+        0x7f0901f1 -> :sswitch_19
+        0x7f0901f4 -> :sswitch_9
     .end sparse-switch
 .end method
 
 .method private runFromShortcut(Lcom/winlator/container/Shortcut;)V
-    .locals 4
+    .registers 6
     .param p1, "shortcut"    # Lcom/winlator/container/Shortcut;
 
     .line 217
@@ -250,7 +251,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_2c
 
     .line 220
     iget-object v1, p0, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;->this$0:Lcom/winlator/ShortcutsFragment;
@@ -282,10 +283,10 @@
 
     .line 226
     .end local v1    # "actionBar":Landroidx/appcompat/app/ActionBar;
-    goto :goto_0
+    goto :goto_4a
 
     .line 228
-    :cond_0
+    :cond_2c
     new-instance v1, Landroid/content/Intent;
 
     const-class v2, Lcom/winlator/XServerDisplayActivity;
@@ -318,12 +319,12 @@
 
     .line 233
     .end local v1    # "intent":Landroid/content/Intent;
-    :goto_0
+    :goto_4a
     return-void
 .end method
 
 .method private showListItemMenu(Landroid/view/View;Lcom/winlator/container/Shortcut;)V
-    .locals 5
+    .registers 8
     .param p1, "anchorView"    # Landroid/view/View;
     .param p2, "shortcut"    # Lcom/winlator/container/Shortcut;
 
@@ -346,14 +347,14 @@
 
     const/16 v3, 0x1d
 
-    if-lt v2, v3, :cond_0
+    if-lt v2, v3, :cond_15
 
     const/4 v2, 0x1
 
     invoke-static {v1, v2}, Lcom/winlator/ContainerDetailFragment$$ExternalSyntheticApiModelOutline0;->m(Landroid/widget/PopupMenu;Z)V
 
     .line 185
-    :cond_0
+    :cond_15
     const v2, 0x7f0d0005
 
     invoke-virtual {v1, v2}, Landroid/widget/PopupMenu;->inflate(I)V
@@ -410,7 +411,7 @@
 
 # virtual methods
 .method public final getItemCount()I
-    .locals 1
+    .registers 2
 
     .line 177
     iget-object v0, p0, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;->data:Ljava/util/List;
@@ -423,7 +424,7 @@
 .end method
 
 .method public bridge synthetic onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V
-    .locals 0
+    .registers 3
 
     .line 121
     check-cast p1, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;
@@ -434,7 +435,7 @@
 .end method
 
 .method public onBindViewHolder(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;I)V
-    .locals 3
+    .registers 6
     .param p1, "holder"    # Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;
     .param p2, "position"    # I
 
@@ -451,7 +452,7 @@
     .local v0, "item":Lcom/winlator/container/Shortcut;
     iget-object v1, v0, Lcom/winlator/container/Shortcut;->icon:Landroid/graphics/Bitmap;
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_23
 
     .line 157
     iget-object v1, v0, Lcom/winlator/container/Shortcut;->file:Ljava/io/File;
@@ -460,18 +461,19 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_18
 
     const v1, 0x7f080070
 
-    goto :goto_0
+    goto :goto_1b
 
-    :cond_0
+    :cond_18
     const v1, 0x7f08006e
 
     .line 158
     .local v1, "iconResId":I
-    :goto_0
+    :goto_1b
+    # getter for: Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->imageView:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->access$100(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v2
@@ -480,10 +482,11 @@
 
     .line 159
     .end local v1    # "iconResId":I
-    goto :goto_1
+    goto :goto_2c
 
     .line 160
-    :cond_1
+    :cond_23
+    # getter for: Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->imageView:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->access$100(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v1
@@ -493,7 +496,8 @@
     invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
     .line 162
-    :goto_1
+    :goto_2c
+    # getter for: Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->title:Landroid/widget/TextView;
     invoke-static {p1}, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->access$200(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;)Landroid/widget/TextView;
 
     move-result-object v1
@@ -503,6 +507,7 @@
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 163
+    # getter for: Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->subtitle:Landroid/widget/TextView;
     invoke-static {p1}, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->access$300(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;)Landroid/widget/TextView;
 
     move-result-object v1
@@ -522,9 +527,10 @@
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_55
 
     .line 166
+    # getter for: Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->runButton:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->access$400(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v1
@@ -533,10 +539,11 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    goto :goto_2
+    goto :goto_5f
 
     .line 168
-    :cond_2
+    :cond_55
+    # getter for: Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->runButton:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->access$400(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v1
@@ -546,7 +553,8 @@
     invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setImageResource(I)V
 
     .line 170
-    :goto_2
+    :goto_5f
+    # getter for: Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->imageView:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->access$100(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v1
@@ -558,6 +566,7 @@
     invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 171
+    # getter for: Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->runButton:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->access$400(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v1
@@ -569,6 +578,7 @@
     invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 172
+    # getter for: Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->menuButton:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;->access$500(Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v1
@@ -584,7 +594,7 @@
 .end method
 
 .method public bridge synthetic onCreateViewHolder(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;
-    .locals 0
+    .registers 3
 
     .line 121
     invoke-virtual {p0, p1, p2}, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter;->onCreateViewHolder(Landroid/view/ViewGroup;I)Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;
@@ -595,7 +605,7 @@
 .end method
 
 .method public onCreateViewHolder(Landroid/view/ViewGroup;I)Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;
-    .locals 4
+    .registers 7
     .param p1, "parent"    # Landroid/view/ViewGroup;
     .param p2, "viewType"    # I
 
@@ -606,18 +616,18 @@
 
     sget-object v1, Lcom/winlator/BaseFileManagerFragment$ViewStyle;->LIST:Lcom/winlator/BaseFileManagerFragment$ViewStyle;
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_c
 
     const v0, 0x7f0c004c
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_0
+    :cond_c
     const v0, 0x7f0c004a
 
     .line 149
     .local v0, "resource":I
-    :goto_0
+    :goto_f
     new-instance v1, Lcom/winlator/ShortcutsFragment$ShortcutsAdapter$ViewHolder;
 
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;

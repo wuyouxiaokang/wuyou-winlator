@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$Q8J0tZnUaK1RxbTCKHnd635XKd8(Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 0
+    .registers 6
 
     .line 0
     invoke-static/range {p0 .. p5}, Lcom/winlator/contentdialog/DXVKConfigDialog;->lambda$new$0(Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/view/View;)V
@@ -14,7 +14,7 @@
 .end method
 
 .method public constructor <init>(Ljava/lang/String;Landroid/view/View;)V
-    .locals 20
+    .registers 23
     .param p1, "graphicsDriver"    # Ljava/lang/String;
     .param p2, "anchor"    # Landroid/view/View;
 
@@ -221,10 +221,10 @@
 
     move-result v3
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_d6
 
     .line 49
-    :try_start_0
+    :try_start_bf
     invoke-virtual {v6, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v0
@@ -246,22 +246,22 @@
     move-result v3
 
     invoke-virtual {v13, v3}, Landroid/widget/AdapterView;->setSelection(I)V
-    :try_end_0
-    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_d3
+    .catch Ljava/lang/NumberFormatException; {:try_start_bf .. :try_end_d3} :catch_d4
 
     .line 52
     .end local v0    # "deviceId":I
-    :goto_0
-    goto :goto_1
+    :goto_d3
+    goto :goto_d6
 
-    :catch_0
+    :catch_d4
     move-exception v0
 
-    goto :goto_0
+    goto :goto_d3
 
     .line 55
-    :cond_0
-    :goto_1
+    :cond_d6
+    :goto_d6
     new-instance v0, Lcom/winlator/contentdialog/DXVKConfigDialog$$ExternalSyntheticLambda0;
 
     move-object v3, v0
@@ -303,7 +303,7 @@
 .end method
 
 .method private static getDXVKConfigContent(Lcom/winlator/core/KeyValueSet;)Ljava/lang/String;
-    .locals 10
+    .registers 11
     .param p0, "config"    # Lcom/winlator/core/KeyValueSet;
 
     .line 89
@@ -327,13 +327,13 @@
 
     const-string v4, "\n"
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_46
 
     invoke-virtual {v1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_46
 
     .line 93
     new-instance v2, Ljava/lang/StringBuilder;
@@ -374,7 +374,7 @@
     move-result-object v0
 
     .line 97
-    :cond_0
+    :cond_46
     const-string v2, "framerate"
 
     invoke-virtual {p0, v2}, Lcom/winlator/core/KeyValueSet;->get(Ljava/lang/String;)Ljava/lang/String;
@@ -387,13 +387,13 @@
 
     move-result v5
 
-    if-nez v5, :cond_1
+    if-nez v5, :cond_86
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-nez v3, :cond_1
+    if-nez v3, :cond_86
 
     .line 99
     new-instance v3, Ljava/lang/StringBuilder;
@@ -434,7 +434,7 @@
     move-result-object v0
 
     .line 103
-    :cond_1
+    :cond_86
     const-string v3, "customDevice"
 
     invoke-virtual {p0, v3}, Lcom/winlator/core/KeyValueSet;->get(Ljava/lang/String;)Ljava/lang/String;
@@ -449,7 +449,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_2
+    if-eqz v6, :cond_133
 
     .line 105
     invoke-virtual {v3, v5}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -593,7 +593,7 @@
 
     .line 116
     .end local v5    # "parts":[Ljava/lang/String;
-    :cond_2
+    :cond_133
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -658,7 +658,7 @@
 .end method
 
 .method private static synthetic lambda$new$0(Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 7
+    .registers 13
     .param p0, "sVersion"    # Landroid/widget/Spinner;
     .param p1, "sFramerate"    # Landroid/widget/Spinner;
     .param p2, "sMaxDeviceMemory"    # Landroid/widget/Spinner;
@@ -728,14 +728,14 @@
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_41
 
     const-string v2, "ddrawWrapper"
 
     invoke-virtual {v0, v2, v1}, Lcom/winlator/core/KeyValueSet;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/KeyValueSet;
 
     .line 64
-    :cond_0
+    :cond_41
     invoke-virtual {p4}, Landroid/widget/AdapterView;->getSelectedItem()Ljava/lang/Object;
 
     move-result-object v2
@@ -746,7 +746,7 @@
     .local v2, "gpuCard":Lcom/winlator/widget/GPUCardAdapter$GPUCard;
     iget v3, v2, Lcom/winlator/widget/GPUCardAdapter$GPUCard;->deviceId:I
 
-    if-lez v3, :cond_1
+    if-lez v3, :cond_8a
 
     .line 66
     new-instance v3, Ljava/lang/StringBuilder;
@@ -806,7 +806,7 @@
     invoke-virtual {v0, v4, v3}, Lcom/winlator/core/KeyValueSet;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/KeyValueSet;
 
     .line 69
-    :cond_1
+    :cond_8a
     invoke-virtual {v0}, Lcom/winlator/core/KeyValueSet;->toString()Ljava/lang/String;
 
     move-result-object v3
@@ -818,7 +818,7 @@
 .end method
 
 .method public static setEnvVars(Landroid/content/Context;Lcom/winlator/core/KeyValueSet;Lcom/winlator/core/EnvVars;)V
-    .locals 5
+    .registers 8
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "config"    # Lcom/winlator/core/KeyValueSet;
     .param p2, "envVars"    # Lcom/winlator/core/EnvVars;
@@ -836,7 +836,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_15
 
     const-string v0, "DXVK_ASYNC"
 
@@ -845,7 +845,7 @@
     invoke-virtual {p2, v0, v1}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
     .line 75
-    :cond_0
+    :cond_15
     const-string v0, "DXVK_STATE_CACHE_PATH"
 
     invoke-static {}, Lcom/winlator/xenvironment/RootFS;->getDosUserCachePath()Ljava/lang/String;
@@ -893,7 +893,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_5b
 
     .line 84
     new-instance v3, Ljava/lang/StringBuilder;
@@ -919,6 +919,6 @@
     invoke-virtual {p2, v4, v3}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
     .line 86
-    :cond_1
+    :cond_5b
     return-void
 .end method

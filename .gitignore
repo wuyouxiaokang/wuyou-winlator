@@ -1,6 +1,16 @@
 *.apk
+*.idsig
 *.keystore
 *.jks
+*.p12
 out/
 build/
 pack/
+
+# 拼接生成的大文件（仓库里存 part00/part01 分片）
+source/assets/rootfs_patches.tzst
+
+# 编译中间产物
+*.class
+__pycache__/
+*.pyc

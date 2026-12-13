@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static createCursor(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 24
+    .registers 27
     .param p0, "client"    # Lcom/winlator/xserver/XClient;
     .param p1, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p2, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -35,7 +35,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_ae
 
     .line 24
     iget-object v1, v0, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
@@ -48,7 +48,7 @@
 
     .line 25
     .local v10, "sourcePixmap":Lcom/winlator/xserver/Pixmap;
-    if-eqz v10, :cond_3
+    if-eqz v10, :cond_a8
 
     .line 27
     iget-object v1, v0, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
@@ -61,7 +61,7 @@
 
     .line 28
     .local v11, "maskPixmap":Lcom/winlator/xserver/Pixmap;
-    if-eqz v11, :cond_0
+    if-eqz v11, :cond_45
 
     iget-object v1, v11, Lcom/winlator/xserver/Pixmap;->drawable:Lcom/winlator/xserver/Drawable;
 
@@ -71,7 +71,7 @@
 
     const/4 v2, 0x1
 
-    if-ne v1, v2, :cond_1
+    if-ne v1, v2, :cond_46
 
     iget-object v1, v11, Lcom/winlator/xserver/Pixmap;->drawable:Lcom/winlator/xserver/Drawable;
 
@@ -81,7 +81,7 @@
 
     iget-short v2, v2, Lcom/winlator/xserver/Drawable;->width:S
 
-    if-ne v1, v2, :cond_1
+    if-ne v1, v2, :cond_46
 
     iget-object v1, v11, Lcom/winlator/xserver/Pixmap;->drawable:Lcom/winlator/xserver/Drawable;
 
@@ -91,13 +91,13 @@
 
     iget-short v2, v2, Lcom/winlator/xserver/Drawable;->height:S
 
-    if-ne v1, v2, :cond_1
+    if-ne v1, v2, :cond_46
 
-    :cond_0
-    goto :goto_0
+    :cond_45
+    goto :goto_4c
 
     .line 32
-    :cond_1
+    :cond_46
     new-instance v1, Lcom/winlator/xserver/errors/BadMatch;
 
     invoke-direct {v1}, Lcom/winlator/xserver/errors/BadMatch;-><init>()V
@@ -105,7 +105,7 @@
     throw v1
 
     .line 35
-    :goto_0
+    :goto_4c
     invoke-virtual/range {p1 .. p1}, Lcom/winlator/xconnector/XInputStream;->readShort()S
 
     move-result v1
@@ -194,7 +194,7 @@
 
     .line 45
     .local v1, "cursor":Lcom/winlator/xserver/Cursor;
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_a2
 
     .line 46
     iget-object v2, v0, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
@@ -250,7 +250,7 @@
     .restart local v13    # "foreBlue":B
     .restart local v14    # "foreGreen":B
     .restart local v15    # "foreRed":B
-    :cond_2
+    :cond_a2
     new-instance v6, Lcom/winlator/xserver/errors/BadIdChoice;
 
     invoke-direct {v6, v7}, Lcom/winlator/xserver/errors/BadIdChoice;-><init>(I)V
@@ -268,7 +268,7 @@
     .end local v21    # "y":S
     .end local v22    # "backBlue":B
     .end local v23    # "backGreen":B
-    :cond_3
+    :cond_a8
     new-instance v1, Lcom/winlator/xserver/errors/BadPixmap;
 
     invoke-direct {v1, v8}, Lcom/winlator/xserver/errors/BadPixmap;-><init>(I)V
@@ -277,7 +277,7 @@
 
     .line 22
     .end local v10    # "sourcePixmap":Lcom/winlator/xserver/Pixmap;
-    :cond_4
+    :cond_ae
     new-instance v1, Lcom/winlator/xserver/errors/BadIdChoice;
 
     invoke-direct {v1, v7}, Lcom/winlator/xserver/errors/BadIdChoice;-><init>(I)V
@@ -286,7 +286,7 @@
 .end method
 
 .method public static freeCursor(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 2
+    .registers 5
     .param p0, "client"    # Lcom/winlator/xserver/XClient;
     .param p1, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p2, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -307,7 +307,7 @@
 .end method
 
 .method public static getPointerMapping(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 5
+    .registers 8
     .param p0, "client"    # Lcom/winlator/xserver/XClient;
     .param p1, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p2, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -323,10 +323,10 @@
     .local v1, "lock":Lcom/winlator/xconnector/XStreamLock;
     const/4 v2, 0x1
 
-    :try_start_0
+    :try_start_6
     new-array v3, v0, [B
 
-    fill-array-data v3, :array_0
+    fill-array-data v3, :array_40
 
     .line 57
     .local v3, "buttonsMap":[B
@@ -369,45 +369,45 @@
     and-int/2addr v0, v2
 
     invoke-virtual {p2, v0}, Lcom/winlator/xconnector/XOutputStream;->writePad(I)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_2e
+    .catchall {:try_start_6 .. :try_end_2e} :catchall_34
 
     .line 66
     .end local v3    # "buttonsMap":[B
     .end local v4    # "length":B
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_33
 
     invoke-interface {v1}, Lcom/winlator/xconnector/XStreamLock;->close()V
 
     .line 67
     .end local v1    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :cond_0
+    :cond_33
     return-void
 
     .line 55
     .restart local v1    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :catchall_0
+    :catchall_34
     move-exception v0
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_3f
 
-    :try_start_1
+    :try_start_37
     invoke-interface {v1}, Lcom/winlator/xconnector/XStreamLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_3a
+    .catchall {:try_start_37 .. :try_end_3a} :catchall_3b
 
-    goto :goto_0
+    goto :goto_3f
 
-    :catchall_1
+    :catchall_3b
     move-exception v2
 
     invoke-virtual {v0, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_1
-    :goto_0
+    :cond_3f
+    :goto_3f
     throw v0
 
-    :array_0
+    :array_40
     .array-data 1
         0x1t
         0x2t

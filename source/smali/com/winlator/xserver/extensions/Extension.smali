@@ -15,7 +15,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/XServer;B)V
-    .locals 0
+    .registers 3
     .param p1, "xServer"    # Lcom/winlator/xserver/XServer;
     .param p2, "majorOpcode"    # B
 
@@ -35,7 +35,7 @@
 
 # virtual methods
 .method public getErrorCount()B
-    .locals 1
+    .registers 2
 
     .line 50
     const/4 v0, 0x0
@@ -44,7 +44,7 @@
 .end method
 
 .method public getEventCount()B
-    .locals 1
+    .registers 2
 
     .line 46
     const/4 v0, 0x0
@@ -53,7 +53,7 @@
 .end method
 
 .method public final getFirstErrorId()B
-    .locals 1
+    .registers 2
 
     .line 38
     iget-byte v0, p0, Lcom/winlator/xserver/extensions/Extension;->firstErrorId:B
@@ -62,7 +62,7 @@
 .end method
 
 .method public final getFirstEventId()B
-    .locals 1
+    .registers 2
 
     .line 30
     iget-byte v0, p0, Lcom/winlator/xserver/extensions/Extension;->firstEventId:B
@@ -71,7 +71,7 @@
 .end method
 
 .method public getMajorOpcode()B
-    .locals 1
+    .registers 2
 
     .line 26
     iget-byte v0, p0, Lcom/winlator/xserver/extensions/Extension;->majorOpcode:B
@@ -86,7 +86,7 @@
 .end method
 
 .method public final setFirstErrorId(B)V
-    .locals 0
+    .registers 2
     .param p1, "firstErrorId"    # B
 
     .line 42
@@ -97,7 +97,7 @@
 .end method
 
 .method public final setFirstEventId(B)V
-    .locals 0
+    .registers 2
     .param p1, "firstEventId"    # B
 
     .line 34

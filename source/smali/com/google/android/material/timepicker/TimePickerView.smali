@@ -29,7 +29,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -43,7 +43,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 2
+    .registers 6
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -142,7 +142,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/google/android/material/timepicker/TimePickerView;)Lcom/google/android/material/timepicker/TimePickerView$OnSelectionChange;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/timepicker/TimePickerView;
 
     .line 55
@@ -154,7 +154,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/google/android/material/timepicker/TimePickerView;)Lcom/google/android/material/timepicker/TimePickerView$OnPeriodChangeListener;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/timepicker/TimePickerView;
 
     .line 55
@@ -166,7 +166,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/google/android/material/timepicker/TimePickerView;)Lcom/google/android/material/timepicker/TimePickerView$OnDoubleTapListener;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/timepicker/TimePickerView;
 
     .line 55
@@ -178,7 +178,7 @@
 .end method
 
 .method private setUpDisplay()V
-    .locals 3
+    .registers 4
 
     .line 166
     iget-object v0, p0, Lcom/google/android/material/timepicker/TimePickerView;->minuteView:Lcom/google/android/material/chip/Chip;
@@ -225,7 +225,7 @@
 .end method
 
 .method private setupDoubleTap()V
-    .locals 3
+    .registers 4
 
     .line 126
     new-instance v0, Landroid/view/GestureDetector;
@@ -263,7 +263,7 @@
 .end method
 
 .method private updateToggleConstraints()V
-    .locals 4
+    .registers 5
 
     .line 251
     iget-object v0, p0, Lcom/google/android/material/timepicker/TimePickerView;->toggle:Lcom/google/android/material/button/MaterialButtonToggleGroup;
@@ -272,7 +272,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_25
 
     .line 254
     new-instance v0, Landroidx/constraintlayout/widget/ConstraintSet;
@@ -290,25 +290,25 @@
 
     const/4 v2, 0x1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_19
 
     move v1, v2
 
-    goto :goto_0
+    goto :goto_1a
 
-    :cond_0
+    :cond_19
     const/4 v1, 0x0
 
     .line 257
     .local v1, "isLtr":Z
-    :goto_0
-    if-eqz v1, :cond_1
+    :goto_1a
+    if-eqz v1, :cond_1d
 
     const/4 v2, 0x2
 
     .line 258
     .local v2, "sideToClear":I
-    :cond_1
+    :cond_1d
     sget v3, Lcom/google/android/material/R$id;->material_clock_display:I
 
     invoke-virtual {v0, v3, v2}, Landroidx/constraintlayout/widget/ConstraintSet;->clear(II)V
@@ -320,14 +320,14 @@
     .end local v0    # "constraintSet":Landroidx/constraintlayout/widget/ConstraintSet;
     .end local v1    # "isLtr":Z
     .end local v2    # "sideToClear":I
-    :cond_2
+    :cond_25
     return-void
 .end method
 
 
 # virtual methods
 .method protected onAttachedToWindow()V
-    .locals 0
+    .registers 1
 
     .line 246
     invoke-super {p0}, Landroid/view/View;->onAttachedToWindow()V
@@ -340,7 +340,7 @@
 .end method
 
 .method protected onVisibilityChanged(Landroid/view/View;I)V
-    .locals 0
+    .registers 3
     .param p1, "changedView"    # Landroid/view/View;
     .param p2, "visibility"    # I
 
@@ -348,14 +348,14 @@
     invoke-super {p0, p1, p2}, Landroid/view/View;->onVisibilityChanged(Landroid/view/View;I)V
 
     .line 239
-    if-ne p1, p0, :cond_0
+    if-ne p1, p0, :cond_a
 
-    if-nez p2, :cond_0
+    if-nez p2, :cond_a
 
     .line 240
     invoke-direct {p0}, Lcom/google/android/material/timepicker/TimePickerView;->updateToggleConstraints()V
 
     .line 242
-    :cond_0
+    :cond_a
     return-void
 .end method

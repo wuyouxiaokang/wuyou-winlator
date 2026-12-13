@@ -24,7 +24,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/datepicker/MaterialCalendar;)V
-    .locals 1
+    .registers 3
     .param p1, "this$0"    # Lcom/google/android/material/datepicker/MaterialCalendar;
 
     .line 232
@@ -53,7 +53,7 @@
 
 # virtual methods
 .method public onDraw(Landroid/graphics/Canvas;Landroidx/recyclerview/widget/RecyclerView;Landroidx/recyclerview/widget/RecyclerView$State;)V
-    .locals 1
+    .registers 5
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "recyclerView"    # Landroidx/recyclerview/widget/RecyclerView;
     .param p3, "state"    # Landroidx/recyclerview/widget/RecyclerView$State;
@@ -66,7 +66,7 @@
 
     instance-of v0, v0, Lcom/google/android/material/datepicker/YearGridAdapter;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_27
 
     .line 241
     invoke-virtual {p2}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$LayoutManager;
@@ -75,16 +75,16 @@
 
     instance-of v0, v0, Landroidx/recyclerview/widget/GridLayoutManager;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_11
 
-    goto :goto_0
+    goto :goto_27
 
     .line 244
     .end local p0    # "this":Lcom/google/android/material/datepicker/MaterialCalendar$4;, "Lcom/google/android/material/datepicker/MaterialCalendar$4;"
     .end local p1    # "canvas":Landroid/graphics/Canvas;
     .end local p2    # "recyclerView":Landroidx/recyclerview/widget/RecyclerView;
     .end local p3    # "state":Landroidx/recyclerview/widget/RecyclerView$State;
-    :cond_0
+    :cond_11
     invoke-virtual {p2}, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     move-result-object p1
@@ -113,7 +113,7 @@
     .restart local p1    # "canvas":Landroid/graphics/Canvas;
     .restart local p2    # "recyclerView":Landroidx/recyclerview/widget/RecyclerView;
     .restart local p3    # "state":Landroidx/recyclerview/widget/RecyclerView$State;
-    :cond_1
-    :goto_0
+    :cond_27
+    :goto_27
     return-void
 .end method

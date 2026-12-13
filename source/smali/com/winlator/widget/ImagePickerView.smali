@@ -16,7 +16,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$G3lcVwAWVbP3BPIjuZImp23udPE(Landroid/content/Context;Ljava/io/File;[Landroid/widget/PopupWindow;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-static {p0, p1, p2, p3}, Lcom/winlator/widget/ImagePickerView;->lambda$onClick$3(Landroid/content/Context;Ljava/io/File;[Landroid/widget/PopupWindow;Landroid/view/View;)V
@@ -25,7 +25,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$N6uSwC06gSDG4eOq770FL2XSBFs(Lcom/winlator/widget/ImagePickerView;Ljava/lang/String;[Landroid/widget/PopupWindow;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/widget/ImagePickerView;->lambda$onClick$1(Ljava/lang/String;[Landroid/widget/PopupWindow;Landroid/view/View;)V
@@ -34,7 +34,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$Vz7H6oWMNVrVySqu8uf4v5hfyi4(Lcom/winlator/widget/ImagePickerView;Ljava/io/File;[Landroid/widget/PopupWindow;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/widget/ImagePickerView;->lambda$onClick$0(Ljava/io/File;[Landroid/widget/PopupWindow;Landroid/view/View;)V
@@ -43,7 +43,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$keDzWJsKDLb6yB3GDWteAob32Vk(Landroid/content/Context;Ljava/io/File;[Landroid/widget/PopupWindow;Landroid/net/Uri;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-static {p0, p1, p2, p3}, Lcom/winlator/widget/ImagePickerView;->lambda$onClick$2(Landroid/content/Context;Ljava/io/File;[Landroid/widget/PopupWindow;Landroid/net/Uri;)V
@@ -52,7 +52,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -66,7 +66,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 3
+    .registers 7
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -128,7 +128,7 @@
 .end method
 
 .method private synthetic lambda$onClick$0(Ljava/io/File;[Landroid/widget/PopupWindow;Landroid/view/View;)V
-    .locals 1
+    .registers 5
     .param p1, "userWallpaperFile"    # Ljava/io/File;
     .param p2, "popupWindow"    # [Landroid/widget/PopupWindow;
     .param p3, "v"    # Landroid/view/View;
@@ -153,7 +153,7 @@
 .end method
 
 .method private synthetic lambda$onClick$1(Ljava/lang/String;[Landroid/widget/PopupWindow;Landroid/view/View;)V
-    .locals 1
+    .registers 5
     .param p1, "source"    # Ljava/lang/String;
     .param p2, "popupWindow"    # [Landroid/widget/PopupWindow;
     .param p3, "v"    # Landroid/view/View;
@@ -173,7 +173,7 @@
 .end method
 
 .method private static synthetic lambda$onClick$2(Landroid/content/Context;Ljava/io/File;[Landroid/widget/PopupWindow;Landroid/net/Uri;)V
-    .locals 3
+    .registers 7
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "userWallpaperFile"    # Ljava/io/File;
     .param p2, "popupWindow"    # [Landroid/widget/PopupWindow;
@@ -188,12 +188,12 @@
 
     .line 130
     .local v0, "bitmap":Landroid/graphics/Bitmap;
-    if-nez v0, :cond_0
+    if-nez v0, :cond_9
 
     return-void
 
     .line 132
-    :cond_0
+    :cond_9
     sget-object v1, Landroid/graphics/Bitmap$CompressFormat;->PNG:Landroid/graphics/Bitmap$CompressFormat;
 
     const/16 v2, 0x64
@@ -212,7 +212,7 @@
 .end method
 
 .method private static synthetic lambda$onClick$3(Landroid/content/Context;Ljava/io/File;[Landroid/widget/PopupWindow;Landroid/view/View;)V
-    .locals 3
+    .registers 7
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "userWallpaperFile"    # Ljava/io/File;
     .param p2, "popupWindow"    # [Landroid/widget/PopupWindow;
@@ -256,7 +256,7 @@
 
 # virtual methods
 .method public getSelectedSource()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 58
     iget-object v0, p0, Lcom/winlator/widget/ImagePickerView;->selectedSource:Ljava/lang/String;
@@ -265,7 +265,7 @@
 .end method
 
 .method public onClick(Landroid/view/View;)V
-    .locals 14
+    .registers 16
     .param p1, "anchor"    # Landroid/view/View;
 
     .line 85
@@ -327,24 +327,24 @@
 
     const-string v8, "user-wallpaper"
 
-    if-eqz v7, :cond_0
+    if-eqz v7, :cond_33
 
     invoke-virtual {v6, v8}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 96
-    :cond_0
+    :cond_33
     invoke-virtual {v6}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v7
 
-    :goto_0
+    :goto_37
     invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v9
 
     const/4 v10, 0x0
 
-    if-eqz v9, :cond_4
+    if-eqz v9, :cond_b7
 
     invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -378,7 +378,7 @@
 
     move-result v13
 
-    if-eqz v13, :cond_1
+    if-eqz v13, :cond_7a
 
     .line 101
     new-instance v10, Ljava/lang/StringBuilder;
@@ -405,15 +405,15 @@
 
     invoke-virtual {v12, v10}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
-    goto :goto_1
+    goto :goto_9d
 
     .line 103
-    :cond_1
+    :cond_7a
     invoke-virtual {v9, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v13
 
-    if-eqz v13, :cond_2
+    if-eqz v13, :cond_9d
 
     .line 104
     invoke-virtual {v1}, Ljava/io/File;->getPath()Ljava/lang/String;
@@ -446,22 +446,22 @@
 
     .line 114
     .end local v13    # "removeButton":Landroid/view/View;
-    :cond_2
-    :goto_1
+    :cond_9d
+    :goto_9d
     iget-object v10, p0, Lcom/winlator/widget/ImagePickerView;->selectedSource:Ljava/lang/String;
 
     invoke-virtual {v9, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v10
 
-    if-eqz v10, :cond_3
+    if-eqz v10, :cond_ab
 
     const v10, 0x7f080057
 
     invoke-virtual {v11, v10}, Landroid/view/View;->setBackgroundResource(I)V
 
     .line 116
-    :cond_3
+    :cond_ab
     new-instance v10, Lcom/winlator/widget/ImagePickerView$$ExternalSyntheticLambda1;
 
     invoke-direct {v10, p0, v9, v4}, Lcom/winlator/widget/ImagePickerView$$ExternalSyntheticLambda1;-><init>(Lcom/winlator/widget/ImagePickerView;Ljava/lang/String;[Landroid/widget/PopupWindow;)V
@@ -475,10 +475,10 @@
     .end local v9    # "source":Ljava/lang/String;
     .end local v11    # "itemView":Landroid/view/View;
     .end local v12    # "imageView":Landroid/widget/ImageView;
-    goto :goto_0
+    goto :goto_37
 
     .line 123
-    :cond_4
+    :cond_b7
     const v7, 0x7f09000b
 
     invoke-virtual {v3, v7}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -507,7 +507,7 @@
 .end method
 
 .method protected onDraw(Landroid/graphics/Canvas;)V
-    .locals 10
+    .registers 12
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 67
@@ -526,15 +526,15 @@
 
     .line 71
     .local v1, "height":I
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_10
 
-    :cond_0
-    goto :goto_0
+    :cond_f
+    goto :goto_4e
 
     .line 73
-    :cond_1
+    :cond_10
     int-to-float v2, v1
 
     const/high16 v3, 0x41400000    # 12.0f
@@ -625,12 +625,12 @@
     .end local v5    # "startY":F
     .end local v6    # "srcRect":Landroid/graphics/Rect;
     .end local v7    # "dstRect":Landroid/graphics/RectF;
-    :goto_0
+    :goto_4e
     return-void
 .end method
 
 .method public setSelectedSource(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "selectedSource"    # Ljava/lang/String;
 
     .line 62

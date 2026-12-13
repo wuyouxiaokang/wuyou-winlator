@@ -15,7 +15,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/XServer;Lcom/winlator/xconnector/UnixSocketConfig;)V
-    .locals 0
+    .registers 3
     .param p1, "xServer"    # Lcom/winlator/xserver/XServer;
     .param p2, "socketConfig"    # Lcom/winlator/xconnector/UnixSocketConfig;
 
@@ -35,17 +35,17 @@
 
 # virtual methods
 .method public start()V
-    .locals 4
+    .registers 5
 
     .line 25
     iget-object v0, p0, Lcom/winlator/xenvironment/components/SysVSharedMemoryComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_5
 
     return-void
 
     .line 26
-    :cond_0
+    :cond_5
     new-instance v0, Lcom/winlator/sysvshm/SysVSharedMemory;
 
     invoke-direct {v0}, Lcom/winlator/sysvshm/SysVSharedMemory;-><init>()V
@@ -92,12 +92,12 @@
 .end method
 
 .method public stop()V
-    .locals 1
+    .registers 2
 
     .line 35
     iget-object v0, p0, Lcom/winlator/xenvironment/components/SysVSharedMemoryComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     .line 36
     iget-object v0, p0, Lcom/winlator/xenvironment/components/SysVSharedMemoryComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
@@ -110,7 +110,7 @@
     iput-object v0, p0, Lcom/winlator/xenvironment/components/SysVSharedMemoryComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
 
     .line 40
-    :cond_0
+    :cond_c
     iget-object v0, p0, Lcom/winlator/xenvironment/components/SysVSharedMemoryComponent;->sysVSharedMemory:Lcom/winlator/sysvshm/SysVSharedMemory;
 
     invoke-virtual {v0}, Lcom/winlator/sysvshm/SysVSharedMemory;->deleteAll()V

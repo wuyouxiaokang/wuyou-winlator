@@ -31,7 +31,7 @@
 
 # direct methods
 .method private constructor <init>(Ljava/nio/ByteBuffer;)V
-    .locals 6
+    .registers 8
     .param p1, "data"    # Ljava/nio/ByteBuffer;
 
     .line 53
@@ -65,16 +65,16 @@
 
     const/4 v5, 0x0
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_1b
 
     move v3, v4
 
-    goto :goto_0
+    goto :goto_1c
 
-    :cond_0
+    :cond_1b
     move v3, v5
 
-    :goto_0
+    :goto_1c
     iput-boolean v3, p0, Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;->nameIsString:Z
 
     .line 59
@@ -87,14 +87,14 @@
 
     and-int/2addr v2, v4
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_27
 
-    goto :goto_1
+    goto :goto_28
 
-    :cond_1
+    :cond_27
     move v4, v5
 
-    :goto_1
+    :goto_28
     iput-boolean v4, p0, Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;->dataIsDirectory:Z
 
     .line 61
@@ -102,7 +102,7 @@
 .end method
 
 .method synthetic constructor <init>(Ljava/nio/ByteBuffer;Lcom/winlator/win32/PEParser$1;)V
-    .locals 0
+    .registers 3
     .param p1, "x0"    # Ljava/nio/ByteBuffer;
     .param p2, "x1"    # Lcom/winlator/win32/PEParser$1;
 
@@ -113,7 +113,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;
 
     .line 46
@@ -123,7 +123,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;
 
     .line 46
@@ -133,7 +133,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;
 
     .line 46
@@ -143,7 +143,7 @@
 .end method
 
 .method static synthetic access$400(Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;)Lcom/winlator/win32/PEParser$ImageResourceDirectory;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;
 
     .line 46
@@ -153,7 +153,7 @@
 .end method
 
 .method static synthetic access$402(Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;Lcom/winlator/win32/PEParser$ImageResourceDirectory;)Lcom/winlator/win32/PEParser$ImageResourceDirectory;
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;
     .param p1, "x1"    # Lcom/winlator/win32/PEParser$ImageResourceDirectory;
 

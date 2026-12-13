@@ -44,7 +44,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 39
     const/16 v0, 0x100
@@ -55,7 +55,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/alsaserver/ALSAClient$Options;)V
-    .locals 1
+    .registers 3
     .param p1, "options"    # Lcom/winlator/alsaserver/ALSAClient$Options;
 
     .line 67
@@ -92,13 +92,13 @@
 .end method
 
 .method public static assignFramesPerBuffer(Landroid/content/Context;)V
-    .locals 4
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
 
     .line 265
     const/16 v0, 0x100
 
-    :try_start_0
+    :try_start_2
     const-string v1, "audio"
 
     invoke-virtual {p0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -126,29 +126,29 @@
     .line 268
     sget-short v3, Lcom/winlator/alsaserver/ALSAClient;->framesPerBuffer:S
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_1f
 
     sput-short v0, Lcom/winlator/alsaserver/ALSAClient;->framesPerBuffer:S
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_1c
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_1c} :catch_1d
 
-    goto :goto_0
+    goto :goto_1f
 
     .line 270
     .end local v1    # "am":Landroid/media/AudioManager;
     .end local v2    # "framesPerBufferStr":Ljava/lang/String;
-    :catch_0
+    :catch_1d
     move-exception v1
 
-    goto :goto_1
+    goto :goto_20
 
     .line 272
-    :cond_0
-    :goto_0
-    goto :goto_2
+    :cond_1f
+    :goto_1f
+    goto :goto_23
 
     .line 270
-    :goto_1
+    :goto_20
     nop
 
     .line 271
@@ -157,32 +157,32 @@
 
     .line 273
     .end local v1    # "e":Ljava/lang/Exception;
-    :goto_2
+    :goto_23
     return-void
 .end method
 
 .method public static getChannelConfig(I)I
-    .locals 1
+    .registers 2
     .param p0, "channels"    # I
 
     .line 101
     const/4 v0, 0x1
 
-    if-gt p0, v0, :cond_0
+    if-gt p0, v0, :cond_5
 
     const/4 v0, 0x4
 
-    goto :goto_0
+    goto :goto_7
 
-    :cond_0
+    :cond_5
     const/16 v0, 0xc
 
-    :goto_0
+    :goto_7
     return v0
 .end method
 
 .method public static getPCMEncoding(Lcom/winlator/alsaserver/ALSAClient$DataType;)I
-    .locals 2
+    .registers 3
     .param p0, "dataType"    # Lcom/winlator/alsaserver/ALSAClient$DataType;
 
     .line 86
@@ -194,7 +194,7 @@
 
     aget v0, v0, v1
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_14
 
     .line 96
     const/4 v0, 0x1
@@ -202,37 +202,37 @@
     return v0
 
     .line 94
-    :pswitch_0
+    :pswitch_d
     const/4 v0, 0x4
 
     return v0
 
     .line 91
-    :pswitch_1
+    :pswitch_f
     const/4 v0, 0x2
 
     return v0
 
     .line 88
-    :pswitch_2
+    :pswitch_11
     const/4 v0, 0x3
 
     return v0
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_14
     .packed-switch 0x1
-        :pswitch_2
-        :pswitch_1
-        :pswitch_1
-        :pswitch_0
-        :pswitch_0
+        :pswitch_11
+        :pswitch_f
+        :pswitch_f
+        :pswitch_d
+        :pswitch_d
     .end packed-switch
 .end method
 
 .method private increaseBufferSizeIfUnderrunOccurs()V
-    .locals 3
+    .registers 4
 
     .line 180
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
@@ -245,13 +245,13 @@
     .local v0, "underrunCount":I
     iget-short v1, p0, Lcom/winlator/alsaserver/ALSAClient;->previousUnderrunCount:S
 
-    if-le v0, v1, :cond_0
+    if-le v0, v1, :cond_21
 
     iget v1, p0, Lcom/winlator/alsaserver/ALSAClient;->bufferSize:I
 
     iget v2, p0, Lcom/winlator/alsaserver/ALSAClient;->bufferCapacity:I
 
-    if-ge v1, v2, :cond_0
+    if-ge v1, v2, :cond_21
 
     .line 182
     int-to-short v1, v0
@@ -275,12 +275,12 @@
     invoke-virtual {v1, v2}, Landroid/media/AudioTrack;->setBufferSizeInFrames(I)I
 
     .line 186
-    :cond_0
+    :cond_21
     return-void
 .end method
 
 .method private isValidBufferSize()Z
-    .locals 2
+    .registers 3
 
     .line 260
     iget v0, p0, Lcom/winlator/alsaserver/ALSAClient;->bufferSize:I
@@ -289,25 +289,25 @@
 
     rem-int/2addr v0, v1
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_d
 
     iget v0, p0, Lcom/winlator/alsaserver/ALSAClient;->bufferSize:I
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_d
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_e
 
-    :cond_0
+    :cond_d
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_e
     return v0
 .end method
 
 .method public static latencyMillisToBufferSize(IILcom/winlator/alsaserver/ALSAClient$DataType;I)I
-    .locals 4
+    .registers 8
     .param p0, "latencyMillis"    # I
     .param p1, "channels"    # I
     .param p2, "dataType"    # Lcom/winlator/alsaserver/ALSAClient$DataType;
@@ -352,24 +352,24 @@
 
 # virtual methods
 .method public drain()V
-    .locals 1
+    .registers 2
 
     .line 147
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
 
     invoke-virtual {v0}, Landroid/media/AudioTrack;->flush()V
 
     .line 148
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method public getAuxBuffer()Ljava/nio/ByteBuffer;
-    .locals 1
+    .registers 2
 
     .line 224
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->auxBuffer:Ljava/nio/ByteBuffer;
@@ -378,7 +378,7 @@
 .end method
 
 .method public getBufferSizeInBytes()I
-    .locals 2
+    .registers 3
 
     .line 244
     iget v0, p0, Lcom/winlator/alsaserver/ALSAClient;->bufferSize:I
@@ -391,7 +391,7 @@
 .end method
 
 .method public getSharedBuffer()Ljava/nio/ByteBuffer;
-    .locals 1
+    .registers 2
 
     .line 209
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->sharedBuffer:Ljava/nio/ByteBuffer;
@@ -400,29 +400,29 @@
 .end method
 
 .method public pause()V
-    .locals 1
+    .registers 2
 
     .line 143
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
 
     invoke-virtual {v0}, Landroid/media/AudioTrack;->pause()V
 
     .line 144
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method public pointer()I
-    .locals 2
+    .registers 3
 
     .line 189
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
     iget v0, p0, Lcom/winlator/alsaserver/ALSAClient;->position:I
 
@@ -430,17 +430,17 @@
 
     div-int/2addr v0, v1
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_a
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_b
     return v0
 .end method
 
 .method public prepare()V
-    .locals 3
+    .registers 4
 
     .line 105
     const/4 v0, 0x0
@@ -471,12 +471,12 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_19
 
     return-void
 
     .line 112
-    :cond_0
+    :cond_19
     new-instance v0, Landroid/media/AudioFormat$Builder;
 
     invoke-direct {v0}, Landroid/media/AudioFormat$Builder;-><init>()V
@@ -569,7 +569,7 @@
 
     cmpl-float v1, v1, v2
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_76
 
     iget-object v1, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
 
@@ -580,7 +580,7 @@
     invoke-virtual {v1, v2}, Landroid/media/AudioTrack;->setVolume(F)I
 
     .line 126
-    :cond_1
+    :cond_76
     iget-object v1, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
 
     invoke-virtual {v1}, Landroid/media/AudioTrack;->play()V
@@ -590,14 +590,14 @@
 .end method
 
 .method public release()V
-    .locals 4
+    .registers 5
 
     .line 72
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->sharedBuffer:Ljava/nio/ByteBuffer;
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_13
 
     .line 73
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->sharedBuffer:Ljava/nio/ByteBuffer;
@@ -616,10 +616,10 @@
     iput-object v1, p0, Lcom/winlator/alsaserver/ALSAClient;->sharedBuffer:Ljava/nio/ByteBuffer;
 
     .line 77
-    :cond_0
+    :cond_13
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_28
 
     .line 78
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
@@ -640,12 +640,12 @@
     iput-object v1, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
 
     .line 83
-    :cond_1
+    :cond_28
     return-void
 .end method
 
 .method public setBufferSize(I)V
-    .locals 0
+    .registers 2
     .param p1, "bufferSize"    # I
 
     .line 205
@@ -656,7 +656,7 @@
 .end method
 
 .method public setChannels(I)V
-    .locals 1
+    .registers 3
     .param p1, "channels"    # I
 
     .line 197
@@ -669,7 +669,7 @@
 .end method
 
 .method public setDataType(Lcom/winlator/alsaserver/ALSAClient$DataType;)V
-    .locals 0
+    .registers 2
     .param p1, "dataType"    # Lcom/winlator/alsaserver/ALSAClient$DataType;
 
     .line 193
@@ -680,7 +680,7 @@
 .end method
 
 .method public setSampleRate(I)V
-    .locals 0
+    .registers 2
     .param p1, "sampleRate"    # I
 
     .line 201
@@ -691,11 +691,11 @@
 .end method
 
 .method public setSharedBuffer(Ljava/nio/ByteBuffer;)V
-    .locals 2
+    .registers 4
     .param p1, "sharedBuffer"    # Ljava/nio/ByteBuffer;
 
     .line 213
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_1b
 
     .line 214
     invoke-virtual {p0}, Lcom/winlator/alsaserver/ALSAClient;->getBufferSizeInBytes()I
@@ -723,10 +723,10 @@
 
     iput-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->sharedBuffer:Ljava/nio/ByteBuffer;
 
-    goto :goto_0
+    goto :goto_20
 
     .line 218
-    :cond_0
+    :cond_1b
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->auxBuffer:Ljava/nio/ByteBuffer;
@@ -735,17 +735,17 @@
     iput-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->sharedBuffer:Ljava/nio/ByteBuffer;
 
     .line 221
-    :goto_0
+    :goto_20
     return-void
 .end method
 
 .method public start()V
-    .locals 2
+    .registers 3
 
     .line 130
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
 
@@ -755,7 +755,7 @@
 
     const/4 v1, 0x3
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_12
 
     .line 131
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
@@ -763,17 +763,17 @@
     invoke-virtual {v0}, Landroid/media/AudioTrack;->play()V
 
     .line 133
-    :cond_0
+    :cond_12
     return-void
 .end method
 
 .method public stop()V
-    .locals 1
+    .registers 2
 
     .line 136
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     .line 137
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
@@ -786,12 +786,12 @@
     invoke-virtual {v0}, Landroid/media/AudioTrack;->flush()V
 
     .line 140
-    :cond_0
+    :cond_e
     return-void
 .end method
 
 .method public writeDataToTrack(Ljava/nio/ByteBuffer;)V
-    .locals 4
+    .registers 6
     .param p1, "data"    # Ljava/nio/ByteBuffer;
 
     .line 151
@@ -799,51 +799,51 @@
 
     sget-object v1, Lcom/winlator/alsaserver/ALSAClient$DataType;->S16LE:Lcom/winlator/alsaserver/ALSAClient$DataType;
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_c
 
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->dataType:Lcom/winlator/alsaserver/ALSAClient$DataType;
 
     sget-object v1, Lcom/winlator/alsaserver/ALSAClient$DataType;->FLOATLE:Lcom/winlator/alsaserver/ALSAClient$DataType;
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_d
 
-    :cond_0
-    goto :goto_0
+    :cond_c
+    goto :goto_1f
 
     .line 154
-    :cond_1
+    :cond_d
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->dataType:Lcom/winlator/alsaserver/ALSAClient$DataType;
 
     sget-object v1, Lcom/winlator/alsaserver/ALSAClient$DataType;->S16BE:Lcom/winlator/alsaserver/ALSAClient$DataType;
 
-    if-eq v0, v1, :cond_2
+    if-eq v0, v1, :cond_19
 
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->dataType:Lcom/winlator/alsaserver/ALSAClient$DataType;
 
     sget-object v1, Lcom/winlator/alsaserver/ALSAClient$DataType;->FLOATBE:Lcom/winlator/alsaserver/ALSAClient$DataType;
 
-    if-ne v0, v1, :cond_3
+    if-ne v0, v1, :cond_24
 
     .line 155
-    :cond_2
+    :cond_19
     sget-object v0, Ljava/nio/ByteOrder;->BIG_ENDIAN:Ljava/nio/ByteOrder;
 
     invoke-virtual {p1, v0}, Ljava/nio/ByteBuffer;->order(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
 
-    goto :goto_1
+    goto :goto_24
 
     .line 152
-    :goto_0
+    :goto_1f
     sget-object v0, Ljava/nio/ByteOrder;->LITTLE_ENDIAN:Ljava/nio/ByteOrder;
 
     invoke-virtual {p1, v0}, Ljava/nio/ByteBuffer;->order(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
 
     .line 158
-    :cond_3
-    :goto_1
+    :cond_24
+    :goto_24
     iget-object v0, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
 
-    if-eqz v0, :cond_6
+    if-eqz v0, :cond_56
 
     .line 160
     const/4 v0, 0x0
@@ -851,8 +851,8 @@
     invoke-virtual {p1, v0}, Ljava/nio/ByteBuffer;->position(I)Ljava/nio/Buffer;
 
     .line 164
-    :cond_4
-    :try_start_0
+    :cond_2c
+    :try_start_2c
     iget-object v1, p0, Lcom/winlator/alsaserver/ALSAClient;->audioTrack:Landroid/media/AudioTrack;
 
     invoke-virtual {p1}, Ljava/nio/Buffer;->remaining()I
@@ -865,15 +865,15 @@
 
     .line 165
     .local v1, "bytesWritten":I
-    if-gez v1, :cond_5
+    if-gez v1, :cond_39
 
-    goto :goto_2
+    goto :goto_4a
 
     .line 166
-    :cond_5
+    :cond_39
     invoke-direct {p0}, Lcom/winlator/alsaserver/ALSAClient;->increaseBufferSizeIfUnderrunOccurs()V
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_3c
+    .catch Ljava/lang/Exception; {:try_start_2c .. :try_end_3c} :catch_48
 
     .line 170
     nop
@@ -887,13 +887,13 @@
 
     move-result v3
 
-    if-ne v2, v3, :cond_4
+    if-ne v2, v3, :cond_2c
 
-    goto :goto_2
+    goto :goto_4a
 
     .line 168
     .end local v1    # "bytesWritten":I
-    :catch_0
+    :catch_48
     move-exception v0
 
     .line 169
@@ -902,7 +902,7 @@
 
     .line 174
     .end local v0    # "e":Ljava/lang/Exception;
-    :goto_2
+    :goto_4a
     iget v0, p0, Lcom/winlator/alsaserver/ALSAClient;->position:I
 
     invoke-virtual {p1}, Ljava/nio/Buffer;->position()I
@@ -917,6 +917,6 @@
     invoke-virtual {p1}, Ljava/nio/ByteBuffer;->rewind()Ljava/nio/Buffer;
 
     .line 177
-    :cond_6
+    :cond_56
     return-void
 .end method

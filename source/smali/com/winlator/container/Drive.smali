@@ -11,7 +11,7 @@
 
 # direct methods
 .method public constructor <init>(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 0
+    .registers 3
     .param p1, "letter"    # Ljava/lang/String;
     .param p2, "path"    # Ljava/lang/String;
 

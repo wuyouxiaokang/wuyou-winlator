@@ -25,7 +25,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 3
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -36,7 +36,7 @@
 
 # virtual methods
 .method public update(IIII)V
-    .locals 4
+    .registers 9
     .param p1, "outerWidth"    # I
     .param p2, "outerHeight"    # I
     .param p3, "innerWidth"    # I

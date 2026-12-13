@@ -38,7 +38,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 94
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -67,7 +67,7 @@
 .end method
 
 .method private addConnectingShadowIfNecessary(F)V
-    .locals 6
+    .registers 8
     .param p1, "nextShadowAngle"    # F
 
     .line 293
@@ -77,13 +77,13 @@
 
     cmpl-float v0, v0, p1
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_9
 
     .line 295
     return-void
 
     .line 297
-    :cond_0
+    :cond_9
     invoke-direct {p0}, Lcom/google/android/material/shape/ShapePath;->getCurrentShadowAngle()F
 
     move-result v0
@@ -102,13 +102,13 @@
 
     cmpl-float v1, v0, v1
 
-    if-lez v1, :cond_1
+    if-lez v1, :cond_1a
 
     .line 300
     return-void
 
     .line 302
-    :cond_1
+    :cond_1a
     new-instance v1, Lcom/google/android/material/shape/ShapePath$PathArcOperation;
 
     .line 303
@@ -136,9 +136,11 @@
 
     move-result v2
 
+    # invokes: Lcom/google/android/material/shape/ShapePath$PathArcOperation;->setStartAngle(F)V
     invoke-static {v1, v2}, Lcom/google/android/material/shape/ShapePath$PathArcOperation;->access$600(Lcom/google/android/material/shape/ShapePath$PathArcOperation;F)V
 
     .line 305
+    # invokes: Lcom/google/android/material/shape/ShapePath$PathArcOperation;->setSweepAngle(F)V
     invoke-static {v1, v0}, Lcom/google/android/material/shape/ShapePath$PathArcOperation;->access$700(Lcom/google/android/material/shape/ShapePath$PathArcOperation;F)V
 
     .line 306
@@ -158,7 +160,7 @@
 .end method
 
 .method private addShadowCompatOperation(Lcom/google/android/material/shape/ShapePath$ShadowCompatOperation;FF)V
-    .locals 1
+    .registers 5
     .param p1, "shadowOperation"    # Lcom/google/android/material/shape/ShapePath$ShadowCompatOperation;
     .param p2, "startShadowAngle"    # F
     .param p3, "endShadowAngle"    # F
@@ -179,7 +181,7 @@
 .end method
 
 .method private getCurrentShadowAngle()F
-    .locals 1
+    .registers 2
 
     .line 327
     iget v0, p0, Lcom/google/android/material/shape/ShapePath;->currentShadowAngle:F
@@ -188,7 +190,7 @@
 .end method
 
 .method private getEndShadowAngle()F
-    .locals 1
+    .registers 2
 
     .line 331
     iget v0, p0, Lcom/google/android/material/shape/ShapePath;->endShadowAngle:F
@@ -197,7 +199,7 @@
 .end method
 
 .method private setCurrentShadowAngle(F)V
-    .locals 0
+    .registers 2
     .param p1, "currentShadowAngle"    # F
 
     .line 351
@@ -208,7 +210,7 @@
 .end method
 
 .method private setEndShadowAngle(F)V
-    .locals 0
+    .registers 2
     .param p1, "endShadowAngle"    # F
 
     .line 355
@@ -219,7 +221,7 @@
 .end method
 
 .method private setEndX(F)V
-    .locals 0
+    .registers 2
     .param p1, "endX"    # F
 
     .line 343
@@ -230,7 +232,7 @@
 .end method
 
 .method private setEndY(F)V
-    .locals 0
+    .registers 2
     .param p1, "endY"    # F
 
     .line 347
@@ -241,7 +243,7 @@
 .end method
 
 .method private setStartX(F)V
-    .locals 0
+    .registers 2
     .param p1, "startX"    # F
 
     .line 335
@@ -252,7 +254,7 @@
 .end method
 
 .method private setStartY(F)V
-    .locals 0
+    .registers 2
     .param p1, "startY"    # F
 
     .line 339
@@ -265,7 +267,7 @@
 
 # virtual methods
 .method public addArc(FFFFFF)V
-    .locals 16
+    .registers 23
     .param p1, "left"    # F
     .param p2, "top"    # F
     .param p3, "right"    # F
@@ -294,9 +296,11 @@
 
     .line 212
     .local v7, "operation":Lcom/google/android/material/shape/ShapePath$PathArcOperation;
+    # invokes: Lcom/google/android/material/shape/ShapePath$PathArcOperation;->setStartAngle(F)V
     invoke-static {v7, v5}, Lcom/google/android/material/shape/ShapePath$PathArcOperation;->access$600(Lcom/google/android/material/shape/ShapePath$PathArcOperation;F)V
 
     .line 213
+    # invokes: Lcom/google/android/material/shape/ShapePath$PathArcOperation;->setSweepAngle(F)V
     invoke-static {v7, v6}, Lcom/google/android/material/shape/ShapePath$PathArcOperation;->access$700(Lcom/google/android/material/shape/ShapePath$PathArcOperation;F)V
 
     .line 214
@@ -319,46 +323,46 @@
 
     cmpg-float v10, v6, v10
 
-    if-gez v10, :cond_0
+    if-gez v10, :cond_2c
 
     const/4 v10, 0x1
 
-    goto :goto_0
+    goto :goto_2d
 
-    :cond_0
+    :cond_2c
     const/4 v10, 0x0
 
     .line 222
     .local v10, "drawShadowInsideBounds":Z
-    :goto_0
+    :goto_2d
     const/high16 v11, 0x43b40000    # 360.0f
 
     const/high16 v12, 0x43340000    # 180.0f
 
-    if-eqz v10, :cond_1
+    if-eqz v10, :cond_37
 
     add-float v13, v5, v12
 
     rem-float/2addr v13, v11
 
-    goto :goto_1
+    goto :goto_38
 
-    :cond_1
+    :cond_37
     move v13, v5
 
-    :goto_1
-    if-eqz v10, :cond_2
+    :goto_38
+    if-eqz v10, :cond_3d
 
     add-float/2addr v12, v9
 
     rem-float/2addr v12, v11
 
-    goto :goto_2
+    goto :goto_3e
 
-    :cond_2
+    :cond_3d
     move v12, v9
 
-    :goto_2
+    :goto_3e
     invoke-direct {v0, v8, v13, v12}, Lcom/google/android/material/shape/ShapePath;->addShadowCompatOperation(Lcom/google/android/material/shape/ShapePath$ShadowCompatOperation;FF)V
 
     .line 227
@@ -434,7 +438,7 @@
 .end method
 
 .method public applyToPath(Landroid/graphics/Matrix;Landroid/graphics/Path;)V
-    .locals 3
+    .registers 6
     .param p1, "transform"    # Landroid/graphics/Matrix;
     .param p2, "path"    # Landroid/graphics/Path;
 
@@ -449,8 +453,8 @@
     move-result v1
 
     .local v1, "size":I
-    :goto_0
-    if-ge v0, v1, :cond_0
+    :goto_7
+    if-ge v0, v1, :cond_17
 
     .line 243
     iget-object v2, p0, Lcom/google/android/material/shape/ShapePath;->operations:Ljava/util/List;
@@ -469,9 +473,9 @@
     .end local v2    # "operation":Lcom/google/android/material/shape/ShapePath$PathOperation;
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_7
 
-    :cond_0
+    :cond_17
     nop
 
     .line 246
@@ -481,7 +485,7 @@
 .end method
 
 .method containsIncompatibleShadowOp()Z
-    .locals 1
+    .registers 2
 
     .line 285
     iget-boolean v0, p0, Lcom/google/android/material/shape/ShapePath;->containsIncompatibleShadowOp:Z
@@ -490,7 +494,7 @@
 .end method
 
 .method createShadowCompatOperation(Landroid/graphics/Matrix;)Lcom/google/android/material/shape/ShapePath$ShadowCompatOperation;
-    .locals 3
+    .registers 5
     .param p1, "transform"    # Landroid/graphics/Matrix;
 
     .line 255
@@ -523,7 +527,7 @@
 .end method
 
 .method getEndX()F
-    .locals 1
+    .registers 2
 
     .line 319
     iget v0, p0, Lcom/google/android/material/shape/ShapePath;->endX:F
@@ -532,7 +536,7 @@
 .end method
 
 .method getEndY()F
-    .locals 1
+    .registers 2
 
     .line 323
     iget v0, p0, Lcom/google/android/material/shape/ShapePath;->endY:F
@@ -541,7 +545,7 @@
 .end method
 
 .method getStartX()F
-    .locals 1
+    .registers 2
 
     .line 311
     iget v0, p0, Lcom/google/android/material/shape/ShapePath;->startX:F
@@ -550,7 +554,7 @@
 .end method
 
 .method getStartY()F
-    .locals 1
+    .registers 2
 
     .line 315
     iget v0, p0, Lcom/google/android/material/shape/ShapePath;->startY:F
@@ -559,7 +563,7 @@
 .end method
 
 .method public lineTo(FF)V
-    .locals 5
+    .registers 8
     .param p1, "x"    # F
     .param p2, "y"    # F
 
@@ -570,9 +574,11 @@
 
     .line 131
     .local v0, "operation":Lcom/google/android/material/shape/ShapePath$PathLineOperation;
+    # setter for: Lcom/google/android/material/shape/ShapePath$PathLineOperation;->x:F
     invoke-static {v0, p1}, Lcom/google/android/material/shape/ShapePath$PathLineOperation;->access$002(Lcom/google/android/material/shape/ShapePath$PathLineOperation;F)F
 
     .line 132
+    # setter for: Lcom/google/android/material/shape/ShapePath$PathLineOperation;->y:F
     invoke-static {v0, p2}, Lcom/google/android/material/shape/ShapePath$PathLineOperation;->access$102(Lcom/google/android/material/shape/ShapePath$PathLineOperation;F)F
 
     .line 133
@@ -627,7 +633,7 @@
 .end method
 
 .method public reset(FF)V
-    .locals 2
+    .registers 5
     .param p1, "startX"    # F
     .param p2, "startY"    # F
 
@@ -643,7 +649,7 @@
 .end method
 
 .method public reset(FFFF)V
-    .locals 2
+    .registers 7
     .param p1, "startX"    # F
     .param p2, "startY"    # F
     .param p3, "shadowStartAngle"    # F

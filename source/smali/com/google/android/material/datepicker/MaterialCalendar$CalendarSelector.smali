@@ -24,7 +24,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 3
+    .registers 3
 
     .line 64
     new-instance v0, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
@@ -63,7 +63,7 @@
 .end method
 
 .method private constructor <init>(Ljava/lang/String;I)V
-    .locals 0
+    .registers 3
 
     .line 63
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
@@ -72,7 +72,7 @@
 .end method
 
 .method public static valueOf(Ljava/lang/String;)Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
-    .locals 1
+    .registers 2
     .param p0, "name"    # Ljava/lang/String;
 
     .line 63
@@ -88,7 +88,7 @@
 .end method
 
 .method public static values()[Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
-    .locals 1
+    .registers 1
 
     .line 63
     sget-object v0, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;->$VALUES:[Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;

@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$L7Wi2nubBBsyU72lshMOBVVMo1U(Ljava/io/File;Lcom/winlator/core/Callback;Ljava/lang/Integer;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/core/WineUtils;->lambda$updateWineprefix$0(Ljava/io/File;Lcom/winlator/core/Callback;Ljava/lang/Integer;)V
@@ -14,7 +14,7 @@
 .end method
 
 .method public static applySystemTweaks(Landroid/content/Context;Lcom/winlator/core/WineInfo;)V
-    .locals 21
+    .registers 23
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "wineInfo"    # Lcom/winlator/core/WineInfo;
 
@@ -45,12 +45,12 @@
 
     move-result v4
 
-    if-nez v4, :cond_0
+    if-nez v4, :cond_1c
 
     invoke-virtual {v3}, Ljava/io/File;->mkdirs()Z
 
     .line 71
-    :cond_0
+    :cond_1c
     new-instance v4, Ljava/io/File;
 
     const-string v5, "/home/xuser/.config"
@@ -63,12 +63,12 @@
 
     move-result v5
 
-    if-nez v5, :cond_1
+    if-nez v5, :cond_2c
 
     invoke-virtual {v4}, Ljava/io/File;->mkdirs()Z
 
     .line 74
-    :cond_1
+    :cond_2c
     new-instance v5, Ljava/io/File;
 
     const-string v6, "/home/xuser/.wine/system.reg"
@@ -91,7 +91,7 @@
 
     .line 78
     .local v7, "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :try_start_0
+    :try_start_3f
     const-string v8, "Software\\Wine\\Drives"
 
     const-string v9, "x:"
@@ -155,7 +155,7 @@
 
     move-result v8
 
-    if-nez v8, :cond_2
+    if-nez v8, :cond_91
 
     .line 89
     invoke-static {v7}, Lcom/winlator/core/WineUtils;->setupSystemFonts(Lcom/winlator/core/WineRegistryEditor;)V
@@ -170,23 +170,23 @@
     move-result-object v8
 
     invoke-static {v0, v8}, Lcom/winlator/core/FileUtils;->writeString(Ljava/io/File;Ljava/lang/String;)Z
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_8c
+    .catchall {:try_start_3f .. :try_end_8c} :catchall_8d
 
-    goto :goto_0
+    goto :goto_91
 
     .line 77
     .end local v0    # "corefontsAddedFile":Ljava/io/File;
-    :catchall_0
+    :catchall_8d
     move-exception v0
 
     move-object v1, v0
 
-    goto/16 :goto_4
+    goto/16 :goto_100
 
     .line 92
-    :cond_2
-    :goto_0
+    :cond_91
+    :goto_91
     invoke-virtual {v7}, Lcom/winlator/core/WineRegistryEditor;->close()V
 
     .line 94
@@ -233,13 +233,13 @@
 
     .line 98
     .local v10, "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :try_start_1
+    :try_start_b7
     array-length v0, v7
 
     const/4 v11, 0x0
 
-    :goto_1
-    if-ge v11, v0, :cond_3
+    :goto_b9
+    if-ge v11, v0, :cond_ca
 
     aget-object v12, v7, v11
 
@@ -253,18 +253,18 @@
     .end local v12    # "name":Ljava/lang/String;
     add-int/lit8 v11, v11, 0x1
 
-    goto :goto_1
+    goto :goto_b9
 
     .line 97
-    :catchall_1
+    :catchall_c7
     move-exception v0
 
     move-object v1, v0
 
-    goto :goto_2
+    goto :goto_f6
 
     .line 100
-    :cond_3
+    :cond_ca
     invoke-virtual {v10, v1}, Lcom/winlator/core/WineRegistryEditor;->removeKey(Ljava/lang/String;)Z
 
     .line 101
@@ -303,8 +303,8 @@
     const-string v9, "x11"
 
     invoke-virtual {v10, v0, v1, v9}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_f2
+    .catchall {:try_start_b7 .. :try_end_f2} :catchall_c7
 
     .line 106
     invoke-virtual {v10}, Lcom/winlator/core/WineRegistryEditor;->close()V
@@ -315,49 +315,49 @@
 
     .line 97
     .restart local v10    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :goto_2
-    :try_start_2
+    :goto_f6
+    :try_start_f6
     invoke-virtual {v10}, Lcom/winlator/core/WineRegistryEditor;->close()V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_2
+    :try_end_f9
+    .catchall {:try_start_f6 .. :try_end_f9} :catchall_fa
 
-    goto :goto_3
+    goto :goto_ff
 
-    :catchall_2
+    :catchall_fa
     move-exception v0
 
     move-object v9, v0
 
     invoke-virtual {v1, v9}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_3
+    :goto_ff
     throw v1
 
     .line 77
     .end local v8    # "dllOverridesKey":Ljava/lang/String;
     .end local v10    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
     .local v7, "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :goto_4
-    :try_start_3
+    :goto_100
+    :try_start_100
     invoke-virtual {v7}, Lcom/winlator/core/WineRegistryEditor;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_3
+    :try_end_103
+    .catchall {:try_start_100 .. :try_end_103} :catchall_104
 
-    goto :goto_5
+    goto :goto_109
 
-    :catchall_3
+    :catchall_104
     move-exception v0
 
     move-object v8, v0
 
     invoke-virtual {v1, v8}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_5
+    :goto_109
     throw v1
 .end method
 
 .method public static changeBrowsersRegistryKey(Lcom/winlator/container/Container;Z)V
-    .locals 5
+    .registers 7
     .param p0, "container"    # Lcom/winlator/container/Container;
     .param p1, "useAndroidBrowser"    # Z
 
@@ -384,32 +384,32 @@
 
     const-string v3, "Software\\Wine\\WineBrowser"
 
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_1e
 
     .line 114
-    :try_start_0
+    :try_start_16
     const-string v4, "C:\\windows\\winhandler.exe /url"
 
     invoke-virtual {v1, v3, v2, v4}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_0
+    goto :goto_23
 
     .line 112
-    :catchall_0
+    :catchall_1c
     move-exception v2
 
-    goto :goto_1
+    goto :goto_27
 
     .line 116
-    :cond_0
+    :cond_1e
     const-string v4, "C:\\windows\\system32\\iexplore.exe"
 
     invoke-virtual {v1, v3, v2, v4}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_23
+    .catchall {:try_start_16 .. :try_end_23} :catchall_1c
 
     .line 117
-    :goto_0
+    :goto_23
     invoke-virtual {v1}, Lcom/winlator/core/WineRegistryEditor;->close()V
 
     .line 118
@@ -418,25 +418,25 @@
 
     .line 112
     .restart local v1    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :goto_1
-    :try_start_1
+    :goto_27
+    :try_start_27
     invoke-virtual {v1}, Lcom/winlator/core/WineRegistryEditor;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_2a
+    .catchall {:try_start_27 .. :try_end_2a} :catchall_2b
 
-    goto :goto_2
+    goto :goto_2f
 
-    :catchall_1
+    :catchall_2b
     move-exception v3
 
     invoke-virtual {v2, v3}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_2
+    :goto_2f
     throw v2
 .end method
 
 .method public static changeServicesStatus(Lcom/winlator/container/Container;B)V
-    .locals 18
+    .registers 20
     .param p0, "container"    # Lcom/winlator/container/Container;
     .param p1, "startupSelection"    # B
 
@@ -517,7 +517,7 @@
     .local v6, "registryEditor":Lcom/winlator/core/WineRegistryEditor;
     const/4 v7, 0x0
 
-    :try_start_0
+    :try_start_42
     invoke-virtual {v6, v7}, Lcom/winlator/core/WineRegistryEditor;->setCreateKeyIfNotExist(Z)V
 
     .line 230
@@ -529,28 +529,28 @@
 
     .line 231
     .local v8, "controlSetPath":Ljava/lang/String;
-    if-nez v8, :cond_0
+    if-nez v8, :cond_4e
 
     move-object v8, v0
 
     .line 233
-    :cond_0
+    :cond_4e
     array-length v0, v3
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_4f
+    .catchall {:try_start_42 .. :try_end_4f} :catchall_8c
 
     move v9, v7
 
-    :goto_0
+    :goto_50
     const-string v10, "Start"
 
     const-string v11, "\\Services\\"
 
     const-string v13, ":"
 
-    if-ge v9, v0, :cond_2
+    if-ge v9, v0, :cond_8f
 
-    :try_start_1
+    :try_start_58
     aget-object v14, v3, v9
 
     .line 234
@@ -565,13 +565,13 @@
 
     .line 235
     .local v13, "name":Ljava/lang/String;
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_66
 
     const/4 v12, 0x4
 
-    goto :goto_1
+    goto :goto_74
 
-    :cond_1
+    :cond_66
     invoke-virtual {v14}, Ljava/lang/String;->length()I
 
     move-result v12
@@ -588,7 +588,7 @@
 
     .line 236
     .local v12, "value":I
-    :goto_1
+    :goto_74
     new-instance v15, Ljava/lang/StringBuilder;
 
     invoke-direct {v15}, Ljava/lang/StringBuilder;-><init>()V
@@ -611,26 +611,26 @@
     .end local v14    # "service":Ljava/lang/String;
     add-int/lit8 v9, v9, 0x1
 
-    goto :goto_0
+    goto :goto_50
 
     .line 227
     .end local v8    # "controlSetPath":Ljava/lang/String;
-    :catchall_0
+    :catchall_8c
     move-exception v0
 
     move-object v7, v0
 
-    goto :goto_4
+    goto :goto_ce
 
     .line 239
     .restart local v8    # "controlSetPath":Ljava/lang/String;
-    :cond_2
+    :cond_8f
     array-length v0, v4
 
     move v9, v7
 
-    :goto_2
-    if-ge v9, v0, :cond_4
+    :goto_91
+    if-ge v9, v0, :cond_c9
 
     aget-object v14, v4, v9
 
@@ -648,13 +648,13 @@
     .local v15, "name":Ljava/lang/String;
     const/4 v7, 0x2
 
-    if-ne v1, v7, :cond_3
+    if-ne v1, v7, :cond_a2
 
     const/4 v7, 0x4
 
-    goto :goto_3
+    goto :goto_b0
 
-    :cond_3
+    :cond_a2
     invoke-virtual {v14}, Ljava/lang/String;->length()I
 
     move-result v7
@@ -671,7 +671,7 @@
 
     .line 242
     .local v7, "value":I
-    :goto_3
+    :goto_b0
     new-instance v12, Ljava/lang/StringBuilder;
 
     invoke-direct {v12}, Ljava/lang/StringBuilder;-><init>()V
@@ -687,8 +687,8 @@
     move-result-object v12
 
     invoke-virtual {v6, v12, v10, v7}, Lcom/winlator/core/WineRegistryEditor;->setDwordValue(Ljava/lang/String;Ljava/lang/String;I)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_c5
+    .catchall {:try_start_58 .. :try_end_c5} :catchall_8c
 
     .line 239
     .end local v7    # "value":I
@@ -698,9 +698,9 @@
 
     const/4 v7, 0x0
 
-    goto :goto_2
+    goto :goto_91
 
-    :cond_4
+    :cond_c9
     nop
 
     .line 244
@@ -713,27 +713,27 @@
 
     .line 227
     .restart local v6    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :goto_4
-    :try_start_2
+    :goto_ce
+    :try_start_ce
     invoke-virtual {v6}, Lcom/winlator/core/WineRegistryEditor;->close()V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+    :try_end_d1
+    .catchall {:try_start_ce .. :try_end_d1} :catchall_d2
 
-    goto :goto_5
+    goto :goto_d7
 
-    :catchall_1
+    :catchall_d2
     move-exception v0
 
     move-object v8, v0
 
     invoke-virtual {v7, v8}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_5
+    :goto_d7
     throw v7
 .end method
 
 .method public static createDosdevicesSymlinks(Lcom/winlator/container/Container;Z)V
-    .locals 11
+    .registers 13
     .param p0, "container"    # Lcom/winlator/container/Container;
     .param p1, "addDriveCDRom"    # Z
 
@@ -766,14 +766,14 @@
 
     .line 27
     .local v2, "files":[Ljava/io/File;
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_32
 
     array-length v3, v2
 
     const/4 v4, 0x0
 
-    :goto_0
-    if-ge v4, v3, :cond_1
+    :goto_1c
+    if-ge v4, v3, :cond_32
 
     aget-object v5, v2, v4
 
@@ -788,18 +788,18 @@
 
     move-result v6
 
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_2f
 
     invoke-virtual {v5}, Ljava/io/File;->delete()Z
 
     .end local v5    # "file":Ljava/io/File;
-    :cond_0
+    :cond_2f
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_0
+    goto :goto_1c
 
     .line 29
-    :cond_1
+    :cond_32
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -840,7 +840,7 @@
     .line 32
     const/16 v3, 0x1f9
 
-    if-eqz p1, :cond_3
+    if-eqz p1, :cond_c0
 
     .line 33
     new-instance v4, Ljava/io/File;
@@ -855,7 +855,7 @@
 
     move-result v5
 
-    if-nez v5, :cond_2
+    if-nez v5, :cond_75
 
     .line 35
     invoke-virtual {v4}, Ljava/io/File;->mkdir()Z
@@ -864,7 +864,7 @@
     invoke-static {v4, v3}, Lcom/winlator/core/FileUtils;->chmod(Ljava/io/File;I)V
 
     .line 39
-    :cond_2
+    :cond_75
     sget-object v5, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
 
     const/16 v6, 0x58
@@ -937,7 +937,7 @@
     .line 44
     .end local v4    # "driveX":Ljava/io/File;
     .end local v5    # "serial":Ljava/lang/String;
-    :cond_3
+    :cond_c0
     invoke-virtual {p0}, Lcom/winlator/container/Container;->drivesIterator()Ljava/lang/Iterable;
 
     move-result-object v4
@@ -946,12 +946,12 @@
 
     move-result-object v4
 
-    :goto_1
+    :goto_c8
     invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v5
 
-    if-eqz v5, :cond_5
+    if-eqz v5, :cond_118
 
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -979,15 +979,15 @@
 
     move-result v8
 
-    if-nez v8, :cond_4
+    if-nez v8, :cond_f3
 
-    const-string v8, "/data/data/com.winlator/storage"
+    const-string v8, "/data/data/com.wuyou.wl/storage"
 
     invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v8
 
-    if-eqz v8, :cond_4
+    if-eqz v8, :cond_f3
 
     .line 48
     invoke-virtual {v6}, Ljava/io/File;->mkdirs()Z
@@ -996,7 +996,7 @@
     invoke-static {v6, v3}, Lcom/winlator/core/FileUtils;->chmod(Ljava/io/File;I)V
 
     .line 51
-    :cond_4
+    :cond_f3
     new-instance v8, Ljava/lang/StringBuilder;
 
     invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
@@ -1031,15 +1031,15 @@
     .end local v5    # "drive":Lcom/winlator/container/Drive;
     .end local v6    # "linkTarget":Ljava/io/File;
     .end local v7    # "path":Ljava/lang/String;
-    goto :goto_1
+    goto :goto_c8
 
     .line 53
-    :cond_5
+    :cond_118
     return-void
 .end method
 
 .method public static dosToUnixPath(Ljava/lang/String;Lcom/winlator/container/Container;)Ljava/lang/String;
-    .locals 8
+    .registers 10
     .param p0, "dosPath"    # Ljava/lang/String;
     .param p1, "container"    # Lcom/winlator/container/Container;
 
@@ -1054,14 +1054,14 @@
     .local v0, "index":I
     const/4 v1, -0x1
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_c
 
     const-string v1, ""
 
     return-object v1
 
     .line 277
-    :cond_0
+    :cond_c
     const-string v1, ""
 
     .line 278
@@ -1106,7 +1106,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_4c
 
     .line 282
     new-instance v4, Ljava/lang/StringBuilder;
@@ -1129,17 +1129,17 @@
 
     move-result-object v1
 
-    goto :goto_3
+    goto :goto_ae
 
     .line 284
-    :cond_1
+    :cond_4c
     const-string v4, "Z"
 
     invoke-virtual {v2, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_7a
 
     .line 285
     new-instance v4, Ljava/io/File;
@@ -1154,7 +1154,7 @@
 
     .line 287
     .local v4, "rootDir":Ljava/io/File;
-    :try_start_0
+    :try_start_5f
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -1172,27 +1172,27 @@
     invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v5
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_75
+    .catch Ljava/io/IOException; {:try_start_5f .. :try_end_75} :catch_77
 
     move-object v1, v5
 
     .line 289
-    :goto_0
-    goto :goto_1
+    :goto_76
+    goto :goto_79
 
-    :catch_0
+    :catch_77
     move-exception v5
 
-    goto :goto_0
+    goto :goto_76
 
     .line 290
     .end local v4    # "rootDir":Ljava/io/File;
-    :goto_1
-    goto :goto_3
+    :goto_79
+    goto :goto_ae
 
     .line 292
-    :cond_2
+    :cond_7a
     invoke-virtual {p1}, Lcom/winlator/container/Container;->drivesIterator()Ljava/lang/Iterable;
 
     move-result-object v4
@@ -1201,14 +1201,14 @@
 
     move-result-object v4
 
-    :goto_2
+    :goto_82
     invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v6
 
     nop
 
-    if-eqz v6, :cond_4
+    if-eqz v6, :cond_ae
 
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1224,7 +1224,7 @@
 
     move-result v7
 
-    if-eqz v7, :cond_3
+    if-eqz v7, :cond_ac
 
     .line 294
     new-instance v4, Ljava/lang/StringBuilder;
@@ -1244,24 +1244,24 @@
     move-result-object v1
 
     .line 295
-    goto :goto_3
+    goto :goto_ae
 
     .line 293
-    :cond_3
+    :cond_ac
     nop
 
     .line 297
     .end local v6    # "drive":Lcom/winlator/container/Drive;
-    goto :goto_2
+    goto :goto_82
 
     .line 300
-    :cond_4
-    :goto_3
+    :cond_ae
+    :goto_ae
     return-object v1
 .end method
 
 .method public static isWineprefixWasUpdated(Lcom/winlator/container/Container;)Z
-    .locals 4
+    .registers 5
     .param p0, "container"    # Lcom/winlator/container/Container;
 
     .line 207
@@ -1289,7 +1289,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_1
+    if-nez v2, :cond_30
 
     .line 211
     const-string v2, "[\r\n]+"
@@ -1301,51 +1301,51 @@
     move-result-object v1
 
     .line 213
-    :try_start_0
+    :try_start_1f
     invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result v2
 
     .line 214
     .local v2, "updateTimestamp":I
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2e
 
     const-string v3, "disable\n"
 
     invoke-static {v0, v3}, Lcom/winlator/core/FileUtils;->writeString(Ljava/io/File;Ljava/lang/String;)Z
 
     move-result v3
-    :try_end_0
-    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_2b
+    .catch Ljava/lang/NumberFormatException; {:try_start_1f .. :try_end_2b} :catch_2c
 
     return v3
 
     .line 216
     .end local v2    # "updateTimestamp":I
-    :catch_0
+    :catch_2c
     move-exception v2
 
-    goto :goto_0
+    goto :goto_2f
 
     .line 214
     .restart local v2    # "updateTimestamp":I
-    :cond_0
+    :cond_2e
     nop
 
     .line 216
     .end local v2    # "updateTimestamp":I
-    :goto_0
+    :goto_2f
     nop
 
     .line 218
-    :cond_1
+    :cond_30
     const/4 v2, 0x0
 
     return v2
 .end method
 
 .method private static synthetic lambda$updateWineprefix$0(Ljava/io/File;Lcom/winlator/core/Callback;Ljava/lang/Integer;)V
-    .locals 2
+    .registers 5
     .param p0, "rootDir"    # Ljava/io/File;
     .param p1, "terminationCallback"    # Lcom/winlator/core/Callback;
     .param p2, "status"    # Ljava/lang/Integer;
@@ -1362,17 +1362,17 @@
     invoke-static {v0, v1}, Lcom/winlator/core/FileUtils;->writeString(Ljava/io/File;Ljava/lang/String;)Z
 
     .line 200
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_11
 
     invoke-interface {p1, p2}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
 
     .line 201
-    :cond_0
+    :cond_11
     return-void
 .end method
 
 .method public static overrideWinComponentDlls(Landroid/content/Context;Lcom/winlator/container/Container;Ljava/lang/String;)V
-    .locals 18
+    .registers 21
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "container"    # Lcom/winlator/container/Container;
     .param p2, "wincomponents"    # Ljava/lang/String;
@@ -1416,27 +1416,27 @@
 
     .line 125
     .local v3, "oldWinComponentsIter":Ljava/util/Iterator;, "Ljava/util/Iterator<[Ljava/lang/String;>;"
-    :try_start_0
+    :try_start_21
     new-instance v0, Lcom/winlator/core/WineRegistryEditor;
 
     invoke-direct {v0, v2}, Lcom/winlator/core/WineRegistryEditor;-><init>(Ljava/io/File;)V
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_1
+    :try_end_26
+    .catch Lorg/json/JSONException; {:try_start_21 .. :try_end_26} :catch_c0
 
     move-object v4, v0
 
     .line 126
     .local v4, "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :try_start_1
+    :try_start_27
     new-instance v0, Lorg/json/JSONObject;
 
     const-string v6, "wincomponents/wincomponents.json"
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_3
+    :try_end_2b
+    .catchall {:try_start_27 .. :try_end_2b} :catchall_b2
 
     move-object/from16 v7, p0
 
-    :try_start_2
+    :try_start_2d
     invoke-static {v7, v6}, Lcom/winlator/core/FileUtils;->readString(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v6
@@ -1446,24 +1446,24 @@
     .line 128
     .local v0, "wincomponentsJSONObject":Lorg/json/JSONObject;
     new-instance v6, Lcom/winlator/core/KeyValueSet;
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_2
+    :try_end_36
+    .catchall {:try_start_2d .. :try_end_36} :catchall_ae
 
     move-object/from16 v8, p2
 
-    :try_start_3
+    :try_start_38
     invoke-direct {v6, v8}, Lcom/winlator/core/KeyValueSet;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v6}, Lcom/winlator/core/KeyValueSet;->iterator()Ljava/util/Iterator;
 
     move-result-object v6
 
-    :goto_0
+    :goto_3f
     invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v9
 
-    if-eqz v9, :cond_3
+    if-eqz v9, :cond_a4
 
     invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1489,12 +1489,12 @@
 
     move-result v11
 
-    if-eqz v11, :cond_0
+    if-eqz v11, :cond_5d
 
-    goto :goto_0
+    goto :goto_3f
 
     .line 130
-    :cond_0
+    :cond_5d
     const/4 v11, 0x0
 
     aget-object v11, v9, v11
@@ -1528,19 +1528,19 @@
     const/4 v14, 0x0
 
     .local v14, "i":I
-    :goto_1
+    :goto_73
     invoke-virtual {v13}, Lorg/json/JSONArray;->length()I
 
     move-result v15
 
-    if-ge v14, v15, :cond_2
+    if-ge v14, v15, :cond_9f
 
     .line 136
     invoke-virtual {v13, v14}, Lorg/json/JSONArray;->getString(I)Ljava/lang/String;
 
     move-result-object v15
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_7d
+    .catchall {:try_start_38 .. :try_end_7d} :catchall_9a
 
     .line 137
     .local v15, "dlname":Ljava/lang/String;
@@ -1550,19 +1550,19 @@
     .local v16, "wincomponentsJSONObject":Lorg/json/JSONObject;
     const-string v0, "Software\\Wine\\DllOverrides"
 
-    if-eqz v10, :cond_1
+    if-eqz v10, :cond_8e
 
     .line 138
     move-object/from16 v17, v1
 
     .end local v1    # "dllOverridesKey":Ljava/lang/String;
     .local v17, "dllOverridesKey":Ljava/lang/String;
-    :try_start_4
+    :try_start_85
     const-string v1, "native,builtin"
 
     invoke-virtual {v4, v0, v15, v1}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_2
+    goto :goto_93
 
     .line 125
     .end local v9    # "wincomponent":[Ljava/lang/String;
@@ -1573,12 +1573,12 @@
     .end local v14    # "i":I
     .end local v15    # "dlname":Ljava/lang/String;
     .end local v16    # "wincomponentsJSONObject":Lorg/json/JSONObject;
-    :catchall_0
+    :catchall_8b
     move-exception v0
 
     move-object v1, v0
 
-    goto :goto_6
+    goto :goto_b6
 
     .line 140
     .end local v17    # "dllOverridesKey":Ljava/lang/String;
@@ -1591,25 +1591,25 @@
     .restart local v14    # "i":I
     .restart local v15    # "dlname":Ljava/lang/String;
     .restart local v16    # "wincomponentsJSONObject":Lorg/json/JSONObject;
-    :cond_1
+    :cond_8e
     move-object/from16 v17, v1
 
     .end local v1    # "dllOverridesKey":Ljava/lang/String;
     .restart local v17    # "dllOverridesKey":Ljava/lang/String;
     invoke-virtual {v4, v0, v15}, Lcom/winlator/core/WineRegistryEditor;->removeValue(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_0
+    :try_end_93
+    .catchall {:try_start_85 .. :try_end_93} :catchall_8b
 
     .line 135
     .end local v15    # "dlname":Ljava/lang/String;
-    :goto_2
+    :goto_93
     add-int/lit8 v14, v14, 0x1
 
     move-object/from16 v0, v16
 
     move-object/from16 v1, v17
 
-    goto :goto_1
+    goto :goto_73
 
     .line 125
     .end local v9    # "wincomponent":[Ljava/lang/String;
@@ -1621,17 +1621,17 @@
     .end local v16    # "wincomponentsJSONObject":Lorg/json/JSONObject;
     .end local v17    # "dllOverridesKey":Ljava/lang/String;
     .restart local v1    # "dllOverridesKey":Ljava/lang/String;
-    :catchall_1
+    :catchall_9a
     move-exception v0
 
-    :goto_3
+    :goto_9b
     move-object/from16 v17, v1
 
     move-object v1, v0
 
     .end local v1    # "dllOverridesKey":Ljava/lang/String;
     .restart local v17    # "dllOverridesKey":Ljava/lang/String;
-    goto :goto_6
+    goto :goto_b6
 
     .line 135
     .end local v17    # "dllOverridesKey":Ljava/lang/String;
@@ -1643,7 +1643,7 @@
     .restart local v12    # "wincomponentJSONObject":Lorg/json/JSONObject;
     .restart local v13    # "dlnames":Lorg/json/JSONArray;
     .restart local v14    # "i":I
-    :cond_2
+    :cond_9f
     move-object/from16 v16, v0
 
     move-object/from16 v17, v1
@@ -1659,14 +1659,14 @@
     .end local v14    # "i":I
     .restart local v16    # "wincomponentsJSONObject":Lorg/json/JSONObject;
     .restart local v17    # "dllOverridesKey":Ljava/lang/String;
-    goto :goto_0
+    goto :goto_3f
 
     .line 128
     .end local v16    # "wincomponentsJSONObject":Lorg/json/JSONObject;
     .end local v17    # "dllOverridesKey":Ljava/lang/String;
     .restart local v0    # "wincomponentsJSONObject":Lorg/json/JSONObject;
     .restart local v1    # "dllOverridesKey":Ljava/lang/String;
-    :cond_3
+    :cond_a4
     move-object/from16 v16, v0
 
     move-object/from16 v17, v1
@@ -1675,56 +1675,56 @@
     .end local v0    # "wincomponentsJSONObject":Lorg/json/JSONObject;
     .end local v1    # "dllOverridesKey":Ljava/lang/String;
     .restart local v17    # "dllOverridesKey":Ljava/lang/String;
-    :try_start_5
+    :try_start_a8
     invoke-virtual {v4}, Lcom/winlator/core/WineRegistryEditor;->close()V
-    :try_end_5
-    .catch Lorg/json/JSONException; {:try_start_5 .. :try_end_5} :catch_0
+    :try_end_ab
+    .catch Lorg/json/JSONException; {:try_start_a8 .. :try_end_ab} :catch_ac
 
     .line 144
     .end local v4    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :goto_4
-    goto :goto_8
+    :goto_ab
+    goto :goto_c8
 
-    :catch_0
+    :catch_ac
     move-exception v0
 
-    goto :goto_4
+    goto :goto_ab
 
     .line 125
     .end local v17    # "dllOverridesKey":Ljava/lang/String;
     .restart local v1    # "dllOverridesKey":Ljava/lang/String;
     .restart local v4    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :catchall_2
+    :catchall_ae
     move-exception v0
 
-    :goto_5
+    :goto_af
     move-object/from16 v8, p2
 
-    goto :goto_3
+    goto :goto_9b
 
-    :catchall_3
+    :catchall_b2
     move-exception v0
 
     move-object/from16 v7, p0
 
-    goto :goto_5
+    goto :goto_af
 
     .end local v1    # "dllOverridesKey":Ljava/lang/String;
     .restart local v17    # "dllOverridesKey":Ljava/lang/String;
-    :goto_6
-    :try_start_6
+    :goto_b6
+    :try_start_b6
     invoke-virtual {v4}, Lcom/winlator/core/WineRegistryEditor;->close()V
-    :try_end_6
-    .catchall {:try_start_6 .. :try_end_6} :catchall_4
+    :try_end_b9
+    .catchall {:try_start_b6 .. :try_end_b9} :catchall_ba
 
-    goto :goto_7
+    goto :goto_bf
 
-    :catchall_4
+    :catchall_ba
     move-exception v0
 
     move-object v6, v0
 
-    :try_start_7
+    :try_start_bc
     invoke-virtual {v1, v6}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v2    # "userRegFile":Ljava/io/File;
@@ -1733,10 +1733,10 @@
     .end local p0    # "context":Landroid/content/Context;
     .end local p1    # "container":Lcom/winlator/container/Container;
     .end local p2    # "wincomponents":Ljava/lang/String;
-    :goto_7
+    :goto_bf
     throw v1
-    :try_end_7
-    .catch Lorg/json/JSONException; {:try_start_7 .. :try_end_7} :catch_0
+    :try_end_c0
+    .catch Lorg/json/JSONException; {:try_start_bc .. :try_end_c0} :catch_ac
 
     .line 144
     .end local v4    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
@@ -1746,7 +1746,7 @@
     .restart local p0    # "context":Landroid/content/Context;
     .restart local p1    # "container":Lcom/winlator/container/Container;
     .restart local p2    # "wincomponents":Ljava/lang/String;
-    :catch_1
+    :catch_c0
     move-exception v0
 
     move-object/from16 v7, p0
@@ -1757,15 +1757,15 @@
 
     .end local v1    # "dllOverridesKey":Ljava/lang/String;
     .restart local v17    # "dllOverridesKey":Ljava/lang/String;
-    goto :goto_4
+    goto :goto_ab
 
     .line 145
-    :goto_8
+    :goto_c8
     return-void
 .end method
 
 .method public static setSystemFont(Lcom/winlator/core/WineRegistryEditor;Ljava/lang/String;)V
-    .locals 4
+    .registers 6
     .param p0, "userRegistry"    # Lcom/winlator/core/WineRegistryEditor;
     .param p1, "faceName"    # Ljava/lang/String;
 
@@ -1840,7 +1840,7 @@
 .end method
 
 .method public static setWinComponentRegistryKeys(Ljava/io/File;Ljava/lang/String;Z)V
-    .locals 11
+    .registers 14
     .param p0, "systemRegFile"    # Ljava/io/File;
     .param p1, "identifier"    # Ljava/lang/String;
     .param p2, "useNative"    # Z
@@ -1868,7 +1868,7 @@
 
     move-result v8
 
-    if-eqz v8, :cond_1
+    if-eqz v8, :cond_4b
 
     .line 149
     new-instance v0, Lcom/winlator/core/WineRegistryEditor;
@@ -1887,10 +1887,10 @@
 
     .line 153
     .local v10, "key32":Ljava/lang/String;
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_38
 
     .line 154
-    :try_start_0
+    :try_start_23
     invoke-virtual {v0, v9, v6, v5}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 155
@@ -1908,64 +1908,64 @@
     .line 160
     invoke-virtual {v0, v7, v2, v1}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_0
+    goto :goto_3e
 
     .line 149
     .end local v8    # "key64":Ljava/lang/String;
     .end local v10    # "key32":Ljava/lang/String;
-    :catchall_0
+    :catchall_36
     move-exception v1
 
-    goto :goto_1
+    goto :goto_42
 
     .line 163
     .restart local v8    # "key64":Ljava/lang/String;
     .restart local v10    # "key32":Ljava/lang/String;
-    :cond_0
+    :cond_38
     invoke-virtual {v0, v9}, Lcom/winlator/core/WineRegistryEditor;->removeKey(Ljava/lang/String;)Z
 
     .line 164
     invoke-virtual {v0, v7}, Lcom/winlator/core/WineRegistryEditor;->removeKey(Ljava/lang/String;)Z
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_3e
+    .catchall {:try_start_23 .. :try_end_3e} :catchall_36
 
     .line 166
     .end local v8    # "key64":Ljava/lang/String;
     .end local v10    # "key32":Ljava/lang/String;
-    :goto_0
+    :goto_3e
     invoke-virtual {v0}, Lcom/winlator/core/WineRegistryEditor;->close()V
 
     .line 149
     .end local v0    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    goto :goto_6
+    goto :goto_7f
 
     .restart local v0    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :goto_1
-    :try_start_1
+    :goto_42
+    :try_start_42
     invoke-virtual {v0}, Lcom/winlator/core/WineRegistryEditor;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_45
+    .catchall {:try_start_42 .. :try_end_45} :catchall_46
 
-    goto :goto_2
+    goto :goto_4a
 
-    :catchall_1
+    :catchall_46
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_2
+    :goto_4a
     throw v1
 
     .line 168
     .end local v0    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :cond_1
+    :cond_4b
     const-string v1, "wmdecoder"
 
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_7f
 
     .line 169
     new-instance v1, Lcom/winlator/core/WineRegistryEditor;
@@ -1980,10 +1980,10 @@
 
     const/4 v4, 0x0
 
-    if-eqz p2, :cond_2
+    if-eqz p2, :cond_6c
 
     .line 171
-    :try_start_2
+    :try_start_5f
     const-string v0, "C:\\windows\\syswow64\\wmadmod.dll"
 
     invoke-virtual {v1, v3, v4, v0}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
@@ -1993,55 +1993,55 @@
 
     invoke-virtual {v1, v2, v4, v0}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_3
+    goto :goto_72
 
     .line 169
-    :catchall_2
+    :catchall_6a
     move-exception v0
 
-    goto :goto_4
+    goto :goto_76
 
     .line 175
-    :cond_2
+    :cond_6c
     invoke-virtual {v1, v3, v4, v0}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 176
     invoke-virtual {v1, v2, v4, v0}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_2
+    :try_end_72
+    .catchall {:try_start_5f .. :try_end_72} :catchall_6a
 
     .line 178
-    :goto_3
+    :goto_72
     invoke-virtual {v1}, Lcom/winlator/core/WineRegistryEditor;->close()V
 
-    goto :goto_6
+    goto :goto_7f
 
     .line 169
-    :goto_4
-    :try_start_3
+    :goto_76
+    :try_start_76
     invoke-virtual {v1}, Lcom/winlator/core/WineRegistryEditor;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_3
+    :try_end_79
+    .catchall {:try_start_76 .. :try_end_79} :catchall_7a
 
-    goto :goto_5
+    goto :goto_7e
 
-    :catchall_3
+    :catchall_7a
     move-exception v2
 
     invoke-virtual {v0, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_5
+    :goto_7e
     throw v0
 
     .line 180
     .end local v1    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :cond_3
-    :goto_6
+    :cond_7f
+    :goto_7f
     return-void
 .end method
 
 .method public static setWinVersion(Lcom/winlator/container/Container;I)V
-    .locals 17
+    .registers 19
     .param p0, "container"    # Lcom/winlator/container/Container;
     .param p1, "winVersionIdx"    # I
 
@@ -2080,13 +2080,13 @@
     .local v9, "currentBuild":Ljava/lang/String;
     iget-object v10, v8, Lcom/winlator/win32/WinVersions$WinVersion;->currentVersion:Ljava/lang/String;
 
-    if-eqz v10, :cond_0
+    if-eqz v10, :cond_23
 
     iget-object v10, v8, Lcom/winlator/win32/WinVersions$WinVersion;->currentVersion:Ljava/lang/String;
 
-    goto :goto_0
+    goto :goto_3b
 
-    :cond_0
+    :cond_23
     new-instance v10, Ljava/lang/StringBuilder;
 
     invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
@@ -2109,7 +2109,7 @@
 
     .line 308
     .local v10, "currentVersion":Ljava/lang/String;
-    :goto_0
+    :goto_3b
     new-instance v11, Ljava/io/File;
 
     invoke-virtual/range {p0 .. p0}, Lcom/winlator/container/Container;->getRootDir()Ljava/io/File;
@@ -2128,7 +2128,7 @@
 
     .line 310
     .local v12, "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :try_start_0
+    :try_start_4b
     const-string v13, "Software\\Microsoft\\Windows NT\\CurrentVersion"
 
     .line 311
@@ -2166,14 +2166,14 @@
     invoke-direct {v15}, Ljava/lang/StringBuilder;-><init>()V
 
     invoke-virtual {v15, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+    :try_end_6f
+    .catchall {:try_start_4b .. :try_end_6f} :catchall_b0
 
     move-object/from16 v16, v11
 
     .end local v11    # "systemRegFile":Ljava/io/File;
     .local v16, "systemRegFile":Ljava/io/File;
-    :try_start_1
+    :try_start_71
     iget-object v11, v8, Lcom/winlator/win32/WinVersions$WinVersion;->description:Ljava/lang/String;
 
     invoke-virtual {v15, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -2224,8 +2224,8 @@
     move-result-object v0
 
     invoke-virtual {v12, v13, v1, v0}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_a9
+    .catchall {:try_start_71 .. :try_end_a9} :catchall_ad
 
     .line 328
     .end local v13    # "key64":Ljava/lang/String;
@@ -2238,16 +2238,16 @@
 
     .line 309
     .restart local v12    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :catchall_0
+    :catchall_ad
     move-exception v0
 
     move-object v1, v0
 
-    goto :goto_1
+    goto :goto_b4
 
     .end local v16    # "systemRegFile":Ljava/io/File;
     .restart local v11    # "systemRegFile":Ljava/io/File;
-    :catchall_1
+    :catchall_b0
     move-exception v0
 
     move-object/from16 v16, v11
@@ -2256,27 +2256,27 @@
 
     .end local v11    # "systemRegFile":Ljava/io/File;
     .restart local v16    # "systemRegFile":Ljava/io/File;
-    :goto_1
-    :try_start_2
+    :goto_b4
+    :try_start_b4
     invoke-virtual {v12}, Lcom/winlator/core/WineRegistryEditor;->close()V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_2
+    :try_end_b7
+    .catchall {:try_start_b4 .. :try_end_b7} :catchall_b8
 
-    goto :goto_2
+    goto :goto_bd
 
-    :catchall_2
+    :catchall_b8
     move-exception v0
 
     move-object v2, v0
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_2
+    :goto_bd
     throw v1
 .end method
 
 .method private static setupSystemFonts(Lcom/winlator/core/WineRegistryEditor;)V
-    .locals 33
+    .registers 34
     .param p0, "registryEditor"    # Lcom/winlator/core/WineRegistryEditor;
 
     .line 332
@@ -2674,7 +2674,7 @@
 .end method
 
 .method public static unixToDOSPath(Ljava/lang/String;Lcom/winlator/container/Container;)Ljava/lang/String;
-    .locals 7
+    .registers 9
     .param p0, "unixPath"    # Ljava/lang/String;
     .param p1, "container"    # Lcom/winlator/container/Container;
 
@@ -2695,7 +2695,7 @@
 
     move-result-object v2
 
-    :goto_0
+    :goto_c
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
@@ -2706,7 +2706,7 @@
 
     nop
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_49
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -2722,7 +2722,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_47
 
     .line 253
     new-instance v2, Ljava/lang/StringBuilder;
@@ -2757,24 +2757,24 @@
     move-result-object v0
 
     .line 255
-    goto :goto_1
+    goto :goto_49
 
     .line 252
-    :cond_0
+    :cond_47
     nop
 
     .line 257
     .end local v3    # "drive":Lcom/winlator/container/Drive;
-    goto :goto_0
+    goto :goto_c
 
     .line 259
-    :cond_1
-    :goto_1
+    :cond_49
+    :goto_49
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_64
 
     .line 260
     const-string v2, "/.wine/drive_c"
@@ -2787,7 +2787,7 @@
     .local v2, "index":I
     const/4 v3, -0x1
 
-    if-eq v2, v3, :cond_2
+    if-eq v2, v3, :cond_64
 
     .line 262
     const-string v1, "C:"
@@ -2805,12 +2805,12 @@
 
     .line 267
     .end local v2    # "index":I
-    :cond_2
+    :cond_64
     invoke-virtual {v0, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v2
 
-    if-nez v2, :cond_3
+    if-nez v2, :cond_79
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -2825,7 +2825,7 @@
     move-result-object v0
 
     .line 268
-    :cond_3
+    :cond_79
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -2847,7 +2847,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_a1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -2862,12 +2862,12 @@
     move-result-object v0
 
     .line 270
-    :cond_4
+    :cond_a1
     return-object v0
 .end method
 
 .method public static updateWineprefix(Landroid/content/Context;Lcom/winlator/core/Callback;)V
-    .locals 7
+    .registers 9
     .param p0, "context"    # Landroid/content/Context;
 
     .line 183
@@ -2894,12 +2894,12 @@
 
     move-result v3
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_15
 
     invoke-virtual {v2}, Ljava/io/File;->mkdir()Z
 
     .line 188
-    :cond_0
+    :cond_15
     new-instance v3, Ljava/io/File;
 
     const-string v4, "/home/xuser/.wine/.update-timestamp"

@@ -13,7 +13,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/extensions/XInputExtension;SI)V
-    .locals 1
+    .registers 5
     .param p1, "xInputExtension"    # Lcom/winlator/xserver/extensions/XInputExtension;
     .param p2, "deviceId"    # S
     .param p3, "buttonCode"    # I
@@ -39,7 +39,7 @@
 
 # virtual methods
 .method public send(SLcom/winlator/xconnector/XOutputStream;)V
-    .locals 4
+    .registers 7
     .param p1, "sequenceNumber"    # S
     .param p2, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
 
@@ -50,7 +50,7 @@
 
     .line 25
     .local v0, "lock":Lcom/winlator/xconnector/XStreamLock;
-    :try_start_0
+    :try_start_4
     iget-byte v1, p0, Lcom/winlator/xserver/events/Event;->code:B
 
     invoke-virtual {p2, v1}, Lcom/winlator/xconnector/XOutputStream;->writeByte(B)V
@@ -111,39 +111,39 @@
     const/4 v1, 0x4
 
     invoke-virtual {p2, v1}, Lcom/winlator/xconnector/XOutputStream;->writePad(I)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_3f
+    .catchall {:try_start_4 .. :try_end_3f} :catchall_45
 
     .line 37
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_44
 
     invoke-interface {v0}, Lcom/winlator/xconnector/XStreamLock;->close()V
 
     .line 38
     .end local v0    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :cond_0
+    :cond_44
     return-void
 
     .line 24
     .restart local v0    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :catchall_0
+    :catchall_45
     move-exception v1
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_50
 
-    :try_start_1
+    :try_start_48
     invoke-interface {v0}, Lcom/winlator/xconnector/XStreamLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_4b
+    .catchall {:try_start_48 .. :try_end_4b} :catchall_4c
 
-    goto :goto_0
+    goto :goto_50
 
-    :catchall_1
+    :catchall_4c
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_1
-    :goto_0
+    :cond_50
+    :goto_50
     throw v1
 .end method

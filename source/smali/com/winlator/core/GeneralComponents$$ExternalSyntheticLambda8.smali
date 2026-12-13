@@ -22,7 +22,7 @@
 
 # direct methods
 .method public synthetic constructor <init>(Lcom/winlator/core/PreloaderDialog;Ljava/lang/String;Landroid/app/Activity;Lcom/winlator/core/GeneralComponents$Type;Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 0
+    .registers 7
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,7 +45,7 @@
 
 # virtual methods
 .method public final run()V
-    .locals 6
+    .registers 7
 
     .line 0
     iget-object v0, p0, Lcom/winlator/core/GeneralComponents$$ExternalSyntheticLambda8;->f$0:Lcom/winlator/core/PreloaderDialog;

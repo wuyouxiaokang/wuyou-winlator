@@ -9,7 +9,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Lcom/winlator/xserver/XServer;)V
-    .locals 8
+    .registers 11
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "xServer"    # Lcom/winlator/xserver/XServer;
 
@@ -76,7 +76,7 @@
 
 # virtual methods
 .method public getRenderer()Lcom/winlator/renderer/GLRenderer;
-    .locals 1
+    .registers 2
 
     .line 28
     iget-object v0, p0, Lcom/winlator/widget/XServerView;->renderer:Lcom/winlator/renderer/GLRenderer;

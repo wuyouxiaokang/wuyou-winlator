@@ -13,7 +13,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/textfield/TextInputLayout;)V
-    .locals 1
+    .registers 3
     .param p1, "textInputLayout"    # Lcom/google/android/material/textfield/TextInputLayout;
 
     .line 81
@@ -45,7 +45,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;
 
     .line 34
@@ -57,7 +57,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;)Landroid/text/TextWatcher;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;
 
     .line 34
@@ -67,7 +67,7 @@
 .end method
 
 .method private hasPasswordTransformation()Z
-    .locals 2
+    .registers 3
 
     .line 123
     iget-object v0, p0, Lcom/google/android/material/textfield/EndIconDelegate;->textInputLayout:Lcom/google/android/material/textfield/TextInputLayout;
@@ -78,7 +78,7 @@
 
     .line 124
     .local v0, "editText":Landroid/widget/EditText;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
     .line 125
     invoke-virtual {v0}, Landroid/widget/TextView;->getTransformationMethod()Landroid/text/method/TransformationMethod;
@@ -87,26 +87,26 @@
 
     instance-of v1, v1, Landroid/text/method/PasswordTransformationMethod;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_12
 
     const/4 v1, 0x1
 
-    goto :goto_0
+    goto :goto_13
 
-    :cond_0
+    :cond_12
     const/4 v1, 0x0
 
     .line 124
-    :goto_0
+    :goto_13
     return v1
 .end method
 
 .method private static isInputTypePassword(Landroid/widget/EditText;)Z
-    .locals 2
+    .registers 3
     .param p0, "editText"    # Landroid/widget/EditText;
 
     .line 129
-    if-eqz p0, :cond_1
+    if-eqz p0, :cond_24
 
     .line 130
     invoke-virtual {p0}, Landroid/widget/TextView;->getInputType()I
@@ -115,7 +115,7 @@
 
     const/16 v1, 0x10
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_22
 
     .line 131
     invoke-virtual {p0}, Landroid/widget/TextView;->getInputType()I
@@ -124,7 +124,7 @@
 
     const/16 v1, 0x80
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_22
 
     .line 132
     invoke-virtual {p0}, Landroid/widget/TextView;->getInputType()I
@@ -133,7 +133,7 @@
 
     const/16 v1, 0x90
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_22
 
     .line 133
     invoke-virtual {p0}, Landroid/widget/TextView;->getInputType()I
@@ -142,25 +142,25 @@
 
     const/16 v1, 0xe0
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_24
 
-    :cond_0
+    :cond_22
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_25
 
-    :cond_1
+    :cond_24
     const/4 v0, 0x0
 
     .line 129
-    :goto_0
+    :goto_25
     return v0
 .end method
 
 
 # virtual methods
 .method initialize()V
-    .locals 3
+    .registers 4
 
     .line 86
     iget-object v0, p0, Lcom/google/android/material/textfield/EndIconDelegate;->textInputLayout:Lcom/google/android/material/textfield/TextInputLayout;
@@ -232,7 +232,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_49
 
     .line 118
     invoke-static {}, Landroid/text/method/PasswordTransformationMethod;->getInstance()Landroid/text/method/PasswordTransformationMethod;
@@ -242,6 +242,6 @@
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTransformationMethod(Landroid/text/method/TransformationMethod;)V
 
     .line 120
-    :cond_0
+    :cond_49
     return-void
 .end method

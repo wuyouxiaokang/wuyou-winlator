@@ -23,7 +23,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/timepicker/ClockHandView;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/google/android/material/timepicker/ClockHandView;
 
     .line 142
@@ -37,7 +37,7 @@
 
 # virtual methods
 .method public onAnimationUpdate(Landroid/animation/ValueAnimator;)V
-    .locals 3
+    .registers 5
     .param p1, "animation"    # Landroid/animation/ValueAnimator;
 
     .line 145
@@ -57,6 +57,7 @@
 
     const/4 v2, 0x1
 
+    # invokes: Lcom/google/android/material/timepicker/ClockHandView;->setHandRotationInternal(FZ)V
     invoke-static {v1, v0, v2}, Lcom/google/android/material/timepicker/ClockHandView;->access$000(Lcom/google/android/material/timepicker/ClockHandView;FZ)V
 
     .line 147

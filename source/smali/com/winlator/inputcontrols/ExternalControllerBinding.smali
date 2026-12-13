@@ -11,7 +11,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 11
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -25,12 +25,12 @@
 .end method
 
 .method public static getKeyCodeForAxis(IB)I
-    .locals 1
+    .registers 3
     .param p0, "axis"    # I
     .param p1, "sign"    # B
 
     .line 77
-    sparse-switch p0, :sswitch_data_0
+    sparse-switch p0, :sswitch_data_2e
 
     .line 91
     const/4 v0, 0x0
@@ -38,106 +38,106 @@
     return v0
 
     .line 89
-    :sswitch_0
-    if-lez p1, :cond_0
+    :sswitch_5
+    if-lez p1, :cond_a
 
     const/16 v0, 0x14
 
-    goto :goto_0
+    goto :goto_c
 
-    :cond_0
+    :cond_a
     const/16 v0, 0x13
 
-    :goto_0
+    :goto_c
     return v0
 
     .line 87
-    :sswitch_1
-    if-lez p1, :cond_1
+    :sswitch_d
+    if-lez p1, :cond_12
 
     const/16 v0, 0x16
 
-    goto :goto_1
+    goto :goto_14
 
-    :cond_1
+    :cond_12
     const/16 v0, 0x15
 
-    :goto_1
+    :goto_14
     return v0
 
     .line 85
-    :sswitch_2
-    if-lez p1, :cond_2
+    :sswitch_15
+    if-lez p1, :cond_19
 
     const/4 v0, -0x7
 
-    goto :goto_2
+    goto :goto_1a
 
-    :cond_2
+    :cond_19
     const/4 v0, -0x8
 
-    :goto_2
+    :goto_1a
     return v0
 
     .line 83
-    :sswitch_3
-    if-lez p1, :cond_3
+    :sswitch_1b
+    if-lez p1, :cond_1f
 
     const/4 v0, -0x6
 
-    goto :goto_3
+    goto :goto_20
 
-    :cond_3
+    :cond_1f
     const/4 v0, -0x5
 
-    :goto_3
+    :goto_20
     return v0
 
     .line 81
-    :sswitch_4
-    if-lez p1, :cond_4
+    :sswitch_21
+    if-lez p1, :cond_25
 
     const/4 v0, -0x3
 
-    goto :goto_4
+    goto :goto_26
 
-    :cond_4
+    :cond_25
     const/4 v0, -0x4
 
-    :goto_4
+    :goto_26
     return v0
 
     .line 79
-    :sswitch_5
-    if-lez p1, :cond_5
+    :sswitch_27
+    if-lez p1, :cond_2b
 
     const/4 v0, -0x2
 
-    goto :goto_5
+    goto :goto_2c
 
-    :cond_5
+    :cond_2b
     const/4 v0, -0x1
 
-    :goto_5
+    :goto_2c
     return v0
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_2e
     .sparse-switch
-        0x0 -> :sswitch_5
-        0x1 -> :sswitch_4
-        0xb -> :sswitch_3
-        0xe -> :sswitch_2
-        0xf -> :sswitch_1
-        0x10 -> :sswitch_0
+        0x0 -> :sswitch_27
+        0x1 -> :sswitch_21
+        0xb -> :sswitch_1b
+        0xe -> :sswitch_15
+        0xf -> :sswitch_d
+        0x10 -> :sswitch_5
     .end sparse-switch
 .end method
 
 
 # virtual methods
 .method public getBinding()Lcom/winlator/inputcontrols/Binding;
-    .locals 1
+    .registers 2
 
     .line 32
     iget-object v0, p0, Lcom/winlator/inputcontrols/ExternalControllerBinding;->binding:Lcom/winlator/inputcontrols/Binding;
@@ -146,7 +146,7 @@
 .end method
 
 .method public getKeyCodeForAxis()I
-    .locals 1
+    .registers 2
 
     .line 24
     iget-short v0, p0, Lcom/winlator/inputcontrols/ExternalControllerBinding;->keyCode:S
@@ -155,7 +155,7 @@
 .end method
 
 .method public setBinding(Lcom/winlator/inputcontrols/Binding;)V
-    .locals 0
+    .registers 2
     .param p1, "binding"    # Lcom/winlator/inputcontrols/Binding;
 
     .line 36
@@ -166,7 +166,7 @@
 .end method
 
 .method public setKeyCode(I)V
-    .locals 1
+    .registers 3
     .param p1, "keyCode"    # I
 
     .line 28
@@ -179,7 +179,7 @@
 .end method
 
 .method public toJSONObject()Lorg/json/JSONObject;
-    .locals 3
+    .registers 4
 
     .line 41
     :try_start_0
@@ -205,15 +205,15 @@
     move-result-object v2
 
     invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_17
+    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_17} :catch_18
 
     .line 44
     return-object v0
 
     .line 46
     .end local v0    # "controllerBindingJSONObject":Lorg/json/JSONObject;
-    :catch_0
+    :catch_18
     move-exception v0
 
     .line 47
@@ -224,12 +224,12 @@
 .end method
 
 .method public toString()Ljava/lang/String;
-    .locals 3
+    .registers 4
 
     .line 54
     iget-short v0, p0, Lcom/winlator/inputcontrols/ExternalControllerBinding;->keyCode:S
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_34
 
     .line 72
     iget-short v0, p0, Lcom/winlator/inputcontrols/ExternalControllerBinding;->keyCode:S
@@ -257,62 +257,62 @@
     return-object v0
 
     .line 56
-    :pswitch_0
+    :pswitch_1c
     const-string v0, "AXIS X-"
 
     return-object v0
 
     .line 58
-    :pswitch_1
+    :pswitch_1f
     const-string v0, "AXIS X+"
 
     return-object v0
 
     .line 60
-    :pswitch_2
+    :pswitch_22
     const-string v0, "AXIS Y-"
 
     return-object v0
 
     .line 62
-    :pswitch_3
+    :pswitch_25
     const-string v0, "AXIS Y+"
 
     return-object v0
 
     .line 64
-    :pswitch_4
+    :pswitch_28
     const-string v0, "AXIS Z-"
 
     return-object v0
 
     .line 66
-    :pswitch_5
+    :pswitch_2b
     const-string v0, "AXIS Z+"
 
     return-object v0
 
     .line 68
-    :pswitch_6
+    :pswitch_2e
     const-string v0, "AXIS RZ-"
 
     return-object v0
 
     .line 70
-    :pswitch_7
+    :pswitch_31
     const-string v0, "AXIS RZ+"
 
     return-object v0
 
-    :pswitch_data_0
+    :pswitch_data_34
     .packed-switch -0x8
-        :pswitch_7
-        :pswitch_6
-        :pswitch_5
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_31
+        :pswitch_2e
+        :pswitch_2b
+        :pswitch_28
+        :pswitch_25
+        :pswitch_22
+        :pswitch_1f
+        :pswitch_1c
     .end packed-switch
 .end method

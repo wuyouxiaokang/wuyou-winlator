@@ -17,7 +17,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 5
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,7 +35,7 @@
 
 # virtual methods
 .method public addOnResourceLifecycleListener(Lcom/winlator/xserver/XResourceManager$OnResourceLifecycleListener;)V
-    .locals 1
+    .registers 3
     .param p1, "OnResourceLifecycleListener"    # Lcom/winlator/xserver/XResourceManager$OnResourceLifecycleListener;
 
     .line 15
@@ -48,7 +48,7 @@
 .end method
 
 .method public removeOnResourceLifecycleListener(Lcom/winlator/xserver/XResourceManager$OnResourceLifecycleListener;)V
-    .locals 1
+    .registers 3
     .param p1, "OnResourceLifecycleListener"    # Lcom/winlator/xserver/XResourceManager$OnResourceLifecycleListener;
 
     .line 19
@@ -61,7 +61,7 @@
 .end method
 
 .method public triggerOnCreateResourceListener(Lcom/winlator/xserver/XResource;)V
-    .locals 2
+    .registers 4
     .param p1, "resource"    # Lcom/winlator/xserver/XResource;
 
     .line 23
@@ -74,8 +74,8 @@
     add-int/lit8 v0, v0, -0x1
 
     .local v0, "i":I
-    :goto_0
-    if-ltz v0, :cond_0
+    :goto_8
+    if-ltz v0, :cond_18
 
     .line 24
     iget-object v1, p0, Lcom/winlator/xserver/XResourceManager;->onResourceLifecycleListeners:Ljava/util/ArrayList;
@@ -91,9 +91,9 @@
     .line 23
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_18
     nop
 
     .line 26
@@ -102,7 +102,7 @@
 .end method
 
 .method public triggerOnFreeResourceListener(Lcom/winlator/xserver/XResource;)V
-    .locals 2
+    .registers 4
     .param p1, "resource"    # Lcom/winlator/xserver/XResource;
 
     .line 29
@@ -115,8 +115,8 @@
     add-int/lit8 v0, v0, -0x1
 
     .local v0, "i":I
-    :goto_0
-    if-ltz v0, :cond_0
+    :goto_8
+    if-ltz v0, :cond_18
 
     .line 30
     iget-object v1, p0, Lcom/winlator/xserver/XResourceManager;->onResourceLifecycleListeners:Ljava/util/ArrayList;
@@ -132,9 +132,9 @@
     .line 29
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_18
     nop
 
     .line 32

@@ -13,7 +13,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 6
     invoke-direct {p0}, Lcom/winlator/renderer/effects/Effect;-><init>()V
@@ -35,7 +35,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/winlator/renderer/effects/ColorEffect;)F
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/renderer/effects/ColorEffect;
 
     .line 6
@@ -45,7 +45,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/winlator/renderer/effects/ColorEffect;)F
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/renderer/effects/ColorEffect;
 
     .line 6
@@ -55,7 +55,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/winlator/renderer/effects/ColorEffect;)F
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/renderer/effects/ColorEffect;
 
     .line 6
@@ -67,7 +67,7 @@
 
 # virtual methods
 .method public createMaterial()Lcom/winlator/renderer/material/ScreenMaterial;
-    .locals 4
+    .registers 5
 
     .line 13
     new-instance v0, Lcom/winlator/renderer/material/ShaderMaterial$Uniform;
@@ -102,7 +102,7 @@
 .end method
 
 .method public getBrightness()F
-    .locals 1
+    .registers 2
 
     .line 56
     iget v0, p0, Lcom/winlator/renderer/effects/ColorEffect;->brightness:F
@@ -111,7 +111,7 @@
 .end method
 
 .method public getContrast()F
-    .locals 1
+    .registers 2
 
     .line 64
     iget v0, p0, Lcom/winlator/renderer/effects/ColorEffect;->contrast:F
@@ -120,7 +120,7 @@
 .end method
 
 .method public getGamma()F
-    .locals 1
+    .registers 2
 
     .line 72
     iget v0, p0, Lcom/winlator/renderer/effects/ColorEffect;->gamma:F
@@ -129,7 +129,7 @@
 .end method
 
 .method public setBrightness(F)V
-    .locals 0
+    .registers 2
     .param p1, "brightness"    # F
 
     .line 60
@@ -140,7 +140,7 @@
 .end method
 
 .method public setContrast(F)V
-    .locals 0
+    .registers 2
     .param p1, "contrast"    # F
 
     .line 68
@@ -151,7 +151,7 @@
 .end method
 
 .method public setGamma(F)V
-    .locals 0
+    .registers 2
     .param p1, "gamma"    # F
 
     .line 76

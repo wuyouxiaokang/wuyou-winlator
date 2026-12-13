@@ -12,7 +12,7 @@
 
 # direct methods
 .method public synthetic constructor <init>(Lcom/winlator/xserver/ScreenInfo;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -25,7 +25,7 @@
 
 # virtual methods
 .method public final getValue()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 0
     iget-object v0, p0, Lcom/winlator/core/Win32AppWorkarounds$$ExternalSyntheticLambda5;->f$0:Lcom/winlator/xserver/ScreenInfo;

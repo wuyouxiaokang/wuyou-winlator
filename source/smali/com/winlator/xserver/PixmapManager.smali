@@ -15,7 +15,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 10
+    .registers 11
 
     .line 12
     invoke-direct {p0}, Lcom/winlator/xserver/XResourceManager;-><init>()V
@@ -115,7 +115,7 @@
 
 # virtual methods
 .method public createPixmap(Lcom/winlator/xserver/Drawable;)Lcom/winlator/xserver/Pixmap;
-    .locals 3
+    .registers 5
     .param p1, "drawable"    # Lcom/winlator/xserver/Drawable;
 
     .line 28
@@ -127,14 +127,14 @@
 
     move-result v0
 
-    if-ltz v0, :cond_0
+    if-ltz v0, :cond_c
 
     const/4 v0, 0x0
 
     return-object v0
 
     .line 29
-    :cond_0
+    :cond_c
     new-instance v0, Lcom/winlator/xserver/Pixmap;
 
     invoke-direct {v0, p1}, Lcom/winlator/xserver/Pixmap;-><init>(Lcom/winlator/xserver/Drawable;)V
@@ -155,7 +155,7 @@
 .end method
 
 .method public freePixmap(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 36
@@ -179,7 +179,7 @@
 .end method
 
 .method public getPixmap(I)Lcom/winlator/xserver/Pixmap;
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 24
@@ -195,7 +195,7 @@
 .end method
 
 .method public getVisual(I)Lcom/winlator/xserver/Visual;
-    .locals 5
+    .registers 7
     .param p1, "id"    # I
 
     .line 49
@@ -203,22 +203,22 @@
 
     iget v0, v0, Lcom/winlator/xserver/Visual;->id:I
 
-    if-ne p1, v0, :cond_0
+    if-ne p1, v0, :cond_9
 
     iget-object v0, p0, Lcom/winlator/xserver/PixmapManager;->visual:Lcom/winlator/xserver/Visual;
 
     return-object v0
 
     .line 50
-    :cond_0
+    :cond_9
     iget-object v0, p0, Lcom/winlator/xserver/PixmapManager;->supportedVisuals:[Lcom/winlator/xserver/Visual;
 
     array-length v1, v0
 
     const/4 v2, 0x0
 
-    :goto_0
-    if-ge v2, v1, :cond_2
+    :goto_d
+    if-ge v2, v1, :cond_1d
 
     aget-object v3, v0, v2
 
@@ -226,30 +226,30 @@
     .local v3, "visual":Lcom/winlator/xserver/Visual;
     iget v4, v3, Lcom/winlator/xserver/Visual;->id:I
 
-    if-ne p1, v4, :cond_1
+    if-ne p1, v4, :cond_1a
 
     iget-boolean v4, v3, Lcom/winlator/xserver/Visual;->displayable:Z
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_1a
 
     return-object v3
 
     .line 50
     .end local v3    # "visual":Lcom/winlator/xserver/Visual;
-    :cond_1
+    :cond_1a
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_d
 
     .line 53
-    :cond_2
+    :cond_1d
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method public getVisualForDepth(B)Lcom/winlator/xserver/Visual;
-    .locals 5
+    .registers 7
     .param p1, "depth"    # B
 
     .line 41
@@ -257,22 +257,22 @@
 
     iget-byte v0, v0, Lcom/winlator/xserver/Visual;->depth:B
 
-    if-ne p1, v0, :cond_0
+    if-ne p1, v0, :cond_9
 
     iget-object v0, p0, Lcom/winlator/xserver/PixmapManager;->visual:Lcom/winlator/xserver/Visual;
 
     return-object v0
 
     .line 42
-    :cond_0
+    :cond_9
     iget-object v0, p0, Lcom/winlator/xserver/PixmapManager;->supportedVisuals:[Lcom/winlator/xserver/Visual;
 
     array-length v1, v0
 
     const/4 v2, 0x0
 
-    :goto_0
-    if-ge v2, v1, :cond_2
+    :goto_d
+    if-ge v2, v1, :cond_19
 
     aget-object v3, v0, v2
 
@@ -280,26 +280,26 @@
     .local v3, "visual":Lcom/winlator/xserver/Visual;
     iget-byte v4, v3, Lcom/winlator/xserver/Visual;->depth:B
 
-    if-ne p1, v4, :cond_1
+    if-ne p1, v4, :cond_16
 
     return-object v3
 
     .line 42
     .end local v3    # "visual":Lcom/winlator/xserver/Visual;
-    :cond_1
+    :cond_16
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_d
 
     .line 45
-    :cond_2
+    :cond_19
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method public getWindowIcon(Lcom/winlator/xserver/Window;)Landroid/graphics/Bitmap;
-    .locals 5
+    .registers 7
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 57
@@ -321,40 +321,40 @@
     .local v1, "maskPixmapId":I
     const/4 v2, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     invoke-virtual {p0, v0}, Lcom/winlator/xserver/PixmapManager;->getPixmap(I)Lcom/winlator/xserver/Pixmap;
 
     move-result-object v3
 
-    goto :goto_0
+    goto :goto_15
 
-    :cond_0
+    :cond_14
     move-object v3, v2
 
     .line 60
     .local v3, "colorPixmap":Lcom/winlator/xserver/Pixmap;
-    :goto_0
-    if-eqz v1, :cond_1
+    :goto_15
+    if-eqz v1, :cond_1c
 
     invoke-virtual {p0, v1}, Lcom/winlator/xserver/PixmapManager;->getPixmap(I)Lcom/winlator/xserver/Pixmap;
 
     move-result-object v4
 
-    goto :goto_1
+    goto :goto_1d
 
-    :cond_1
+    :cond_1c
     move-object v4, v2
 
     .line 61
     .local v4, "maskPixmap":Lcom/winlator/xserver/Pixmap;
-    :goto_1
-    if-eqz v3, :cond_2
+    :goto_1d
+    if-eqz v3, :cond_23
 
     invoke-virtual {v3, v4}, Lcom/winlator/xserver/Pixmap;->toBitmap(Lcom/winlator/xserver/Pixmap;)Landroid/graphics/Bitmap;
 
     move-result-object v2
 
-    :cond_2
+    :cond_23
     return-object v2
 .end method

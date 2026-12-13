@@ -25,7 +25,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/InputControlsFragment;Ljava/util/ArrayList;)V
-    .locals 0
+    .registers 3
     .param p1, "this$0"    # Lcom/winlator/InputControlsFragment;
 
     .line 287
@@ -41,7 +41,7 @@
 
 # virtual methods
 .method public onItemSelected(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
-    .locals 3
+    .registers 9
     .param p2, "view"    # Landroid/view/View;
     .param p3, "position"    # I
     .param p4, "id"    # J
@@ -50,7 +50,7 @@
     .local p1, "parent":Landroid/widget/AdapterView;, "Landroid/widget/AdapterView<*>;"
     iget-object v0, p0, Lcom/winlator/InputControlsFragment$1;->this$0:Lcom/winlator/InputControlsFragment;
 
-    if-lez p3, :cond_0
+    if-lez p3, :cond_f
 
     iget-object v1, p0, Lcom/winlator/InputControlsFragment$1;->val$profiles:Ljava/util/ArrayList;
 
@@ -62,17 +62,19 @@
 
     check-cast v1, Lcom/winlator/inputcontrols/ControlsProfile;
 
-    goto :goto_0
+    goto :goto_10
 
-    :cond_0
+    :cond_f
     const/4 v1, 0x0
 
-    :goto_0
+    :goto_10
+    # setter for: Lcom/winlator/InputControlsFragment;->currentProfile:Lcom/winlator/inputcontrols/ControlsProfile;
     invoke-static {v0, v1}, Lcom/winlator/InputControlsFragment;->access$002(Lcom/winlator/InputControlsFragment;Lcom/winlator/inputcontrols/ControlsProfile;)Lcom/winlator/inputcontrols/ControlsProfile;
 
     .line 291
     iget-object v0, p0, Lcom/winlator/InputControlsFragment$1;->this$0:Lcom/winlator/InputControlsFragment;
 
+    # getter for: Lcom/winlator/InputControlsFragment;->updateLayout:Ljava/lang/Runnable;
     invoke-static {v0}, Lcom/winlator/InputControlsFragment;->access$100(Lcom/winlator/InputControlsFragment;)Ljava/lang/Runnable;
 
     move-result-object v0
@@ -84,7 +86,7 @@
 .end method
 
 .method public onNothingSelected(Landroid/widget/AdapterView;)V
-    .locals 0
+    .registers 2
 
     .line 295
     .local p1, "parent":Landroid/widget/AdapterView;, "Landroid/widget/AdapterView<*>;"

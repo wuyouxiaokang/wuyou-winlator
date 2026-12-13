@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$-yi_ofvItr4dEUusdbI0en_c--8(Ljava/io/File;Lcom/winlator/MainActivity;Lcom/winlator/core/DownloadProgressDialog;Lcom/winlator/xenvironment/RootFS;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-static {p0, p1, p2, p3}, Lcom/winlator/xenvironment/RootFSInstaller;->lambda$install$2(Ljava/io/File;Lcom/winlator/MainActivity;Lcom/winlator/core/DownloadProgressDialog;Lcom/winlator/xenvironment/RootFS;)V
@@ -14,7 +14,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$Dzd9CgAVDz2ByBfp9d5pVKeppls(Ljava/util/concurrent/atomic/AtomicLong;JLcom/winlator/MainActivity;Lcom/winlator/core/DownloadProgressDialog;Ljava/io/File;J)Ljava/io/File;
-    .locals 0
+    .registers 8
 
     .line 0
     invoke-static/range {p0 .. p7}, Lcom/winlator/xenvironment/RootFSInstaller;->lambda$install$1(Ljava/util/concurrent/atomic/AtomicLong;JLcom/winlator/MainActivity;Lcom/winlator/core/DownloadProgressDialog;Ljava/io/File;J)Ljava/io/File;
@@ -25,7 +25,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$EMpuVNxdUto2RkVYNVIp7YmlFlI(Lcom/winlator/core/DownloadProgressDialog;I)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/xenvironment/RootFSInstaller;->lambda$install$0(Lcom/winlator/core/DownloadProgressDialog;I)V
@@ -34,7 +34,7 @@
 .end method
 
 .method private static clearOptDir(Ljava/io/File;)V
-    .locals 6
+    .registers 7
     .param p0, "optDir"    # Ljava/io/File;
 
     .line 86
@@ -44,17 +44,17 @@
 
     .line 87
     .local v0, "files":[Ljava/io/File;
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_20
 
     .line 88
     array-length v1, v0
 
     const/4 v2, 0x0
 
-    :goto_0
+    :goto_8
     nop
 
-    if-ge v2, v1, :cond_1
+    if-ge v2, v1, :cond_20
 
     aget-object v3, v0, v2
 
@@ -70,28 +70,28 @@
 
     move-result v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_1a
 
-    goto :goto_1
+    goto :goto_1d
 
     .line 90
-    :cond_0
+    :cond_1a
     invoke-static {v3}, Lcom/winlator/core/FileUtils;->delete(Ljava/io/File;)Z
 
     .line 88
     .end local v3    # "file":Ljava/io/File;
-    :goto_1
+    :goto_1d
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_8
 
     .line 93
-    :cond_1
+    :cond_20
     return-void
 .end method
 
 .method private static clearRootDir(Ljava/io/File;)V
-    .locals 7
+    .registers 8
     .param p0, "rootDir"    # Ljava/io/File;
 
     .line 96
@@ -99,7 +99,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_3e
 
     .line 97
     invoke-virtual {p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
@@ -108,17 +108,17 @@
 
     .line 98
     .local v0, "files":[Ljava/io/File;
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_3d
 
     .line 99
     array-length v1, v0
 
     const/4 v2, 0x0
 
-    :goto_0
+    :goto_e
     nop
 
-    if-ge v2, v1, :cond_3
+    if-ge v2, v1, :cond_3d
 
     aget-object v3, v0, v2
 
@@ -128,7 +128,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_37
 
     .line 101
     invoke-virtual {v3}, Ljava/io/File;->getName()Ljava/lang/String;
@@ -145,55 +145,55 @@
 
     const-string v6, "opt"
 
-    if-nez v5, :cond_0
+    if-nez v5, :cond_2d
 
     invoke-virtual {v4, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_1
+    if-eqz v5, :cond_37
 
     .line 103
-    :cond_0
+    :cond_2d
     invoke-virtual {v4, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_3a
 
     invoke-static {v3}, Lcom/winlator/xenvironment/RootFSInstaller;->clearOptDir(Ljava/io/File;)V
 
-    goto :goto_1
+    goto :goto_3a
 
     .line 107
     .end local v4    # "name":Ljava/lang/String;
-    :cond_1
+    :cond_37
     invoke-static {v3}, Lcom/winlator/core/FileUtils;->delete(Ljava/io/File;)Z
 
     .line 99
     .end local v3    # "file":Ljava/io/File;
-    :cond_2
-    :goto_1
+    :cond_3a
+    :goto_3a
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_e
 
     .line 110
     .end local v0    # "files":[Ljava/io/File;
-    :cond_3
-    goto :goto_2
+    :cond_3d
+    goto :goto_41
 
     .line 111
-    :cond_4
+    :cond_3e
     invoke-virtual {p0}, Ljava/io/File;->mkdirs()Z
 
     .line 112
-    :goto_2
+    :goto_41
     return-void
 .end method
 
 .method public static install(Lcom/winlator/MainActivity;)V
-    .locals 5
+    .registers 6
     .param p0, "activity"    # Lcom/winlator/MainActivity;
 
     .line 48
@@ -241,7 +241,7 @@
 .end method
 
 .method public static installIfNeeded(Lcom/winlator/MainActivity;)V
-    .locals 3
+    .registers 4
     .param p0, "activity"    # Lcom/winlator/MainActivity;
 
     .line 81
@@ -255,7 +255,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_12
 
     invoke-virtual {v0}, Lcom/winlator/xenvironment/RootFS;->getVersion()I
 
@@ -263,18 +263,18 @@
 
     const/16 v2, 0x17
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_15
 
-    :cond_0
+    :cond_12
     invoke-static {p0}, Lcom/winlator/xenvironment/RootFSInstaller;->install(Lcom/winlator/MainActivity;)V
 
     .line 83
-    :cond_1
+    :cond_15
     return-void
 .end method
 
 .method private static synthetic lambda$install$0(Lcom/winlator/core/DownloadProgressDialog;I)V
-    .locals 0
+    .registers 2
     .param p0, "dialog"    # Lcom/winlator/core/DownloadProgressDialog;
     .param p1, "progress"    # I
 
@@ -285,7 +285,7 @@
 .end method
 
 .method private static synthetic lambda$install$1(Ljava/util/concurrent/atomic/AtomicLong;JLcom/winlator/MainActivity;Lcom/winlator/core/DownloadProgressDialog;Ljava/io/File;J)Ljava/io/File;
-    .locals 4
+    .registers 12
     .param p0, "totalSizeRef"    # Ljava/util/concurrent/atomic/AtomicLong;
     .param p1, "contentLength"    # J
     .param p3, "activity"    # Lcom/winlator/MainActivity;
@@ -298,7 +298,7 @@
 
     cmp-long v0, p6, v0
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_19
 
     .line 63
     invoke-virtual {p0, p6, p7}, Ljava/util/concurrent/atomic/AtomicLong;->addAndGet(J)J
@@ -330,12 +330,12 @@
     .line 67
     .end local v0    # "totalSize":J
     .end local v2    # "progress":I
-    :cond_0
+    :cond_19
     return-object p5
 .end method
 
 .method private static synthetic lambda$install$2(Ljava/io/File;Lcom/winlator/MainActivity;Lcom/winlator/core/DownloadProgressDialog;Lcom/winlator/xenvironment/RootFS;)V
-    .locals 11
+    .registers 15
     .param p0, "rootDir"    # Ljava/io/File;
     .param p1, "activity"    # Lcom/winlator/MainActivity;
     .param p2, "dialog"    # Lcom/winlator/core/DownloadProgressDialog;
@@ -381,7 +381,7 @@
 
     .line 70
     .local v0, "success":Z
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_2a
 
     .line 71
     const/16 v1, 0x17
@@ -391,16 +391,16 @@
     .line 72
     invoke-static {p1}, Lcom/winlator/xenvironment/RootFSInstaller;->resetContainerRFSVersions(Landroid/content/Context;)V
 
-    goto :goto_0
+    goto :goto_30
 
     .line 74
-    :cond_0
+    :cond_2a
     const v1, 0x7f100196
 
     invoke-static {p1, v1}, Lcom/winlator/core/AppUtils;->showToast(Landroid/content/Context;I)Landroid/widget/Toast;
 
     .line 76
-    :goto_0
+    :goto_30
     invoke-virtual {p2}, Lcom/winlator/core/DownloadProgressDialog;->closeOnUiThread()V
 
     .line 77
@@ -408,7 +408,7 @@
 .end method
 
 .method private static resetContainerRFSVersions(Landroid/content/Context;)V
-    .locals 8
+    .registers 9
     .param p0, "context"    # Landroid/content/Context;
 
     .line 34
@@ -426,12 +426,12 @@
 
     move-result-object v1
 
-    :goto_0
+    :goto_d
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_46
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -459,13 +459,13 @@
 
     move-result v6
 
-    if-nez v6, :cond_0
+    if-nez v6, :cond_3e
 
     invoke-static {v5}, Lcom/winlator/core/WineInfo;->isMainWineVersion(Ljava/lang/String;)Z
 
     move-result v6
 
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_3e
 
     invoke-static {v4}, Ljava/lang/Short;->parseShort(Ljava/lang/String;)S
 
@@ -473,7 +473,7 @@
 
     const/16 v7, 0x10
 
-    if-gt v6, v7, :cond_0
+    if-gt v6, v7, :cond_3e
 
     .line 39
     const-string v6, "wineprefixNeedsUpdate"
@@ -483,7 +483,7 @@
     invoke-virtual {v2, v6, v7}, Lcom/winlator/container/Container;->putExtra(Ljava/lang/String;Ljava/lang/Object;)V
 
     .line 42
-    :cond_0
+    :cond_3e
     const/4 v6, 0x0
 
     invoke-virtual {v2, v3, v6}, Lcom/winlator/container/Container;->putExtra(Ljava/lang/String;Ljava/lang/Object;)V
@@ -495,9 +495,9 @@
     .end local v2    # "container":Lcom/winlator/container/Container;
     .end local v4    # "rfsVersion":Ljava/lang/String;
     .end local v5    # "wineVersion":Ljava/lang/String;
-    goto :goto_0
+    goto :goto_d
 
     .line 45
-    :cond_1
+    :cond_46
     return-void
 .end method

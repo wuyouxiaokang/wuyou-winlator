@@ -11,7 +11,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/google/android/material/progressindicator/BaseProgressIndicatorSpec;)V
-    .locals 0
+    .registers 2
 
     .line 30
     .local p0, "this":Lcom/google/android/material/progressindicator/DrawingDelegate;, "Lcom/google/android/material/progressindicator/DrawingDelegate<TS;>;"
@@ -43,7 +43,7 @@
 .end method
 
 .method protected registerDrawable(Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;)V
-    .locals 0
+    .registers 2
     .param p1, "drawable"    # Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;
 
     .line 85
@@ -55,7 +55,7 @@
 .end method
 
 .method validateSpecAndAdjustCanvas(Landroid/graphics/Canvas;F)V
-    .locals 1
+    .registers 4
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "trackThicknessFraction"    # F
 

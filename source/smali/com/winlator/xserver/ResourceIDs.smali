@@ -11,7 +11,7 @@
 
 # direct methods
 .method public constructor <init>(I)V
-    .locals 5
+    .registers 7
     .param p1, "maxClients"    # I
 
     .line 11
@@ -39,16 +39,16 @@
 
     const/4 v2, 0x1
 
-    if-ne v1, v2, :cond_0
+    if-ne v1, v2, :cond_1a
 
     add-int/lit8 v1, v0, -0x1
 
-    goto :goto_0
+    goto :goto_1b
 
-    :cond_0
+    :cond_1a
     move v1, v0
 
-    :goto_0
+    :goto_1b
     move v0, v1
 
     .line 14
@@ -66,8 +66,8 @@
     const/4 v2, 0x1
 
     .local v2, "i":I
-    :goto_1
-    if-ge v2, p1, :cond_1
+    :goto_24
+    if-ge v2, p1, :cond_34
 
     iget-object v3, p0, Lcom/winlator/xserver/ResourceIDs;->idBases:Landroidx/collection/ArraySet;
 
@@ -81,29 +81,29 @@
 
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_1
+    goto :goto_24
 
     .line 17
     .end local v2    # "i":I
-    :cond_1
+    :cond_34
     return-void
 .end method
 
 
 # virtual methods
 .method public declared-synchronized free(Ljava/lang/Integer;)V
-    .locals 1
+    .registers 3
     .param p1, "idBase"    # Ljava/lang/Integer;
 
     monitor-enter p0
 
     .line 32
-    :try_start_0
+    :try_start_1
     iget-object v0, p0, Lcom/winlator/xserver/ResourceIDs;->idBases:Landroidx/collection/ArraySet;
 
     invoke-virtual {v0, p1}, Landroidx/collection/ArraySet;->add(Ljava/lang/Object;)Z
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_6
+    .catchall {:try_start_1 .. :try_end_6} :catchall_8
 
     .line 33
     monitor-exit p0
@@ -113,7 +113,7 @@
     .line 31
     .end local p0    # "this":Lcom/winlator/xserver/ResourceIDs;
     .end local p1    # "idBase":Ljava/lang/Integer;
-    :catchall_0
+    :catchall_8
     move-exception p1
 
     monitor-exit p0
@@ -122,27 +122,27 @@
 .end method
 
 .method public declared-synchronized get()Ljava/lang/Integer;
-    .locals 3
+    .registers 4
 
     monitor-enter p0
 
     .line 20
-    :try_start_0
+    :try_start_1
     iget-object v0, p0, Lcom/winlator/xserver/ResourceIDs;->idBases:Landroidx/collection/ArraySet;
 
     invoke-virtual {v0}, Landroidx/collection/ArraySet;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
     const/4 v0, -0x1
 
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_e
+    .catchall {:try_start_1 .. :try_end_e} :catchall_10
 
     monitor-exit p0
 
@@ -150,14 +150,14 @@
 
     .line 19
     .end local p0    # "this":Lcom/winlator/xserver/ResourceIDs;
-    :catchall_0
+    :catchall_10
     move-exception v0
 
-    goto :goto_0
+    goto :goto_2b
 
     .line 21
-    :cond_0
-    :try_start_1
+    :cond_12
+    :try_start_12
     iget-object v0, p0, Lcom/winlator/xserver/ResourceIDs;->idBases:Landroidx/collection/ArraySet;
 
     invoke-virtual {v0}, Landroidx/collection/ArraySet;->iterator()Ljava/util/Iterator;
@@ -184,8 +184,8 @@
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v2
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_29
+    .catchall {:try_start_12 .. :try_end_29} :catchall_10
 
     monitor-exit p0
 
@@ -194,14 +194,14 @@
     .line 19
     .end local v0    # "iter":Ljava/util/Iterator;, "Ljava/util/Iterator<Ljava/lang/Integer;>;"
     .end local v1    # "idBase":I
-    :goto_0
+    :goto_2b
     monitor-exit p0
 
     throw v0
 .end method
 
 .method public isInInterval(II)Z
-    .locals 2
+    .registers 5
     .param p1, "value"    # I
     .param p2, "idBase"    # I
 
@@ -214,15 +214,15 @@
 
     or-int/2addr v1, p2
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_a
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_a
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_b
     return v0
 .end method

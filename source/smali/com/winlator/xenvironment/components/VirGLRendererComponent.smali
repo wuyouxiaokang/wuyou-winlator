@@ -17,7 +17,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 25
     const-string v0, "virglrenderer"
@@ -29,7 +29,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/xserver/XServer;Lcom/winlator/xconnector/UnixSocketConfig;)V
-    .locals 0
+    .registers 3
     .param p1, "xServer"    # Lcom/winlator/xserver/XServer;
     .param p2, "socketConfig"    # Lcom/winlator/xconnector/UnixSocketConfig;
 
@@ -50,11 +50,9 @@
 .end method
 
 .method private flushFrontbuffer(II)V
-    .locals 6
+    .registers 9
     .param p1, "drawableId"    # I
     .param p2, "framebuffer"    # I
-    .annotation build Landroidx/annotation/Keep;
-    .end annotation
 
     .line 76
     iget-object v0, p0, Lcom/winlator/xenvironment/components/VirGLRendererComponent;->xServer:Lcom/winlator/xserver/XServer;
@@ -67,12 +65,12 @@
 
     .line 77
     .local v0, "drawable":Lcom/winlator/xserver/Drawable;
-    if-nez v0, :cond_0
+    if-nez v0, :cond_b
 
     return-void
 
     .line 79
-    :cond_0
+    :cond_b
     iget-object v1, v0, Lcom/winlator/xserver/Drawable;->renderLock:Ljava/lang/Object;
 
     monitor-enter v1
@@ -80,7 +78,7 @@
     .line 80
     const/4 v2, 0x0
 
-    :try_start_0
+    :try_start_f
     invoke-virtual {v0, v2}, Lcom/winlator/xserver/Drawable;->setData(Ljava/nio/ByteBuffer;)V
 
     .line 81
@@ -109,8 +107,8 @@
     .line 85
     .end local v2    # "texture":Lcom/winlator/renderer/Texture;
     monitor-exit v1
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_28
+    .catchall {:try_start_f .. :try_end_28} :catchall_32
 
     .line 87
     invoke-virtual {v0}, Lcom/winlator/xserver/Drawable;->getOnDrawListener()Ljava/lang/Runnable;
@@ -119,23 +117,23 @@
 
     .line 88
     .local v1, "onDrawListener":Ljava/lang/Runnable;
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_31
 
     invoke-interface {v1}, Ljava/lang/Runnable;->run()V
 
     .line 89
-    :cond_1
+    :cond_31
     return-void
 
     .line 85
     .end local v1    # "onDrawListener":Ljava/lang/Runnable;
-    :catchall_0
+    :catchall_32
     move-exception v2
 
-    :try_start_1
+    :try_start_33
     monitor-exit v1
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_34
+    .catchall {:try_start_33 .. :try_end_34} :catchall_32
 
     throw v2
 .end method
@@ -147,10 +145,8 @@
 .end method
 
 .method private killConnection(I)V
-    .locals 2
+    .registers 4
     .param p1, "fd"    # I
-    .annotation build Landroidx/annotation/Keep;
-    .end annotation
 
     .line 52
     iget-object v0, p0, Lcom/winlator/xenvironment/components/VirGLRendererComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
@@ -170,7 +166,7 @@
 
 # virtual methods
 .method public handleConnectionShutdown(Lcom/winlator/xconnector/ConnectedClient;)V
-    .locals 2
+    .registers 4
     .param p1, "client"    # Lcom/winlator/xconnector/ConnectedClient;
 
     .line 57
@@ -193,7 +189,7 @@
 .end method
 
 .method public handleNewConnection(Lcom/winlator/xconnector/ConnectedClient;)V
-    .locals 3
+    .registers 5
     .param p1, "client"    # Lcom/winlator/xconnector/ConnectedClient;
 
     .line 63
@@ -216,7 +212,7 @@
 .end method
 
 .method public handleRequest(Lcom/winlator/xconnector/ConnectedClient;)Z
-    .locals 3
+    .registers 5
     .param p1, "client"    # Lcom/winlator/xconnector/ConnectedClient;
 
     .line 69
@@ -241,17 +237,17 @@
 .end method
 
 .method public start()V
-    .locals 2
+    .registers 3
 
     .line 35
     iget-object v0, p0, Lcom/winlator/xenvironment/components/VirGLRendererComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_5
 
     return-void
 
     .line 36
-    :cond_0
+    :cond_5
     new-instance v0, Lcom/winlator/xconnector/XConnectorEpoll;
 
     iget-object v1, p0, Lcom/winlator/xenvironment/components/VirGLRendererComponent;->socketConfig:Lcom/winlator/xconnector/UnixSocketConfig;
@@ -282,12 +278,12 @@
 .end method
 
 .method public stop()V
-    .locals 1
+    .registers 2
 
     .line 44
     iget-object v0, p0, Lcom/winlator/xenvironment/components/VirGLRendererComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     .line 45
     iget-object v0, p0, Lcom/winlator/xenvironment/components/VirGLRendererComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
@@ -300,6 +296,6 @@
     iput-object v0, p0, Lcom/winlator/xenvironment/components/VirGLRendererComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
 
     .line 48
-    :cond_0
+    :cond_c
     return-void
 .end method

@@ -18,7 +18,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$3nSCa6bsJng9bB7xCCy_NB63tzo(Ljava/io/File;Ljava/lang/String;)Z
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/core/ProcessHelper;->lambda$getChildProcesses$2(Ljava/io/File;Ljava/lang/String;)Z
@@ -29,7 +29,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$5Z46QKzM08ejExfPIOoQLnh9h_A(Ljava/io/InputStream;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-static {p0}, Lcom/winlator/core/ProcessHelper;->lambda$createDebugThread$0(Ljava/io/InputStream;)V
@@ -38,7 +38,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$k9SeqXbiUnM4QCw_t6149diRnu0(Ljava/lang/Process;Lcom/winlator/core/Callback;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/core/ProcessHelper;->lambda$createWaitForThread$1(Ljava/lang/Process;Lcom/winlator/core/Callback;)V
@@ -47,7 +47,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 29
     new-instance v0, Ljava/util/ArrayList;
@@ -60,7 +60,7 @@
 .end method
 
 .method public static addDebugCallback(Lcom/winlator/core/Callback;)V
-    .locals 2
+    .registers 3
 
     .line 130
     .local p0, "callback":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Ljava/lang/String;>;"
@@ -69,45 +69,45 @@
     monitor-enter v0
 
     .line 131
-    :try_start_0
+    :try_start_3
     sget-object v1, Lcom/winlator/core/ProcessHelper;->debugCallbacks:Ljava/util/ArrayList;
 
     invoke-virtual {v1, p0}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_13
 
     sget-object v1, Lcom/winlator/core/ProcessHelper;->debugCallbacks:Ljava/util/ArrayList;
 
     invoke-virtual {v1, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    goto :goto_0
+    goto :goto_13
 
     .line 132
-    :catchall_0
+    :catchall_11
     move-exception v1
 
-    goto :goto_1
+    goto :goto_15
 
-    :cond_0
-    :goto_0
+    :cond_13
+    :goto_13
     monitor-exit v0
 
     .line 133
     return-void
 
     .line 132
-    :goto_1
+    :goto_15
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_16
+    .catchall {:try_start_3 .. :try_end_16} :catchall_11
 
     throw v1
 .end method
 
 .method private static createDebugThread(Ljava/io/InputStream;)V
-    .locals 2
+    .registers 3
     .param p0, "inputStream"    # Ljava/io/InputStream;
 
     .line 97
@@ -126,7 +126,7 @@
 .end method
 
 .method private static createWaitForThread(Ljava/lang/Process;Lcom/winlator/core/Callback;)V
-    .locals 2
+    .registers 4
     .param p0, "process"    # Ljava/lang/Process;
 
     .line 114
@@ -146,7 +146,7 @@
 .end method
 
 .method public static exec(Ljava/lang/String;Lcom/winlator/core/EnvVars;Ljava/io/File;)I
-    .locals 1
+    .registers 4
     .param p0, "command"    # Ljava/lang/String;
     .param p1, "envVars"    # Lcom/winlator/core/EnvVars;
     .param p2, "workingDir"    # Ljava/io/File;
@@ -162,7 +162,7 @@
 .end method
 
 .method public static exec(Ljava/lang/String;Lcom/winlator/core/EnvVars;Ljava/io/File;Lcom/winlator/core/Callback;)I
-    .locals 7
+    .registers 11
     .param p0, "command"    # Ljava/lang/String;
     .param p1, "envVars"    # Lcom/winlator/core/EnvVars;
     .param p2, "workingDir"    # Ljava/io/File;
@@ -173,7 +173,7 @@
 
     .line 73
     .local v0, "pid":I
-    :try_start_0
+    :try_start_1
     new-instance v1, Ljava/lang/ProcessBuilder;
 
     invoke-static {p0}, Lcom/winlator/core/ProcessHelper;->splitCommand(Ljava/lang/String;)[Ljava/lang/String;
@@ -196,7 +196,7 @@
 
     const/4 v3, 0x1
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_28
 
     new-instance v2, Ljava/io/File;
 
@@ -210,19 +210,19 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/ProcessBuilder;->redirectErrorStream(Z)Ljava/lang/ProcessBuilder;
 
-    goto :goto_0
+    goto :goto_28
 
     .line 92
     .end local v1    # "processBuilder":Ljava/lang/ProcessBuilder;
-    :catch_0
+    :catch_26
     move-exception v1
 
-    goto :goto_2
+    goto :goto_79
 
     .line 76
     .restart local v1    # "processBuilder":Ljava/lang/ProcessBuilder;
-    :cond_0
-    :goto_0
+    :cond_28
+    :goto_28
     invoke-virtual {v1}, Ljava/lang/ProcessBuilder;->environment()Ljava/util/Map;
 
     move-result-object v2
@@ -233,12 +233,12 @@
 
     move-result-object v4
 
-    :goto_1
+    :goto_30
     invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v5
 
-    if-eqz v5, :cond_1
+    if-eqz v5, :cond_44
 
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -253,11 +253,11 @@
 
     invoke-interface {v2, v5, v6}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    goto :goto_1
+    goto :goto_30
 
     .line 79
     .end local v5    # "name":Ljava/lang/String;
-    :cond_1
+    :cond_44
     invoke-virtual {v1}, Ljava/lang/ProcessBuilder;->start()Ljava/lang/Process;
 
     move-result-object v4
@@ -297,7 +297,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_2
+    if-nez v3, :cond_74
 
     .line 86
     invoke-virtual {v4}, Ljava/lang/Process;->getInputStream()Ljava/io/InputStream;
@@ -314,20 +314,20 @@
     invoke-static {v3}, Lcom/winlator/core/ProcessHelper;->createDebugThread(Ljava/io/InputStream;)V
 
     .line 90
-    :cond_2
-    if-eqz p3, :cond_3
+    :cond_74
+    if-eqz p3, :cond_79
 
     invoke-static {v4, p3}, Lcom/winlator/core/ProcessHelper;->createWaitForThread(Ljava/lang/Process;Lcom/winlator/core/Callback;)V
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_79
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_79} :catch_26
 
     .line 92
     .end local v1    # "processBuilder":Ljava/lang/ProcessBuilder;
     .end local v2    # "environment":Ljava/util/Map;, "Ljava/util/Map<Ljava/lang/String;Ljava/lang/String;>;"
     .end local v4    # "process":Ljava/lang/Process;
     .end local v5    # "pidField":Ljava/lang/reflect/Field;
-    :cond_3
-    :goto_2
+    :cond_79
+    :goto_79
     nop
 
     .line 93
@@ -335,25 +335,25 @@
 .end method
 
 .method public static getAffinityMask(Ljava/lang/String;)I
-    .locals 10
+    .registers 11
     .param p0, "cpuList"    # Ljava/lang/String;
 
     .line 200
     const/4 v0, 0x0
 
-    if-eqz p0, :cond_0
+    if-eqz p0, :cond_9
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_a
 
-    :cond_0
-    goto :goto_1
+    :cond_9
+    goto :goto_27
 
     .line 201
-    :cond_1
+    :cond_a
     const-string v1, ","
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -368,8 +368,8 @@
     .local v2, "affinityMask":I
     array-length v3, v1
 
-    :goto_0
-    if-ge v0, v3, :cond_2
+    :goto_12
+    if-ge v0, v3, :cond_26
 
     aget-object v4, v1, v0
 
@@ -398,21 +398,21 @@
     .end local v5    # "index":B
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_12
 
     .line 207
-    :cond_2
+    :cond_26
     return v2
 
     .line 200
     .end local v1    # "values":[Ljava/lang/String;
     .end local v2    # "affinityMask":I
-    :goto_1
+    :goto_27
     return v0
 .end method
 
 .method public static getAffinityMask([Z)I
-    .locals 6
+    .registers 7
     .param p0, "cpuList"    # [Z
 
     .line 211
@@ -423,15 +423,15 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_2
     array-length v2, p0
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_15
 
     .line 213
     aget-boolean v2, p0, v1
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_12
 
     const-wide/high16 v2, 0x4000000000000000L    # 2.0
 
@@ -446,12 +446,12 @@
     or-int/2addr v0, v2
 
     .line 212
-    :cond_0
+    :cond_12
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_2
 
-    :cond_1
+    :cond_15
     nop
 
     .line 215
@@ -460,7 +460,7 @@
 .end method
 
 .method public static getChildProcesses()Ljava/util/List;
-    .locals 16
+    .registers 16
 
     .line 284
     new-instance v0, Ljava/io/File;
@@ -481,7 +481,7 @@
 
     .line 286
     .local v1, "pids":[Ljava/lang/String;
-    if-nez v1, :cond_0
+    if-nez v1, :cond_17
 
     invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
 
@@ -490,7 +490,7 @@
     return-object v2
 
     .line 287
-    :cond_0
+    :cond_17
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
@@ -509,14 +509,14 @@
 
     move v6, v5
 
-    :goto_0
-    if-ge v6, v4, :cond_a
+    :goto_23
+    if-ge v6, v4, :cond_159
 
     aget-object v7, v1, v6
 
     .line 291
     .local v7, "pid":Ljava/lang/String;
-    :try_start_0
+    :try_start_27
     new-instance v8, Ljava/util/Scanner;
 
     new-instance v9, Ljava/io/FileInputStream;
@@ -542,12 +542,12 @@
     invoke-direct {v9, v10}, Ljava/io/FileInputStream;-><init>(Ljava/lang/String;)V
 
     invoke-direct {v8, v9}, Ljava/util/Scanner;-><init>(Ljava/io/InputStream;)V
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_47
+    .catch Ljava/lang/Exception; {:try_start_27 .. :try_end_47} :catch_148
 
     .line 292
     .local v8, "scanner":Ljava/util/Scanner;
-    :try_start_1
+    :try_start_47
     new-instance v9, Lcom/winlator/core/ProcessHelper$PStat;
 
     invoke-direct {v9}, Lcom/winlator/core/ProcessHelper$PStat;-><init>()V
@@ -558,18 +558,18 @@
 
     .line 295
     .local v10, "index":I
-    :goto_1
+    :goto_4d
     invoke-virtual {v8}, Ljava/util/Scanner;->hasNext()Z
 
     move-result v11
 
     const/4 v12, 0x1
 
-    if-eqz v11, :cond_4
+    if-eqz v11, :cond_109
 
     const/4 v11, 0x4
 
-    if-ge v10, v11, :cond_4
+    if-ge v10, v11, :cond_109
 
     .line 296
     add-int/lit8 v13, v10, 0x1
@@ -578,32 +578,32 @@
     .local v13, "index":I
     const/4 v14, 0x2
 
-    packed-switch v10, :pswitch_data_0
+    packed-switch v10, :pswitch_data_15a
 
-    goto/16 :goto_6
+    goto/16 :goto_106
 
     .line 331
-    :pswitch_0
+    :pswitch_5f
     invoke-virtual {v8}, Ljava/util/Scanner;->nextInt()I
 
     move-result v10
 
     iput v10, v9, Lcom/winlator/core/ProcessHelper$PStat;->parentPID:I
 
-    goto/16 :goto_6
+    goto/16 :goto_106
 
     .line 291
     .end local v9    # "pstat":Lcom/winlator/core/ProcessHelper$PStat;
     .end local v13    # "index":I
-    :catchall_0
+    :catchall_67
     move-exception v4
 
-    goto/16 :goto_8
+    goto/16 :goto_14a
 
     .line 308
     .restart local v9    # "pstat":Lcom/winlator/core/ProcessHelper$PStat;
     .restart local v13    # "index":I
-    :pswitch_1
+    :pswitch_6a
     invoke-virtual {v8}, Ljava/util/Scanner;->next()Ljava/lang/String;
 
     move-result-object v10
@@ -612,141 +612,141 @@
 
     move-result v15
 
-    sparse-switch v15, :sswitch_data_0
+    sparse-switch v15, :sswitch_data_166
 
-    :cond_1
-    goto :goto_2
+    :cond_75
+    goto :goto_b1
 
-    :sswitch_0
+    :sswitch_76
     const-string v11, "Z"
 
     invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v10
 
-    if-eqz v10, :cond_1
+    if-eqz v10, :cond_75
 
     const/4 v12, 0x3
 
-    goto :goto_3
+    goto :goto_b2
 
-    :sswitch_1
+    :sswitch_80
     const-string v11, "X"
 
     invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v10
 
-    if-eqz v10, :cond_1
+    if-eqz v10, :cond_75
 
     const/4 v12, 0x5
 
-    goto :goto_3
+    goto :goto_b2
 
-    :sswitch_2
+    :sswitch_8a
     const-string v12, "T"
 
     invoke-virtual {v10, v12}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v10
 
-    if-eqz v10, :cond_1
+    if-eqz v10, :cond_75
 
     move v12, v11
 
-    goto :goto_3
+    goto :goto_b2
 
-    :sswitch_3
+    :sswitch_94
     const-string v11, "S"
 
     invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v10
 
-    if-eqz v10, :cond_1
+    if-eqz v10, :cond_75
 
-    goto :goto_3
+    goto :goto_b2
 
-    :sswitch_4
+    :sswitch_9d
     const-string v11, "R"
 
     invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v10
 
-    if-eqz v10, :cond_1
+    if-eqz v10, :cond_75
 
     move v12, v5
 
-    goto :goto_3
+    goto :goto_b2
 
-    :sswitch_5
+    :sswitch_a7
     const-string v11, "D"
 
     invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v10
 
-    if-eqz v10, :cond_1
+    if-eqz v10, :cond_75
 
     move v12, v14
 
-    goto :goto_3
+    goto :goto_b2
 
-    :goto_2
+    :goto_b1
     const/4 v12, -0x1
 
-    :goto_3
-    packed-switch v12, :pswitch_data_1
+    :goto_b2
+    packed-switch v12, :pswitch_data_180
 
-    goto :goto_4
+    goto :goto_d4
 
     .line 325
-    :pswitch_2
+    :pswitch_b6
     sget-object v10, Lcom/winlator/core/ProcessHelper$PState;->DEAD:Lcom/winlator/core/ProcessHelper$PState;
 
     iput-object v10, v9, Lcom/winlator/core/ProcessHelper$PStat;->state:Lcom/winlator/core/ProcessHelper$PState;
 
-    goto :goto_4
+    goto :goto_d4
 
     .line 322
-    :pswitch_3
+    :pswitch_bb
     sget-object v10, Lcom/winlator/core/ProcessHelper$PState;->STOPPED:Lcom/winlator/core/ProcessHelper$PState;
 
     iput-object v10, v9, Lcom/winlator/core/ProcessHelper$PStat;->state:Lcom/winlator/core/ProcessHelper$PState;
 
     .line 323
-    goto :goto_4
+    goto :goto_d4
 
     .line 319
-    :pswitch_4
+    :pswitch_c0
     sget-object v10, Lcom/winlator/core/ProcessHelper$PState;->ZOMBIE:Lcom/winlator/core/ProcessHelper$PState;
 
     iput-object v10, v9, Lcom/winlator/core/ProcessHelper$PStat;->state:Lcom/winlator/core/ProcessHelper$PState;
 
     .line 320
-    goto :goto_4
+    goto :goto_d4
 
     .line 316
-    :pswitch_5
+    :pswitch_c5
     sget-object v10, Lcom/winlator/core/ProcessHelper$PState;->WAITING:Lcom/winlator/core/ProcessHelper$PState;
 
     iput-object v10, v9, Lcom/winlator/core/ProcessHelper$PStat;->state:Lcom/winlator/core/ProcessHelper$PState;
 
     .line 317
-    goto :goto_4
+    goto :goto_d4
 
     .line 313
-    :pswitch_6
+    :pswitch_ca
     sget-object v10, Lcom/winlator/core/ProcessHelper$PState;->SLEEPING:Lcom/winlator/core/ProcessHelper$PState;
 
     iput-object v10, v9, Lcom/winlator/core/ProcessHelper$PStat;->state:Lcom/winlator/core/ProcessHelper$PState;
 
     .line 314
-    goto :goto_4
+    goto :goto_d4
 
     .line 310
-    :pswitch_7
+    :pswitch_cf
     sget-object v10, Lcom/winlator/core/ProcessHelper$PState;->RUNNING:Lcom/winlator/core/ProcessHelper$PState;
 
     iput-object v10, v9, Lcom/winlator/core/ProcessHelper$PStat;->state:Lcom/winlator/core/ProcessHelper$PState;
@@ -755,11 +755,11 @@
     nop
 
     .line 328
-    :goto_4
-    goto :goto_6
+    :goto_d4
+    goto :goto_106
 
     .line 301
-    :pswitch_8
+    :pswitch_d5
     invoke-virtual {v8}, Ljava/util/Scanner;->delimiter()Ljava/util/regex/Pattern;
 
     move-result-object v10
@@ -777,7 +777,7 @@
 
     nop
 
-    if-eqz v11, :cond_2
+    if-eqz v11, :cond_ee
 
     invoke-virtual {v8}, Ljava/util/Scanner;->next()Ljava/lang/String;
 
@@ -787,12 +787,12 @@
 
     move-result-object v11
 
-    goto :goto_5
+    goto :goto_f0
 
-    :cond_2
+    :cond_ee
     const-string v11, ""
 
-    :goto_5
+    :goto_f0
     iput-object v11, v9, Lcom/winlator/core/ProcessHelper$PStat;->shortName:Ljava/lang/String;
 
     .line 304
@@ -803,15 +803,15 @@
 
     move-result v11
 
-    if-eqz v11, :cond_3
+    if-eqz v11, :cond_106
 
     invoke-virtual {v8}, Ljava/util/Scanner;->next()Ljava/lang/String;
 
-    goto :goto_6
+    goto :goto_106
 
     .line 298
     .end local v10    # "oldDelimiter":Ljava/util/regex/Pattern;
-    :pswitch_9
+    :pswitch_ff
     invoke-virtual {v8}, Ljava/util/Scanner;->nextInt()I
 
     move-result v10
@@ -822,26 +822,26 @@
     nop
 
     .line 332
-    :cond_3
-    :goto_6
+    :cond_106
+    :goto_106
     move v10, v13
 
-    goto/16 :goto_1
+    goto/16 :goto_4d
 
     .line 336
     .end local v13    # "index":I
     .local v10, "index":I
-    :cond_4
+    :cond_109
     iget v11, v9, Lcom/winlator/core/ProcessHelper$PStat;->parentPID:I
 
-    if-eq v11, v3, :cond_5
+    if-eq v11, v3, :cond_111
 
     iget v11, v9, Lcom/winlator/core/ProcessHelper$PStat;->pid:I
 
-    if-le v11, v3, :cond_9
+    if-le v11, v3, :cond_140
 
     .line 337
-    :cond_5
+    :cond_111
     iget v11, v9, Lcom/winlator/core/ProcessHelper$PStat;->pid:I
 
     invoke-static {v11}, Lcom/winlator/core/ProcessHelper;->getProcessName(I)Ljava/lang/String;
@@ -857,14 +857,14 @@
 
     move-result v11
 
-    if-eqz v11, :cond_6
+    if-eqz v11, :cond_125
 
     iget-object v11, v9, Lcom/winlator/core/ProcessHelper$PStat;->shortName:Ljava/lang/String;
 
     iput-object v11, v9, Lcom/winlator/core/ProcessHelper$PStat;->name:Ljava/lang/String;
 
     .line 339
-    :cond_6
+    :cond_125
     iget-object v11, v9, Lcom/winlator/core/ProcessHelper$PStat;->name:Ljava/lang/String;
 
     const-string v13, "wine"
@@ -873,7 +873,7 @@
 
     move-result v11
 
-    if-nez v11, :cond_7
+    if-nez v11, :cond_139
 
     iget-object v11, v9, Lcom/winlator/core/ProcessHelper$PStat;->name:Ljava/lang/String;
 
@@ -883,30 +883,30 @@
 
     move-result v11
 
-    if-eqz v11, :cond_8
+    if-eqz v11, :cond_13a
 
-    :cond_7
-    goto :goto_7
+    :cond_139
+    goto :goto_13b
 
-    :cond_8
+    :cond_13a
     move v12, v5
 
-    :goto_7
+    :goto_13b
     iput-boolean v12, v9, Lcom/winlator/core/ProcessHelper$PStat;->guestProcess:Z
 
     .line 340
     invoke-virtual {v2, v9}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_140
+    .catchall {:try_start_47 .. :try_end_140} :catchall_67
 
     .line 342
     .end local v9    # "pstat":Lcom/winlator/core/ProcessHelper$PStat;
     .end local v10    # "index":I
-    :cond_9
-    :try_start_2
+    :cond_140
+    :try_start_140
     invoke-virtual {v8}, Ljava/util/Scanner;->close()V
-    :try_end_2
-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
+    :try_end_143
+    .catch Ljava/lang/Exception; {:try_start_140 .. :try_end_143} :catch_148
 
     .line 345
     .end local v8    # "scanner":Ljava/util/Scanner;
@@ -916,29 +916,29 @@
     .end local v7    # "pid":Ljava/lang/String;
     add-int/lit8 v6, v6, 0x1
 
-    goto/16 :goto_0
+    goto/16 :goto_23
 
     .line 343
     .restart local v7    # "pid":Ljava/lang/String;
-    :catch_0
+    :catch_148
     move-exception v4
 
-    goto :goto_a
+    goto :goto_153
 
     .line 291
     .restart local v8    # "scanner":Ljava/util/Scanner;
-    :goto_8
-    :try_start_3
+    :goto_14a
+    :try_start_14a
     invoke-virtual {v8}, Ljava/util/Scanner;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_14d
+    .catchall {:try_start_14a .. :try_end_14d} :catchall_14e
 
-    goto :goto_9
+    goto :goto_152
 
-    :catchall_1
+    :catchall_14e
     move-exception v5
 
-    :try_start_4
+    :try_start_14f
     invoke-virtual {v4, v5}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v0    # "procFile":Ljava/io/File;
@@ -946,10 +946,10 @@
     .end local v2    # "result":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Lcom/winlator/core/ProcessHelper$PStat;>;"
     .end local v3    # "parentPID":I
     .end local v7    # "pid":Ljava/lang/String;
-    :goto_9
+    :goto_152
     throw v4
-    :try_end_4
-    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_153
+    .catch Ljava/lang/Exception; {:try_start_14f .. :try_end_153} :catch_148
 
     .line 343
     .end local v8    # "scanner":Ljava/util/Scanner;
@@ -958,7 +958,7 @@
     .restart local v2    # "result":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Lcom/winlator/core/ProcessHelper$PStat;>;"
     .restart local v3    # "parentPID":I
     .restart local v7    # "pid":Ljava/lang/String;
-    :goto_a
+    :goto_153
     nop
 
     .line 344
@@ -972,40 +972,40 @@
     .line 348
     .end local v4    # "e":Ljava/lang/Exception;
     .end local v7    # "pid":Ljava/lang/String;
-    :cond_a
+    :cond_159
     return-object v2
 
-    :pswitch_data_0
+    :pswitch_data_15a
     .packed-switch 0x0
-        :pswitch_9
-        :pswitch_8
-        :pswitch_1
-        :pswitch_0
+        :pswitch_ff
+        :pswitch_d5
+        :pswitch_6a
+        :pswitch_5f
     .end packed-switch
 
-    :sswitch_data_0
+    :sswitch_data_166
     .sparse-switch
-        0x44 -> :sswitch_5
-        0x52 -> :sswitch_4
-        0x53 -> :sswitch_3
-        0x54 -> :sswitch_2
-        0x58 -> :sswitch_1
-        0x5a -> :sswitch_0
+        0x44 -> :sswitch_a7
+        0x52 -> :sswitch_9d
+        0x53 -> :sswitch_94
+        0x54 -> :sswitch_8a
+        0x58 -> :sswitch_80
+        0x5a -> :sswitch_76
     .end sparse-switch
 
-    :pswitch_data_1
+    :pswitch_data_180
     .packed-switch 0x0
-        :pswitch_7
-        :pswitch_6
-        :pswitch_5
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
+        :pswitch_cf
+        :pswitch_ca
+        :pswitch_c5
+        :pswitch_c0
+        :pswitch_bb
+        :pswitch_b6
     .end packed-switch
 .end method
 
 .method public static getMemoryUsage(I)J
-    .locals 9
+    .registers 10
     .param p0, "pid"    # I
 
     .line 225
@@ -1035,8 +1035,8 @@
     invoke-direct {v1, v2}, Ljava/io/FileInputStream;-><init>(Ljava/lang/String;)V
 
     invoke-direct {v0, v1}, Ljava/util/Scanner;-><init>(Ljava/io/InputStream;)V
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_20
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_20} :catch_4d
 
     .line 226
     .local v0, "scanner":Ljava/util/Scanner;
@@ -1052,17 +1052,17 @@
 
     .line 230
     .local v4, "resident":J
-    :goto_0
-    :try_start_1
+    :goto_25
+    :try_start_25
     invoke-virtual {v0}, Ljava/util/Scanner;->hasNext()Z
 
     move-result v6
 
-    if-eqz v6, :cond_1
+    if-eqz v6, :cond_42
 
     const/4 v6, 0x2
 
-    if-ge v1, v6, :cond_1
+    if-ge v1, v6, :cond_42
 
     .line 231
     add-int/lit8 v6, v1, 0x1
@@ -1072,7 +1072,7 @@
     .line 232
     .local v1, "column":B
     .local v6, "index":B
-    if-nez v1, :cond_0
+    if-nez v1, :cond_3b
 
     .line 233
     invoke-virtual {v0}, Ljava/util/Scanner;->nextLong()J
@@ -1081,24 +1081,24 @@
 
     move-wide v2, v7
 
-    goto :goto_1
+    goto :goto_40
 
     .line 225
     .end local v1    # "column":B
     .end local v2    # "vmSize":J
     .end local v4    # "resident":J
     .end local v6    # "index":B
-    :catchall_0
+    :catchall_39
     move-exception v1
 
-    goto :goto_2
+    goto :goto_4f
 
     .line 235
     .restart local v1    # "column":B
     .restart local v2    # "vmSize":J
     .restart local v4    # "resident":J
     .restart local v6    # "index":B
-    :cond_0
+    :cond_3b
     invoke-virtual {v0}, Ljava/util/Scanner;->nextLong()J
 
     move-result-wide v7
@@ -1107,30 +1107,30 @@
 
     .line 236
     .end local v1    # "column":B
-    :goto_1
+    :goto_40
     move v1, v6
 
-    goto :goto_0
+    goto :goto_25
 
     .line 238
     .end local v6    # "index":B
     .local v1, "index":B
-    :cond_1
+    :cond_42
     sget v6, Landroid/system/OsConstants;->_SC_PAGESIZE:I
 
     invoke-static {v6}, Landroid/system/Os;->sysconf(I)J
 
     move-result-wide v6
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_48
+    .catchall {:try_start_25 .. :try_end_48} :catchall_39
 
     mul-long/2addr v6, v4
 
     .line 239
-    :try_start_2
+    :try_start_49
     invoke-virtual {v0}, Ljava/util/Scanner;->close()V
-    :try_end_2
-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
+    :try_end_4c
+    .catch Ljava/lang/Exception; {:try_start_49 .. :try_end_4c} :catch_4d
 
     .line 238
     return-wide v6
@@ -1140,37 +1140,37 @@
     .end local v1    # "index":B
     .end local v2    # "vmSize":J
     .end local v4    # "resident":J
-    :catch_0
+    :catch_4d
     move-exception v0
 
-    goto :goto_4
+    goto :goto_58
 
     .line 225
     .restart local v0    # "scanner":Ljava/util/Scanner;
-    :goto_2
-    :try_start_3
+    :goto_4f
+    :try_start_4f
     invoke-virtual {v0}, Ljava/util/Scanner;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_52
+    .catchall {:try_start_4f .. :try_end_52} :catchall_53
 
-    goto :goto_3
+    goto :goto_57
 
-    :catchall_1
+    :catchall_53
     move-exception v2
 
-    :try_start_4
+    :try_start_54
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local p0    # "pid":I
-    :goto_3
+    :goto_57
     throw v1
-    :try_end_4
-    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_58
+    .catch Ljava/lang/Exception; {:try_start_54 .. :try_end_58} :catch_4d
 
     .line 240
     .end local v0    # "scanner":Ljava/util/Scanner;
     .restart local p0    # "pid":I
-    :goto_4
+    :goto_58
     nop
 
     .line 241
@@ -1181,7 +1181,7 @@
 .end method
 
 .method public static getProcessCmdLine(I)Ljava/util/List;
-    .locals 7
+    .registers 8
     .param p0, "pid"    # I
 
     .line 260
@@ -1211,12 +1211,12 @@
     invoke-direct {v1, v2}, Ljava/io/FileReader;-><init>(Ljava/lang/String;)V
 
     invoke-direct {v0, v1}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_20
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_20} :catch_62
 
     .line 261
     .local v0, "reader":Ljava/io/BufferedReader;
-    :try_start_1
+    :try_start_20
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1235,7 +1235,7 @@
 
     .line 266
     .local v3, "chars":[C
-    :goto_0
+    :goto_2e
     invoke-virtual {v0, v3}, Ljava/io/Reader;->read([C)I
 
     move-result v4
@@ -1245,31 +1245,31 @@
     .local v5, "charsRead":I
     const/4 v6, -0x1
 
-    if-eq v4, v6, :cond_3
+    if-eq v4, v6, :cond_5d
 
     .line 267
     const/4 v4, 0x0
 
     .local v4, "i":I
-    :goto_1
-    if-ge v4, v5, :cond_2
+    :goto_37
+    if-ge v4, v5, :cond_5c
 
     .line 268
     aget-char v6, v3, v4
 
-    if-nez v6, :cond_1
+    if-nez v6, :cond_54
 
     .line 269
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->length()I
 
     move-result v6
 
-    if-nez v6, :cond_0
+    if-nez v6, :cond_44
 
-    goto :goto_3
+    goto :goto_5c
 
     .line 270
-    :cond_0
+    :cond_44
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v6
@@ -1283,7 +1283,7 @@
 
     move-object v1, v6
 
-    goto :goto_2
+    goto :goto_59
 
     .line 260
     .end local v1    # "sb":Ljava/lang/StringBuilder;
@@ -1291,10 +1291,10 @@
     .end local v3    # "chars":[C
     .end local v4    # "i":I
     .end local v5    # "charsRead":I
-    :catchall_0
+    :catchall_52
     move-exception v1
 
-    goto :goto_4
+    goto :goto_64
 
     .line 273
     .restart local v1    # "sb":Ljava/lang/StringBuilder;
@@ -1302,33 +1302,33 @@
     .restart local v3    # "chars":[C
     .restart local v4    # "i":I
     .restart local v5    # "charsRead":I
-    :cond_1
+    :cond_54
     aget-char v6, v3, v4
 
     invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_59
+    .catchall {:try_start_20 .. :try_end_59} :catchall_52
 
     .line 267
-    :goto_2
+    :goto_59
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_1
+    goto :goto_37
 
     .end local v4    # "i":I
-    :cond_2
-    :goto_3
-    goto :goto_0
+    :cond_5c
+    :goto_5c
+    goto :goto_2e
 
     .line 276
-    :cond_3
+    :cond_5d
     nop
 
     .line 277
-    :try_start_2
+    :try_start_5e
     invoke-virtual {v0}, Ljava/io/BufferedReader;->close()V
-    :try_end_2
-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
+    :try_end_61
+    .catch Ljava/io/IOException; {:try_start_5e .. :try_end_61} :catch_62
 
     .line 276
     return-object v2
@@ -1339,37 +1339,37 @@
     .end local v2    # "result":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Ljava/lang/String;>;"
     .end local v3    # "chars":[C
     .end local v5    # "charsRead":I
-    :catch_0
+    :catch_62
     move-exception v0
 
-    goto :goto_6
+    goto :goto_6d
 
     .line 260
     .restart local v0    # "reader":Ljava/io/BufferedReader;
-    :goto_4
-    :try_start_3
+    :goto_64
+    :try_start_64
     invoke-virtual {v0}, Ljava/io/BufferedReader;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_67
+    .catchall {:try_start_64 .. :try_end_67} :catchall_68
 
-    goto :goto_5
+    goto :goto_6c
 
-    :catchall_1
+    :catchall_68
     move-exception v2
 
-    :try_start_4
+    :try_start_69
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local p0    # "pid":I
-    :goto_5
+    :goto_6c
     throw v1
-    :try_end_4
-    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_6d
+    .catch Ljava/io/IOException; {:try_start_69 .. :try_end_6d} :catch_62
 
     .line 278
     .end local v0    # "reader":Ljava/io/BufferedReader;
     .restart local p0    # "pid":I
-    :goto_6
+    :goto_6d
     nop
 
     .line 279
@@ -1382,7 +1382,7 @@
 .end method
 
 .method public static getProcessName(I)Ljava/lang/String;
-    .locals 5
+    .registers 6
     .param p0, "pid"    # I
 
     .line 246
@@ -1412,19 +1412,19 @@
     invoke-direct {v1, v2}, Ljava/io/FileReader;-><init>(Ljava/lang/String;)V
 
     invoke-direct {v0, v1}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_20
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_20} :catch_56
 
     .line 247
     .local v0, "reader":Ljava/io/BufferedReader;
-    :try_start_1
+    :try_start_20
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
     .line 249
     .local v1, "result":Ljava/lang/StringBuilder;
-    :goto_0
+    :goto_25
     invoke-virtual {v0}, Ljava/io/BufferedReader;->read()I
 
     move-result v2
@@ -1434,34 +1434,34 @@
     .local v3, "chr":I
     const/4 v4, -0x1
 
-    if-eq v2, v4, :cond_0
+    if-eq v2, v4, :cond_36
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_36
 
     .line 250
     int-to-char v2, v3
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    goto :goto_0
+    goto :goto_25
 
     .line 246
     .end local v1    # "result":Ljava/lang/StringBuilder;
     .end local v3    # "chr":I
-    :catchall_0
+    :catchall_34
     move-exception v1
 
-    goto :goto_2
+    goto :goto_58
 
     .line 252
     .restart local v1    # "result":Ljava/lang/StringBuilder;
     .restart local v3    # "chr":I
-    :cond_0
+    :cond_36
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->length()I
 
     move-result v2
 
-    if-lez v2, :cond_1
+    if-lez v2, :cond_4e
 
     const/4 v2, 0x0
 
@@ -1471,7 +1471,7 @@
 
     const/16 v4, 0x2f
 
-    if-ne v2, v4, :cond_1
+    if-ne v2, v4, :cond_4e
 
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -1481,21 +1481,21 @@
 
     move-result-object v2
 
-    goto :goto_1
+    goto :goto_52
 
-    :cond_1
+    :cond_4e
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v2
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_52
+    .catchall {:try_start_20 .. :try_end_52} :catchall_34
 
     .line 253
-    :goto_1
-    :try_start_2
+    :goto_52
+    :try_start_52
     invoke-virtual {v0}, Ljava/io/BufferedReader;->close()V
-    :try_end_2
-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
+    :try_end_55
+    .catch Ljava/io/IOException; {:try_start_52 .. :try_end_55} :catch_56
 
     .line 252
     return-object v2
@@ -1504,37 +1504,37 @@
     .end local v0    # "reader":Ljava/io/BufferedReader;
     .end local v1    # "result":Ljava/lang/StringBuilder;
     .end local v3    # "chr":I
-    :catch_0
+    :catch_56
     move-exception v0
 
-    goto :goto_4
+    goto :goto_61
 
     .line 246
     .restart local v0    # "reader":Ljava/io/BufferedReader;
-    :goto_2
-    :try_start_3
+    :goto_58
+    :try_start_58
     invoke-virtual {v0}, Ljava/io/BufferedReader;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_5b
+    .catchall {:try_start_58 .. :try_end_5b} :catchall_5c
 
-    goto :goto_3
+    goto :goto_60
 
-    :catchall_1
+    :catchall_5c
     move-exception v2
 
-    :try_start_4
+    :try_start_5d
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local p0    # "pid":I
-    :goto_3
+    :goto_60
     throw v1
-    :try_end_4
-    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_61
+    .catch Ljava/io/IOException; {:try_start_5d .. :try_end_61} :catch_56
 
     .line 254
     .end local v0    # "reader":Ljava/io/BufferedReader;
     .restart local p0    # "pid":I
-    :goto_4
+    :goto_61
     nop
 
     .line 255
@@ -1545,7 +1545,7 @@
 .end method
 
 .method public static killProcess(I)V
-    .locals 1
+    .registers 2
     .param p0, "pid"    # I
 
     .line 55
@@ -1558,7 +1558,7 @@
 .end method
 
 .method private static synthetic lambda$createDebugThread$0(Ljava/io/InputStream;)V
-    .locals 5
+    .registers 6
     .param p0, "inputStream"    # Ljava/io/InputStream;
 
     .line 98
@@ -1570,13 +1570,13 @@
     invoke-direct {v1, p0}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;)V
 
     invoke-direct {v0, v1}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_a
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_a} :catch_3f
 
     .line 100
     .local v0, "reader":Ljava/io/BufferedReader;
-    :goto_0
-    :try_start_1
+    :goto_a
+    :try_start_a
     invoke-virtual {v0}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
 
     move-result-object v1
@@ -1584,24 +1584,24 @@
     move-object v2, v1
 
     .local v2, "line":Ljava/lang/String;
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_3a
 
     .line 101
     sget-object v1, Lcom/winlator/core/ProcessHelper;->debugCallbacks:Ljava/util/ArrayList;
 
     monitor-enter v1
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_14
+    .catchall {:try_start_a .. :try_end_14} :catchall_38
 
     .line 102
-    :try_start_2
+    :try_start_14
     sget-object v3, Lcom/winlator/core/ProcessHelper;->debugCallbacks:Ljava/util/ArrayList;
 
     invoke-virtual {v3}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v3
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_34
 
     .line 103
     sget-object v3, Lcom/winlator/core/ProcessHelper;->debugCallbacks:Ljava/util/ArrayList;
@@ -1610,12 +1610,12 @@
 
     move-result-object v3
 
-    :goto_1
+    :goto_22
     invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_34
 
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1627,93 +1627,93 @@
     invoke-interface {v4, v2}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
 
     .end local v4    # "callback":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Ljava/lang/String;>;"
-    goto :goto_1
+    goto :goto_22
 
     .line 106
-    :catchall_0
+    :catchall_32
     move-exception v3
 
-    goto :goto_2
+    goto :goto_36
 
-    :cond_0
+    :cond_34
     monitor-exit v1
 
-    goto :goto_0
+    goto :goto_a
 
-    :goto_2
+    :goto_36
     monitor-exit v1
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    :try_end_37
+    .catchall {:try_start_14 .. :try_end_37} :catchall_32
 
     .end local v0    # "reader":Ljava/io/BufferedReader;
     .end local p0    # "inputStream":Ljava/io/InputStream;
-    :try_start_3
+    :try_start_37
     throw v3
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_38
+    .catchall {:try_start_37 .. :try_end_38} :catchall_38
 
     .line 98
     .end local v2    # "line":Ljava/lang/String;
     .restart local v0    # "reader":Ljava/io/BufferedReader;
     .restart local p0    # "inputStream":Ljava/io/InputStream;
-    :catchall_1
+    :catchall_38
     move-exception v1
 
-    goto :goto_4
+    goto :goto_41
 
     .line 100
     .restart local v2    # "line":Ljava/lang/String;
-    :cond_1
+    :cond_3a
     nop
 
     .line 108
     .end local v2    # "line":Ljava/lang/String;
-    :try_start_4
+    :try_start_3b
     invoke-virtual {v0}, Ljava/io/BufferedReader;->close()V
-    :try_end_4
-    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_3e
+    .catch Ljava/io/IOException; {:try_start_3b .. :try_end_3e} :catch_3f
 
     .line 109
     .end local v0    # "reader":Ljava/io/BufferedReader;
-    :goto_3
-    goto :goto_6
+    :goto_3e
+    goto :goto_4a
 
-    :catch_0
+    :catch_3f
     move-exception v0
 
-    goto :goto_3
+    goto :goto_3e
 
     .line 98
     .restart local v0    # "reader":Ljava/io/BufferedReader;
-    :goto_4
-    :try_start_5
+    :goto_41
+    :try_start_41
     invoke-virtual {v0}, Ljava/io/BufferedReader;->close()V
-    :try_end_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_2
+    :try_end_44
+    .catchall {:try_start_41 .. :try_end_44} :catchall_45
 
-    goto :goto_5
+    goto :goto_49
 
-    :catchall_2
+    :catchall_45
     move-exception v2
 
-    :try_start_6
+    :try_start_46
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local p0    # "inputStream":Ljava/io/InputStream;
-    :goto_5
+    :goto_49
     throw v1
-    :try_end_6
-    .catch Ljava/io/IOException; {:try_start_6 .. :try_end_6} :catch_0
+    :try_end_4a
+    .catch Ljava/io/IOException; {:try_start_46 .. :try_end_4a} :catch_3f
 
     .line 110
     .end local v0    # "reader":Ljava/io/BufferedReader;
     .restart local p0    # "inputStream":Ljava/io/InputStream;
-    :goto_6
+    :goto_4a
     return-void
 .end method
 
 .method private static synthetic lambda$createWaitForThread$1(Ljava/lang/Process;Lcom/winlator/core/Callback;)V
-    .locals 2
+    .registers 4
     .param p0, "process"    # Ljava/lang/Process;
     .param p1, "terminationCallback"    # Lcom/winlator/core/Callback;
 
@@ -1730,26 +1730,26 @@
     move-result-object v1
 
     invoke-interface {p1, v1}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
-    :try_end_0
-    .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_b
+    .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_b} :catch_c
 
     .line 119
     .end local v0    # "status":I
-    :goto_0
-    goto :goto_1
+    :goto_b
+    goto :goto_e
 
-    :catch_0
+    :catch_c
     move-exception v0
 
-    goto :goto_0
+    goto :goto_b
 
     .line 120
-    :goto_1
+    :goto_e
     return-void
 .end method
 
 .method private static synthetic lambda$getChildProcesses$2(Ljava/io/File;Ljava/lang/String;)Z
-    .locals 1
+    .registers 3
     .param p0, "file"    # Ljava/io/File;
     .param p1, "name"    # Ljava/lang/String;
 
@@ -1762,7 +1762,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_15
 
     const-string v0, "[0-9]+"
 
@@ -1770,21 +1770,21 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_15
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_16
 
-    :cond_0
+    :cond_15
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_16
     return v0
 .end method
 
 .method public static removeAllDebugCallbacks()V
-    .locals 2
+    .registers 2
 
     .line 124
     sget-object v0, Lcom/winlator/core/ProcessHelper;->debugCallbacks:Ljava/util/ArrayList;
@@ -1792,7 +1792,7 @@
     monitor-enter v0
 
     .line 125
-    :try_start_0
+    :try_start_3
     sget-object v1, Lcom/winlator/core/ProcessHelper;->debugCallbacks:Ljava/util/ArrayList;
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->clear()V
@@ -1804,18 +1804,18 @@
     return-void
 
     .line 126
-    :catchall_0
+    :catchall_a
     move-exception v1
 
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_c
+    .catchall {:try_start_3 .. :try_end_c} :catchall_a
 
     throw v1
 .end method
 
 .method public static removeDebugCallback(Lcom/winlator/core/Callback;)V
-    .locals 2
+    .registers 3
 
     .line 136
     .local p0, "callback":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Ljava/lang/String;>;"
@@ -1824,7 +1824,7 @@
     monitor-enter v0
 
     .line 137
-    :try_start_0
+    :try_start_3
     sget-object v1, Lcom/winlator/core/ProcessHelper;->debugCallbacks:Ljava/util/ArrayList;
 
     invoke-virtual {v1, p0}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
@@ -1836,18 +1836,18 @@
     return-void
 
     .line 138
-    :catchall_0
+    :catchall_a
     move-exception v1
 
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_c
+    .catchall {:try_start_3 .. :try_end_c} :catchall_a
 
     throw v1
 .end method
 
 .method public static resumeProcess(I)V
-    .locals 1
+    .registers 2
     .param p0, "pid"    # I
 
     .line 51
@@ -1860,7 +1860,7 @@
 .end method
 
 .method public static splitCommand(Ljava/lang/String;)[Ljava/lang/String;
-    .locals 9
+    .registers 10
     .param p0, "command"    # Ljava/lang/String;
 
     .line 142
@@ -1886,10 +1886,10 @@
     move-result v4
 
     .local v4, "count":I
-    :goto_0
+    :goto_d
     const/4 v5, 0x0
 
-    if-ge v3, v4, :cond_8
+    if-ge v3, v4, :cond_ab
 
     .line 147
     invoke-virtual {p0, v3}, Ljava/lang/String;->charAt(I)C
@@ -1900,10 +1900,10 @@
     .local v6, "currChar":C
     const/16 v7, 0x22
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_47
 
     .line 150
-    if-ne v6, v7, :cond_0
+    if-ne v6, v7, :cond_37
 
     .line 151
     const/4 v1, 0x0
@@ -1913,7 +1913,7 @@
 
     move-result v5
 
-    if-nez v5, :cond_7
+    if-nez v5, :cond_a7
 
     .line 153
     new-instance v5, Ljava/lang/StringBuilder;
@@ -1934,10 +1934,10 @@
     .line 155
     const-string v2, ""
 
-    goto/16 :goto_2
+    goto/16 :goto_a7
 
     .line 158
-    :cond_0
+    :cond_37
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -1950,11 +1950,11 @@
 
     move-result-object v2
 
-    goto :goto_2
+    goto :goto_a7
 
     .line 160
-    :cond_1
-    if-ne v6, v7, :cond_2
+    :cond_47
+    if-ne v6, v7, :cond_5a
 
     .line 161
     const/4 v1, 0x1
@@ -1972,13 +1972,13 @@
 
     move-result-object v2
 
-    goto :goto_2
+    goto :goto_a7
 
     .line 165
-    :cond_2
+    :cond_5a
     add-int/lit8 v7, v4, -0x1
 
-    if-ge v3, v7, :cond_3
+    if-ge v3, v7, :cond_64
 
     add-int/lit8 v5, v3, 0x1
 
@@ -1988,22 +1988,22 @@
 
     .line 166
     .local v5, "nextChar":C
-    :cond_3
+    :cond_64
     const/16 v7, 0x5c
 
     const/16 v8, 0x20
 
-    if-eq v6, v8, :cond_4
+    if-eq v6, v8, :cond_6e
 
-    if-ne v6, v7, :cond_5
+    if-ne v6, v7, :cond_6f
 
-    if-ne v5, v8, :cond_5
+    if-ne v5, v8, :cond_6f
 
-    :cond_4
-    goto :goto_1
+    :cond_6e
+    goto :goto_88
 
     .line 177
-    :cond_5
+    :cond_6f
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
@@ -2019,7 +2019,7 @@
     .line 178
     add-int/lit8 v7, v4, -0x1
 
-    if-ne v3, v7, :cond_7
+    if-ne v3, v7, :cond_a7
 
     .line 179
     invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
@@ -2027,11 +2027,11 @@
     .line 180
     const-string v2, ""
 
-    goto :goto_2
+    goto :goto_a7
 
     .line 167
-    :goto_1
-    if-ne v6, v7, :cond_6
+    :goto_88
+    if-ne v6, v7, :cond_9c
 
     .line 168
     new-instance v7, Ljava/lang/StringBuilder;
@@ -2049,15 +2049,15 @@
     .line 169
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_2
+    goto :goto_a7
 
     .line 171
-    :cond_6
+    :cond_9c
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v7
 
-    if-nez v7, :cond_7
+    if-nez v7, :cond_a7
 
     .line 172
     invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
@@ -2067,14 +2067,14 @@
 
     .line 146
     .end local v5    # "nextChar":C
-    :cond_7
-    :goto_2
+    :cond_a7
+    :goto_a7
     add-int/lit8 v3, v3, 0x1
 
-    goto/16 :goto_0
+    goto/16 :goto_d
 
     .end local v6    # "currChar":C
-    :cond_8
+    :cond_ab
     nop
 
     .line 186
@@ -2092,7 +2092,7 @@
 .end method
 
 .method public static suspendProcess(I)V
-    .locals 1
+    .registers 2
     .param p0, "pid"    # I
 
     .line 47

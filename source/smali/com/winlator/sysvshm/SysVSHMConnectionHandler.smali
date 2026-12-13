@@ -12,7 +12,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/sysvshm/SysVSharedMemory;)V
-    .locals 0
+    .registers 2
     .param p1, "sysVSharedMemory"    # Lcom/winlator/sysvshm/SysVSharedMemory;
 
     .line 9
@@ -28,7 +28,7 @@
 
 # virtual methods
 .method public handleConnectionShutdown(Lcom/winlator/xconnector/ConnectedClient;)V
-    .locals 0
+    .registers 2
     .param p1, "client"    # Lcom/winlator/xconnector/ConnectedClient;
 
     .line 19
@@ -36,7 +36,7 @@
 .end method
 
 .method public handleNewConnection(Lcom/winlator/xconnector/ConnectedClient;)V
-    .locals 1
+    .registers 3
     .param p1, "client"    # Lcom/winlator/xconnector/ConnectedClient;
 
     .line 15

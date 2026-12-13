@@ -26,7 +26,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/XServer;)V
-    .locals 1
+    .registers 3
     .param p1, "xServer"    # Lcom/winlator/xserver/XServer;
 
     .line 33
@@ -54,7 +54,7 @@
 .end method
 
 .method private triggerOnPointerButtonPress(Lcom/winlator/xserver/Pointer$Button;)V
-    .locals 2
+    .registers 4
     .param p1, "button"    # Lcom/winlator/xserver/Pointer$Button;
 
     .line 105
@@ -67,8 +67,8 @@
     add-int/lit8 v0, v0, -0x1
 
     .local v0, "i":I
-    :goto_0
-    if-ltz v0, :cond_0
+    :goto_8
+    if-ltz v0, :cond_18
 
     .line 106
     iget-object v1, p0, Lcom/winlator/xserver/Pointer;->onPointerMotionListeners:Ljava/util/ArrayList;
@@ -84,9 +84,9 @@
     .line 105
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_18
     nop
 
     .line 108
@@ -95,7 +95,7 @@
 .end method
 
 .method private triggerOnPointerButtonRelease(Lcom/winlator/xserver/Pointer$Button;)V
-    .locals 2
+    .registers 4
     .param p1, "button"    # Lcom/winlator/xserver/Pointer$Button;
 
     .line 111
@@ -108,8 +108,8 @@
     add-int/lit8 v0, v0, -0x1
 
     .local v0, "i":I
-    :goto_0
-    if-ltz v0, :cond_0
+    :goto_8
+    if-ltz v0, :cond_18
 
     .line 112
     iget-object v1, p0, Lcom/winlator/xserver/Pointer;->onPointerMotionListeners:Ljava/util/ArrayList;
@@ -125,9 +125,9 @@
     .line 111
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_18
     nop
 
     .line 114
@@ -136,7 +136,7 @@
 .end method
 
 .method private triggerOnPointerMove(SS)V
-    .locals 2
+    .registers 5
     .param p1, "x"    # S
     .param p2, "y"    # S
 
@@ -150,8 +150,8 @@
     add-int/lit8 v0, v0, -0x1
 
     .local v0, "i":I
-    :goto_0
-    if-ltz v0, :cond_0
+    :goto_8
+    if-ltz v0, :cond_18
 
     .line 118
     iget-object v1, p0, Lcom/winlator/xserver/Pointer;->onPointerMotionListeners:Ljava/util/ArrayList;
@@ -167,9 +167,9 @@
     .line 117
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_18
     nop
 
     .line 120
@@ -180,7 +180,7 @@
 
 # virtual methods
 .method public addOnPointerMotionListener(Lcom/winlator/xserver/Pointer$OnPointerMotionListener;)V
-    .locals 1
+    .registers 3
     .param p1, "onPointerMotionListener"    # Lcom/winlator/xserver/Pointer$OnPointerMotionListener;
 
     .line 97
@@ -193,7 +193,7 @@
 .end method
 
 .method public clampPosition()V
-    .locals 1
+    .registers 2
 
     .line 62
     const v0, 0x3c4ccccd    # 0.0125f
@@ -205,7 +205,7 @@
 .end method
 
 .method public clampPosition(F)V
-    .locals 4
+    .registers 6
     .param p1, "offscreenTolerance"    # F
 
     .line 66
@@ -275,7 +275,7 @@
 .end method
 
 .method public getButtonMask()Lcom/winlator/core/Bitmask;
-    .locals 1
+    .registers 2
 
     .line 78
     iget-object v0, p0, Lcom/winlator/xserver/Pointer;->buttonMask:Lcom/winlator/core/Bitmask;
@@ -284,7 +284,7 @@
 .end method
 
 .method public getClampedX()S
-    .locals 3
+    .registers 4
 
     .line 54
     iget-short v0, p0, Lcom/winlator/xserver/Pointer;->x:S
@@ -309,7 +309,7 @@
 .end method
 
 .method public getClampedY()S
-    .locals 3
+    .registers 4
 
     .line 58
     iget-short v0, p0, Lcom/winlator/xserver/Pointer;->y:S
@@ -334,7 +334,7 @@
 .end method
 
 .method public getX()S
-    .locals 1
+    .registers 2
 
     .line 46
     iget-short v0, p0, Lcom/winlator/xserver/Pointer;->x:S
@@ -343,7 +343,7 @@
 .end method
 
 .method public getY()S
-    .locals 1
+    .registers 2
 
     .line 50
     iget-short v0, p0, Lcom/winlator/xserver/Pointer;->y:S
@@ -352,7 +352,7 @@
 .end method
 
 .method public isButtonPressed(Lcom/winlator/xserver/Pointer$Button;)Z
-    .locals 2
+    .registers 4
     .param p1, "button"    # Lcom/winlator/xserver/Pointer$Button;
 
     .line 93
@@ -370,7 +370,7 @@
 .end method
 
 .method public setButton(Lcom/winlator/xserver/Pointer$Button;Z)V
-    .locals 3
+    .registers 6
     .param p1, "button"    # Lcom/winlator/xserver/Pointer$Button;
     .param p2, "pressed"    # Z
 
@@ -390,28 +390,28 @@
     invoke-virtual {v1, v2, p2}, Lcom/winlator/core/Bitmask;->set(IZ)V
 
     .line 84
-    if-eq v0, p2, :cond_1
+    if-eq v0, p2, :cond_18
 
     .line 85
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_15
 
     .line 86
     invoke-direct {p0, p1}, Lcom/winlator/xserver/Pointer;->triggerOnPointerButtonPress(Lcom/winlator/xserver/Pointer$Button;)V
 
-    goto :goto_0
+    goto :goto_18
 
     .line 88
-    :cond_0
+    :cond_15
     invoke-direct {p0, p1}, Lcom/winlator/xserver/Pointer;->triggerOnPointerButtonRelease(Lcom/winlator/xserver/Pointer$Button;)V
 
     .line 90
-    :cond_1
-    :goto_0
+    :cond_18
+    :goto_18
     return-void
 .end method
 
 .method public setPosition(II)V
-    .locals 2
+    .registers 5
     .param p1, "x"    # I
     .param p2, "y"    # I
 
@@ -433,7 +433,7 @@
 .end method
 
 .method public setX(I)V
-    .locals 1
+    .registers 3
     .param p1, "x"    # I
 
     .line 38
@@ -446,7 +446,7 @@
 .end method
 
 .method public setY(I)V
-    .locals 1
+    .registers 3
     .param p1, "y"    # I
 
     .line 42

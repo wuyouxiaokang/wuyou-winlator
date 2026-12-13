@@ -12,7 +12,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 14
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -26,7 +26,7 @@
 .end method
 
 .method private copySharedBuffer(Lcom/winlator/alsaserver/ALSAClient;ILcom/winlator/xconnector/XOutputStream;)V
-    .locals 5
+    .registers 9
     .param p1, "alsaClient"    # Lcom/winlator/alsaserver/ALSAClient;
     .param p2, "requestLength"    # I
     .param p3, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -75,47 +75,47 @@
     .local v2, "lock":Lcom/winlator/xconnector/XStreamLock;
     const/4 v3, 0x1
 
-    :try_start_0
+    :try_start_22
     invoke-virtual {p3, v3}, Lcom/winlator/xconnector/XOutputStream;->writeByte(B)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_25
+    .catchall {:try_start_22 .. :try_end_25} :catchall_2b
 
     .line 95
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2a
 
     invoke-interface {v2}, Lcom/winlator/xconnector/XStreamLock;->close()V
 
     .line 96
     .end local v2    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :cond_0
+    :cond_2a
     return-void
 
     .line 93
     .restart local v2    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :catchall_0
+    :catchall_2b
     move-exception v3
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_36
 
-    :try_start_1
+    :try_start_2e
     invoke-interface {v2}, Lcom/winlator/xconnector/XStreamLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_31
+    .catchall {:try_start_2e .. :try_end_31} :catchall_32
 
-    goto :goto_0
+    goto :goto_36
 
-    :catchall_1
+    :catchall_32
     move-exception v4
 
     invoke-virtual {v3, v4}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_1
-    :goto_0
+    :cond_36
+    :goto_36
     throw v3
 .end method
 
 .method private createSharedMemory(Lcom/winlator/alsaserver/ALSAClient;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 5
+    .registers 8
     .param p1, "alsaClient"    # Lcom/winlator/alsaserver/ALSAClient;
     .param p2, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
 
@@ -156,7 +156,7 @@
     .local v1, "fd":I
     const/4 v2, 0x0
 
-    if-ltz v1, :cond_0
+    if-ltz v1, :cond_2e
 
     .line 103
     int-to-long v3, v0
@@ -167,79 +167,79 @@
 
     .line 104
     .local v3, "buffer":Ljava/nio/ByteBuffer;
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_2e
 
     invoke-virtual {p1, v3}, Lcom/winlator/alsaserver/ALSAClient;->setSharedBuffer(Ljava/nio/ByteBuffer;)V
 
     .line 107
     .end local v3    # "buffer":Ljava/nio/ByteBuffer;
-    :cond_0
-    :try_start_0
+    :cond_2e
+    :try_start_2e
     invoke-virtual {p2}, Lcom/winlator/xconnector/XOutputStream;->lock()Lcom/winlator/xconnector/XStreamLock;
 
     move-result-object v3
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_32
+    .catchall {:try_start_2e .. :try_end_32} :catchall_3e
 
     .line 108
     .local v3, "lock":Lcom/winlator/xconnector/XStreamLock;
-    :try_start_1
+    :try_start_32
     invoke-virtual {p2, v2}, Lcom/winlator/xconnector/XOutputStream;->writeByte(B)V
 
     .line 109
     invoke-virtual {p2, v1}, Lcom/winlator/xconnector/XOutputStream;->setAncillaryFd(I)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_38
+    .catchall {:try_start_32 .. :try_end_38} :catchall_46
 
     .line 110
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_40
 
-    :try_start_2
+    :try_start_3a
     invoke-interface {v3}, Lcom/winlator/xconnector/XStreamLock;->close()V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    :try_end_3d
+    .catchall {:try_start_3a .. :try_end_3d} :catchall_3e
 
-    goto :goto_0
+    goto :goto_40
 
     .line 112
     .end local v3    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :catchall_0
+    :catchall_3e
     move-exception v2
 
-    goto :goto_2
+    goto :goto_53
 
-    :cond_1
-    :goto_0
-    if-ltz v1, :cond_2
+    :cond_40
+    :goto_40
+    if-ltz v1, :cond_45
 
     invoke-static {v1}, Lcom/winlator/xconnector/XConnectorEpoll;->closeFd(I)V
 
     .line 114
-    :cond_2
+    :cond_45
     return-void
 
     .line 107
     .restart local v3    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :catchall_1
+    :catchall_46
     move-exception v2
 
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_51
 
-    :try_start_3
+    :try_start_49
     invoke-interface {v3}, Lcom/winlator/xconnector/XStreamLock;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_2
+    :try_end_4c
+    .catchall {:try_start_49 .. :try_end_4c} :catchall_4d
 
-    goto :goto_1
+    goto :goto_51
 
-    :catchall_2
+    :catchall_4d
     move-exception v4
 
-    :try_start_4
+    :try_start_4e
     invoke-virtual {v2, v4}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_3
-    :goto_1
+    :cond_51
+    :goto_51
     nop
 
     .end local v0    # "shmSize":I
@@ -247,8 +247,8 @@
     .end local p1    # "alsaClient":Lcom/winlator/alsaserver/ALSAClient;
     .end local p2    # "outputStream":Lcom/winlator/xconnector/XOutputStream;
     throw v2
-    :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_0
+    :try_end_53
+    .catchall {:try_start_4e .. :try_end_53} :catchall_3e
 
     .line 112
     .end local v3    # "lock":Lcom/winlator/xconnector/XStreamLock;
@@ -256,20 +256,20 @@
     .restart local v1    # "fd":I
     .restart local p1    # "alsaClient":Lcom/winlator/alsaserver/ALSAClient;
     .restart local p2    # "outputStream":Lcom/winlator/xconnector/XOutputStream;
-    :goto_2
-    if-ltz v1, :cond_4
+    :goto_53
+    if-ltz v1, :cond_58
 
     invoke-static {v1}, Lcom/winlator/xconnector/XConnectorEpoll;->closeFd(I)V
 
     .line 113
-    :cond_4
+    :cond_58
     throw v2
 .end method
 
 
 # virtual methods
 .method public handleRequest(Lcom/winlator/xconnector/ConnectedClient;)Z
-    .locals 12
+    .registers 14
     .param p1, "client"    # Lcom/winlator/xconnector/ConnectedClient;
 
     .line 19
@@ -301,12 +301,12 @@
 
     const/4 v5, 0x0
 
-    if-ge v3, v4, :cond_0
+    if-ge v3, v4, :cond_17
 
     return v5
 
     .line 24
-    :cond_0
+    :cond_17
     invoke-virtual {v1}, Lcom/winlator/xconnector/XInputStream;->readByte()B
 
     move-result v3
@@ -319,12 +319,12 @@
 
     .line 27
     .local v4, "requestLength":I
-    packed-switch v3, :pswitch_data_0
+    packed-switch v3, :pswitch_data_e4
 
-    goto/16 :goto_2
+    goto/16 :goto_e1
 
     .line 72
-    :pswitch_0
+    :pswitch_24
     invoke-virtual {v1}, Lcom/winlator/xconnector/XInputStream;->readByte()B
 
     move-result v5
@@ -365,38 +365,38 @@
 
     .line 78
     .local v9, "lock":Lcom/winlator/xconnector/XStreamLock;
-    :try_start_0
+    :try_start_42
     invoke-virtual {v2, v8}, Lcom/winlator/xconnector/XOutputStream;->writeInt(I)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_45
+    .catchall {:try_start_42 .. :try_end_45} :catchall_4c
 
     .line 79
-    if-eqz v9, :cond_7
+    if-eqz v9, :cond_e1
 
     invoke-interface {v9}, Lcom/winlator/xconnector/XStreamLock;->close()V
 
-    goto/16 :goto_2
+    goto/16 :goto_e1
 
     .line 77
-    :catchall_0
+    :catchall_4c
     move-exception v10
 
-    if-eqz v9, :cond_1
+    if-eqz v9, :cond_57
 
-    :try_start_1
+    :try_start_4f
     invoke-interface {v9}, Lcom/winlator/xconnector/XStreamLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_52
+    .catchall {:try_start_4f .. :try_end_52} :catchall_53
 
-    goto :goto_0
+    goto :goto_57
 
-    :catchall_1
+    :catchall_53
     move-exception v11
 
     invoke-virtual {v10, v11}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_1
-    :goto_0
+    :cond_57
+    :goto_57
     throw v10
 
     .line 67
@@ -405,72 +405,72 @@
     .end local v7    # "sampleRate":I
     .end local v8    # "minBufferSize":I
     .end local v9    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :pswitch_1
+    :pswitch_58
     invoke-virtual {v2}, Lcom/winlator/xconnector/XOutputStream;->lock()Lcom/winlator/xconnector/XStreamLock;
 
     move-result-object v5
 
     .line 68
     .local v5, "lock":Lcom/winlator/xconnector/XStreamLock;
-    :try_start_2
+    :try_start_5c
     invoke-virtual {v0}, Lcom/winlator/alsaserver/ALSAClient;->pointer()I
 
     move-result v6
 
     invoke-virtual {v2, v6}, Lcom/winlator/xconnector/XOutputStream;->writeInt(I)V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_2
+    :try_end_63
+    .catchall {:try_start_5c .. :try_end_63} :catchall_6a
 
     .line 69
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_68
 
     invoke-interface {v5}, Lcom/winlator/xconnector/XStreamLock;->close()V
 
     .line 70
     .end local v5    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :cond_2
-    goto/16 :goto_2
+    :cond_68
+    goto/16 :goto_e1
 
     .line 67
     .restart local v5    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :catchall_2
+    :catchall_6a
     move-exception v6
 
-    if-eqz v5, :cond_3
+    if-eqz v5, :cond_75
 
-    :try_start_3
+    :try_start_6d
     invoke-interface {v5}, Lcom/winlator/xconnector/XStreamLock;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_3
+    :try_end_70
+    .catchall {:try_start_6d .. :try_end_70} :catchall_71
 
-    goto :goto_1
+    goto :goto_75
 
-    :catchall_3
+    :catchall_71
     move-exception v7
 
     invoke-virtual {v6, v7}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_3
-    :goto_1
+    :cond_75
+    :goto_75
     throw v6
 
     .line 64
     .end local v5    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :pswitch_2
+    :pswitch_76
     invoke-virtual {v0}, Lcom/winlator/alsaserver/ALSAClient;->drain()V
 
     .line 65
-    goto :goto_2
+    goto :goto_e1
 
     .line 52
-    :pswitch_3
+    :pswitch_7a
     invoke-virtual {v0}, Lcom/winlator/alsaserver/ALSAClient;->getSharedBuffer()Ljava/nio/ByteBuffer;
 
     move-result-object v6
 
     .line 53
     .local v6, "sharedBuffer":Ljava/nio/ByteBuffer;
-    if-eqz v6, :cond_4
+    if-eqz v6, :cond_92
 
     .line 54
     invoke-direct {p0, v0, v4, v2}, Lcom/winlator/alsaserver/ALSARequestHandler;->copySharedBuffer(Lcom/winlator/alsaserver/ALSAClient;ILcom/winlator/xconnector/XOutputStream;)V
@@ -489,20 +489,20 @@
 
     invoke-virtual {v6, v5, v7}, Ljava/nio/ByteBuffer;->putInt(II)Ljava/nio/ByteBuffer;
 
-    goto :goto_2
+    goto :goto_e1
 
     .line 59
-    :cond_4
+    :cond_92
     invoke-virtual {v1}, Lcom/winlator/xconnector/XInputStream;->available()I
 
     move-result v7
 
-    if-ge v7, v4, :cond_5
+    if-ge v7, v4, :cond_99
 
     return v5
 
     .line 60
-    :cond_5
+    :cond_99
     invoke-virtual {v1, v4}, Lcom/winlator/xconnector/XInputStream;->readByteBuffer(I)Ljava/nio/ByteBuffer;
 
     move-result-object v5
@@ -510,21 +510,21 @@
     invoke-virtual {v0, v5}, Lcom/winlator/alsaserver/ALSAClient;->writeDataToTrack(Ljava/nio/ByteBuffer;)V
 
     .line 62
-    goto :goto_2
+    goto :goto_e1
 
     .line 41
     .end local v6    # "sharedBuffer":Ljava/nio/ByteBuffer;
-    :pswitch_4
+    :pswitch_a1
     invoke-virtual {v1}, Lcom/winlator/xconnector/XInputStream;->available()I
 
     move-result v6
 
-    if-ge v6, v4, :cond_6
+    if-ge v6, v4, :cond_a8
 
     return v5
 
     .line 43
-    :cond_6
+    :cond_a8
     invoke-virtual {v1}, Lcom/winlator/xconnector/XInputStream;->readByte()B
 
     move-result v5
@@ -565,55 +565,55 @@
     invoke-direct {p0, v0, v2}, Lcom/winlator/alsaserver/ALSARequestHandler;->createSharedMemory(Lcom/winlator/alsaserver/ALSAClient;Lcom/winlator/xconnector/XOutputStream;)V
 
     .line 50
-    goto :goto_2
+    goto :goto_e1
 
     .line 38
-    :pswitch_5
+    :pswitch_d1
     invoke-virtual {v0}, Lcom/winlator/alsaserver/ALSAClient;->pause()V
 
     .line 39
-    goto :goto_2
+    goto :goto_e1
 
     .line 35
-    :pswitch_6
+    :pswitch_d5
     invoke-virtual {v0}, Lcom/winlator/alsaserver/ALSAClient;->stop()V
 
     .line 36
-    goto :goto_2
+    goto :goto_e1
 
     .line 32
-    :pswitch_7
+    :pswitch_d9
     invoke-virtual {v0}, Lcom/winlator/alsaserver/ALSAClient;->start()V
 
     .line 33
-    goto :goto_2
+    goto :goto_e1
 
     .line 29
-    :pswitch_8
+    :pswitch_dd
     invoke-virtual {v0}, Lcom/winlator/alsaserver/ALSAClient;->release()V
 
     .line 30
     nop
 
     .line 82
-    :cond_7
-    :goto_2
+    :cond_e1
+    :goto_e1
     const/4 v5, 0x1
 
     return v5
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_e4
     .packed-switch 0x0
-        :pswitch_8
-        :pswitch_7
-        :pswitch_6
-        :pswitch_5
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_dd
+        :pswitch_d9
+        :pswitch_d5
+        :pswitch_d1
+        :pswitch_a1
+        :pswitch_7a
+        :pswitch_76
+        :pswitch_58
+        :pswitch_24
     .end packed-switch
 .end method

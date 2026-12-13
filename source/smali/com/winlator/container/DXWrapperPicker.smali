@@ -9,7 +9,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$Ff3ysgYpoIFPLi5aZ4EfWj4k-fU([Ljava/lang/String;Lcom/winlator/widget/TaggedSelectionBox;Ljava/lang/String;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/container/DXWrapperPicker;->lambda$new$0([Ljava/lang/String;Lcom/winlator/widget/TaggedSelectionBox;Ljava/lang/String;)V
@@ -18,7 +18,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$l9lQCvHf7voI_GRIdVQxW-UT62w(Lcom/winlator/widget/TaggedSelectionBox;Lcom/winlator/container/GraphicsDriverPicker;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/container/DXWrapperPicker;->lambda$new$1(Lcom/winlator/widget/TaggedSelectionBox;Lcom/winlator/container/GraphicsDriverPicker;)V
@@ -27,7 +27,7 @@
 .end method
 
 .method public constructor <init>(Landroid/widget/LinearLayout;Lcom/winlator/container/GraphicsDriverPicker;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 9
+    .registers 14
     .param p1, "container"    # Landroid/widget/LinearLayout;
     .param p2, "graphicsDriverPicker"    # Lcom/winlator/container/GraphicsDriverPicker;
     .param p3, "selectedDXWrapper"    # Ljava/lang/String;
@@ -73,10 +73,10 @@
     const/4 v3, 0x0
 
     .local v3, "i":I
-    :goto_0
+    :goto_1d
     array-length v4, v2
 
-    if-ge v3, v4, :cond_3
+    if-ge v3, v4, :cond_96
 
     .line 26
     new-instance v4, Lcom/winlator/widget/TaggedSelectionBox;
@@ -99,7 +99,7 @@
     invoke-virtual {v4, v5}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
     .line 30
-    if-nez v3, :cond_2
+    if-nez v3, :cond_71
 
     .line 31
     const-string v5, "wined3d"
@@ -125,29 +125,29 @@
 
     move-result v5
 
-    if-nez v5, :cond_0
+    if-nez v5, :cond_54
 
     invoke-virtual {p3, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_1
+    if-eqz v5, :cond_55
 
-    :cond_0
-    goto :goto_1
+    :cond_54
+    goto :goto_5d
 
     .line 35
-    :cond_1
+    :cond_55
     invoke-static {v7}, Lcom/winlator/container/DXWrappers;->getName(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
     invoke-virtual {v4, v5}, Lcom/winlator/widget/TaggedSelectionBox;->setSelectedItem(Ljava/lang/String;)V
 
-    goto :goto_2
+    goto :goto_64
 
     .line 33
-    :goto_1
+    :goto_5d
     invoke-static {p3}, Lcom/winlator/container/DXWrappers;->getName(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
@@ -155,7 +155,7 @@
     invoke-virtual {v4, v5}, Lcom/winlator/widget/TaggedSelectionBox;->setSelectedItem(Ljava/lang/String;)V
 
     .line 37
-    :goto_2
+    :goto_64
     filled-new-array {p3}, [Ljava/lang/String;
 
     move-result-object v5
@@ -170,10 +170,10 @@
 
     .line 43
     .end local v5    # "oldDXWrapper":[Ljava/lang/String;
-    goto :goto_3
+    goto :goto_88
 
     .line 45
-    :cond_2
+    :cond_71
     const-string v5, "vkd3d"
 
     invoke-static {v5}, Lcom/winlator/container/DXWrappers;->getName(Ljava/lang/String;)Ljava/lang/String;
@@ -198,7 +198,7 @@
     invoke-virtual {v4, v5}, Lcom/winlator/widget/TaggedSelectionBox;->setSelectedItem(Ljava/lang/String;)V
 
     .line 49
-    :goto_3
+    :goto_88
     new-instance v5, Lcom/winlator/container/DXWrapperPicker$$ExternalSyntheticLambda1;
 
     invoke-direct {v5, v4, p2}, Lcom/winlator/container/DXWrapperPicker$$ExternalSyntheticLambda1;-><init>(Lcom/winlator/widget/TaggedSelectionBox;Lcom/winlator/container/GraphicsDriverPicker;)V
@@ -212,9 +212,9 @@
     .end local v4    # "taggedSelectionBox":Lcom/winlator/widget/TaggedSelectionBox;
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_1d
 
-    :cond_3
+    :cond_96
     nop
 
     .line 56
@@ -223,7 +223,7 @@
 .end method
 
 .method private static synthetic lambda$new$0([Ljava/lang/String;Lcom/winlator/widget/TaggedSelectionBox;Ljava/lang/String;)V
-    .locals 3
+    .registers 6
     .param p0, "oldDXWrapper"    # [Ljava/lang/String;
     .param p1, "taggedSelectionBox"    # Lcom/winlator/widget/TaggedSelectionBox;
     .param p2, "item"    # Ljava/lang/String;
@@ -243,14 +243,14 @@
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_12
 
     const-string v2, ""
 
     invoke-virtual {p1, v2}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
     .line 41
-    :cond_0
+    :cond_12
     aput-object v0, p0, v1
 
     .line 42
@@ -258,7 +258,7 @@
 .end method
 
 .method private static synthetic lambda$new$1(Lcom/winlator/widget/TaggedSelectionBox;Lcom/winlator/container/GraphicsDriverPicker;)V
-    .locals 3
+    .registers 5
     .param p0, "taggedSelectionBox"    # Lcom/winlator/widget/TaggedSelectionBox;
     .param p1, "graphicsDriverPicker"    # Lcom/winlator/container/GraphicsDriverPicker;
 
@@ -294,7 +294,7 @@
 .end method
 
 .method private static showDXWrapperConfigDialog(Ljava/lang/String;Ljava/lang/String;Landroid/view/View;)V
-    .locals 1
+    .registers 4
     .param p0, "dxwrapper"    # Ljava/lang/String;
     .param p1, "graphicsDriver"    # Ljava/lang/String;
     .param p2, "anchor"    # Landroid/view/View;
@@ -304,70 +304,70 @@
 
     move-result v0
 
-    sparse-switch v0, :sswitch_data_0
+    sparse-switch v0, :sswitch_data_48
 
-    :cond_0
-    goto :goto_0
+    :cond_7
+    goto :goto_26
 
-    :sswitch_0
+    :sswitch_8
     const-string v0, "wined3d"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     const/4 v0, 0x2
 
-    goto :goto_1
+    goto :goto_27
 
-    :sswitch_1
+    :sswitch_12
     const-string v0, "vkd3d"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     const/4 v0, 0x1
 
-    goto :goto_1
+    goto :goto_27
 
-    :sswitch_2
+    :sswitch_1c
     const-string v0, "dxvk"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_27
 
-    :goto_0
+    :goto_26
     const/4 v0, -0x1
 
-    :goto_1
-    packed-switch v0, :pswitch_data_0
+    :goto_27
+    packed-switch v0, :pswitch_data_56
 
-    goto :goto_2
+    goto :goto_46
 
     .line 82
-    :pswitch_0
+    :pswitch_2b
     new-instance v0, Lcom/winlator/contentdialog/WineD3DConfigDialog;
 
     invoke-direct {v0, p2}, Lcom/winlator/contentdialog/WineD3DConfigDialog;-><init>(Landroid/view/View;)V
 
     invoke-virtual {v0}, Landroid/app/Dialog;->show()V
 
-    goto :goto_2
+    goto :goto_46
 
     .line 79
-    :pswitch_1
+    :pswitch_34
     new-instance v0, Lcom/winlator/contentdialog/VKD3DConfigDialog;
 
     invoke-direct {v0, p2}, Lcom/winlator/contentdialog/VKD3DConfigDialog;-><init>(Landroid/view/View;)V
@@ -375,10 +375,10 @@
     invoke-virtual {v0}, Landroid/app/Dialog;->show()V
 
     .line 80
-    goto :goto_2
+    goto :goto_46
 
     .line 76
-    :pswitch_2
+    :pswitch_3d
     new-instance v0, Lcom/winlator/contentdialog/DXVKConfigDialog;
 
     invoke-direct {v0, p1, p2}, Lcom/winlator/contentdialog/DXVKConfigDialog;-><init>(Ljava/lang/String;Landroid/view/View;)V
@@ -389,30 +389,30 @@
     nop
 
     .line 85
-    :goto_2
+    :goto_46
     return-void
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_48
     .sparse-switch
-        0x2f4649 -> :sswitch_2
-        0x6b0f720 -> :sswitch_1
-        0x506fe54c -> :sswitch_0
+        0x2f4649 -> :sswitch_1c
+        0x6b0f720 -> :sswitch_12
+        0x506fe54c -> :sswitch_8
     .end sparse-switch
 
-    :pswitch_data_0
+    :pswitch_data_56
     .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_3d
+        :pswitch_34
+        :pswitch_2b
     .end packed-switch
 .end method
 
 
 # virtual methods
 .method public getDXWrapper()Ljava/lang/String;
-    .locals 2
+    .registers 3
 
     .line 59
     iget-object v0, p0, Lcom/winlator/container/DXWrapperPicker;->container:Landroid/widget/LinearLayout;
@@ -439,7 +439,7 @@
 .end method
 
 .method public getDXWrapperConfig()Ljava/lang/String;
-    .locals 4
+    .registers 5
 
     .line 64
     new-instance v0, Ljava/lang/StringBuilder;
@@ -451,14 +451,14 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_6
     iget-object v2, p0, Lcom/winlator/container/DXWrapperPicker;->container:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_2f
 
     .line 66
     iget-object v2, p0, Lcom/winlator/container/DXWrapperPicker;->container:Landroid/widget/LinearLayout;
@@ -475,14 +475,14 @@
 
     move-result v3
 
-    if-lez v3, :cond_0
+    if-lez v3, :cond_21
 
     const/16 v3, 0x7c
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     .line 68
-    :cond_0
+    :cond_21
     invoke-virtual {v2}, Landroid/view/View;->getTag()Ljava/lang/Object;
 
     move-result-object v3
@@ -497,9 +497,9 @@
     .end local v2    # "taggedSelectionBox":Lcom/winlator/widget/TaggedSelectionBox;
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_6
 
-    :cond_1
+    :cond_2f
     nop
 
     .line 70

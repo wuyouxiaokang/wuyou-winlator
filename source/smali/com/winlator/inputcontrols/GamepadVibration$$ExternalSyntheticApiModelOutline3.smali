@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static bridge synthetic m(Landroid/os/VibratorManager;I)Landroid/os/Vibrator;
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-virtual {p0, p1}, Landroid/os/VibratorManager;->getVibrator(I)Landroid/os/Vibrator;

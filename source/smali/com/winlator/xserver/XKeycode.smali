@@ -251,7 +251,7 @@
 
 # direct methods
 .method private static synthetic $values()[Lcom/winlator/xserver/XKeycode;
-    .locals 119
+    .registers 119
 
     .line 3
     sget-object v0, Lcom/winlator/xserver/XKeycode;->KEY_NONE:Lcom/winlator/xserver/XKeycode;
@@ -500,7 +500,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 11
+    .registers 11
 
     .line 4
     new-instance v0, Lcom/winlator/xserver/XKeycode;
@@ -2018,7 +2018,7 @@
 .end method
 
 .method private constructor <init>(Ljava/lang/String;II)V
-    .locals 0
+    .registers 4
     .param p3, "id"    # I
 
     .line 125
@@ -2034,7 +2034,7 @@
 .end method
 
 .method public static getCustomKeys()[Lcom/winlator/xserver/XKeycode;
-    .locals 17
+    .registers 17
 
     .line 130
     sget-object v0, Lcom/winlator/xserver/XKeycode;->KEY_CUSTOM_1:Lcom/winlator/xserver/XKeycode;
@@ -2079,7 +2079,7 @@
 .end method
 
 .method public static valueOf(Ljava/lang/String;)Lcom/winlator/xserver/XKeycode;
-    .locals 1
+    .registers 2
     .param p0, "name"    # Ljava/lang/String;
 
     .line 3
@@ -2095,7 +2095,7 @@
 .end method
 
 .method public static values()[Lcom/winlator/xserver/XKeycode;
-    .locals 1
+    .registers 1
 
     .line 3
     sget-object v0, Lcom/winlator/xserver/XKeycode;->$VALUES:[Lcom/winlator/xserver/XKeycode;
@@ -2112,7 +2112,7 @@
 
 # virtual methods
 .method public isCustomKey()Z
-    .locals 2
+    .registers 3
 
     .line 134
     sget-object v0, Lcom/winlator/xserver/XKeycode$1;->$SwitchMap$com$winlator$xserver$XKeycode:[I
@@ -2123,7 +2123,7 @@
 
     aget v0, v0, v1
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_10
 
     .line 154
     const/4 v0, 0x0
@@ -2131,31 +2131,31 @@
     return v0
 
     .line 152
-    :pswitch_0
+    :pswitch_d
     const/4 v0, 0x1
 
     return v0
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_10
     .packed-switch 0x1
-        :pswitch_0
-        :pswitch_0
-        :pswitch_0
-        :pswitch_0
-        :pswitch_0
-        :pswitch_0
-        :pswitch_0
-        :pswitch_0
-        :pswitch_0
-        :pswitch_0
-        :pswitch_0
-        :pswitch_0
-        :pswitch_0
-        :pswitch_0
-        :pswitch_0
-        :pswitch_0
-        :pswitch_0
+        :pswitch_d
+        :pswitch_d
+        :pswitch_d
+        :pswitch_d
+        :pswitch_d
+        :pswitch_d
+        :pswitch_d
+        :pswitch_d
+        :pswitch_d
+        :pswitch_d
+        :pswitch_d
+        :pswitch_d
+        :pswitch_d
+        :pswitch_d
+        :pswitch_d
+        :pswitch_d
+        :pswitch_d
     .end packed-switch
 .end method

@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static compositeARGBWithAlpha(II)I
-    .locals 1
+    .registers 3
     .param p0, "originalARGB"    # I
     .param p1, "alpha"    # I
 
@@ -29,7 +29,7 @@
 .end method
 
 .method public static getColor(Landroid/content/Context;II)I
-    .locals 2
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "colorAttributeResId"    # I
     .param p2, "defaultValue"    # I
@@ -41,7 +41,7 @@
 
     .line 87
     .local v0, "typedValue":Landroid/util/TypedValue;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     .line 88
     iget v1, v0, Landroid/util/TypedValue;->data:I
@@ -49,12 +49,12 @@
     return v1
 
     .line 90
-    :cond_0
+    :cond_9
     return p2
 .end method
 
 .method public static getColor(Landroid/content/Context;ILjava/lang/String;)I
-    .locals 1
+    .registers 4
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "colorAttributeResId"    # I
     .param p2, "errorMessageComponent"    # Ljava/lang/String;
@@ -68,7 +68,7 @@
 .end method
 
 .method public static getColor(Landroid/view/View;I)I
-    .locals 1
+    .registers 3
     .param p0, "view"    # Landroid/view/View;
     .param p1, "colorAttributeResId"    # I
 
@@ -81,7 +81,7 @@
 .end method
 
 .method public static getColor(Landroid/view/View;II)I
-    .locals 1
+    .registers 4
     .param p0, "view"    # Landroid/view/View;
     .param p1, "colorAttributeResId"    # I
     .param p2, "defaultValue"    # I
@@ -99,7 +99,7 @@
 .end method
 
 .method public static layer(II)I
-    .locals 1
+    .registers 3
     .param p0, "backgroundColor"    # I
     .param p1, "overlayColor"    # I
 
@@ -112,7 +112,7 @@
 .end method
 
 .method public static layer(IIF)I
-    .locals 3
+    .registers 6
     .param p0, "backgroundColor"    # I
     .param p1, "overlayColor"    # I
     .param p2, "overlayAlpha"    # F
@@ -146,7 +146,7 @@
 .end method
 
 .method public static layer(Landroid/view/View;IIF)I
-    .locals 3
+    .registers 7
     .param p0, "view"    # Landroid/view/View;
     .param p1, "backgroundColorAttributeResId"    # I
     .param p2, "overlayColorAttributeResId"    # I

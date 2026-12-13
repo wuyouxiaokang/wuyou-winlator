@@ -20,7 +20,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$GZXG1lbagKhht0N6CRhM37aqhoM(Lcom/winlator/winhandler/TaskManagerDialog;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-static {p0}, Lcom/winlator/winhandler/TaskManagerDialog$2;->lambda$run$0(Lcom/winlator/winhandler/TaskManagerDialog;)V
@@ -29,7 +29,7 @@
 .end method
 
 .method constructor <init>(Lcom/winlator/winhandler/TaskManagerDialog;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/winlator/winhandler/TaskManagerDialog;
 
     .line 232
@@ -41,10 +41,11 @@
 .end method
 
 .method private static synthetic lambda$run$0(Lcom/winlator/winhandler/TaskManagerDialog;)V
-    .locals 0
+    .registers 1
     .param p0, "rec$"    # Lcom/winlator/winhandler/TaskManagerDialog;
 
     .line 235
+    # invokes: Lcom/winlator/winhandler/TaskManagerDialog;->update()V
     invoke-static {p0}, Lcom/winlator/winhandler/TaskManagerDialog;->access$1000(Lcom/winlator/winhandler/TaskManagerDialog;)V
 
     return-void
@@ -53,11 +54,12 @@
 
 # virtual methods
 .method public run()V
-    .locals 3
+    .registers 4
 
     .line 235
     iget-object v0, p0, Lcom/winlator/winhandler/TaskManagerDialog$2;->this$0:Lcom/winlator/winhandler/TaskManagerDialog;
 
+    # getter for: Lcom/winlator/winhandler/TaskManagerDialog;->activity:Lcom/winlator/XServerDisplayActivity;
     invoke-static {v0}, Lcom/winlator/winhandler/TaskManagerDialog;->access$900(Lcom/winlator/winhandler/TaskManagerDialog;)Lcom/winlator/XServerDisplayActivity;
 
     move-result-object v0

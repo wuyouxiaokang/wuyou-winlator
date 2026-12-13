@@ -9,7 +9,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 77
+    .registers 77
 
     .line 83
     new-instance v0, Ljava/util/ArrayList;
@@ -182,7 +182,7 @@
 .end method
 
 .method public static declared-synchronized getId(Ljava/lang/String;)I
-    .locals 3
+    .registers 4
     .param p0, "name"    # Ljava/lang/String;
 
     const-class v0, Lcom/winlator/xserver/Atom;
@@ -190,7 +190,7 @@
     monitor-enter v0
 
     .line 90
-    if-nez p0, :cond_0
+    if-nez p0, :cond_8
 
     monitor-exit v0
 
@@ -199,19 +199,19 @@
     return v0
 
     .line 91
-    :cond_0
+    :cond_8
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
-    :try_start_0
+    :goto_9
+    :try_start_9
     sget-object v2, Lcom/winlator/xserver/Atom;->atoms:Ljava/util/ArrayList;
 
     invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_2
+    if-ge v1, v2, :cond_24
 
     sget-object v2, Lcom/winlator/xserver/Atom;->atoms:Ljava/util/ArrayList;
 
@@ -222,32 +222,32 @@
     invoke-virtual {p0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_1b
+    .catchall {:try_start_9 .. :try_end_1b} :catchall_22
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_1f
 
     monitor-exit v0
 
     return v1
 
-    :cond_1
+    :cond_1f
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_9
 
     .line 89
     .end local v1    # "i":I
     .end local p0    # "name":Ljava/lang/String;
-    :catchall_0
+    :catchall_22
     move-exception p0
 
-    goto :goto_1
+    goto :goto_28
 
     .line 91
     .restart local v1    # "i":I
     .restart local p0    # "name":Ljava/lang/String;
-    :cond_2
+    :cond_24
     nop
 
     .line 92
@@ -260,14 +260,14 @@
 
     .line 89
     .end local p0    # "name":Ljava/lang/String;
-    :goto_1
+    :goto_28
     monitor-exit v0
 
     throw p0
 .end method
 
 .method public static declared-synchronized getName(I)Ljava/lang/String;
-    .locals 2
+    .registers 3
     .param p0, "id"    # I
 
     const-class v0, Lcom/winlator/xserver/Atom;
@@ -275,7 +275,7 @@
     monitor-enter v0
 
     .line 86
-    :try_start_0
+    :try_start_3
     sget-object v1, Lcom/winlator/xserver/Atom;->atoms:Ljava/util/ArrayList;
 
     invoke-virtual {v1, p0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -283,15 +283,15 @@
     move-result-object v1
 
     check-cast v1, Ljava/lang/String;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_b
+    .catchall {:try_start_3 .. :try_end_b} :catchall_d
 
     monitor-exit v0
 
     return-object v1
 
     .end local p0    # "id":I
-    :catchall_0
+    :catchall_d
     move-exception p0
 
     monitor-exit v0
@@ -300,7 +300,7 @@
 .end method
 
 .method public static declared-synchronized internAtom(Ljava/lang/String;)I
-    .locals 3
+    .registers 4
     .param p0, "name"    # Ljava/lang/String;
 
     const-class v0, Lcom/winlator/xserver/Atom;
@@ -308,7 +308,7 @@
     monitor-enter v0
 
     .line 96
-    :try_start_0
+    :try_start_3
     invoke-static {p0}, Lcom/winlator/xserver/Atom;->getId(Ljava/lang/String;)I
 
     move-result v1
@@ -317,7 +317,7 @@
     .local v1, "id":I
     const/4 v2, -0x1
 
-    if-ne v1, v2, :cond_0
+    if-ne v1, v2, :cond_19
 
     .line 98
     sget-object v2, Lcom/winlator/xserver/Atom;->atoms:Ljava/util/ArrayList;
@@ -332,24 +332,24 @@
     sget-object v2, Lcom/winlator/xserver/Atom;->atoms:Ljava/util/ArrayList;
 
     invoke-virtual {v2, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_16
+    .catchall {:try_start_3 .. :try_end_16} :catchall_17
 
-    goto :goto_0
+    goto :goto_19
 
     .line 95
     .end local v1    # "id":I
     .end local p0    # "name":Ljava/lang/String;
-    :catchall_0
+    :catchall_17
     move-exception p0
 
-    goto :goto_1
+    goto :goto_1b
 
     .line 101
     .restart local v1    # "id":I
     .restart local p0    # "name":Ljava/lang/String;
-    :cond_0
-    :goto_0
+    :cond_19
+    :goto_19
     monitor-exit v0
 
     return v1
@@ -357,14 +357,14 @@
     .line 95
     .end local v1    # "id":I
     .end local p0    # "name":Ljava/lang/String;
-    :goto_1
+    :goto_1b
     monitor-exit v0
 
     throw p0
 .end method
 
 .method public static declared-synchronized isValid(I)Z
-    .locals 2
+    .registers 3
     .param p0, "id"    # I
 
     const-class v0, Lcom/winlator/xserver/Atom;
@@ -372,25 +372,25 @@
     monitor-enter v0
 
     .line 105
-    if-lez p0, :cond_0
+    if-lez p0, :cond_12
 
-    :try_start_0
+    :try_start_5
     sget-object v1, Lcom/winlator/xserver/Atom;->atoms:Ljava/util/ArrayList;
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
     move-result v1
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_b
+    .catchall {:try_start_5 .. :try_end_b} :catchall_f
 
-    if-ge p0, v1, :cond_0
+    if-ge p0, v1, :cond_12
 
     const/4 v1, 0x1
 
-    goto :goto_0
+    goto :goto_13
 
     .end local p0    # "id":I
-    :catchall_0
+    :catchall_f
     move-exception p0
 
     monitor-exit v0
@@ -398,10 +398,10 @@
     throw p0
 
     .restart local p0    # "id":I
-    :cond_0
+    :cond_12
     const/4 v1, 0x0
 
-    :goto_0
+    :goto_13
     monitor-exit v0
 
     return v1

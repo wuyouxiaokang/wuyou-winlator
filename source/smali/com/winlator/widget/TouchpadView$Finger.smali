@@ -34,7 +34,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/widget/TouchpadView;FF)V
-    .locals 2
+    .registers 6
     .param p2, "x"    # F
     .param p3, "y"    # F
 
@@ -44,6 +44,7 @@
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 98
+    # getter for: Lcom/winlator/widget/TouchpadView;->xform:[F
     invoke-static {p1}, Lcom/winlator/widget/TouchpadView;->access$000(Lcom/winlator/widget/TouchpadView;)[F
 
     move-result-object p1
@@ -91,7 +92,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/winlator/widget/TouchpadView$Finger;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/widget/TouchpadView$Finger;
 
     .line 88
@@ -103,7 +104,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/winlator/widget/TouchpadView$Finger;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/widget/TouchpadView$Finger;
 
     .line 88
@@ -113,7 +114,7 @@
 .end method
 
 .method static synthetic access$400(Lcom/winlator/widget/TouchpadView$Finger;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/widget/TouchpadView$Finger;
 
     .line 88
@@ -123,7 +124,7 @@
 .end method
 
 .method static synthetic access$500(Lcom/winlator/widget/TouchpadView$Finger;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/widget/TouchpadView$Finger;
 
     .line 88
@@ -133,7 +134,7 @@
 .end method
 
 .method static synthetic access$600(Lcom/winlator/widget/TouchpadView$Finger;)F
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/widget/TouchpadView$Finger;
 
     .line 88
@@ -145,7 +146,7 @@
 .end method
 
 .method static synthetic access$700(Lcom/winlator/widget/TouchpadView$Finger;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/widget/TouchpadView$Finger;
 
     .line 88
@@ -157,7 +158,7 @@
 .end method
 
 .method static synthetic access$800(Lcom/winlator/widget/TouchpadView$Finger;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/widget/TouchpadView$Finger;
 
     .line 88
@@ -169,7 +170,7 @@
 .end method
 
 .method private deltaX()I
-    .locals 3
+    .registers 4
 
     .line 113
     iget v0, p0, Lcom/winlator/widget/TouchpadView$Finger;->x:I
@@ -182,6 +183,7 @@
 
     iget-object v1, p0, Lcom/winlator/widget/TouchpadView$Finger;->this$0:Lcom/winlator/widget/TouchpadView;
 
+    # getter for: Lcom/winlator/widget/TouchpadView;->sensitivity:F
     invoke-static {v1}, Lcom/winlator/widget/TouchpadView;->access$100(Lcom/winlator/widget/TouchpadView;)F
 
     move-result v1
@@ -198,7 +200,7 @@
 
     cmpl-float v1, v1, v2
 
-    if-lez v1, :cond_0
+    if-lez v1, :cond_1a
 
     .line 115
     const/high16 v1, 0x3fc00000    # 1.5f
@@ -206,7 +208,7 @@
     mul-float/2addr v0, v1
 
     .line 117
-    :cond_0
+    :cond_1a
     invoke-static {v0}, Lcom/winlator/math/Mathf;->roundPoint(F)I
 
     move-result v1
@@ -215,7 +217,7 @@
 .end method
 
 .method private deltaY()I
-    .locals 3
+    .registers 4
 
     .line 121
     iget v0, p0, Lcom/winlator/widget/TouchpadView$Finger;->y:I
@@ -228,6 +230,7 @@
 
     iget-object v1, p0, Lcom/winlator/widget/TouchpadView$Finger;->this$0:Lcom/winlator/widget/TouchpadView;
 
+    # getter for: Lcom/winlator/widget/TouchpadView;->sensitivity:F
     invoke-static {v1}, Lcom/winlator/widget/TouchpadView;->access$100(Lcom/winlator/widget/TouchpadView;)F
 
     move-result v1
@@ -244,7 +247,7 @@
 
     cmpl-float v1, v1, v2
 
-    if-lez v1, :cond_0
+    if-lez v1, :cond_1a
 
     .line 123
     const/high16 v1, 0x3fc00000    # 1.5f
@@ -252,7 +255,7 @@
     mul-float/2addr v0, v1
 
     .line 125
-    :cond_0
+    :cond_1a
     invoke-static {v0}, Lcom/winlator/math/Mathf;->roundPoint(F)I
 
     move-result v1
@@ -261,7 +264,7 @@
 .end method
 
 .method private isTap()Z
-    .locals 4
+    .registers 5
 
     .line 129
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -276,7 +279,7 @@
 
     cmp-long v0, v0, v2
 
-    if-gez v0, :cond_0
+    if-gez v0, :cond_19
 
     invoke-direct {p0}, Lcom/winlator/widget/TouchpadView$Finger;->travelDistance()F
 
@@ -286,21 +289,21 @@
 
     cmpg-float v0, v0, v1
 
-    if-gez v0, :cond_0
+    if-gez v0, :cond_19
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_1a
 
-    :cond_0
+    :cond_19
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_1a
     return v0
 .end method
 
 .method private travelDistance()F
-    .locals 4
+    .registers 5
 
     .line 133
     iget v0, p0, Lcom/winlator/widget/TouchpadView$Finger;->x:I
@@ -331,7 +334,7 @@
 
 # virtual methods
 .method public update(FF)V
-    .locals 2
+    .registers 5
     .param p1, "x"    # F
     .param p2, "y"    # F
 
@@ -348,6 +351,7 @@
     .line 107
     iget-object v0, p0, Lcom/winlator/widget/TouchpadView$Finger;->this$0:Lcom/winlator/widget/TouchpadView;
 
+    # getter for: Lcom/winlator/widget/TouchpadView;->xform:[F
     invoke-static {v0}, Lcom/winlator/widget/TouchpadView;->access$000(Lcom/winlator/widget/TouchpadView;)[F
 
     move-result-object v0

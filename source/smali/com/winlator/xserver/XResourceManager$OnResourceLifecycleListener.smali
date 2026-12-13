@@ -16,7 +16,7 @@
 
 # virtual methods
 .method public onCreateResource(Lcom/winlator/xserver/XResource;)V
-    .locals 0
+    .registers 2
     .param p1, "resource"    # Lcom/winlator/xserver/XResource;
 
     .line 9

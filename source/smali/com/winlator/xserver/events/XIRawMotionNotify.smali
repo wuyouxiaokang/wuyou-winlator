@@ -15,7 +15,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/extensions/XInputExtension;S[FI)V
-    .locals 1
+    .registers 6
     .param p1, "xInputExtension"    # Lcom/winlator/xserver/extensions/XInputExtension;
     .param p2, "deviceId"    # S
     .param p3, "valuators"    # [F
@@ -45,7 +45,7 @@
 
 # virtual methods
 .method public send(SLcom/winlator/xconnector/XOutputStream;)V
-    .locals 7
+    .registers 10
     .param p1, "sequenceNumber"    # S
     .param p2, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
 
@@ -56,7 +56,7 @@
 
     .line 27
     .local v0, "lock":Lcom/winlator/xconnector/XStreamLock;
-    :try_start_0
+    :try_start_4
     iget-object v1, p0, Lcom/winlator/xserver/events/XIRawMotionNotify;->valuators:[F
 
     array-length v1, v1
@@ -144,8 +144,8 @@
 
     move v5, v3
 
-    :goto_0
-    if-ge v5, v4, :cond_0
+    :goto_50
+    if-ge v5, v4, :cond_5c
 
     aget v6, v2, v5
 
@@ -155,69 +155,69 @@
     .end local v6    # "value":F
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_0
+    goto :goto_50
 
     .line 26
     .end local v1    # "replyLength":I
-    :catchall_0
+    :catchall_5a
     move-exception v1
 
-    goto :goto_2
+    goto :goto_70
 
     .line 44
     .restart local v1    # "replyLength":I
-    :cond_0
+    :cond_5c
     iget-object v2, p0, Lcom/winlator/xserver/events/XIRawMotionNotify;->valuators:[F
 
     array-length v4, v2
 
-    :goto_1
-    if-ge v3, v4, :cond_1
+    :goto_5f
+    if-ge v3, v4, :cond_69
 
     aget v5, v2, v3
 
     .local v5, "value":F
     invoke-virtual {p2, v5}, Lcom/winlator/xconnector/XOutputStream;->writeFP3232(F)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_66
+    .catchall {:try_start_4 .. :try_end_66} :catchall_5a
 
     .end local v5    # "value":F
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_1
+    goto :goto_5f
 
-    :cond_1
+    :cond_69
     nop
 
     .line 45
     .end local v1    # "replyLength":I
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_6f
 
     invoke-interface {v0}, Lcom/winlator/xconnector/XStreamLock;->close()V
 
     .line 46
     .end local v0    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :cond_2
+    :cond_6f
     return-void
 
     .line 26
     .restart local v0    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :goto_2
-    if-eqz v0, :cond_3
+    :goto_70
+    if-eqz v0, :cond_7a
 
-    :try_start_1
+    :try_start_72
     invoke-interface {v0}, Lcom/winlator/xconnector/XStreamLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_75
+    .catchall {:try_start_72 .. :try_end_75} :catchall_76
 
-    goto :goto_3
+    goto :goto_7a
 
-    :catchall_1
+    :catchall_76
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_3
-    :goto_3
+    :cond_7a
+    :goto_7a
     throw v1
 .end method

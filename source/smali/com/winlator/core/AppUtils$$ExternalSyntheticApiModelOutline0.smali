@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static bridge synthetic m(Landroid/view/Window;Z)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-virtual {p0, p1}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V

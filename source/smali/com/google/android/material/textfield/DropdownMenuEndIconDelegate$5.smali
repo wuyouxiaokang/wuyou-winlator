@@ -23,7 +23,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
 
     .line 167
@@ -37,7 +37,7 @@
 
 # virtual methods
 .method public onEndIconChanged(Lcom/google/android/material/textfield/TextInputLayout;I)V
-    .locals 4
+    .registers 7
     .param p1, "textInputLayout"    # Lcom/google/android/material/textfield/TextInputLayout;
     .param p2, "previousIcon"    # I
 
@@ -53,11 +53,11 @@
 
     .line 172
     .local v0, "editText":Landroid/widget/AutoCompleteTextView;
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_30
 
     const/4 v1, 0x3
 
-    if-ne p2, v1, :cond_1
+    if-ne p2, v1, :cond_30
 
     .line 174
     new-instance v1, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate$5$1;
@@ -73,32 +73,34 @@
 
     iget-object v2, p0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate$5;->this$0:Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
 
+    # getter for: Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->onFocusChangeListener:Landroid/view/View$OnFocusChangeListener;
     invoke-static {v2}, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->access$1100(Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;)Landroid/view/View$OnFocusChangeListener;
 
     move-result-object v2
 
     const/4 v3, 0x0
 
-    if-ne v1, v2, :cond_0
+    if-ne v1, v2, :cond_24
 
     .line 182
     invoke-virtual {v0, v3}, Landroid/view/View;->setOnFocusChangeListener(Landroid/view/View$OnFocusChangeListener;)V
 
     .line 184
-    :cond_0
+    :cond_24
     invoke-virtual {v0, v3}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     .line 185
+    # getter for: Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->IS_LOLLIPOP:Z
     invoke-static {}, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->access$1200()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_30
 
     .line 186
     invoke-virtual {v0, v3}, Landroid/widget/AutoCompleteTextView;->setOnDismissListener(Landroid/widget/AutoCompleteTextView$OnDismissListener;)V
 
     .line 189
-    :cond_1
+    :cond_30
     return-void
 .end method

@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static resolve(Landroid/content/Context;I)Landroid/util/TypedValue;
-    .locals 3
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "attributeResId"    # I
 
@@ -26,20 +26,20 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_11
 
     .line 48
     return-object v0
 
     .line 50
-    :cond_0
+    :cond_11
     const/4 v1, 0x0
 
     return-object v1
 .end method
 
 .method public static resolveBoolean(Landroid/content/Context;IZ)Z
-    .locals 3
+    .registers 6
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "attributeResId"    # I
     .param p2, "defaultValue"    # Z
@@ -51,36 +51,36 @@
 
     .line 107
     .local v0, "typedValue":Landroid/util/TypedValue;
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_14
 
     iget v1, v0, Landroid/util/TypedValue;->type:I
 
     const/16 v2, 0x12
 
-    if-ne v1, v2, :cond_1
+    if-ne v1, v2, :cond_14
 
     iget v1, v0, Landroid/util/TypedValue;->data:I
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_12
 
     const/4 v1, 0x1
 
-    goto :goto_0
+    goto :goto_15
 
-    :cond_0
+    :cond_12
     const/4 v1, 0x0
 
-    goto :goto_0
+    goto :goto_15
 
-    :cond_1
+    :cond_14
     move v1, p2
 
-    :goto_0
+    :goto_15
     return v1
 .end method
 
 .method public static resolveOrThrow(Landroid/content/Context;ILjava/lang/String;)I
-    .locals 4
+    .registers 7
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "attributeResId"    # I
     .param p2, "errorMessageComponent"    # Ljava/lang/String;
@@ -92,7 +92,7 @@
 
     .line 63
     .local v0, "typedValue":Landroid/util/TypedValue;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     .line 74
     iget v1, v0, Landroid/util/TypedValue;->data:I
@@ -100,7 +100,7 @@
     return v1
 
     .line 64
-    :cond_0
+    :cond_9
     const-string v1, "%1$s requires a value for the %2$s attribute to be set in your app theme. You can either set the attribute in your theme or update your theme to inherit from Theme.MaterialComponents (or a descendant)."
 
     .line 68
@@ -131,7 +131,7 @@
 .end method
 
 .method public static resolveOrThrow(Landroid/view/View;I)I
-    .locals 2
+    .registers 4
     .param p0, "componentView"    # Landroid/view/View;
     .param p1, "attributeResId"    # I
 

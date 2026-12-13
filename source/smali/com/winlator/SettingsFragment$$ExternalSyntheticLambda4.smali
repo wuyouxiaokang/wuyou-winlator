@@ -64,7 +64,7 @@
 
 # direct methods
 .method public synthetic constructor <init>(Lcom/winlator/SettingsFragment;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/widget/CheckBox;Lcom/winlator/widget/SeekBar;Lcom/winlator/widget/SeekBar;Lcom/winlator/widget/ColorPickerView;Landroid/widget/CheckBox;Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/widget/CheckBox;Landroid/widget/CheckBox;Landroid/widget/CheckBox;Landroid/widget/CheckBox;Landroid/widget/CheckBox;Landroid/view/View;Landroid/widget/Spinner;Landroid/widget/RadioGroup;Landroid/widget/Spinner;IILandroid/widget/Spinner;Landroid/widget/EditText;Ljava/lang/String;Ljava/util/ArrayList;)V
-    .locals 2
+    .registers 30
 
     .line 0
     move-object v0, p0
@@ -185,7 +185,7 @@
 
 # virtual methods
 .method public final onClick(Landroid/view/View;)V
-    .locals 29
+    .registers 31
 
     .line 0
     move-object/from16 v0, p0

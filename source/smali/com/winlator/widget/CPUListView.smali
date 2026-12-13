@@ -11,7 +11,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -25,7 +25,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 1
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -59,7 +59,7 @@
 .end method
 
 .method private refreshContent()V
-    .locals 8
+    .registers 9
 
     .line 38
     invoke-virtual {p0}, Landroid/view/ViewGroup;->removeAllViews()V
@@ -78,10 +78,10 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_c
     iget-byte v2, p0, Lcom/winlator/widget/CPUListView;->numProcessors:B
 
-    if-ge v1, v2, :cond_2
+    if-ge v1, v2, :cond_5b
 
     .line 42
     const v2, 0x7f0c002d
@@ -125,7 +125,7 @@
     .line 46
     iget-object v6, p0, Lcom/winlator/widget/CPUListView;->checkedCPUList:Ljava/util/List;
 
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_45
 
     iget-object v6, p0, Lcom/winlator/widget/CPUListView;->checkedCPUList:Ljava/util/List;
 
@@ -137,12 +137,12 @@
 
     move-result v6
 
-    if-eqz v6, :cond_1
+    if-eqz v6, :cond_46
 
-    :cond_0
+    :cond_45
     const/4 v3, 0x1
 
-    :cond_1
+    :cond_46
     invoke-virtual {v5, v3}, Landroid/widget/CompoundButton;->setChecked(Z)V
 
     .line 48
@@ -165,9 +165,9 @@
     .end local v5    # "checkBox":Landroid/widget/CheckBox;
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_c
 
-    :cond_2
+    :cond_5b
     nop
 
     .line 51
@@ -178,7 +178,7 @@
 
 # virtual methods
 .method public getCheckedCPUList()[Z
-    .locals 4
+    .registers 5
 
     .line 75
     iget-byte v0, p0, Lcom/winlator/widget/CPUListView;->numProcessors:B
@@ -190,10 +190,10 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_5
     iget-byte v2, p0, Lcom/winlator/widget/CPUListView;->numProcessors:B
 
-    if-ge v1, v2, :cond_0
+    if-ge v1, v2, :cond_29
 
     .line 77
     new-instance v2, Ljava/lang/StringBuilder;
@@ -228,9 +228,9 @@
     .end local v2    # "checkBox":Landroid/widget/CheckBox;
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_5
 
-    :cond_0
+    :cond_29
     nop
 
     .line 80
@@ -239,7 +239,7 @@
 .end method
 
 .method public getCheckedCPUListAsString()Ljava/lang/String;
-    .locals 5
+    .registers 6
 
     .line 65
     const-string v0, ""
@@ -249,10 +249,10 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_3
     iget-byte v2, p0, Lcom/winlator/widget/CPUListView;->numProcessors:B
 
-    if-ge v1, v2, :cond_2
+    if-ge v1, v2, :cond_44
 
     .line 68
     new-instance v2, Ljava/lang/StringBuilder;
@@ -281,7 +281,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_41
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -293,16 +293,16 @@
 
     move-result v4
 
-    if-nez v4, :cond_0
+    if-nez v4, :cond_35
 
     const-string v4, ","
 
-    goto :goto_1
+    goto :goto_37
 
-    :cond_0
+    :cond_35
     const-string v4, ""
 
-    :goto_1
+    :goto_37
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
@@ -313,12 +313,12 @@
 
     .line 67
     .end local v2    # "checkBox":Landroid/widget/CheckBox;
-    :cond_1
+    :cond_41
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_3
 
-    :cond_2
+    :cond_44
     nop
 
     .line 71
@@ -327,7 +327,7 @@
 .end method
 
 .method public getNumProcessors()B
-    .locals 1
+    .registers 2
 
     .line 84
     iget-byte v0, p0, Lcom/winlator/widget/CPUListView;->numProcessors:B
@@ -336,7 +336,7 @@
 .end method
 
 .method public setCheckedCPUList(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "checkedCPUList"    # Ljava/lang/String;
 
     .line 54

@@ -47,7 +47,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -61,7 +61,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 5
+    .registers 9
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -196,7 +196,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/google/android/material/timepicker/ClockHandView;FZ)V
-    .locals 0
+    .registers 3
     .param p0, "x0"    # Lcom/google/android/material/timepicker/ClockHandView;
     .param p1, "x1"    # F
     .param p2, "x2"    # Z
@@ -208,7 +208,7 @@
 .end method
 
 .method private drawSelector(Landroid/graphics/Canvas;)V
-    .locals 20
+    .registers 22
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 229
@@ -393,7 +393,7 @@
 .end method
 
 .method private getDegreesFromXY(FF)I
-    .locals 8
+    .registers 11
     .param p1, "x"    # F
     .param p2, "y"    # F
 
@@ -444,18 +444,18 @@
 
     .line 339
     .local v6, "degrees":I
-    if-gez v6, :cond_0
+    if-gez v6, :cond_23
 
     .line 340
     add-int/lit16 v6, v6, 0x168
 
     .line 342
-    :cond_0
+    :cond_23
     return v6
 .end method
 
 .method private getValuesForAnimation(F)Landroid/util/Pair;
-    .locals 4
+    .registers 6
     .param p1, "degrees"    # F
 
     .line 161
@@ -475,37 +475,37 @@
 
     cmpl-float v1, v1, v2
 
-    if-lez v1, :cond_1
+    if-lez v1, :cond_24
 
     .line 167
     cmpl-float v1, v0, v2
 
     const/high16 v3, 0x43b40000    # 360.0f
 
-    if-lez v1, :cond_0
+    if-lez v1, :cond_1b
 
     cmpg-float v1, p1, v2
 
-    if-gez v1, :cond_0
+    if-gez v1, :cond_1b
 
     .line 168
     add-float/2addr p1, v3
 
     .line 171
-    :cond_0
+    :cond_1b
     cmpg-float v1, v0, v2
 
-    if-gez v1, :cond_1
+    if-gez v1, :cond_24
 
     cmpl-float v1, p1, v2
 
-    if-lez v1, :cond_1
+    if-lez v1, :cond_24
 
     .line 172
     add-float/2addr v0, v3
 
     .line 176
-    :cond_1
+    :cond_24
     new-instance v1, Landroid/util/Pair;
 
     invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
@@ -522,7 +522,7 @@
 .end method
 
 .method private handleTouchInput(FFZZZ)Z
-    .locals 6
+    .registers 12
     .param p1, "x"    # F
     .param p2, "y"    # F
     .param p3, "forceSelection"    # Z
@@ -548,51 +548,51 @@
 
     const/4 v3, 0x1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_11
 
     move v1, v3
 
-    goto :goto_0
+    goto :goto_12
 
-    :cond_0
+    :cond_11
     move v1, v2
 
     .line 321
     .local v1, "valueChanged":Z
-    :goto_0
-    if-eqz p4, :cond_1
+    :goto_12
+    if-eqz p4, :cond_17
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_17
 
     .line 322
     return v3
 
     .line 325
-    :cond_1
-    if-nez v1, :cond_2
+    :cond_17
+    if-nez v1, :cond_1b
 
-    if-eqz p3, :cond_3
+    if-eqz p3, :cond_1c
 
-    :cond_2
-    goto :goto_1
+    :cond_1b
+    goto :goto_1d
 
     .line 330
-    :cond_3
+    :cond_1c
     return v2
 
     .line 326
-    :goto_1
+    :goto_1d
     int-to-float v4, v0
 
-    if-eqz p5, :cond_4
+    if-eqz p5, :cond_25
 
     iget-boolean v5, p0, Lcom/google/android/material/timepicker/ClockHandView;->animatingOnTouchUp:Z
 
-    if-eqz v5, :cond_4
+    if-eqz v5, :cond_25
 
     move v2, v3
 
-    :cond_4
+    :cond_25
     invoke-virtual {p0, v4, v2}, Lcom/google/android/material/timepicker/ClockHandView;->setHandRotation(FZ)V
 
     .line 327
@@ -600,7 +600,7 @@
 .end method
 
 .method private setHandRotationInternal(FZ)V
-    .locals 10
+    .registers 13
     .param p1, "degrees"    # F
     .param p2, "animate"    # Z
 
@@ -721,12 +721,12 @@
 
     move-result-object v5
 
-    :goto_0
+    :goto_54
     invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v6
 
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_64
 
     invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -740,10 +740,10 @@
 
     .line 199
     .end local v6    # "listener":Lcom/google/android/material/timepicker/ClockHandView$OnRotateListener;
-    goto :goto_0
+    goto :goto_54
 
     .line 201
-    :cond_0
+    :cond_64
     invoke-virtual {p0}, Landroid/view/View;->invalidate()V
 
     .line 202
@@ -753,7 +753,7 @@
 
 # virtual methods
 .method public addOnRotateListener(Lcom/google/android/material/timepicker/ClockHandView$OnRotateListener;)V
-    .locals 1
+    .registers 3
     .param p1, "listener"    # Lcom/google/android/material/timepicker/ClockHandView$OnRotateListener;
 
     .line 209
@@ -766,7 +766,7 @@
 .end method
 
 .method public getCurrentSelectorBox()Landroid/graphics/RectF;
-    .locals 1
+    .registers 2
 
     .line 256
     iget-object v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->selectorBox:Landroid/graphics/RectF;
@@ -775,7 +775,7 @@
 .end method
 
 .method public getHandRotation()F
-    .locals 1
+    .registers 2
 
     .line 218
     iget v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->originalDeg:F
@@ -784,7 +784,7 @@
 .end method
 
 .method public getSelectorRadius()I
-    .locals 1
+    .registers 2
 
     .line 261
     iget v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->selectorRadius:I
@@ -793,7 +793,7 @@
 .end method
 
 .method protected onDraw(Landroid/graphics/Canvas;)V
-    .locals 0
+    .registers 2
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 223
@@ -807,7 +807,7 @@
 .end method
 
 .method protected onLayout(ZIIII)V
-    .locals 1
+    .registers 7
     .param p1, "changed"    # Z
     .param p2, "left"    # I
     .param p3, "top"    # I
@@ -829,7 +829,7 @@
 .end method
 
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
-    .locals 14
+    .registers 16
     .param p1, "event"    # Landroid/view/MotionEvent;
 
     .line 276
@@ -867,12 +867,12 @@
 
     const/4 v12, 0x1
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_52
 
-    goto :goto_1
+    goto :goto_41
 
     .line 293
-    :pswitch_0
+    :pswitch_15
     iget v5, p0, Lcom/google/android/material/timepicker/ClockHandView;->downX:F
 
     sub-float v5, v10, v5
@@ -899,43 +899,43 @@
     .local v7, "distance":I
     iget v8, p0, Lcom/google/android/material/timepicker/ClockHandView;->scaledTouchSlop:I
 
-    if-le v7, v8, :cond_0
+    if-le v7, v8, :cond_2a
 
     move v8, v12
 
-    goto :goto_0
+    goto :goto_2b
 
-    :cond_0
+    :cond_2a
     move v8, v4
 
-    :goto_0
+    :goto_2b
     iput-boolean v8, p0, Lcom/google/android/material/timepicker/ClockHandView;->isInTapRegion:Z
 
     .line 299
     iget-boolean v8, p0, Lcom/google/android/material/timepicker/ClockHandView;->changedDuringTouch:Z
 
-    if-eqz v8, :cond_1
+    if-eqz v8, :cond_32
 
     .line 300
     const/4 v1, 0x1
 
     .line 303
-    :cond_1
-    if-ne v0, v12, :cond_2
+    :cond_32
+    if-ne v0, v12, :cond_35
 
     move v4, v12
 
-    :cond_2
+    :cond_35
     move v3, v4
 
     .line 304
-    goto :goto_1
+    goto :goto_41
 
     .line 284
     .end local v5    # "deltaX":I
     .end local v6    # "deltaY":I
     .end local v7    # "distance":I
-    :pswitch_1
+    :pswitch_37
     iput v10, p0, Lcom/google/android/material/timepicker/ClockHandView;->downX:F
 
     .line 285
@@ -954,7 +954,7 @@
     nop
 
     .line 309
-    :goto_1
+    :goto_41
     iget-boolean v13, p0, Lcom/google/android/material/timepicker/ClockHandView;->changedDuringTouch:Z
 
     move-object v4, p0
@@ -983,16 +983,16 @@
     .line 314
     return v12
 
-    :pswitch_data_0
+    :pswitch_data_52
     .packed-switch 0x0
-        :pswitch_1
-        :pswitch_0
-        :pswitch_0
+        :pswitch_37
+        :pswitch_15
+        :pswitch_15
     .end packed-switch
 .end method
 
 .method public setCircleRadius(I)V
-    .locals 0
+    .registers 2
     .param p1, "circleRadius"    # I
 
     .line 269
@@ -1006,7 +1006,7 @@
 .end method
 
 .method public setHandRotation(F)V
-    .locals 1
+    .registers 3
     .param p1, "degrees"    # F
 
     .line 126
@@ -1019,7 +1019,7 @@
 .end method
 
 .method public setHandRotation(FZ)V
-    .locals 5
+    .registers 8
     .param p1, "degrees"    # F
     .param p2, "animate"    # Z
 
@@ -1028,7 +1028,7 @@
 
     iget-object v1, p0, Lcom/google/android/material/timepicker/ClockHandView;->rotationAnimator:Landroid/animation/ValueAnimator;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_a
 
     .line 131
     iget-object v1, p0, Lcom/google/android/material/timepicker/ClockHandView;->rotationAnimator:Landroid/animation/ValueAnimator;
@@ -1036,8 +1036,8 @@
     invoke-virtual {v1}, Landroid/animation/ValueAnimator;->cancel()V
 
     .line 134
-    :cond_0
-    if-nez p2, :cond_1
+    :cond_a
+    if-nez p2, :cond_10
 
     .line 135
     invoke-direct {p0, p1, v0}, Lcom/google/android/material/timepicker/ClockHandView;->setHandRotationInternal(FZ)V
@@ -1046,7 +1046,7 @@
     return-void
 
     .line 139
-    :cond_1
+    :cond_10
     invoke-direct {p0, p1}, Lcom/google/android/material/timepicker/ClockHandView;->getValuesForAnimation(F)Landroid/util/Pair;
 
     move-result-object v1

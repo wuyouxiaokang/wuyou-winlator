@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static listFonts(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 4
+    .registers 7
     .param p0, "client"    # Lcom/winlator/xserver/XClient;
     .param p1, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p2, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -33,7 +33,7 @@
     .local v1, "lock":Lcom/winlator/xconnector/XStreamLock;
     const/4 v2, 0x1
 
-    :try_start_0
+    :try_start_10
     invoke-virtual {p2, v2}, Lcom/winlator/xconnector/XOutputStream;->writeByte(B)V
 
     .line 29
@@ -58,45 +58,45 @@
     const/16 v2, 0x16
 
     invoke-virtual {p2, v2}, Lcom/winlator/xconnector/XOutputStream;->writePad(I)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_29
+    .catchall {:try_start_10 .. :try_end_29} :catchall_2f
 
     .line 34
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_2e
 
     invoke-interface {v1}, Lcom/winlator/xconnector/XStreamLock;->close()V
 
     .line 35
     .end local v1    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :cond_0
+    :cond_2e
     return-void
 
     .line 27
     .restart local v1    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :catchall_0
+    :catchall_2f
     move-exception v2
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_3a
 
-    :try_start_1
+    :try_start_32
     invoke-interface {v1}, Lcom/winlator/xconnector/XStreamLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_35
+    .catchall {:try_start_32 .. :try_end_35} :catchall_36
 
-    goto :goto_0
+    goto :goto_3a
 
-    :catchall_1
+    :catchall_36
     move-exception v3
 
     invoke-virtual {v2, v3}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_1
-    :goto_0
+    :cond_3a
+    :goto_3a
     throw v2
 .end method
 
 .method public static openFont(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 4
+    .registers 7
     .param p0, "client"    # Lcom/winlator/xserver/XClient;
     .param p1, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p2, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -130,13 +130,13 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_19
 
     .line 20
     return-void
 
     .line 19
-    :cond_0
+    :cond_19
     new-instance v2, Ljava/lang/UnsupportedOperationException;
 
     const-string v3, "OpenFont supports only name: cursor."

@@ -42,7 +42,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$uW5vcu9geUFE715PzskD24RQQWM(Lcom/winlator/widget/FrameRating;Ljava/lang/String;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/widget/FrameRating;->lambda$setGPUInfo$0(Ljava/lang/String;)V
@@ -51,7 +51,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;)V
-    .locals 1
+    .registers 3
     .param p1, "context"    # Landroid/content/Context;
 
     .line 36
@@ -64,7 +64,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -78,7 +78,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 3
+    .registers 7
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -181,7 +181,7 @@
 .end method
 
 .method private synthetic lambda$setGPUInfo$0(Ljava/lang/String;)V
-    .locals 2
+    .registers 4
     .param p1, "gpuInfo"    # Ljava/lang/String;
 
     .line 98
@@ -201,7 +201,7 @@
 .end method
 
 .method private setupPanels()V
-    .locals 4
+    .registers 5
 
     .line 56
     sget-object v0, Lcom/winlator/widget/FrameRating$1;->$SwitchMap$com$winlator$widget$FrameRating$Mode:[I
@@ -220,12 +220,12 @@
 
     const/16 v3, 0x8
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_70
 
-    goto :goto_0
+    goto :goto_6e
 
     .line 76
-    :pswitch_0
+    :pswitch_12
     iget-object v0, p0, Lcom/winlator/widget/FrameRating;->fpsPanel:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
@@ -269,11 +269,11 @@
 
     iput-object v1, p0, Lcom/winlator/widget/FrameRating;->memoryInfo:Landroid/app/ActivityManager$MemoryInfo;
 
-    goto :goto_0
+    goto :goto_6e
 
     .line 67
     .end local v0    # "context":Landroid/content/Context;
-    :pswitch_1
+    :pswitch_3c
     iget-object v0, p0, Lcom/winlator/widget/FrameRating;->fpsPanel:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
@@ -300,10 +300,10 @@
     iput-object v1, p0, Lcom/winlator/widget/FrameRating;->memoryInfo:Landroid/app/ActivityManager$MemoryInfo;
 
     .line 74
-    goto :goto_0
+    goto :goto_6e
 
     .line 58
-    :pswitch_2
+    :pswitch_55
     iget-object v0, p0, Lcom/winlator/widget/FrameRating;->fpsPanel:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
@@ -333,23 +333,23 @@
     nop
 
     .line 86
-    :goto_0
+    :goto_6e
     return-void
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_70
     .packed-switch 0x1
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_55
+        :pswitch_3c
+        :pswitch_12
     .end packed-switch
 .end method
 
 
 # virtual methods
 .method public getMode()Lcom/winlator/widget/FrameRating$Mode;
-    .locals 1
+    .registers 2
 
     .line 89
     iget-object v0, p0, Lcom/winlator/widget/FrameRating;->mode:Lcom/winlator/widget/FrameRating$Mode;
@@ -358,7 +358,7 @@
 .end method
 
 .method public reset()V
-    .locals 2
+    .registers 3
 
     .line 102
     const/4 v0, 0x0
@@ -387,7 +387,7 @@
 .end method
 
 .method public run()V
-    .locals 9
+    .registers 10
 
     .line 122
     invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
@@ -398,12 +398,12 @@
 
     const/4 v2, 0x0
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_c
 
     invoke-virtual {p0, v2}, Landroid/view/View;->setVisibility(I)V
 
     .line 123
-    :cond_0
+    :cond_c
     iget-object v0, p0, Lcom/winlator/widget/FrameRating;->fpsPanel:Landroid/widget/LinearLayout;
 
     const/4 v1, 0x1
@@ -439,7 +439,7 @@
 
     sget-object v3, Lcom/winlator/widget/FrameRating$Mode;->FULL:Lcom/winlator/widget/FrameRating$Mode;
 
-    if-ne v0, v3, :cond_3
+    if-ne v0, v3, :cond_cd
 
     iget-byte v0, p0, Lcom/winlator/widget/FrameRating;->tick:B
 
@@ -451,7 +451,7 @@
 
     const/4 v3, 0x2
 
-    if-lt v0, v3, :cond_3
+    if-lt v0, v3, :cond_cd
 
     .line 126
     iput-byte v2, p0, Lcom/winlator/widget/FrameRating;->tick:B
@@ -519,7 +519,7 @@
     .line 132
     iget-object v5, p0, Lcom/winlator/widget/FrameRating;->cpuInfo:Ljava/lang/String;
 
-    if-nez v5, :cond_1
+    if-nez v5, :cond_97
 
     .line 133
     new-instance v5, Ljava/lang/StringBuilder;
@@ -549,7 +549,7 @@
     iput-object v5, p0, Lcom/winlator/widget/FrameRating;->cpuInfo:Ljava/lang/String;
 
     .line 136
-    :cond_1
+    :cond_97
     invoke-static {}, Lcom/winlator/core/CPUStatus;->getCurrentClockSpeeds()[S
 
     move-result-object v5
@@ -562,8 +562,8 @@
     .local v6, "maxClockSpeed":I
     array-length v7, v5
 
-    :goto_0
-    if-ge v2, v7, :cond_2
+    :goto_9d
+    if-ge v2, v7, :cond_a8
 
     aget-short v8, v5, v2
 
@@ -575,10 +575,10 @@
     .end local v8    # "clockSpeed":S
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_9d
 
     .line 139
-    :cond_2
+    :cond_a8
     iget-object v2, p0, Lcom/winlator/widget/FrameRating;->cpuPanel:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -616,12 +616,12 @@
     .end local v3    # "usedMem":J
     .end local v5    # "clockSpeeds":[S
     .end local v6    # "maxClockSpeed":I
-    :cond_3
+    :cond_cd
     return-void
 .end method
 
 .method public setGPUInfo(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "gpuInfo"    # Ljava/lang/String;
 
     .line 98
@@ -636,7 +636,7 @@
 .end method
 
 .method public setMode(Lcom/winlator/widget/FrameRating$Mode;)V
-    .locals 0
+    .registers 2
     .param p1, "mode"    # Lcom/winlator/widget/FrameRating$Mode;
 
     .line 93
@@ -650,7 +650,7 @@
 .end method
 
 .method public update()V
-    .locals 6
+    .registers 7
 
     .line 109
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
@@ -667,7 +667,7 @@
 
     cmp-long v2, v0, v2
 
-    if-ltz v2, :cond_0
+    if-ltz v2, :cond_22
 
     .line 111
     iget-short v2, p0, Lcom/winlator/widget/FrameRating;->frameCount:S
@@ -698,7 +698,7 @@
     iput-short v2, p0, Lcom/winlator/widget/FrameRating;->frameCount:S
 
     .line 117
-    :cond_0
+    :cond_22
     iget-short v2, p0, Lcom/winlator/widget/FrameRating;->frameCount:S
 
     add-int/lit8 v2, v2, 0x1

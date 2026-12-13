@@ -20,7 +20,7 @@
 
 # direct methods
 .method public synthetic constructor <init>(Lcom/winlator/ContainerDetailFragment;Lcom/winlator/container/Drive;Landroid/widget/EditText;Landroidx/fragment/app/FragmentActivity;Landroidx/fragment/app/Fragment;)V
-    .locals 0
+    .registers 6
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -41,7 +41,7 @@
 
 # virtual methods
 .method public final onMenuItemClick(Landroid/view/MenuItem;)Z
-    .locals 6
+    .registers 8
 
     .line 0
     iget-object v0, p0, Lcom/winlator/ContainerDetailFragment$$ExternalSyntheticLambda12;->f$0:Lcom/winlator/ContainerDetailFragment;

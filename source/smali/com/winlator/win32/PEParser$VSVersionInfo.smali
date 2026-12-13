@@ -30,7 +30,7 @@
 
 # direct methods
 .method private constructor <init>(Ljava/nio/ByteBuffer;)V
-    .locals 5
+    .registers 7
     .param p1, "data"    # Ljava/nio/ByteBuffer;
 
     .line 246
@@ -64,6 +64,7 @@
     iput-short v1, p0, Lcom/winlator/win32/PEParser$VSVersionInfo;->type:S
 
     .line 251
+    # invokes: Lcom/winlator/win32/PEParser;->readUnicodeString(Ljava/nio/ByteBuffer;)Ljava/lang/String;
     invoke-static {p1}, Lcom/winlator/win32/PEParser;->access$600(Ljava/nio/ByteBuffer;)Ljava/lang/String;
 
     move-result-object v1
@@ -81,50 +82,51 @@
     .local v1, "offset":I
     and-int/lit8 v2, v1, 0x3
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2b
 
     invoke-virtual {p1}, Ljava/nio/ByteBuffer;->getShort()S
 
     .line 254
-    :cond_0
+    :cond_2b
     iget-short v2, p0, Lcom/winlator/win32/PEParser$VSVersionInfo;->valueLength:S
 
     const/4 v3, 0x0
 
-    if-lez v2, :cond_1
+    if-lez v2, :cond_36
 
     new-instance v2, Lcom/winlator/win32/PEParser$VSFixedFileInfo;
 
     invoke-direct {v2, p1, v3}, Lcom/winlator/win32/PEParser$VSFixedFileInfo;-><init>(Ljava/nio/ByteBuffer;Lcom/winlator/win32/PEParser$1;)V
 
-    goto :goto_0
+    goto :goto_37
 
-    :cond_1
+    :cond_36
     move-object v2, v3
 
-    :goto_0
+    :goto_37
     iput-object v2, p0, Lcom/winlator/win32/PEParser$VSVersionInfo;->value:Lcom/winlator/win32/PEParser$VSFixedFileInfo;
 
     .line 256
     iget-object v2, p0, Lcom/winlator/win32/PEParser$VSVersionInfo;->value:Lcom/winlator/win32/PEParser$VSFixedFileInfo;
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_47
 
     iget-object v2, p0, Lcom/winlator/win32/PEParser$VSVersionInfo;->value:Lcom/winlator/win32/PEParser$VSFixedFileInfo;
 
+    # getter for: Lcom/winlator/win32/PEParser$VSFixedFileInfo;->dwStrucVersion:I
     invoke-static {v2}, Lcom/winlator/win32/PEParser$VSFixedFileInfo;->access$1200(Lcom/winlator/win32/PEParser$VSFixedFileInfo;)I
 
     move-result v2
 
     const/high16 v4, 0x10000
 
-    if-eq v2, v4, :cond_3
+    if-eq v2, v4, :cond_48
 
-    :cond_2
-    goto :goto_1
+    :cond_47
+    goto :goto_50
 
     .line 261
-    :cond_3
+    :cond_48
     new-instance v2, Lcom/winlator/win32/PEParser$StringFileInfo;
 
     invoke-direct {v2, p1, v3}, Lcom/winlator/win32/PEParser$StringFileInfo;-><init>(Ljava/nio/ByteBuffer;Lcom/winlator/win32/PEParser$1;)V
@@ -135,7 +137,7 @@
     return-void
 
     .line 257
-    :goto_1
+    :goto_50
     iput-object v3, p0, Lcom/winlator/win32/PEParser$VSVersionInfo;->stringFileInfo:Lcom/winlator/win32/PEParser$StringFileInfo;
 
     .line 258
@@ -143,7 +145,7 @@
 .end method
 
 .method synthetic constructor <init>(Ljava/nio/ByteBuffer;Lcom/winlator/win32/PEParser$1;)V
-    .locals 0
+    .registers 3
     .param p1, "x0"    # Ljava/nio/ByteBuffer;
     .param p2, "x1"    # Lcom/winlator/win32/PEParser$1;
 
@@ -154,7 +156,7 @@
 .end method
 
 .method static synthetic access$1900(Lcom/winlator/win32/PEParser$VSVersionInfo;)Lcom/winlator/win32/PEParser$StringFileInfo;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/win32/PEParser$VSVersionInfo;
 
     .line 238

@@ -1,16 +1,3 @@
-# ============================================================================
-# 已修改 (MODIFIED) - 无忧win虚拟机 / Wuyou Winlator Mod
-# 修改者: wuyouxiaokang  <3266636647@qq.com>
-# 修改日期: 2026-11-25
-# 本项目: https://github.com/wuyouxiaokang/wuyou-winlator
-#
-# 本文件源自 Winlator (https://github.com/brunodev85/winlator)
-# 原始版权: Copyright (c) BrunoSX / brunodev85
-# 原始许可证: GNU Lesser General Public License v2.1 (见 LICENSE)
-#
-# 修改内容: 见仓库 CHANGES.md 中对应条目。主要涉及虚拟键盘接入、中文适配、
-#           UI 增强等，均以 LGPL-2.1 同样条款开放。
-# ============================================================================
 .class public Lcom/winlator/widget/InputControlsView;
 .super Landroid/view/View;
 .source "InputControlsView.java"
@@ -68,7 +55,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;)V
-    .locals 3
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
 
     .line 65
@@ -152,7 +139,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/winlator/widget/InputControlsView;)Landroid/graphics/PointF;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/widget/InputControlsView;
 
     .line 39
@@ -162,7 +149,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/winlator/widget/InputControlsView;)Lcom/winlator/xserver/XServer;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/widget/InputControlsView;
 
     .line 39
@@ -172,16 +159,16 @@
 .end method
 
 .method private createMouseMoveTimer()V
-    .locals 8
+    .registers 9
 
     .line 275
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_23
 
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->mouseMoveTimer:Ljava/util/Timer;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_23
 
     .line 276
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
@@ -213,25 +200,25 @@
 
     .line 285
     .end local v0    # "cursorSpeed":F
-    :cond_0
+    :cond_23
     return-void
 .end method
 
 .method private declared-synchronized deselectAllElements()V
-    .locals 3
+    .registers 4
 
     monitor-enter p0
 
     .line 191
     const/4 v0, 0x0
 
-    :try_start_0
+    :try_start_2
     iput-object v0, p0, Lcom/winlator/widget/InputControlsView;->selectedElement:Lcom/winlator/inputcontrols/ControlElement;
 
     .line 192
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_25
 
     .line 193
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
@@ -244,12 +231,12 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_12
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_25
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -261,34 +248,34 @@
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Lcom/winlator/inputcontrols/ControlElement;->setSelected(Z)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_22
+    .catchall {:try_start_2 .. :try_end_22} :catchall_23
 
     .end local v1    # "element":Lcom/winlator/inputcontrols/ControlElement;
-    goto :goto_0
+    goto :goto_12
 
     .line 190
     .end local p0    # "this":Lcom/winlator/widget/InputControlsView;
-    :catchall_0
+    :catchall_23
     move-exception v0
 
-    goto :goto_1
+    goto :goto_27
 
     .line 195
-    :cond_0
+    :cond_25
     monitor-exit p0
 
     return-void
 
     .line 190
-    :goto_1
+    :goto_27
     monitor-exit p0
 
     throw v0
 .end method
 
 .method private drawCursor(Landroid/graphics/Canvas;)V
-    .locals 7
+    .registers 9
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 151
@@ -389,7 +376,7 @@
 .end method
 
 .method private drawGrid(Landroid/graphics/Canvas;)V
-    .locals 12
+    .registers 14
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 122
@@ -454,8 +441,8 @@
     move v9, v2
 
     .local v9, "i":I
-    :goto_0
-    if-ge v9, v1, :cond_0
+    :goto_34
+    if-ge v9, v1, :cond_4d
 
     .line 134
     int-to-float v3, v9
@@ -490,9 +477,9 @@
 
     add-int/2addr v9, v2
 
-    goto :goto_0
+    goto :goto_34
 
-    :cond_0
+    :cond_4d
     nop
 
     .line 138
@@ -539,8 +526,8 @@
     move v11, v2
 
     .local v11, "i":I
-    :goto_1
-    if-ge v11, v1, :cond_1
+    :goto_6c
+    if-ge v11, v1, :cond_8e
 
     .line 143
     int-to-float v4, v11
@@ -587,9 +574,9 @@
 
     add-int/2addr v11, v2
 
-    goto :goto_1
+    goto :goto_6c
 
-    :cond_1
+    :cond_8e
     nop
 
     .line 147
@@ -605,7 +592,7 @@
 .end method
 
 .method private handleCommandKeyEvent(Lcom/winlator/inputcontrols/Binding;)V
-    .locals 4
+    .registers 6
     .param p1, "binding"    # Lcom/winlator/inputcontrols/Binding;
 
     .line 522
@@ -617,14 +604,14 @@
     .local v0, "context":Landroid/content/Context;
     sget-object v1, Lcom/winlator/inputcontrols/Binding;->KEY_VOL_UP:Lcom/winlator/inputcontrols/Binding;
 
-    if-eq p1, v1, :cond_0
+    if-eq p1, v1, :cond_c
 
     sget-object v1, Lcom/winlator/inputcontrols/Binding;->KEY_VOL_DOWN:Lcom/winlator/inputcontrols/Binding;
 
-    if-ne p1, v1, :cond_2
+    if-ne p1, v1, :cond_22
 
     .line 524
-    :cond_0
+    :cond_c
     const-string v1, "audio"
 
     invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -639,40 +626,40 @@
 
     const/4 v3, 0x4
 
-    if-ne p1, v2, :cond_1
+    if-ne p1, v2, :cond_1e
 
     .line 526
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2, v3}, Landroid/media/AudioManager;->adjustVolume(II)V
 
-    goto :goto_0
+    goto :goto_22
 
     .line 528
-    :cond_1
+    :cond_1e
     const/4 v2, -0x1
 
     invoke-virtual {v1, v2, v3}, Landroid/media/AudioManager;->adjustVolume(II)V
 
     .line 530
     .end local v1    # "audioManager":Landroid/media/AudioManager;
-    :cond_2
-    :goto_0
+    :cond_22
+    :goto_22
     return-void
 .end method
 
 .method private declared-synchronized intersectElement(FF)Lcom/winlator/inputcontrols/ControlElement;
-    .locals 3
+    .registers 6
     .param p1, "x"    # F
     .param p2, "y"    # F
 
     monitor-enter p0
 
     .line 227
-    :try_start_0
+    :try_start_1
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_26
 
     .line 228
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
@@ -685,12 +672,12 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_f
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_26
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -703,10 +690,10 @@
     invoke-virtual {v1, p1, p2}, Lcom/winlator/inputcontrols/ControlElement;->containsPoint(FF)Z
 
     move-result v2
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_1f
+    .catchall {:try_start_1 .. :try_end_1f} :catchall_24
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_23
 
     monitor-exit p0
 
@@ -714,22 +701,22 @@
 
     .line 230
     .end local v1    # "element":Lcom/winlator/inputcontrols/ControlElement;
-    :cond_0
-    goto :goto_0
+    :cond_23
+    goto :goto_f
 
     .line 226
     .end local p0    # "this":Lcom/winlator/widget/InputControlsView;
     .end local p1    # "x":F
     .end local p2    # "y":F
-    :catchall_0
+    :catchall_24
     move-exception p1
 
-    goto :goto_1
+    goto :goto_29
 
     .line 232
     .restart local p1    # "x":F
     .restart local p2    # "y":F
-    :cond_1
+    :cond_26
     monitor-exit p0
 
     const/4 v0, 0x0
@@ -739,14 +726,14 @@
     .line 226
     .end local p1    # "x":F
     .end local p2    # "y":F
-    :goto_1
+    :goto_29
     monitor-exit p0
 
     throw p1
 .end method
 
 .method private processJoystickInput(Lcom/winlator/inputcontrols/ExternalController;)V
-    .locals 11
+    .registers 13
     .param p1, "controller"    # Lcom/winlator/inputcontrols/ExternalController;
 
     .line 289
@@ -758,7 +745,7 @@
 
     new-array v3, v2, [I
 
-    fill-array-data v3, :array_0
+    fill-array-data v3, :array_8e
 
     .line 290
     .local v3, "axes":[I
@@ -815,10 +802,10 @@
     const/4 v5, 0x0
 
     .local v5, "i":B
-    :goto_0
+    :goto_31
     array-length v6, v3
 
-    if-ge v5, v6, :cond_3
+    if-ge v5, v6, :cond_8c
 
     .line 294
     aget v6, v2, v5
@@ -831,7 +818,7 @@
 
     cmpl-float v6, v6, v7
 
-    if-lez v6, :cond_0
+    if-lez v6, :cond_5d
 
     .line 295
     aget v6, v3, v5
@@ -852,7 +839,7 @@
 
     .line 296
     .local v6, "controllerBinding":Lcom/winlator/inputcontrols/ExternalControllerBinding;
-    if-eqz v6, :cond_2
+    if-eqz v6, :cond_88
 
     invoke-virtual {v6}, Lcom/winlator/inputcontrols/ExternalControllerBinding;->getBinding()Lcom/winlator/inputcontrols/Binding;
 
@@ -862,11 +849,11 @@
 
     invoke-virtual {p0, v7, v1, v8}, Lcom/winlator/widget/InputControlsView;->handleInputEvent(Lcom/winlator/inputcontrols/Binding;ZF)V
 
-    goto :goto_1
+    goto :goto_88
 
     .line 299
     .end local v6    # "controllerBinding":Lcom/winlator/inputcontrols/ExternalControllerBinding;
-    :cond_0
+    :cond_5d
     aget v6, v3, v5
 
     invoke-static {v6, v1}, Lcom/winlator/inputcontrols/ExternalControllerBinding;->getKeyCodeForAxis(IB)I
@@ -879,7 +866,7 @@
 
     .line 300
     .restart local v6    # "controllerBinding":Lcom/winlator/inputcontrols/ExternalControllerBinding;
-    if-eqz v6, :cond_1
+    if-eqz v6, :cond_72
 
     invoke-virtual {v6}, Lcom/winlator/inputcontrols/ExternalControllerBinding;->getBinding()Lcom/winlator/inputcontrols/Binding;
 
@@ -890,7 +877,7 @@
     invoke-virtual {p0, v7, v0, v8}, Lcom/winlator/widget/InputControlsView;->handleInputEvent(Lcom/winlator/inputcontrols/Binding;ZF)V
 
     .line 301
-    :cond_1
+    :cond_72
     aget v7, v3, v5
 
     const/4 v8, -0x1
@@ -904,7 +891,7 @@
     move-result-object v6
 
     .line 302
-    if-eqz v6, :cond_2
+    if-eqz v6, :cond_88
 
     invoke-virtual {v6}, Lcom/winlator/inputcontrols/ExternalControllerBinding;->getBinding()Lcom/winlator/inputcontrols/Binding;
 
@@ -915,23 +902,23 @@
     invoke-virtual {p0, v7, v0, v8}, Lcom/winlator/widget/InputControlsView;->handleInputEvent(Lcom/winlator/inputcontrols/Binding;ZF)V
 
     .line 293
-    :cond_2
-    :goto_1
+    :cond_88
+    :goto_88
     add-int/lit8 v7, v5, 0x1
 
     int-to-byte v5, v7
 
-    goto :goto_0
+    goto :goto_31
 
     .end local v6    # "controllerBinding":Lcom/winlator/inputcontrols/ExternalControllerBinding;
-    :cond_3
+    :cond_8c
     nop
 
     .line 305
     .end local v5    # "i":B
     return-void
 
-    :array_0
+    :array_8e
     .array-data 4
         0x0
         0x1
@@ -943,14 +930,14 @@
 .end method
 
 .method private selectElement(Lcom/winlator/inputcontrols/ControlElement;)V
-    .locals 2
+    .registers 4
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
 
     .line 198
     invoke-direct {p0}, Lcom/winlator/widget/InputControlsView;->deselectAllElements()V
 
     .line 199
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_d
 
     .line 200
     iput-object p1, p0, Lcom/winlator/widget/InputControlsView;->selectedElement:Lcom/winlator/inputcontrols/ControlElement;
@@ -963,7 +950,7 @@
     invoke-virtual {v0, v1}, Lcom/winlator/inputcontrols/ControlElement;->setSelected(Z)V
 
     .line 203
-    :cond_0
+    :cond_d
     invoke-virtual {p0}, Landroid/view/View;->invalidate()V
 
     .line 204
@@ -971,16 +958,16 @@
 .end method
 
 .method private declared-synchronized wlNearestElement(FF)Lcom/winlator/inputcontrols/ControlElement;
-    .locals 12
+    .registers 15
     .param p1, "x"    # F
     .param p2, "y"    # F
 
     monitor-enter p0
 
-    :try_start_0
+    :try_start_1
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_8
 
     monitor-exit p0
 
@@ -988,7 +975,7 @@
 
     return-object v0
 
-    :cond_0
+    :cond_8
     invoke-virtual {v0}, Lcom/winlator/inputcontrols/ControlsProfile;->getElements()Ljava/util/List;
 
     move-result-object v0
@@ -1001,12 +988,12 @@
 
     const v2, 0x4e6e6b28    # 1.0E9f
 
-    :goto_0
+    :goto_14
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_3a
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1038,23 +1025,23 @@
 
     cmpg-float v7, v6, v2
 
-    if-gez v7, :cond_1
+    if-gez v7, :cond_39
 
     move v2, v6
 
     move-object v1, v3
 
-    :cond_1
-    goto :goto_0
+    :cond_39
+    goto :goto_14
 
-    :cond_2
+    :cond_3a
     monitor-exit p0
 
     return-object v1
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_3c
+    .catchall {:try_start_1 .. :try_end_3c} :catchall_3c
 
-    :catchall_0
+    :catchall_3c
     move-exception v0
 
     monitor-exit p0
@@ -1065,19 +1052,19 @@
 
 # virtual methods
 .method public declared-synchronized addElement()Z
-    .locals 2
+    .registers 3
 
     monitor-enter p0
 
     .line 163
-    :try_start_0
+    :try_start_1
     iget-boolean v0, p0, Lcom/winlator/widget/InputControlsView;->editMode:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_2e
 
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_2e
 
     .line 164
     new-instance v0, Lcom/winlator/inputcontrols/ControlElement;
@@ -1111,8 +1098,8 @@
 
     .line 169
     invoke-direct {p0, v0}, Lcom/winlator/widget/InputControlsView;->selectElement(Lcom/winlator/inputcontrols/ControlElement;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_29
+    .catchall {:try_start_1 .. :try_end_29} :catchall_2c
 
     .line 170
     monitor-exit p0
@@ -1124,13 +1111,13 @@
     .line 162
     .end local v0    # "element":Lcom/winlator/inputcontrols/ControlElement;
     .end local p0    # "this":Lcom/winlator/widget/InputControlsView;
-    :catchall_0
+    :catchall_2c
     move-exception v0
 
-    goto :goto_0
+    goto :goto_31
 
     .line 172
-    :cond_0
+    :cond_2e
     monitor-exit p0
 
     const/4 v0, 0x0
@@ -1138,19 +1125,19 @@
     return v0
 
     .line 162
-    :goto_0
+    :goto_31
     monitor-exit p0
 
     throw v0
 .end method
 
 .method public getDarkColorFilter()Landroid/graphics/ColorFilter;
-    .locals 3
+    .registers 4
 
     .line 245
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->darkColorFilter:Landroid/graphics/ColorFilter;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_f
 
     new-instance v0, Landroid/graphics/PorterDuffColorFilter;
 
@@ -1163,14 +1150,14 @@
     iput-object v0, p0, Lcom/winlator/widget/InputControlsView;->darkColorFilter:Landroid/graphics/ColorFilter;
 
     .line 246
-    :cond_0
+    :cond_f
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->darkColorFilter:Landroid/graphics/ColorFilter;
 
     return-object v0
 .end method
 
 .method public getIcon(B)Landroid/graphics/Bitmap;
-    .locals 4
+    .registers 6
     .param p1, "id"    # B
 
     .line 511
@@ -1178,7 +1165,7 @@
 
     aget-object v0, v0, p1
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_45
 
     .line 512
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -1187,7 +1174,7 @@
 
     .line 513
     .local v0, "context":Landroid/content/Context;
-    :try_start_0
+    :try_start_a
     invoke-virtual {v0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
 
     move-result-object v1
@@ -1213,12 +1200,12 @@
     invoke-virtual {v1, v2}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
 
     move-result-object v1
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_28
+    .catch Ljava/io/IOException; {:try_start_a .. :try_end_28} :catch_36
 
     .line 514
     .local v1, "is":Ljava/io/InputStream;
-    :try_start_1
+    :try_start_28
     iget-object v2, p0, Lcom/winlator/widget/InputControlsView;->icons:[Landroid/graphics/Bitmap;
 
     invoke-static {v1}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;)Landroid/graphics/Bitmap;
@@ -1226,63 +1213,63 @@
     move-result-object v3
 
     aput-object v3, v2, p1
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_30
+    .catchall {:try_start_28 .. :try_end_30} :catchall_38
 
     .line 515
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_37
 
-    :try_start_2
+    :try_start_32
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
-    :try_end_2
-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
+    :try_end_35
+    .catch Ljava/io/IOException; {:try_start_32 .. :try_end_35} :catch_36
 
-    goto :goto_0
+    goto :goto_37
 
     .line 516
     .end local v1    # "is":Ljava/io/InputStream;
-    :catch_0
+    :catch_36
     move-exception v1
 
-    :cond_0
-    :goto_0
-    goto :goto_2
+    :cond_37
+    :goto_37
+    goto :goto_45
 
     .line 513
     .restart local v1    # "is":Ljava/io/InputStream;
-    :catchall_0
+    :catchall_38
     move-exception v2
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_43
 
-    :try_start_3
+    :try_start_3b
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_3e
+    .catchall {:try_start_3b .. :try_end_3e} :catchall_3f
 
-    goto :goto_1
+    goto :goto_43
 
-    :catchall_1
+    :catchall_3f
     move-exception v3
 
-    :try_start_4
+    :try_start_40
     invoke-virtual {v2, v3}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_1
-    :goto_1
+    :cond_43
+    :goto_43
     nop
 
     .end local v0    # "context":Landroid/content/Context;
     .end local p1    # "id":B
     throw v2
-    :try_end_4
-    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_45
+    .catch Ljava/io/IOException; {:try_start_40 .. :try_end_45} :catch_36
 
     .line 518
     .end local v1    # "is":Ljava/io/InputStream;
     .restart local p1    # "id":B
-    :cond_2
-    :goto_2
+    :cond_45
+    :goto_45
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->icons:[Landroid/graphics/Bitmap;
 
     aget-object v0, v0, p1
@@ -1291,12 +1278,12 @@
 .end method
 
 .method public getLightColorFilter()Landroid/graphics/ColorFilter;
-    .locals 3
+    .registers 4
 
     .line 240
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->lightColorFilter:Landroid/graphics/ColorFilter;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_e
 
     new-instance v0, Landroid/graphics/PorterDuffColorFilter;
 
@@ -1309,14 +1296,14 @@
     iput-object v0, p0, Lcom/winlator/widget/InputControlsView;->lightColorFilter:Landroid/graphics/ColorFilter;
 
     .line 241
-    :cond_0
+    :cond_e
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->lightColorFilter:Landroid/graphics/ColorFilter;
 
     return-object v0
 .end method
 
 .method public getMaxHeight()I
-    .locals 2
+    .registers 3
 
     .line 271
     invoke-virtual {p0}, Landroid/view/View;->getHeight()I
@@ -1339,7 +1326,7 @@
 .end method
 
 .method public getMaxWidth()I
-    .locals 2
+    .registers 3
 
     .line 267
     invoke-virtual {p0}, Landroid/view/View;->getWidth()I
@@ -1362,7 +1349,7 @@
 .end method
 
 .method public getOverlayOpacity()F
-    .locals 1
+    .registers 2
 
     .line 86
     iget v0, p0, Lcom/winlator/widget/InputControlsView;->overlayOpacity:F
@@ -1371,7 +1358,7 @@
 .end method
 
 .method public getPaint()Landroid/graphics/Paint;
-    .locals 1
+    .registers 2
 
     .line 236
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->paint:Landroid/graphics/Paint;
@@ -1380,22 +1367,22 @@
 .end method
 
 .method public declared-synchronized getProfile()Lcom/winlator/inputcontrols/ControlsProfile;
-    .locals 1
+    .registers 2
 
     monitor-enter p0
 
     .line 207
-    :try_start_0
+    :try_start_1
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_3
+    .catchall {:try_start_1 .. :try_end_3} :catchall_5
 
     monitor-exit p0
 
     return-object v0
 
     .end local p0    # "this":Lcom/winlator/widget/InputControlsView;
-    :catchall_0
+    :catchall_5
     move-exception v0
 
     monitor-exit p0
@@ -1404,7 +1391,7 @@
 .end method
 
 .method public getSelectedElement()Lcom/winlator/inputcontrols/ControlElement;
-    .locals 1
+    .registers 2
 
     .line 187
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->selectedElement:Lcom/winlator/inputcontrols/ControlElement;
@@ -1413,7 +1400,7 @@
 .end method
 
 .method public getSnappingSize()I
-    .locals 1
+    .registers 2
 
     .line 90
     iget v0, p0, Lcom/winlator/widget/InputControlsView;->snappingSize:I
@@ -1422,7 +1409,7 @@
 .end method
 
 .method public getTouchpadView()Lcom/winlator/widget/TouchpadView;
-    .locals 1
+    .registers 2
 
     .line 250
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->touchpadView:Lcom/winlator/widget/TouchpadView;
@@ -1431,7 +1418,7 @@
 .end method
 
 .method public getXServer()Lcom/winlator/xserver/XServer;
-    .locals 1
+    .registers 2
 
     .line 258
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->xServer:Lcom/winlator/xserver/XServer;
@@ -1440,7 +1427,7 @@
 .end method
 
 .method public handleInputEvent(Lcom/winlator/inputcontrols/Binding;Z)V
-    .locals 1
+    .registers 4
     .param p1, "binding"    # Lcom/winlator/inputcontrols/Binding;
     .param p2, "isActionDown"    # Z
 
@@ -1454,7 +1441,7 @@
 .end method
 
 .method public handleInputEvent(Lcom/winlator/inputcontrols/Binding;ZF)V
-    .locals 6
+    .registers 10
     .param p1, "binding"    # Lcom/winlator/inputcontrols/Binding;
     .param p2, "isActionDown"    # Z
     .param p3, "offset"    # F
@@ -1466,12 +1453,12 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_11
+    if-eqz v0, :cond_93
 
     .line 454
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->xServer:Lcom/winlator/xserver/XServer;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->xServer:Lcom/winlator/xserver/XServer;
 
@@ -1479,14 +1466,14 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_13
 
-    :cond_0
+    :cond_12
     const/4 v0, 0x0
 
     .line 455
     .local v0, "winHandler":Lcom/winlator/winhandler/WinHandler;
-    :goto_0
+    :goto_13
     iget-object v2, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
 
     invoke-virtual {v2}, Lcom/winlator/inputcontrols/ControlsProfile;->getGamepadState()Lcom/winlator/inputcontrols/GamepadState;
@@ -1511,85 +1498,85 @@
     .local v3, "buttonIdx":I
     const/16 v4, 0xb
 
-    if-gt v3, v4, :cond_1
+    if-gt v3, v4, :cond_2d
 
     .line 459
     invoke-virtual {v2, v3, p2}, Lcom/winlator/inputcontrols/GamepadState;->setPressed(IZ)V
 
-    goto/16 :goto_5
+    goto/16 :goto_88
 
     .line 461
-    :cond_1
+    :cond_2d
     sget-object v4, Lcom/winlator/inputcontrols/Binding;->GAMEPAD_LEFT_THUMB_UP:Lcom/winlator/inputcontrols/Binding;
 
-    if-eq p1, v4, :cond_2
+    if-eq p1, v4, :cond_35
 
     sget-object v4, Lcom/winlator/inputcontrols/Binding;->GAMEPAD_LEFT_THUMB_DOWN:Lcom/winlator/inputcontrols/Binding;
 
-    if-ne p1, v4, :cond_3
+    if-ne p1, v4, :cond_36
 
-    :cond_2
-    goto :goto_4
+    :cond_35
+    goto :goto_83
 
     .line 464
-    :cond_3
+    :cond_36
     sget-object v4, Lcom/winlator/inputcontrols/Binding;->GAMEPAD_LEFT_THUMB_LEFT:Lcom/winlator/inputcontrols/Binding;
 
-    if-eq p1, v4, :cond_4
+    if-eq p1, v4, :cond_3e
 
     sget-object v4, Lcom/winlator/inputcontrols/Binding;->GAMEPAD_LEFT_THUMB_RIGHT:Lcom/winlator/inputcontrols/Binding;
 
-    if-ne p1, v4, :cond_5
+    if-ne p1, v4, :cond_3f
 
-    :cond_4
-    goto :goto_3
+    :cond_3e
+    goto :goto_7d
 
     .line 467
-    :cond_5
+    :cond_3f
     sget-object v4, Lcom/winlator/inputcontrols/Binding;->GAMEPAD_RIGHT_THUMB_UP:Lcom/winlator/inputcontrols/Binding;
 
-    if-eq p1, v4, :cond_6
+    if-eq p1, v4, :cond_47
 
     sget-object v4, Lcom/winlator/inputcontrols/Binding;->GAMEPAD_RIGHT_THUMB_DOWN:Lcom/winlator/inputcontrols/Binding;
 
-    if-ne p1, v4, :cond_7
+    if-ne p1, v4, :cond_48
 
-    :cond_6
-    goto :goto_2
+    :cond_47
+    goto :goto_77
 
     .line 470
-    :cond_7
+    :cond_48
     sget-object v4, Lcom/winlator/inputcontrols/Binding;->GAMEPAD_RIGHT_THUMB_LEFT:Lcom/winlator/inputcontrols/Binding;
 
-    if-eq p1, v4, :cond_8
+    if-eq p1, v4, :cond_50
 
     sget-object v4, Lcom/winlator/inputcontrols/Binding;->GAMEPAD_RIGHT_THUMB_RIGHT:Lcom/winlator/inputcontrols/Binding;
 
-    if-ne p1, v4, :cond_9
+    if-ne p1, v4, :cond_51
 
-    :cond_8
-    goto :goto_1
+    :cond_50
+    goto :goto_71
 
     .line 473
-    :cond_9
+    :cond_51
     sget-object v1, Lcom/winlator/inputcontrols/Binding;->GAMEPAD_DPAD_UP:Lcom/winlator/inputcontrols/Binding;
 
-    if-eq p1, v1, :cond_a
+    if-eq p1, v1, :cond_61
 
     sget-object v1, Lcom/winlator/inputcontrols/Binding;->GAMEPAD_DPAD_RIGHT:Lcom/winlator/inputcontrols/Binding;
 
-    if-eq p1, v1, :cond_a
+    if-eq p1, v1, :cond_61
 
     sget-object v1, Lcom/winlator/inputcontrols/Binding;->GAMEPAD_DPAD_DOWN:Lcom/winlator/inputcontrols/Binding;
 
-    if-eq p1, v1, :cond_a
+    if-eq p1, v1, :cond_61
 
     sget-object v1, Lcom/winlator/inputcontrols/Binding;->GAMEPAD_DPAD_LEFT:Lcom/winlator/inputcontrols/Binding;
 
-    if-ne p1, v1, :cond_f
+    if-ne p1, v1, :cond_88
 
     .line 475
-    :cond_a
+    :cond_61
     iget-object v1, v2, Lcom/winlator/inputcontrols/GamepadState;->dpad:[Z
 
     invoke-virtual {p1}, Ljava/lang/Enum;->ordinal()I
@@ -1606,54 +1593,54 @@
 
     aput-boolean p2, v1, v4
 
-    goto :goto_5
+    goto :goto_88
 
     .line 471
-    :goto_1
-    if-eqz p2, :cond_b
+    :goto_71
+    if-eqz p2, :cond_74
 
     move v1, p3
 
-    :cond_b
+    :cond_74
     iput v1, v2, Lcom/winlator/inputcontrols/GamepadState;->thumbRX:F
 
-    goto :goto_5
+    goto :goto_88
 
     .line 468
-    :goto_2
-    if-eqz p2, :cond_c
+    :goto_77
+    if-eqz p2, :cond_7a
 
     move v1, p3
 
-    :cond_c
+    :cond_7a
     iput v1, v2, Lcom/winlator/inputcontrols/GamepadState;->thumbRY:F
 
-    goto :goto_5
+    goto :goto_88
 
     .line 465
-    :goto_3
-    if-eqz p2, :cond_d
+    :goto_7d
+    if-eqz p2, :cond_80
 
     move v1, p3
 
-    :cond_d
+    :cond_80
     iput v1, v2, Lcom/winlator/inputcontrols/GamepadState;->thumbLX:F
 
-    goto :goto_5
+    goto :goto_88
 
     .line 462
-    :goto_4
-    if-eqz p2, :cond_e
+    :goto_83
+    if-eqz p2, :cond_86
 
     move v1, p3
 
-    :cond_e
+    :cond_86
     iput v1, v2, Lcom/winlator/inputcontrols/GamepadState;->thumbLY:F
 
     .line 478
-    :cond_f
-    :goto_5
-    if-eqz v0, :cond_10
+    :cond_88
+    :goto_88
+    if-eqz v0, :cond_91
 
     iget-object v1, v0, Lcom/winlator/winhandler/WinHandler;->gamepadHandler:Lcom/winlator/winhandler/GamepadHandler;
 
@@ -1665,184 +1652,184 @@
     .end local v0    # "winHandler":Lcom/winlator/winhandler/WinHandler;
     .end local v2    # "state":Lcom/winlator/inputcontrols/GamepadState;
     .end local v3    # "buttonIdx":I
-    :cond_10
-    goto/16 :goto_a
+    :cond_91
+    goto/16 :goto_10a
 
     .line 481
-    :cond_11
+    :cond_93
     sget-object v0, Lcom/winlator/inputcontrols/Binding;->MOUSE_MOVE_LEFT:Lcom/winlator/inputcontrols/Binding;
 
     const/4 v2, 0x1
 
     const/4 v3, -0x1
 
-    if-eq p1, v0, :cond_12
+    if-eq p1, v0, :cond_9d
 
     sget-object v0, Lcom/winlator/inputcontrols/Binding;->MOUSE_MOVE_RIGHT:Lcom/winlator/inputcontrols/Binding;
 
-    if-ne p1, v0, :cond_13
+    if-ne p1, v0, :cond_9e
 
-    :cond_12
-    goto :goto_8
+    :cond_9d
+    goto :goto_f3
 
     .line 485
-    :cond_13
+    :cond_9e
     sget-object v0, Lcom/winlator/inputcontrols/Binding;->MOUSE_MOVE_DOWN:Lcom/winlator/inputcontrols/Binding;
 
-    if-eq p1, v0, :cond_14
+    if-eq p1, v0, :cond_a6
 
     sget-object v0, Lcom/winlator/inputcontrols/Binding;->MOUSE_MOVE_UP:Lcom/winlator/inputcontrols/Binding;
 
-    if-ne p1, v0, :cond_15
+    if-ne p1, v0, :cond_a7
 
-    :cond_14
-    goto :goto_6
+    :cond_a6
+    goto :goto_db
 
     .line 489
-    :cond_15
+    :cond_a7
     iget-object v0, p1, Lcom/winlator/inputcontrols/Binding;->keycode:Lcom/winlator/xserver/XKeycode;
 
     invoke-virtual {v0}, Lcom/winlator/xserver/XKeycode;->isCustomKey()Z
 
     move-result v0
 
-    if-eqz v0, :cond_16
+    if-eqz v0, :cond_b5
 
     .line 490
-    if-nez p2, :cond_20
+    if-nez p2, :cond_10a
 
     invoke-direct {p0, p1}, Lcom/winlator/widget/InputControlsView;->handleCommandKeyEvent(Lcom/winlator/inputcontrols/Binding;)V
 
-    goto :goto_a
+    goto :goto_10a
 
     .line 493
-    :cond_16
+    :cond_b5
     invoke-virtual {p1}, Lcom/winlator/inputcontrols/Binding;->getPointerButton()Lcom/winlator/xserver/Pointer$Button;
 
     move-result-object v0
 
     .line 494
     .local v0, "pointerButton":Lcom/winlator/xserver/Pointer$Button;
-    if-eqz p2, :cond_18
+    if-eqz p2, :cond_cb
 
     .line 495
-    if-eqz v0, :cond_17
+    if-eqz v0, :cond_c3
 
     .line 496
     iget-object v1, p0, Lcom/winlator/widget/InputControlsView;->xServer:Lcom/winlator/xserver/XServer;
 
     invoke-virtual {v1, v0}, Lcom/winlator/xserver/XServer;->injectPointerButtonPress(Lcom/winlator/xserver/Pointer$Button;)V
 
-    goto :goto_a
+    goto :goto_10a
 
     .line 498
-    :cond_17
+    :cond_c3
     iget-object v1, p0, Lcom/winlator/widget/InputControlsView;->xServer:Lcom/winlator/xserver/XServer;
 
     iget-object v2, p1, Lcom/winlator/inputcontrols/Binding;->keycode:Lcom/winlator/xserver/XKeycode;
 
     invoke-virtual {v1, v2}, Lcom/winlator/xserver/XServer;->injectKeyPress(Lcom/winlator/xserver/XKeycode;)V
 
-    goto :goto_a
+    goto :goto_10a
 
     .line 501
-    :cond_18
-    if-eqz v0, :cond_19
+    :cond_cb
+    if-eqz v0, :cond_d3
 
     .line 502
     iget-object v1, p0, Lcom/winlator/widget/InputControlsView;->xServer:Lcom/winlator/xserver/XServer;
 
     invoke-virtual {v1, v0}, Lcom/winlator/xserver/XServer;->injectPointerButtonRelease(Lcom/winlator/xserver/Pointer$Button;)V
 
-    goto :goto_a
+    goto :goto_10a
 
     .line 504
-    :cond_19
+    :cond_d3
     iget-object v1, p0, Lcom/winlator/widget/InputControlsView;->xServer:Lcom/winlator/xserver/XServer;
 
     iget-object v2, p1, Lcom/winlator/inputcontrols/Binding;->keycode:Lcom/winlator/xserver/XKeycode;
 
     invoke-virtual {v1, v2}, Lcom/winlator/xserver/XServer;->injectKeyRelease(Lcom/winlator/xserver/XKeycode;)V
 
-    goto :goto_a
+    goto :goto_10a
 
     .line 486
     .end local v0    # "pointerButton":Lcom/winlator/xserver/Pointer$Button;
-    :goto_6
+    :goto_db
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->mouseMoveOffset:Landroid/graphics/PointF;
 
-    if-eqz p2, :cond_1c
+    if-eqz p2, :cond_eb
 
     cmpl-float v1, p3, v1
 
-    if-eqz v1, :cond_1a
+    if-eqz v1, :cond_e5
 
     move v1, p3
 
-    goto :goto_7
+    goto :goto_eb
 
-    :cond_1a
+    :cond_e5
     sget-object v1, Lcom/winlator/inputcontrols/Binding;->MOUSE_MOVE_UP:Lcom/winlator/inputcontrols/Binding;
 
-    if-ne p1, v1, :cond_1b
+    if-ne p1, v1, :cond_ea
 
     move v2, v3
 
-    :cond_1b
+    :cond_ea
     int-to-float v1, v2
 
-    :cond_1c
-    :goto_7
+    :cond_eb
+    :goto_eb
     iput v1, v0, Landroid/graphics/PointF;->y:F
 
     .line 487
-    if-eqz p2, :cond_20
+    if-eqz p2, :cond_10a
 
     invoke-direct {p0}, Lcom/winlator/widget/InputControlsView;->createMouseMoveTimer()V
 
-    goto :goto_a
+    goto :goto_10a
 
     .line 482
-    :goto_8
+    :goto_f3
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->mouseMoveOffset:Landroid/graphics/PointF;
 
-    if-eqz p2, :cond_1f
+    if-eqz p2, :cond_103
 
     cmpl-float v1, p3, v1
 
-    if-eqz v1, :cond_1d
+    if-eqz v1, :cond_fd
 
     move v1, p3
 
-    goto :goto_9
+    goto :goto_103
 
-    :cond_1d
+    :cond_fd
     sget-object v1, Lcom/winlator/inputcontrols/Binding;->MOUSE_MOVE_LEFT:Lcom/winlator/inputcontrols/Binding;
 
-    if-ne p1, v1, :cond_1e
+    if-ne p1, v1, :cond_102
 
     move v2, v3
 
-    :cond_1e
+    :cond_102
     int-to-float v1, v2
 
-    :cond_1f
-    :goto_9
+    :cond_103
+    :goto_103
     iput v1, v0, Landroid/graphics/PointF;->x:F
 
     .line 483
-    if-eqz p2, :cond_20
+    if-eqz p2, :cond_10a
 
     invoke-direct {p0}, Lcom/winlator/widget/InputControlsView;->createMouseMoveTimer()V
 
     .line 508
-    :cond_20
-    :goto_a
+    :cond_10a
+    :goto_10a
     return-void
 .end method
 
 .method public handleInputEvent([Lcom/winlator/inputcontrols/Binding;Z)V
-    .locals 4
+    .registers 7
     .param p1, "bindings"    # [Lcom/winlator/inputcontrols/Binding;
     .param p2, "isActionDown"    # Z
 
@@ -1851,8 +1838,8 @@
 
     const/4 v1, 0x0
 
-    :goto_0
-    if-ge v1, v0, :cond_1
+    :goto_2
+    if-ge v1, v0, :cond_11
 
     aget-object v2, p1, v1
 
@@ -1860,7 +1847,7 @@
     .local v2, "binding":Lcom/winlator/inputcontrols/Binding;
     sget-object v3, Lcom/winlator/inputcontrols/Binding;->NONE:Lcom/winlator/inputcontrols/Binding;
 
-    if-eq v2, v3, :cond_0
+    if-eq v2, v3, :cond_e
 
     const/4 v3, 0x0
 
@@ -1868,18 +1855,18 @@
 
     .line 443
     .end local v2    # "binding":Lcom/winlator/inputcontrols/Binding;
-    :cond_0
+    :cond_e
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_2
 
     .line 446
-    :cond_1
+    :cond_11
     return-void
 .end method
 
 .method public isEditMode()Z
-    .locals 1
+    .registers 2
 
     .line 78
     iget-boolean v0, p0, Lcom/winlator/widget/InputControlsView;->editMode:Z
@@ -1888,7 +1875,7 @@
 .end method
 
 .method public isShowTouchscreenControls()Z
-    .locals 1
+    .registers 2
 
     .line 219
     iget-boolean v0, p0, Lcom/winlator/widget/InputControlsView;->showTouchscreenControls:Z
@@ -1897,13 +1884,13 @@
 .end method
 
 .method protected declared-synchronized onDraw(Landroid/graphics/Canvas;)V
-    .locals 5
+    .registers 7
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     monitor-enter p0
 
     .line 95
-    :try_start_0
+    :try_start_1
     invoke-virtual {p0}, Landroid/view/View;->getWidth()I
 
     move-result v0
@@ -1916,14 +1903,14 @@
 
     .line 98
     .local v1, "height":I
-    if-eqz v0, :cond_5
+    if-eqz v0, :cond_65
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_e
 
-    goto :goto_2
+    goto :goto_65
 
     .line 103
-    :cond_0
+    :cond_e
     div-int/lit8 v2, v0, 0x64
 
     iput v2, p0, Lcom/winlator/widget/InputControlsView;->snappingSize:I
@@ -1936,7 +1923,7 @@
     .line 106
     iget-boolean v3, p0, Lcom/winlator/widget/InputControlsView;->editMode:Z
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_22
 
     .line 107
     invoke-direct {p0, p1}, Lcom/winlator/widget/InputControlsView;->drawGrid(Landroid/graphics/Canvas;)V
@@ -1944,27 +1931,27 @@
     .line 108
     invoke-direct {p0, p1}, Lcom/winlator/widget/InputControlsView;->drawCursor(Landroid/graphics/Canvas;)V
 
-    goto :goto_0
+    goto :goto_22
 
     .line 94
     .end local v0    # "width":I
     .end local v1    # "height":I
     .end local p0    # "this":Lcom/winlator/widget/InputControlsView;
     .end local p1    # "canvas":Landroid/graphics/Canvas;
-    :catchall_0
+    :catchall_20
     move-exception p1
 
-    goto :goto_3
+    goto :goto_6a
 
     .line 111
     .restart local v0    # "width":I
     .restart local v1    # "height":I
     .restart local p1    # "canvas":Landroid/graphics/Canvas;
-    :cond_1
-    :goto_0
+    :cond_22
+    :goto_22
     iget-object v3, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v3, :cond_4
+    if-eqz v3, :cond_60
 
     .line 112
     iget-object v3, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
@@ -1973,14 +1960,14 @@
 
     move-result v3
 
-    if-nez v3, :cond_2
+    if-nez v3, :cond_33
 
     iget-object v3, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
 
     invoke-virtual {v3, p0}, Lcom/winlator/inputcontrols/ControlsProfile;->loadElements(Lcom/winlator/widget/InputControlsView;)V
 
     .line 113
-    :cond_2
+    :cond_33
     iget-object v3, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
 
     invoke-virtual {v3}, Lcom/winlator/inputcontrols/ControlsProfile;->getElements()Ljava/util/List;
@@ -1991,34 +1978,34 @@
     .local v3, "elements":Ljava/util/List;, "Ljava/util/List<Lcom/winlator/inputcontrols/ControlElement;>;"
     iget-object v4, p0, Lcom/winlator/widget/InputControlsView;->touchpadView:Lcom/winlator/widget/TouchpadView;
 
-    if-eqz v4, :cond_3
+    if-eqz v4, :cond_48
 
     invoke-interface {v3}, Ljava/util/List;->isEmpty()Z
 
     move-result v4
 
-    if-eqz v4, :cond_3
+    if-eqz v4, :cond_48
 
     iget-object v4, p0, Lcom/winlator/widget/InputControlsView;->touchpadView:Lcom/winlator/widget/TouchpadView;
 
     invoke-virtual {v4, v2}, Lcom/winlator/widget/TouchpadView;->setPointerButtonRightEnabled(Z)V
 
     .line 115
-    :cond_3
+    :cond_48
     iget-boolean v2, p0, Lcom/winlator/widget/InputControlsView;->showTouchscreenControls:Z
 
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_60
 
     invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
 
-    :goto_1
+    :goto_50
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v4
 
-    if-eqz v4, :cond_4
+    if-eqz v4, :cond_60
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -2030,14 +2017,14 @@
     invoke-virtual {v4, p1}, Lcom/winlator/inputcontrols/ControlElement;->draw(Landroid/graphics/Canvas;)V
 
     .end local v4    # "element":Lcom/winlator/inputcontrols/ControlElement;
-    goto :goto_1
+    goto :goto_50
 
     .line 118
     .end local v3    # "elements":Ljava/util/List;, "Ljava/util/List<Lcom/winlator/inputcontrols/ControlElement;>;"
-    :cond_4
+    :cond_60
     invoke-super {p0, p1}, Landroid/view/View;->onDraw(Landroid/graphics/Canvas;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_63
+    .catchall {:try_start_1 .. :try_end_63} :catchall_20
 
     .line 119
     monitor-exit p0
@@ -2045,14 +2032,14 @@
     return-void
 
     .line 99
-    :cond_5
-    :goto_2
+    :cond_65
+    :goto_65
     const/4 v2, 0x0
 
-    :try_start_1
+    :try_start_66
     iput-boolean v2, p0, Lcom/winlator/widget/InputControlsView;->readyToDraw:Z
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_68
+    .catchall {:try_start_66 .. :try_end_68} :catchall_20
 
     .line 100
     monitor-exit p0
@@ -2063,24 +2050,24 @@
     .end local v0    # "width":I
     .end local v1    # "height":I
     .end local p1    # "canvas":Landroid/graphics/Canvas;
-    :goto_3
+    :goto_6a
     monitor-exit p0
 
     throw p1
 .end method
 
 .method public onGenericMotionEvent(Landroid/view/MotionEvent;)Z
-    .locals 5
+    .registers 7
     .param p1, "event"    # Landroid/view/MotionEvent;
 
     .line 309
     iget-boolean v0, p0, Lcom/winlator/widget/InputControlsView;->editMode:Z
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_4d
 
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_4d
 
     .line 310
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
@@ -2095,13 +2082,13 @@
 
     .line 311
     .local v0, "controller":Lcom/winlator/inputcontrols/ExternalController;
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_4d
 
     invoke-virtual {v0, p1}, Lcom/winlator/inputcontrols/ExternalController;->updateStateFromMotionEvent(Landroid/view/MotionEvent;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_4d
 
     .line 312
     invoke-virtual {v0}, Lcom/winlator/inputcontrols/ExternalController;->getGamepadState()Lcom/winlator/inputcontrols/GamepadState;
@@ -2118,7 +2105,7 @@
 
     .line 315
     .local v2, "controllerBinding":Lcom/winlator/inputcontrols/ExternalControllerBinding;
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_33
 
     invoke-virtual {v2}, Lcom/winlator/inputcontrols/ExternalControllerBinding;->getBinding()Lcom/winlator/inputcontrols/Binding;
 
@@ -2133,7 +2120,7 @@
     invoke-virtual {p0, v3, v4}, Lcom/winlator/widget/InputControlsView;->handleInputEvent(Lcom/winlator/inputcontrols/Binding;Z)V
 
     .line 317
-    :cond_0
+    :cond_33
     const/16 v3, 0x69
 
     invoke-virtual {v0, v3}, Lcom/winlator/inputcontrols/ExternalController;->getControllerBinding(I)Lcom/winlator/inputcontrols/ExternalControllerBinding;
@@ -2141,7 +2128,7 @@
     move-result-object v2
 
     .line 318
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_48
 
     invoke-virtual {v2}, Lcom/winlator/inputcontrols/ExternalControllerBinding;->getBinding()Lcom/winlator/inputcontrols/Binding;
 
@@ -2156,7 +2143,7 @@
     invoke-virtual {p0, v3, v4}, Lcom/winlator/widget/InputControlsView;->handleInputEvent(Lcom/winlator/inputcontrols/Binding;Z)V
 
     .line 320
-    :cond_1
+    :cond_48
     invoke-direct {p0, v0}, Lcom/winlator/widget/InputControlsView;->processJoystickInput(Lcom/winlator/inputcontrols/ExternalController;)V
 
     .line 321
@@ -2168,7 +2155,7 @@
     .end local v0    # "controller":Lcom/winlator/inputcontrols/ExternalController;
     .end local v1    # "state":Lcom/winlator/inputcontrols/GamepadState;
     .end local v2    # "controllerBinding":Lcom/winlator/inputcontrols/ExternalControllerBinding;
-    :cond_2
+    :cond_4d
     invoke-super {p0, p1}, Landroid/view/View;->onGenericMotionEvent(Landroid/view/MotionEvent;)Z
 
     move-result v0
@@ -2177,7 +2164,7 @@
 .end method
 
 .method public onKeyEvent(Landroid/view/KeyEvent;)Z
-    .locals 6
+    .registers 8
     .param p1, "event"    # Landroid/view/KeyEvent;
 
     .line 422
@@ -2185,13 +2172,13 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_3a
 
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getRepeatCount()I
 
     move-result v0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_3a
 
     .line 423
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
@@ -2206,7 +2193,7 @@
 
     .line 424
     .local v0, "controller":Lcom/winlator/inputcontrols/ExternalController;
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_3a
 
     .line 425
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I
@@ -2219,7 +2206,7 @@
 
     .line 426
     .local v2, "controllerBinding":Lcom/winlator/inputcontrols/ExternalControllerBinding;
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_3a
 
     .line 427
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I
@@ -2230,7 +2217,7 @@
     .local v3, "action":I
     const/4 v4, 0x1
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_30
 
     .line 430
     invoke-virtual {v2}, Lcom/winlator/inputcontrols/ExternalControllerBinding;->getBinding()Lcom/winlator/inputcontrols/Binding;
@@ -2239,11 +2226,11 @@
 
     invoke-virtual {p0, v1, v4}, Lcom/winlator/widget/InputControlsView;->handleInputEvent(Lcom/winlator/inputcontrols/Binding;Z)V
 
-    goto :goto_0
+    goto :goto_39
 
     .line 432
-    :cond_0
-    if-ne v3, v4, :cond_1
+    :cond_30
+    if-ne v3, v4, :cond_39
 
     .line 433
     invoke-virtual {v2}, Lcom/winlator/inputcontrols/ExternalControllerBinding;->getBinding()Lcom/winlator/inputcontrols/Binding;
@@ -2253,20 +2240,20 @@
     invoke-virtual {p0, v5, v1}, Lcom/winlator/widget/InputControlsView;->handleInputEvent(Lcom/winlator/inputcontrols/Binding;Z)V
 
     .line 435
-    :cond_1
-    :goto_0
+    :cond_39
+    :goto_39
     return v4
 
     .line 439
     .end local v0    # "controller":Lcom/winlator/inputcontrols/ExternalController;
     .end local v2    # "controllerBinding":Lcom/winlator/inputcontrols/ExternalControllerBinding;
     .end local v3    # "action":I
-    :cond_2
+    :cond_3a
     return v1
 .end method
 
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
-    .locals 13
+    .registers 15
     .param p1, "event"    # Landroid/view/MotionEvent;
 
     .line 329
@@ -2276,26 +2263,26 @@
 
     const/4 v2, 0x1
 
-    if-eqz v0, :cond_7
+    if-eqz v0, :cond_e1
 
     iget-boolean v0, p0, Lcom/winlator/widget/InputControlsView;->readyToDraw:Z
 
-    if-eqz v0, :cond_7
+    if-eqz v0, :cond_e1
 
     .line 330
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getAction()I
 
     move-result v0
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_1b0
 
-    goto/16 :goto_0
+    goto/16 :goto_e1
 
     .line 348
-    :pswitch_0
+    :pswitch_13
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->selectedElement:Lcom/winlator/inputcontrols/ControlElement;
 
-    if-eqz v0, :cond_7
+    if-eqz v0, :cond_e1
 
     .line 349
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
@@ -2330,20 +2317,20 @@
 
     cmpl-float v5, v0, v4
 
-    if-gez v5, :cond_0
+    if-gez v5, :cond_37
 
     cmpl-float v4, v3, v4
 
-    if-ltz v4, :cond_1
+    if-ltz v4, :cond_39
 
-    :cond_0
+    :cond_37
     iput-boolean v2, p0, Lcom/winlator/widget/InputControlsView;->moveElement:Z
 
     .line 354
-    :cond_1
+    :cond_39
     iget-boolean v4, p0, Lcom/winlator/widget/InputControlsView;->moveElement:Z
 
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_68
 
     .line 355
     iget-object v4, p0, Lcom/winlator/widget/InputControlsView;->selectedElement:Lcom/winlator/inputcontrols/ControlElement;
@@ -2397,32 +2384,32 @@
     .line 359
     .end local v0    # "dx":F
     .end local v3    # "dy":F
-    :cond_2
-    goto :goto_0
+    :cond_68
+    goto :goto_e1
 
     .line 363
-    :pswitch_1
+    :pswitch_69
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->selectedElement:Lcom/winlator/inputcontrols/ControlElement;
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_7a
 
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_7a
 
     iget-boolean v0, p0, Lcom/winlator/widget/InputControlsView;->moveElement:Z
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_7a
 
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
 
     invoke-virtual {v0}, Lcom/winlator/inputcontrols/ControlsProfile;->save()V
 
     .line 364
-    :cond_3
+    :cond_7a
     iget-boolean v0, p0, Lcom/winlator/widget/InputControlsView;->moveCursor:Z
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_9b
 
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->cursor:Landroid/graphics/Point;
 
@@ -2457,13 +2444,13 @@
     invoke-virtual {v0, v3, v4}, Landroid/graphics/Point;->set(II)V
 
     .line 365
-    :cond_4
+    :cond_9b
     invoke-virtual {p0}, Landroid/view/View;->invalidate()V
 
-    goto :goto_0
+    goto :goto_e1
 
     .line 332
-    :pswitch_2
+    :pswitch_9f
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
@@ -2486,11 +2473,11 @@
 
     move-result-object v0
 
-    if-nez v0, :cond_5
+    if-nez v0, :cond_c1
 
     sget-boolean v4, Lcom/winlator/widget/InputControlsView;->wlSnapEnabled:Z
 
-    if-eqz v4, :cond_5
+    if-eqz v4, :cond_c1
 
     iget v4, p0, Lcom/winlator/widget/InputControlsView;->startX:F
 
@@ -2502,14 +2489,14 @@
 
     .line 336
     .local v0, "element":Lcom/winlator/inputcontrols/ControlElement;
-    :cond_5
+    :cond_c1
     iput-boolean v2, p0, Lcom/winlator/widget/InputControlsView;->moveCursor:Z
 
     .line 337
     iput-boolean v1, p0, Lcom/winlator/widget/InputControlsView;->moveElement:Z
 
     .line 338
-    if-eqz v0, :cond_6
+    if-eqz v0, :cond_dd
 
     .line 339
     iget v3, p0, Lcom/winlator/widget/InputControlsView;->startX:F
@@ -2541,7 +2528,7 @@
     iput-boolean v1, p0, Lcom/winlator/widget/InputControlsView;->moveCursor:Z
 
     .line 344
-    :cond_6
+    :cond_dd
     invoke-direct {p0, v0}, Lcom/winlator/widget/InputControlsView;->selectElement(Lcom/winlator/inputcontrols/ControlElement;)V
 
     .line 345
@@ -2549,15 +2536,15 @@
 
     .line 371
     .end local v0    # "element":Lcom/winlator/inputcontrols/ControlElement;
-    :cond_7
-    :goto_0
+    :cond_e1
+    :goto_e1
     iget-boolean v0, p0, Lcom/winlator/widget/InputControlsView;->editMode:Z
 
-    if-nez v0, :cond_11
+    if-nez v0, :cond_1af
 
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v0, :cond_11
+    if-eqz v0, :cond_1af
 
     .line 372
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionIndex()I
@@ -2582,13 +2569,13 @@
 
     .line 377
     .local v5, "handled":Z
-    packed-switch v4, :pswitch_data_1
+    packed-switch v4, :pswitch_data_1ba
 
-    :pswitch_3
-    goto/16 :goto_5
+    :pswitch_f9
+    goto/16 :goto_1af
 
     .line 394
-    :pswitch_4
+    :pswitch_fb
     const/4 v1, 0x0
 
     .local v1, "i":B
@@ -2599,8 +2586,8 @@
     int-to-byte v6, v6
 
     .local v6, "count":B
-    :goto_1
-    if-ge v1, v6, :cond_b
+    :goto_101
+    if-ge v1, v6, :cond_139
 
     .line 395
     invoke-virtual {p1, v1}, Landroid/view/MotionEvent;->getX(I)F
@@ -2634,12 +2621,12 @@
 
     move-result-object v10
 
-    :goto_2
+    :goto_11a
     invoke-interface {v10}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v11
 
-    if-eqz v11, :cond_9
+    if-eqz v11, :cond_12e
 
     invoke-interface {v10}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -2653,18 +2640,18 @@
 
     move-result v12
 
-    if-eqz v12, :cond_8
+    if-eqz v12, :cond_12d
 
     const/4 v5, 0x1
 
     .line 402
     .end local v11    # "element":Lcom/winlator/inputcontrols/ControlElement;
-    :cond_8
-    goto :goto_2
+    :cond_12d
+    goto :goto_11a
 
     .line 403
-    :cond_9
-    if-nez v5, :cond_a
+    :cond_12e
+    if-nez v5, :cond_135
 
     iget-object v10, p0, Lcom/winlator/widget/InputControlsView;->touchpadView:Lcom/winlator/widget/TouchpadView;
 
@@ -2674,23 +2661,23 @@
     .end local v7    # "x":F
     .end local v8    # "y":F
     .end local v9    # "movePointerId":I
-    :cond_a
+    :cond_135
     add-int/lit8 v7, v1, 0x1
 
     int-to-byte v1, v7
 
-    goto :goto_1
+    goto :goto_101
 
-    :cond_b
+    :cond_139
     nop
 
     .line 405
     .end local v1    # "i":B
     .end local v6    # "count":B
-    goto/16 :goto_5
+    goto/16 :goto_1af
 
     .line 410
-    :pswitch_5
+    :pswitch_13c
     invoke-virtual {p1, v0}, Landroid/view/MotionEvent;->getX(I)F
 
     move-result v1
@@ -2713,13 +2700,13 @@
 
     move-result-object v7
 
-    :cond_c
-    :goto_3
+    :cond_14e
+    :goto_14e
     invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v8
 
-    if-eqz v8, :cond_d
+    if-eqz v8, :cond_162
 
     invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -2732,27 +2719,27 @@
 
     move-result v9
 
-    if-eqz v9, :cond_c
+    if-eqz v9, :cond_14e
 
     const/4 v5, 0x1
 
-    goto :goto_3
+    goto :goto_14e
 
     .line 413
     .end local v8    # "element":Lcom/winlator/inputcontrols/ControlElement;
-    :cond_d
-    if-nez v5, :cond_11
+    :cond_162
+    if-nez v5, :cond_1af
 
     iget-object v7, p0, Lcom/winlator/widget/InputControlsView;->touchpadView:Lcom/winlator/widget/TouchpadView;
 
     invoke-virtual {v7, p1}, Lcom/winlator/widget/TouchpadView;->onTouchEvent(Landroid/view/MotionEvent;)Z
 
-    goto :goto_5
+    goto :goto_1af
 
     .line 380
     .end local v1    # "x":F
     .end local v6    # "y":F
-    :pswitch_6
+    :pswitch_16a
     invoke-virtual {p1, v0}, Landroid/view/MotionEvent;->getX(I)F
 
     move-result v6
@@ -2780,12 +2767,12 @@
 
     move-result-object v8
 
-    :goto_4
+    :goto_181
     invoke-interface {v8}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v9
 
-    if-eqz v9, :cond_10
+    if-eqz v9, :cond_1a8
 
     invoke-interface {v8}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -2799,25 +2786,25 @@
 
     move-result v10
 
-    if-eqz v10, :cond_e
+    if-eqz v10, :cond_194
 
     const/4 v5, 0x1
 
     .line 386
-    :cond_e
+    :cond_194
     invoke-virtual {v9, v1}, Lcom/winlator/inputcontrols/ControlElement;->getBindingAt(I)Lcom/winlator/inputcontrols/Binding;
 
     move-result-object v10
 
     sget-object v11, Lcom/winlator/inputcontrols/Binding;->MOUSE_LEFT_BUTTON:Lcom/winlator/inputcontrols/Binding;
 
-    if-ne v10, v11, :cond_f
+    if-ne v10, v11, :cond_1a7
 
     invoke-virtual {v9}, Lcom/winlator/inputcontrols/ControlElement;->getLastBindingIndex()B
 
     move-result v10
 
-    if-nez v10, :cond_f
+    if-nez v10, :cond_1a7
 
     .line 387
     iget-object v10, p0, Lcom/winlator/widget/InputControlsView;->touchpadView:Lcom/winlator/widget/TouchpadView;
@@ -2826,12 +2813,12 @@
 
     .line 389
     .end local v9    # "element":Lcom/winlator/inputcontrols/ControlElement;
-    :cond_f
-    goto :goto_4
+    :cond_1a7
+    goto :goto_181
 
     .line 390
-    :cond_10
-    if-nez v5, :cond_11
+    :cond_1a8
+    if-nez v5, :cond_1af
 
     iget-object v1, p0, Lcom/winlator/widget/InputControlsView;->touchpadView:Lcom/winlator/widget/TouchpadView;
 
@@ -2844,47 +2831,47 @@
     .end local v5    # "handled":Z
     .end local v6    # "x":F
     .end local v7    # "y":F
-    :cond_11
-    :goto_5
+    :cond_1af
+    :goto_1af
     return v2
 
-    :pswitch_data_0
+    :pswitch_data_1b0
     .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_9f
+        :pswitch_69
+        :pswitch_13
     .end packed-switch
 
-    :pswitch_data_1
+    :pswitch_data_1ba
     .packed-switch 0x0
-        :pswitch_6
-        :pswitch_5
-        :pswitch_4
-        :pswitch_5
-        :pswitch_3
-        :pswitch_6
-        :pswitch_5
+        :pswitch_16a
+        :pswitch_13c
+        :pswitch_fb
+        :pswitch_13c
+        :pswitch_f9
+        :pswitch_16a
+        :pswitch_13c
     .end packed-switch
 .end method
 
 .method public declared-synchronized removeElement()Z
-    .locals 2
+    .registers 3
 
     monitor-enter p0
 
     .line 176
-    :try_start_0
+    :try_start_1
     iget-boolean v0, p0, Lcom/winlator/widget/InputControlsView;->editMode:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_24
 
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->selectedElement:Lcom/winlator/inputcontrols/ControlElement;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_24
 
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_24
 
     .line 177
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
@@ -2905,8 +2892,8 @@
 
     .line 180
     invoke-virtual {p0}, Landroid/view/View;->invalidate()V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_1f
+    .catchall {:try_start_1 .. :try_end_1f} :catchall_22
 
     .line 181
     monitor-exit p0
@@ -2917,13 +2904,13 @@
 
     .line 175
     .end local p0    # "this":Lcom/winlator/widget/InputControlsView;
-    :catchall_0
+    :catchall_22
     move-exception v0
 
-    goto :goto_0
+    goto :goto_27
 
     .line 183
-    :cond_0
+    :cond_24
     monitor-exit p0
 
     const/4 v0, 0x0
@@ -2931,14 +2918,14 @@
     return v0
 
     .line 175
-    :goto_0
+    :goto_27
     monitor-exit p0
 
     throw v0
 .end method
 
 .method public setEditMode(Z)V
-    .locals 0
+    .registers 2
     .param p1, "editMode"    # Z
 
     .line 74
@@ -2949,7 +2936,7 @@
 .end method
 
 .method public setOverlayOpacity(F)V
-    .locals 0
+    .registers 2
     .param p1, "overlayOpacity"    # F
 
     .line 82
@@ -2960,56 +2947,56 @@
 .end method
 
 .method public declared-synchronized setProfile(Lcom/winlator/inputcontrols/ControlsProfile;)V
-    .locals 1
+    .registers 3
     .param p1, "profile"    # Lcom/winlator/inputcontrols/ControlsProfile;
 
     monitor-enter p0
 
     .line 211
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_b
 
     .line 212
-    :try_start_0
+    :try_start_3
     iput-object p1, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
 
     .line 213
     invoke-direct {p0}, Lcom/winlator/widget/InputControlsView;->deselectAllElements()V
 
-    goto :goto_0
+    goto :goto_e
 
     .line 210
     .end local p0    # "this":Lcom/winlator/widget/InputControlsView;
     .end local p1    # "profile":Lcom/winlator/inputcontrols/ControlsProfile;
-    :catchall_0
+    :catchall_9
     move-exception p1
 
-    goto :goto_1
+    goto :goto_10
 
     .line 215
     .restart local p1    # "profile":Lcom/winlator/inputcontrols/ControlsProfile;
-    :cond_0
+    :cond_b
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/winlator/widget/InputControlsView;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_e
+    .catchall {:try_start_3 .. :try_end_e} :catchall_9
 
     .line 216
-    :goto_0
+    :goto_e
     monitor-exit p0
 
     return-void
 
     .line 210
     .end local p1    # "profile":Lcom/winlator/inputcontrols/ControlsProfile;
-    :goto_1
+    :goto_10
     monitor-exit p0
 
     throw p1
 .end method
 
 .method public setShowTouchscreenControls(Z)V
-    .locals 0
+    .registers 2
     .param p1, "showTouchscreenControls"    # Z
 
     .line 223
@@ -3020,7 +3007,7 @@
 .end method
 
 .method public setTouchpadView(Lcom/winlator/widget/TouchpadView;)V
-    .locals 0
+    .registers 2
     .param p1, "touchpadView"    # Lcom/winlator/widget/TouchpadView;
 
     .line 254
@@ -3031,7 +3018,7 @@
 .end method
 
 .method public setXServer(Lcom/winlator/xserver/XServer;)V
-    .locals 0
+    .registers 2
     .param p1, "xServer"    # Lcom/winlator/xserver/XServer;
 
     .line 262

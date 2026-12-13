@@ -17,7 +17,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 70
     sget v0, Lcom/google/android/material/R$style;->Widget_MaterialComponents_Toolbar:I
@@ -28,7 +28,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -42,7 +42,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 7
+    .registers 11
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -89,7 +89,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2d
 
     .line 94
     sget v2, Lcom/google/android/material/R$styleable;->MaterialToolbar_navigationIconTint:I
@@ -103,7 +103,7 @@
     invoke-virtual {p0, v2}, Lcom/google/android/material/appbar/MaterialToolbar;->setNavigationIconTint(I)V
 
     .line 97
-    :cond_0
+    :cond_2d
     sget v2, Lcom/google/android/material/R$styleable;->MaterialToolbar_titleCentered:I
 
     invoke-virtual {v1, v2, v0}, Landroid/content/res/TypedArray;->getBoolean(IZ)Z
@@ -132,7 +132,7 @@
 .end method
 
 .method private calculateTitleBoundLimits(Landroid/widget/TextView;Landroid/widget/TextView;)Landroid/util/Pair;
-    .locals 8
+    .registers 11
     .param p1, "titleTextView"    # Landroid/widget/TextView;
     .param p2, "subtitleTextView"    # Landroid/widget/TextView;
 
@@ -164,12 +164,12 @@
     const/4 v4, 0x0
 
     .local v4, "i":I
-    :goto_0
+    :goto_11
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v5
 
-    if-ge v4, v5, :cond_2
+    if-ge v4, v5, :cond_4a
 
     .line 143
     invoke-virtual {p0, v4}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -184,24 +184,24 @@
 
     const/16 v7, 0x8
 
-    if-eq v6, v7, :cond_1
+    if-eq v6, v7, :cond_47
 
-    if-eq v5, p1, :cond_1
+    if-eq v5, p1, :cond_47
 
-    if-eq v5, p2, :cond_1
+    if-eq v5, p2, :cond_47
 
     .line 145
     invoke-virtual {v5}, Landroid/view/View;->getRight()I
 
     move-result v6
 
-    if-ge v6, v1, :cond_0
+    if-ge v6, v1, :cond_37
 
     invoke-virtual {v5}, Landroid/view/View;->getRight()I
 
     move-result v6
 
-    if-le v6, v2, :cond_0
+    if-le v6, v2, :cond_37
 
     .line 146
     invoke-virtual {v5}, Landroid/view/View;->getRight()I
@@ -209,18 +209,18 @@
     move-result v2
 
     .line 148
-    :cond_0
+    :cond_37
     invoke-virtual {v5}, Landroid/view/View;->getLeft()I
 
     move-result v6
 
-    if-le v6, v1, :cond_1
+    if-le v6, v1, :cond_47
 
     invoke-virtual {v5}, Landroid/view/View;->getLeft()I
 
     move-result v6
 
-    if-ge v6, v3, :cond_1
+    if-ge v6, v3, :cond_47
 
     .line 149
     invoke-virtual {v5}, Landroid/view/View;->getLeft()I
@@ -229,12 +229,12 @@
 
     .line 142
     .end local v5    # "child":Landroid/view/View;
-    :cond_1
+    :cond_47
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_0
+    goto :goto_11
 
-    :cond_2
+    :cond_4a
     nop
 
     .line 154
@@ -255,7 +255,7 @@
 .end method
 
 .method private initBackground(Landroid/content/Context;)V
-    .locals 4
+    .registers 6
     .param p1, "context"    # Landroid/content/Context;
 
     .line 264
@@ -265,24 +265,24 @@
 
     .line 265
     .local v0, "background":Landroid/graphics/drawable/Drawable;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_b
 
     instance-of v1, v0, Landroid/graphics/drawable/ColorDrawable;
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_b
 
     .line 266
     return-void
 
     .line 268
-    :cond_0
+    :cond_b
     new-instance v1, Lcom/google/android/material/shape/MaterialShapeDrawable;
 
     invoke-direct {v1}, Lcom/google/android/material/shape/MaterialShapeDrawable;-><init>()V
 
     .line 269
     .local v1, "materialShapeDrawable":Lcom/google/android/material/shape/MaterialShapeDrawable;
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1a
 
     move-object v2, v0
 
@@ -293,14 +293,14 @@
 
     move-result v2
 
-    goto :goto_0
+    goto :goto_1b
 
-    :cond_1
+    :cond_1a
     const/4 v2, 0x0
 
     .line 271
     .local v2, "backgroundColor":I
-    :goto_0
+    :goto_1b
     invoke-static {v2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
     move-result-object v3
@@ -325,7 +325,7 @@
 .end method
 
 .method private layoutTitleCenteredHorizontally(Landroid/view/View;Landroid/util/Pair;)V
-    .locals 9
+    .registers 12
     .param p1, "titleView"    # Landroid/view/View;
 
     .line 159
@@ -394,7 +394,7 @@
 
     .line 169
     .local v6, "overlap":I
-    if-lez v6, :cond_0
+    if-lez v6, :cond_43
 
     .line 170
     add-int/2addr v2, v6
@@ -424,7 +424,7 @@
     invoke-virtual {p1, v7, v8}, Landroid/view/View;->measure(II)V
 
     .line 178
-    :cond_0
+    :cond_43
     invoke-virtual {p1}, Landroid/view/View;->getTop()I
 
     move-result v7
@@ -440,22 +440,22 @@
 .end method
 
 .method private maybeCenterTitleViews()V
-    .locals 4
+    .registers 5
 
     .line 113
     iget-boolean v0, p0, Lcom/google/android/material/appbar/MaterialToolbar;->titleCentered:Z
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_9
 
     iget-boolean v0, p0, Lcom/google/android/material/appbar/MaterialToolbar;->subtitleCentered:Z
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_9
 
     .line 114
     return-void
 
     .line 117
-    :cond_0
+    :cond_9
     invoke-static {p0}, Lcom/google/android/material/internal/ToolbarUtils;->getTitleTextView(Landroidx/appcompat/widget/Toolbar;)Landroid/widget/TextView;
 
     move-result-object v0
@@ -468,15 +468,15 @@
 
     .line 119
     .local v1, "subtitleTextView":Landroid/widget/TextView;
-    if-nez v0, :cond_1
+    if-nez v0, :cond_16
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_16
 
     .line 120
     return-void
 
     .line 123
-    :cond_1
+    :cond_16
     nop
 
     .line 124
@@ -488,39 +488,39 @@
     .local v2, "titleBoundLimits":Landroid/util/Pair;, "Landroid/util/Pair<Ljava/lang/Integer;Ljava/lang/Integer;>;"
     iget-boolean v3, p0, Lcom/google/android/material/appbar/MaterialToolbar;->titleCentered:Z
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_24
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_24
 
     .line 127
     invoke-direct {p0, v0, v2}, Lcom/google/android/material/appbar/MaterialToolbar;->layoutTitleCenteredHorizontally(Landroid/view/View;Landroid/util/Pair;)V
 
     .line 130
-    :cond_2
+    :cond_24
     iget-boolean v3, p0, Lcom/google/android/material/appbar/MaterialToolbar;->subtitleCentered:Z
 
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_2d
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_2d
 
     .line 131
     invoke-direct {p0, v1, v2}, Lcom/google/android/material/appbar/MaterialToolbar;->layoutTitleCenteredHorizontally(Landroid/view/View;Landroid/util/Pair;)V
 
     .line 133
-    :cond_3
+    :cond_2d
     return-void
 .end method
 
 .method private maybeTintNavigationIcon(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
-    .locals 2
+    .registers 4
     .param p1, "navigationIcon"    # Landroid/graphics/drawable/Drawable;
 
     .line 279
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_14
 
     iget-object v0, p0, Lcom/google/android/material/appbar/MaterialToolbar;->navigationIconTint:Ljava/lang/Integer;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 280
     invoke-static {p1}, Landroidx/core/graphics/drawable/DrawableCompat;->wrap(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
@@ -542,14 +542,14 @@
 
     .line 284
     .end local v0    # "wrappedNavigationIcon":Landroid/graphics/drawable/Drawable;
-    :cond_0
+    :cond_14
     return-object p1
 .end method
 
 
 # virtual methods
 .method protected onAttachedToWindow()V
-    .locals 0
+    .registers 1
 
     .line 183
     invoke-super {p0}, Landroid/view/View;->onAttachedToWindow()V
@@ -562,7 +562,7 @@
 .end method
 
 .method protected onLayout(ZIIII)V
-    .locals 0
+    .registers 6
     .param p1, "changed"    # Z
     .param p2, "left"    # I
     .param p3, "top"    # I
@@ -580,7 +580,7 @@
 .end method
 
 .method public setElevation(F)V
-    .locals 0
+    .registers 2
     .param p1, "elevation"    # F
 
     .line 191
@@ -594,7 +594,7 @@
 .end method
 
 .method public setNavigationIcon(Landroid/graphics/drawable/Drawable;)V
-    .locals 1
+    .registers 3
     .param p1, "drawable"    # Landroid/graphics/drawable/Drawable;
 
     .line 198
@@ -609,7 +609,7 @@
 .end method
 
 .method public setNavigationIconTint(I)V
-    .locals 1
+    .registers 3
     .param p1, "navigationIconTint"    # I
 
     .line 207
@@ -626,24 +626,24 @@
 
     .line 209
     .local v0, "navigationIcon":Landroid/graphics/drawable/Drawable;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     .line 211
     invoke-virtual {p0, v0}, Lcom/google/android/material/appbar/MaterialToolbar;->setNavigationIcon(Landroid/graphics/drawable/Drawable;)V
 
     .line 213
-    :cond_0
+    :cond_f
     return-void
 .end method
 
 .method public setSubtitleCentered(Z)V
-    .locals 1
+    .registers 3
     .param p1, "subtitleCentered"    # Z
 
     .line 247
     iget-boolean v0, p0, Lcom/google/android/material/appbar/MaterialToolbar;->subtitleCentered:Z
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_9
 
     .line 248
     iput-boolean p1, p0, Lcom/google/android/material/appbar/MaterialToolbar;->subtitleCentered:Z
@@ -652,18 +652,18 @@
     invoke-virtual {p0}, Landroid/view/View;->requestLayout()V
 
     .line 251
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method public setTitleCentered(Z)V
-    .locals 1
+    .registers 3
     .param p1, "titleCentered"    # Z
 
     .line 223
     iget-boolean v0, p0, Lcom/google/android/material/appbar/MaterialToolbar;->titleCentered:Z
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_9
 
     .line 224
     iput-boolean p1, p0, Lcom/google/android/material/appbar/MaterialToolbar;->titleCentered:Z
@@ -672,6 +672,6 @@
     invoke-virtual {p0}, Landroid/view/View;->requestLayout()V
 
     .line 227
-    :cond_0
+    :cond_9
     return-void
 .end method

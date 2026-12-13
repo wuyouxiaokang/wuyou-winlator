@@ -36,7 +36,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 111
     sget v0, Lcom/google/android/material/R$style;->Widget_MaterialComponents_BottomAppBar:I
@@ -47,7 +47,7 @@
 .end method
 
 .method static synthetic access$1300(Lcom/google/android/material/bottomappbar/BottomAppBar;)V
-    .locals 0
+    .registers 1
     .param p0, "x0"    # Lcom/google/android/material/bottomappbar/BottomAppBar;
 
     .line 109
@@ -57,7 +57,7 @@
 .end method
 
 .method static synthetic access$2700(Lcom/google/android/material/bottomappbar/BottomAppBar;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomappbar/BottomAppBar;
 
     .line 109
@@ -69,7 +69,7 @@
 .end method
 
 .method static synthetic access$2800(Lcom/google/android/material/bottomappbar/BottomAppBar;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomappbar/BottomAppBar;
 
     .line 109
@@ -81,7 +81,7 @@
 .end method
 
 .method static synthetic access$2900(Lcom/google/android/material/bottomappbar/BottomAppBar;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomappbar/BottomAppBar;
 
     .line 109
@@ -93,7 +93,7 @@
 .end method
 
 .method static synthetic access$3000(Lcom/google/android/material/bottomappbar/BottomAppBar;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomappbar/BottomAppBar;
 
     .line 109
@@ -103,7 +103,7 @@
 .end method
 
 .method static synthetic access$3100(Lcom/google/android/material/bottomappbar/BottomAppBar;)Landroid/view/View;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomappbar/BottomAppBar;
 
     .line 109
@@ -115,7 +115,7 @@
 .end method
 
 .method static synthetic access$3200(Lcom/google/android/material/bottomappbar/BottomAppBar;Lcom/google/android/material/floatingactionbutton/FloatingActionButton;)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomappbar/BottomAppBar;
     .param p1, "x1"    # Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
 
@@ -126,7 +126,7 @@
 .end method
 
 .method private addFabAnimationListeners(Lcom/google/android/material/floatingactionbutton/FloatingActionButton;)V
-    .locals 1
+    .registers 3
     .param p1, "fab"    # Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
 
     .line 936
@@ -151,7 +151,7 @@
 .end method
 
 .method private findDependentView()Landroid/view/View;
-    .locals 5
+    .registers 6
 
     .line 605
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
@@ -162,13 +162,13 @@
 
     const/4 v1, 0x0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_a
 
     .line 607
     return-object v1
 
     .line 610
-    :cond_0
+    :cond_a
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v0
@@ -185,12 +185,12 @@
 
     move-result-object v2
 
-    :goto_0
+    :goto_18
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_2b
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -204,25 +204,25 @@
 
     nop
 
-    if-nez v4, :cond_1
+    if-nez v4, :cond_2a
 
     .line 615
     .end local v3    # "v":Landroid/view/View;
-    goto :goto_0
+    goto :goto_18
 
     .line 613
     .restart local v3    # "v":Landroid/view/View;
-    :cond_1
+    :cond_2a
     return-object v3
 
     .line 617
     .end local v3    # "v":Landroid/view/View;
-    :cond_2
+    :cond_2b
     return-object v1
 .end method
 
 .method private getBottomInset()I
-    .locals 1
+    .registers 2
 
     .line 954
     iget v0, p0, Lcom/google/android/material/bottomappbar/BottomAppBar;->bottomInset:I
@@ -231,7 +231,7 @@
 .end method
 
 .method private getFabTranslationX()F
-    .locals 1
+    .registers 2
 
     .line 778
     iget v0, p0, Lcom/google/android/material/bottomappbar/BottomAppBar;->fabAlignmentMode:I
@@ -244,7 +244,7 @@
 .end method
 
 .method private getFabTranslationX(I)F
-    .locals 5
+    .registers 7
     .param p1, "fabAlignmentMode"    # I
 
     .line 767
@@ -256,21 +256,21 @@
     .local v0, "isRtl":Z
     const/4 v1, 0x1
 
-    if-ne p1, v1, :cond_2
+    if-ne p1, v1, :cond_1e
 
     .line 769
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     iget v2, p0, Lcom/google/android/material/bottomappbar/BottomAppBar;->leftInset:I
 
-    goto :goto_0
+    goto :goto_e
 
-    :cond_0
+    :cond_c
     iget v2, p0, Lcom/google/android/material/bottomappbar/BottomAppBar;->rightInset:I
 
     .line 770
     .local v2, "systemEndInset":I
-    :goto_0
+    :goto_e
     iget v3, p0, Lcom/google/android/material/bottomappbar/BottomAppBar;->fabOffsetEndMode:I
 
     add-int/2addr v3, v2
@@ -285,11 +285,11 @@
 
     sub-int/2addr v4, v3
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1b
 
     const/4 v1, -0x1
 
-    :cond_1
+    :cond_1b
     mul-int/2addr v4, v1
 
     int-to-float v1, v4
@@ -299,14 +299,14 @@
     .line 773
     .end local v2    # "systemEndInset":I
     .end local v3    # "totalEndInset":I
-    :cond_2
+    :cond_1e
     const/4 v1, 0x0
 
     return v1
 .end method
 
 .method private getLeftInset()I
-    .locals 1
+    .registers 2
 
     .line 962
     iget v0, p0, Lcom/google/android/material/bottomappbar/BottomAppBar;->leftInset:I
@@ -315,7 +315,7 @@
 .end method
 
 .method private getRightInset()I
-    .locals 1
+    .registers 2
 
     .line 958
     iget v0, p0, Lcom/google/android/material/bottomappbar/BottomAppBar;->rightInset:I
@@ -324,7 +324,7 @@
 .end method
 
 .method private getTopEdgeTreatment()Lcom/google/android/material/bottomappbar/BottomAppBarTopEdgeTreatment;
-    .locals 1
+    .registers 2
 
     .line 900
     iget-object v0, p0, Lcom/google/android/material/bottomappbar/BottomAppBar;->materialShapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -347,7 +347,7 @@
 .end method
 
 .method private setCutoutState()V
-    .locals 2
+    .registers 3
 
     .line 906
     invoke-direct {p0}, Lcom/google/android/material/bottomappbar/BottomAppBar;->getTopEdgeTreatment()Lcom/google/android/material/bottomappbar/BottomAppBarTopEdgeTreatment;

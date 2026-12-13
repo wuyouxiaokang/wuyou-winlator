@@ -47,7 +47,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$4A3b1u3bOMclvglfftf3Ql3CTmw(Lcom/winlator/BaseFileManagerFragment;Landroidx/fragment/app/FragmentActivity;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/BaseFileManagerFragment;->lambda$pasteFiles$2(Landroidx/fragment/app/FragmentActivity;)V
@@ -56,7 +56,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$Bn-VVApSJviZs3OQsnBKBYDrfgc(Lcom/winlator/BaseFileManagerFragment;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Lcom/winlator/BaseFileManagerFragment;->lambda$pasteFiles$1()V
@@ -65,7 +65,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$R0dmLze6gpbln9oBSvZYa6BSXsY(Lcom/winlator/BaseFileManagerFragment;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Lcom/winlator/BaseFileManagerFragment;->lambda$removeFile$3()V
@@ -74,7 +74,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$_VBMP7x6qHlu584nJseC2XDWJJE(Lcom/winlator/BaseFileManagerFragment;Landroid/view/View;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/BaseFileManagerFragment;->lambda$onCreateView$0(Landroid/view/View;)V
@@ -83,7 +83,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$fYRSqDeNjUtkRU4aBvZqQ9bPbZU(Lcom/winlator/BaseFileManagerFragment;Ljava/io/File;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/BaseFileManagerFragment;->lambda$removeFile$4(Ljava/io/File;)V
@@ -92,7 +92,7 @@
 .end method
 
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 37
     .local p0, "this":Lcom/winlator/BaseFileManagerFragment;, "Lcom/winlator/BaseFileManagerFragment<TT;>;"
@@ -119,7 +119,7 @@
 .end method
 
 .method private synthetic lambda$onCreateView$0(Landroid/view/View;)V
-    .locals 0
+    .registers 2
     .param p1, "v"    # Landroid/view/View;
 
     .line 81
@@ -130,7 +130,7 @@
 .end method
 
 .method private synthetic lambda$pasteFiles$1()V
-    .locals 1
+    .registers 2
 
     .line 176
     .local p0, "this":Lcom/winlator/BaseFileManagerFragment;, "Lcom/winlator/BaseFileManagerFragment<TT;>;"
@@ -149,7 +149,7 @@
 .end method
 
 .method private synthetic lambda$pasteFiles$2(Landroidx/fragment/app/FragmentActivity;)V
-    .locals 7
+    .registers 9
     .param p1, "activity"    # Landroidx/fragment/app/FragmentActivity;
 
     .line 168
@@ -162,8 +162,8 @@
 
     const/4 v2, 0x0
 
-    :goto_0
-    if-ge v2, v1, :cond_1
+    :goto_6
+    if-ge v2, v1, :cond_2f
 
     aget-object v3, v0, v2
 
@@ -173,7 +173,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_2c
 
     .line 170
     new-instance v4, Ljava/io/File;
@@ -194,26 +194,26 @@
 
     move-result v5
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_2c
 
     iget-object v5, p0, Lcom/winlator/BaseFileManagerFragment;->clipboard:Lcom/winlator/BaseFileManagerFragment$Clipboard;
 
     iget-boolean v5, v5, Lcom/winlator/BaseFileManagerFragment$Clipboard;->cutMode:Z
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_2c
 
     invoke-static {v3}, Lcom/winlator/core/FileUtils;->delete(Ljava/io/File;)Z
 
     .line 168
     .end local v3    # "originFile":Ljava/io/File;
     .end local v4    # "targetFile":Ljava/io/File;
-    :cond_0
+    :cond_2c
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_6
 
     .line 175
-    :cond_1
+    :cond_2f
     new-instance v0, Lcom/winlator/BaseFileManagerFragment$$ExternalSyntheticLambda2;
 
     invoke-direct {v0, p0}, Lcom/winlator/BaseFileManagerFragment$$ExternalSyntheticLambda2;-><init>(Lcom/winlator/BaseFileManagerFragment;)V
@@ -225,7 +225,7 @@
 .end method
 
 .method private synthetic lambda$removeFile$3()V
-    .locals 1
+    .registers 2
 
     .line 189
     .local p0, "this":Lcom/winlator/BaseFileManagerFragment;, "Lcom/winlator/BaseFileManagerFragment<TT;>;"
@@ -244,7 +244,7 @@
 .end method
 
 .method private synthetic lambda$removeFile$4(Ljava/io/File;)V
-    .locals 2
+    .registers 4
     .param p1, "file"    # Ljava/io/File;
 
     .line 186
@@ -269,13 +269,13 @@
 
 # virtual methods
 .method public clearClipboard()V
-    .locals 2
+    .registers 3
 
     .line 197
     .local p0, "this":Lcom/winlator/BaseFileManagerFragment;, "Lcom/winlator/BaseFileManagerFragment<TT;>;"
     iget-object v0, p0, Lcom/winlator/BaseFileManagerFragment;->clipboard:Lcom/winlator/BaseFileManagerFragment$Clipboard;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     .line 198
     const/4 v0, 0x0
@@ -290,7 +290,7 @@
     invoke-virtual {v0, v1}, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->setVisibility(I)V
 
     .line 201
-    :cond_0
+    :cond_e
     return-void
 .end method
 
@@ -298,7 +298,7 @@
 .end method
 
 .method public onBackPressed()Z
-    .locals 1
+    .registers 2
 
     .line 105
     .local p0, "this":Lcom/winlator/BaseFileManagerFragment;, "Lcom/winlator/BaseFileManagerFragment<TT;>;"
@@ -313,7 +313,7 @@
 .end method
 
 .method public onCreate(Landroid/os/Bundle;)V
-    .locals 2
+    .registers 4
     .param p1, "savedInstanceState"    # Landroid/os/Bundle;
 
     .line 64
@@ -357,7 +357,7 @@
 .end method
 
 .method public onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;
-    .locals 4
+    .registers 8
     .param p1, "inflater"    # Landroid/view/LayoutInflater;
     .param p2, "container"    # Landroid/view/ViewGroup;
     .param p3, "savedInstanceState"    # Landroid/os/Bundle;
@@ -418,7 +418,7 @@
     .line 83
     iget-object v1, p0, Lcom/winlator/BaseFileManagerFragment;->itemDecoration:Landroidx/recyclerview/widget/DividerItemDecoration;
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_4f
 
     .line 84
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
@@ -448,12 +448,12 @@
 
     .line 88
     .end local v1    # "context":Landroid/content/Context;
-    :cond_0
+    :cond_4f
     return-object v0
 .end method
 
 .method public onOptionsMenuClicked()Z
-    .locals 2
+    .registers 3
 
     .line 110
     .local p0, "this":Lcom/winlator/BaseFileManagerFragment;, "Lcom/winlator/BaseFileManagerFragment<TT;>;"
@@ -463,7 +463,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_31
 
     .line 111
     iget-object v0, p0, Lcom/winlator/BaseFileManagerFragment;->folderStack:Ljava/util/Stack;
@@ -480,7 +480,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_2f
 
     .line 115
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
@@ -508,20 +508,20 @@
 
     .line 119
     .end local v0    # "actionBar":Landroidx/appcompat/app/ActionBar;
-    :cond_0
+    :cond_2f
     const/4 v0, 0x1
 
     return v0
 
     .line 121
-    :cond_1
+    :cond_31
     const/4 v0, 0x0
 
     return v0
 .end method
 
 .method public onOrientationChanged()V
-    .locals 1
+    .registers 2
 
     .line 125
     .local p0, "this":Lcom/winlator/BaseFileManagerFragment;, "Lcom/winlator/BaseFileManagerFragment<TT;>;"
@@ -537,7 +537,7 @@
 .end method
 
 .method public onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
-    .locals 2
+    .registers 5
     .param p1, "view"    # Landroid/view/View;
     .param p2, "savedInstanceState"    # Landroid/os/Bundle;
 
@@ -570,18 +570,18 @@
 .end method
 
 .method protected pasteFiles()V
-    .locals 8
+    .registers 9
 
     .line 155
     .local p0, "this":Lcom/winlator/BaseFileManagerFragment;, "Lcom/winlator/BaseFileManagerFragment<TT;>;"
     iget-object v0, p0, Lcom/winlator/BaseFileManagerFragment;->clipboard:Lcom/winlator/BaseFileManagerFragment$Clipboard;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_5
 
     return-void
 
     .line 156
-    :cond_0
+    :cond_5
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
 
     move-result-object v0
@@ -596,8 +596,8 @@
 
     const/4 v3, 0x0
 
-    :goto_0
-    if-ge v3, v2, :cond_2
+    :goto_f
+    if-ge v3, v2, :cond_31
 
     aget-object v4, v1, v3
 
@@ -621,7 +621,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_1
+    if-eqz v6, :cond_2d
 
     .line 161
     const v1, 0x7f100184
@@ -632,7 +632,7 @@
     return-void
 
     .line 160
-    :cond_1
+    :cond_2d
     nop
 
     .line 158
@@ -640,10 +640,10 @@
     .end local v5    # "targetFile":Ljava/io/File;
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_f
 
     .line 166
-    :cond_2
+    :cond_31
     iget-object v1, p0, Lcom/winlator/BaseFileManagerFragment;->preloaderDialog:Lcom/winlator/core/PreloaderDialog;
 
     const v2, 0x7f10005f
@@ -666,13 +666,13 @@
 .end method
 
 .method public refreshContent()V
-    .locals 4
+    .registers 5
 
     .line 139
     .local p0, "this":Lcom/winlator/BaseFileManagerFragment;, "Lcom/winlator/BaseFileManagerFragment<TT;>;"
     iget-boolean v0, p0, Lcom/winlator/BaseFileManagerFragment;->viewStyleNeedsUpdate:Z
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_4c
 
     .line 140
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
@@ -692,7 +692,7 @@
 
     sget-object v2, Lcom/winlator/BaseFileManagerFragment$ViewStyle;->LIST:Lcom/winlator/BaseFileManagerFragment$ViewStyle;
 
-    if-ne v1, v2, :cond_0
+    if-ne v1, v2, :cond_27
 
     .line 143
     iget-object v1, p0, Lcom/winlator/BaseFileManagerFragment;->recyclerView:Landroidx/recyclerview/widget/RecyclerView;
@@ -710,15 +710,15 @@
 
     invoke-virtual {v1, v2}, Landroidx/recyclerview/widget/RecyclerView;->addItemDecoration(Landroidx/recyclerview/widget/RecyclerView$ItemDecoration;)V
 
-    goto :goto_0
+    goto :goto_49
 
     .line 146
-    :cond_0
+    :cond_27
     iget-object v1, p0, Lcom/winlator/BaseFileManagerFragment;->viewStyle:Lcom/winlator/BaseFileManagerFragment$ViewStyle;
 
     sget-object v2, Lcom/winlator/BaseFileManagerFragment$ViewStyle;->GRID:Lcom/winlator/BaseFileManagerFragment$ViewStyle;
 
-    if-ne v1, v2, :cond_1
+    if-ne v1, v2, :cond_49
 
     .line 147
     invoke-static {}, Lcom/winlator/core/AppUtils;->getScreenWidth()I
@@ -755,20 +755,20 @@
 
     .line 150
     .end local v1    # "spanCount":I
-    :cond_1
-    :goto_0
+    :cond_49
+    :goto_49
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Lcom/winlator/BaseFileManagerFragment;->viewStyleNeedsUpdate:Z
 
     .line 152
     .end local v0    # "context":Landroid/content/Context;
-    :cond_2
+    :cond_4c
     return-void
 .end method
 
 .method public refreshViewStyleMenuItem(Landroid/view/MenuItem;)V
-    .locals 2
+    .registers 4
     .param p1, "menuItem"    # Landroid/view/MenuItem;
 
     .line 130
@@ -777,22 +777,22 @@
 
     sget-object v1, Lcom/winlator/BaseFileManagerFragment$ViewStyle;->LIST:Lcom/winlator/BaseFileManagerFragment$ViewStyle;
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_d
 
     .line 131
     const v0, 0x7f080092
 
     invoke-interface {p1, v0}, Landroid/view/MenuItem;->setIcon(I)Landroid/view/MenuItem;
 
-    goto :goto_0
+    goto :goto_19
 
     .line 133
-    :cond_0
+    :cond_d
     iget-object v0, p0, Lcom/winlator/BaseFileManagerFragment;->viewStyle:Lcom/winlator/BaseFileManagerFragment$ViewStyle;
 
     sget-object v1, Lcom/winlator/BaseFileManagerFragment$ViewStyle;->GRID:Lcom/winlator/BaseFileManagerFragment$ViewStyle;
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_19
 
     .line 134
     const v0, 0x7f080094
@@ -800,13 +800,13 @@
     invoke-interface {p1, v0}, Landroid/view/MenuItem;->setIcon(I)Landroid/view/MenuItem;
 
     .line 136
-    :cond_1
-    :goto_0
+    :cond_19
+    :goto_19
     return-void
 .end method
 
 .method protected removeFile(Ljava/io/File;)V
-    .locals 2
+    .registers 4
     .param p1, "file"    # Ljava/io/File;
 
     .line 184
@@ -833,7 +833,7 @@
 .end method
 
 .method public setViewStyle(Lcom/winlator/BaseFileManagerFragment$ViewStyle;)V
-    .locals 1
+    .registers 3
     .param p1, "viewStyle"    # Lcom/winlator/BaseFileManagerFragment$ViewStyle;
 
     .line 99

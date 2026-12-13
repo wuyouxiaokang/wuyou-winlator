@@ -5,7 +5,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -13,18 +13,18 @@
 .end method
 
 .method public static createMultiple(J[C)Landroid/view/KeyEvent;
-    .locals 9
+    .registers 12
     .param p0, "time"    # J
     .param p2, "chars"    # [C
 
     const/4 v0, 0x0
 
-    if-nez p2, :cond_0
+    if-nez p2, :cond_4
 
     return-object v0
 
-    :cond_0
-    :try_start_0
+    :cond_4
+    :try_start_4
     move-object v1, v0
 
     move-wide v2, p0
@@ -63,16 +63,16 @@
 
     move-result-object v3
 
-    if-nez v3, :cond_1
+    if-nez v3, :cond_2a
 
     return-object v0
 
-    :cond_1
+    :cond_2a
     return-object v1
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_2b
+    .catchall {:try_start_4 .. :try_end_2b} :catchall_2b
 
-    :catchall_0
+    :catchall_2b
     move-exception v1
 
     return-object v0

@@ -5,7 +5,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -13,13 +13,13 @@
 .end method
 
 .method public static force(Lcom/winlator/core/EnvVars;)V
-    .locals 2
+    .registers 3
 
-    if-nez p0, :cond_0
+    if-nez p0, :cond_3
 
     return-void
 
-    :cond_0
+    :cond_3
     const-string v0, "zh_CN.UTF-8"
 
     const-string v1, "LC_ALL"

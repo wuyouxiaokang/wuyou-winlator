@@ -13,22 +13,22 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/shape/ShapeAppearanceModel;)V
-    .locals 2
+    .registers 4
     .param p1, "shapeAppearanceModel"    # Lcom/google/android/material/shape/ShapeAppearanceModel;
 
     .line 48
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_4
 
     move-object v0, p1
 
-    goto :goto_0
+    goto :goto_9
 
-    :cond_0
+    :cond_4
     new-instance v0, Lcom/google/android/material/shape/ShapeAppearanceModel;
 
     invoke-direct {v0}, Lcom/google/android/material/shape/ShapeAppearanceModel;-><init>()V
 
-    :goto_0
+    :goto_9
     invoke-direct {p0, v0}, Lcom/google/android/material/shape/MaterialShapeDrawable;-><init>(Lcom/google/android/material/shape/ShapeAppearanceModel;)V
 
     .line 49
@@ -55,7 +55,7 @@
 .end method
 
 .method private postDraw(Landroid/graphics/Canvas;)V
-    .locals 1
+    .registers 3
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 121
@@ -67,7 +67,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_f
 
     .line 122
     iget v0, p0, Lcom/google/android/material/textfield/CutoutDrawable;->savedLayer:I
@@ -75,12 +75,12 @@
     invoke-virtual {p1, v0}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
     .line 124
-    :cond_0
+    :cond_f
     return-void
 .end method
 
 .method private preDraw(Landroid/graphics/Canvas;)V
-    .locals 4
+    .registers 6
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 97
@@ -94,7 +94,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_19
 
     .line 100
     move-object v1, v0
@@ -109,7 +109,7 @@
 
     const/4 v3, 0x2
 
-    if-eq v2, v3, :cond_0
+    if-eq v2, v3, :cond_18
 
     .line 103
     const/4 v2, 0x0
@@ -118,20 +118,20 @@
 
     .line 105
     .end local v1    # "viewCallback":Landroid/view/View;
-    :cond_0
-    goto :goto_0
+    :cond_18
+    goto :goto_1c
 
     .line 107
-    :cond_1
+    :cond_19
     invoke-direct {p0, p1}, Lcom/google/android/material/textfield/CutoutDrawable;->saveCanvasLayer(Landroid/graphics/Canvas;)V
 
     .line 109
-    :goto_0
+    :goto_1c
     return-void
 .end method
 
 .method private saveCanvasLayer(Landroid/graphics/Canvas;)V
-    .locals 7
+    .registers 9
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 112
@@ -169,7 +169,7 @@
 .end method
 
 .method private setPaintStyles()V
-    .locals 3
+    .registers 4
 
     .line 55
     iget-object v0, p0, Lcom/google/android/material/textfield/CutoutDrawable;->cutoutPaint:Landroid/graphics/Paint;
@@ -201,7 +201,7 @@
 .end method
 
 .method private useHardwareLayer(Landroid/graphics/drawable/Drawable$Callback;)Z
-    .locals 1
+    .registers 3
     .param p1, "callback"    # Landroid/graphics/drawable/Drawable$Callback;
 
     .line 127
@@ -213,7 +213,7 @@
 
 # virtual methods
 .method public draw(Landroid/graphics/Canvas;)V
-    .locals 2
+    .registers 4
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 87
@@ -237,7 +237,7 @@
 .end method
 
 .method hasCutout()Z
-    .locals 1
+    .registers 2
 
     .line 61
     iget-object v0, p0, Lcom/google/android/material/textfield/CutoutDrawable;->cutoutBounds:Landroid/graphics/RectF;
@@ -252,7 +252,7 @@
 .end method
 
 .method removeCutout()V
-    .locals 1
+    .registers 2
 
     .line 82
     const/4 v0, 0x0
@@ -264,7 +264,7 @@
 .end method
 
 .method setCutout(FFFF)V
-    .locals 1
+    .registers 6
     .param p1, "left"    # F
     .param p2, "top"    # F
     .param p3, "right"    # F
@@ -277,7 +277,7 @@
 
     cmpl-float v0, p1, v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_20
 
     iget-object v0, p0, Lcom/google/android/material/textfield/CutoutDrawable;->cutoutBounds:Landroid/graphics/RectF;
 
@@ -285,7 +285,7 @@
 
     cmpl-float v0, p2, v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_20
 
     iget-object v0, p0, Lcom/google/android/material/textfield/CutoutDrawable;->cutoutBounds:Landroid/graphics/RectF;
 
@@ -293,7 +293,7 @@
 
     cmpl-float v0, p3, v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_20
 
     iget-object v0, p0, Lcom/google/android/material/textfield/CutoutDrawable;->cutoutBounds:Landroid/graphics/RectF;
 
@@ -301,10 +301,10 @@
 
     cmpl-float v0, p4, v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_28
 
     .line 71
-    :cond_0
+    :cond_20
     iget-object v0, p0, Lcom/google/android/material/textfield/CutoutDrawable;->cutoutBounds:Landroid/graphics/RectF;
 
     invoke-virtual {v0, p1, p2, p3, p4}, Landroid/graphics/RectF;->set(FFFF)V
@@ -313,12 +313,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelf()V
 
     .line 74
-    :cond_1
+    :cond_28
     return-void
 .end method
 
 .method setCutout(Landroid/graphics/RectF;)V
-    .locals 4
+    .registers 6
     .param p1, "bounds"    # Landroid/graphics/RectF;
 
     .line 77

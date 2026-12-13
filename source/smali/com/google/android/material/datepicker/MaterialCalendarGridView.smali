@@ -11,7 +11,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -25,7 +25,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 1
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -49,7 +49,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1d
 
     .line 56
     sget v0, Lcom/google/android/material/R$id;->cancel_button:I
@@ -62,7 +62,7 @@
     invoke-virtual {p0, v0}, Landroid/view/View;->setNextFocusRightId(I)V
 
     .line 59
-    :cond_0
+    :cond_1d
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -85,14 +85,14 @@
 .end method
 
 .method private gainFocus(ILandroid/graphics/Rect;)V
-    .locals 1
+    .registers 4
     .param p1, "direction"    # I
     .param p2, "previouslyFocusedRect"    # Landroid/graphics/Rect;
 
     .line 221
     const/16 v0, 0x21
 
-    if-ne p1, v0, :cond_0
+    if-ne p1, v0, :cond_10
 
     .line 222
     invoke-virtual {p0}, Lcom/google/android/material/datepicker/MaterialCalendarGridView;->getAdapter()Lcom/google/android/material/datepicker/MonthAdapter;
@@ -105,13 +105,13 @@
 
     invoke-virtual {p0, v0}, Lcom/google/android/material/datepicker/MaterialCalendarGridView;->setSelection(I)V
 
-    goto :goto_0
+    goto :goto_24
 
     .line 223
-    :cond_0
+    :cond_10
     const/16 v0, 0x82
 
-    if-ne p1, v0, :cond_1
+    if-ne p1, v0, :cond_20
 
     .line 224
     invoke-virtual {p0}, Lcom/google/android/material/datepicker/MaterialCalendarGridView;->getAdapter()Lcom/google/android/material/datepicker/MonthAdapter;
@@ -124,21 +124,21 @@
 
     invoke-virtual {p0, v0}, Lcom/google/android/material/datepicker/MaterialCalendarGridView;->setSelection(I)V
 
-    goto :goto_0
+    goto :goto_24
 
     .line 226
-    :cond_1
+    :cond_20
     const/4 v0, 0x1
 
     invoke-super {p0, v0, p1, p2}, Landroid/widget/GridView;->onFocusChanged(ZILandroid/graphics/Rect;)V
 
     .line 228
-    :goto_0
+    :goto_24
     return-void
 .end method
 
 .method private static horizontalMidPoint(Landroid/view/View;)I
-    .locals 2
+    .registers 3
     .param p0, "view"    # Landroid/view/View;
 
     .line 242
@@ -158,7 +158,7 @@
 .end method
 
 .method private static skipMonth(Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;)Z
-    .locals 5
+    .registers 9
     .param p0, "firstOfMonth"    # Ljava/lang/Long;
     .param p1, "lastOfMonth"    # Ljava/lang/Long;
     .param p2, "startDay"    # Ljava/lang/Long;
@@ -167,19 +167,19 @@
     .line 235
     const/4 v0, 0x1
 
-    if-eqz p0, :cond_0
+    if-eqz p0, :cond_9
 
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_9
 
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_9
 
-    if-nez p3, :cond_1
+    if-nez p3, :cond_a
 
-    :cond_0
-    goto :goto_1
+    :cond_9
+    goto :goto_25
 
     .line 238
-    :cond_1
+    :cond_a
     invoke-virtual {p2}, Ljava/lang/Long;->longValue()J
 
     move-result-wide v1
@@ -190,7 +190,7 @@
 
     cmp-long v1, v1, v3
 
-    if-gtz v1, :cond_2
+    if-gtz v1, :cond_22
 
     invoke-virtual {p3}, Ljava/lang/Long;->longValue()J
 
@@ -202,26 +202,26 @@
 
     cmp-long v1, v1, v3
 
-    if-gez v1, :cond_3
+    if-gez v1, :cond_23
 
-    :cond_2
-    goto :goto_0
+    :cond_22
+    goto :goto_24
 
-    :cond_3
+    :cond_23
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_24
     return v0
 
     .line 236
-    :goto_1
+    :goto_25
     return v0
 .end method
 
 
 # virtual methods
 .method public bridge synthetic getAdapter()Landroid/widget/Adapter;
-    .locals 1
+    .registers 2
 
     .line 40
     invoke-virtual {p0}, Lcom/google/android/material/datepicker/MaterialCalendarGridView;->getAdapter()Lcom/google/android/material/datepicker/MonthAdapter;
@@ -232,7 +232,7 @@
 .end method
 
 .method public bridge synthetic getAdapter()Landroid/widget/ListAdapter;
-    .locals 1
+    .registers 2
 
     .line 40
     invoke-virtual {p0}, Lcom/google/android/material/datepicker/MaterialCalendarGridView;->getAdapter()Lcom/google/android/material/datepicker/MonthAdapter;
@@ -243,7 +243,7 @@
 .end method
 
 .method public getAdapter()Lcom/google/android/material/datepicker/MonthAdapter;
-    .locals 1
+    .registers 2
 
     .line 108
     invoke-super {p0}, Landroid/widget/GridView;->getAdapter()Landroid/widget/ListAdapter;
@@ -256,7 +256,7 @@
 .end method
 
 .method protected onAttachedToWindow()V
-    .locals 1
+    .registers 2
 
     .line 75
     invoke-super {p0}, Landroid/view/View;->onAttachedToWindow()V
@@ -273,7 +273,7 @@
 .end method
 
 .method protected final onDraw(Landroid/graphics/Canvas;)V
-    .locals 38
+    .registers 40
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 125
@@ -326,12 +326,12 @@
 
     move-result-object v6
 
-    :goto_0
+    :goto_27
     invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v7
 
-    if-eqz v7, :cond_f
+    if-eqz v7, :cond_1bc
 
     invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -343,17 +343,17 @@
     .local v7, "range":Landroidx/core/util/Pair;, "Landroidx/core/util/Pair<Ljava/lang/Long;Ljava/lang/Long;>;"
     iget-object v8, v7, Landroidx/core/util/Pair;->first:Ljava/lang/Object;
 
-    if-eqz v8, :cond_e
+    if-eqz v8, :cond_1ae
 
     iget-object v8, v7, Landroidx/core/util/Pair;->second:Ljava/lang/Object;
 
-    if-nez v8, :cond_0
+    if-nez v8, :cond_3c
 
     .line 134
-    goto :goto_0
+    goto :goto_27
 
     .line 136
-    :cond_0
+    :cond_3c
     iget-object v8, v7, Landroidx/core/util/Pair;->first:Ljava/lang/Object;
 
     check-cast v8, Ljava/lang/Long;
@@ -386,13 +386,13 @@
 
     move-result v12
 
-    if-eqz v12, :cond_1
+    if-eqz v12, :cond_5b
 
     .line 140
-    goto :goto_0
+    goto :goto_27
 
     .line 142
-    :cond_1
+    :cond_5b
     invoke-static/range {p0 .. p0}, Lcom/google/android/material/internal/ViewUtils;->isLayoutRtl(Landroid/view/View;)Z
 
     move-result v12
@@ -407,7 +407,7 @@
 
     const/4 v14, 0x5
 
-    if-gez v13, :cond_4
+    if-gez v13, :cond_8e
 
     .line 146
     invoke-virtual {v1}, Lcom/google/android/material/datepicker/MonthAdapter;->firstPositionInMonth()I
@@ -423,14 +423,14 @@
 
     move-result v16
 
-    if-eqz v16, :cond_2
+    if-eqz v16, :cond_75
 
     const/4 v15, 0x0
 
-    goto :goto_1
+    goto :goto_8c
 
-    :cond_2
-    if-nez v12, :cond_3
+    :cond_75
+    if-nez v12, :cond_82
 
     add-int/lit8 v15, v13, -0x1
 
@@ -443,9 +443,9 @@
 
     move-result v15
 
-    goto :goto_1
+    goto :goto_8c
 
-    :cond_3
+    :cond_82
     add-int/lit8 v15, v13, -0x1
 
     .line 152
@@ -457,16 +457,16 @@
 
     move-result v15
 
-    :goto_1
+    :goto_8c
     nop
 
     .local v15, "rangeHighlightStart":I
-    goto :goto_2
+    goto :goto_a5
 
     .line 154
     .end local v13    # "firstHighlightPosition":I
     .end local v15    # "rangeHighlightStart":I
-    :cond_4
+    :cond_8e
     iget-object v13, v0, Lcom/google/android/material/datepicker/MaterialCalendarGridView;->dayCompute:Ljava/util/Calendar;
 
     invoke-virtual {v13, v8, v9}, Ljava/util/Calendar;->setTimeInMillis(J)V
@@ -494,14 +494,14 @@
 
     .line 161
     .restart local v15    # "rangeHighlightStart":I
-    :goto_2
+    :goto_a5
     invoke-virtual {v5}, Ljava/lang/Long;->longValue()J
 
     move-result-wide v17
 
     cmp-long v17, v10, v17
 
-    if-lez v17, :cond_7
+    if-lez v17, :cond_de
 
     .line 162
     invoke-virtual {v1}, Lcom/google/android/material/datepicker/MonthAdapter;->lastPositionInMonth()I
@@ -531,17 +531,17 @@
 
     move-result v14
 
-    if-eqz v14, :cond_5
+    if-eqz v14, :cond_c9
 
     .line 165
     invoke-virtual/range {p0 .. p0}, Landroid/view/View;->getWidth()I
 
     move-result v14
 
-    goto :goto_3
+    goto :goto_dc
 
-    :cond_5
-    if-nez v12, :cond_6
+    :cond_c9
+    if-nez v12, :cond_d4
 
     .line 167
     invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -552,10 +552,10 @@
 
     move-result v14
 
-    goto :goto_3
+    goto :goto_dc
 
     .line 168
-    :cond_6
+    :cond_d4
     invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v14
@@ -564,17 +564,17 @@
 
     move-result v14
 
-    :goto_3
+    :goto_dc
     nop
 
     .local v14, "rangeHighlightEnd":I
-    goto :goto_4
+    goto :goto_f7
 
     .line 170
     .end local v14    # "rangeHighlightEnd":I
     .end local v18    # "dateSelector":Lcom/google/android/material/datepicker/DateSelector;, "Lcom/google/android/material/datepicker/DateSelector<*>;"
     .local v2, "dateSelector":Lcom/google/android/material/datepicker/DateSelector;, "Lcom/google/android/material/datepicker/DateSelector<*>;"
-    :cond_7
+    :cond_de
     move-object/from16 v18, v2
 
     .end local v2    # "dateSelector":Lcom/google/android/material/datepicker/DateSelector;, "Lcom/google/android/material/datepicker/DateSelector<*>;"
@@ -606,7 +606,7 @@
 
     .line 175
     .restart local v14    # "rangeHighlightEnd":I
-    :goto_4
+    :goto_f7
     move-object/from16 v17, v4
 
     move-object/from16 v19, v5
@@ -636,8 +636,8 @@
     move v6, v4
 
     .local v6, "row":I
-    :goto_5
-    if-gt v6, v5, :cond_d
+    :goto_108
+    if-gt v6, v5, :cond_19a
 
     .line 178
     invoke-virtual/range {p0 .. p0}, Landroid/widget/GridView;->getNumColumns()I
@@ -704,33 +704,33 @@
 
     .line 185
     .local v5, "bottom":I
-    if-nez v12, :cond_a
+    if-nez v12, :cond_155
 
     .line 186
-    if-le v1, v13, :cond_8
+    if-le v1, v13, :cond_141
 
     const/16 v24, 0x0
 
-    goto :goto_6
+    goto :goto_143
 
-    :cond_8
+    :cond_141
     move/from16 v24, v15
 
     .line 187
     .local v24, "left":I
-    :goto_6
-    if-le v2, v4, :cond_9
+    :goto_143
+    if-le v2, v4, :cond_14a
 
     invoke-virtual/range {p0 .. p0}, Landroid/view/View;->getWidth()I
 
     move-result v26
 
-    goto :goto_7
+    goto :goto_14c
 
-    :cond_9
+    :cond_14a
     move/from16 v26, v14
 
-    :goto_7
+    :goto_14c
     move/from16 v27, v1
 
     move/from16 v1, v24
@@ -740,36 +740,36 @@
     move/from16 v2, v26
 
     .local v26, "right":I
-    goto :goto_a
+    goto :goto_16d
 
     .line 189
     .end local v24    # "left":I
     .end local v26    # "right":I
-    :cond_a
-    if-le v2, v4, :cond_b
+    :cond_155
+    if-le v2, v4, :cond_15a
 
     const/16 v24, 0x0
 
-    goto :goto_8
+    goto :goto_15c
 
-    :cond_b
+    :cond_15a
     move/from16 v24, v14
 
     .line 190
     .restart local v24    # "left":I
-    :goto_8
-    if-le v1, v13, :cond_c
+    :goto_15c
+    if-le v1, v13, :cond_163
 
     invoke-virtual/range {p0 .. p0}, Landroid/view/View;->getWidth()I
 
     move-result v26
 
-    goto :goto_9
+    goto :goto_165
 
-    :cond_c
+    :cond_163
     move/from16 v26, v15
 
-    :goto_9
+    :goto_165
     move/from16 v27, v1
 
     move/from16 v1, v24
@@ -783,7 +783,7 @@
     .local v2, "right":I
     .local v24, "lastHighlightPosition":I
     .local v27, "firstPositionInRow":I
-    :goto_a
+    :goto_16d
     move/from16 v26, v4
 
     .end local v4    # "lastPositionInRow":I
@@ -848,7 +848,7 @@
 
     move/from16 v5, v25
 
-    goto/16 :goto_5
+    goto/16 :goto_108
 
     .end local v22    # "monthAdapter":Lcom/google/android/material/datepicker/MonthAdapter;
     .end local v23    # "firstRow":I
@@ -858,7 +858,7 @@
     .local v2, "lastHighlightPosition":I
     .local v4, "firstRow":I
     .local v5, "lastRow":I
-    :cond_d
+    :cond_19a
     move-object/from16 v22, v1
 
     move/from16 v24, v2
@@ -891,7 +891,7 @@
 
     move-object/from16 v6, v20
 
-    goto/16 :goto_0
+    goto/16 :goto_27
 
     .line 133
     .end local v17    # "firstOfMonth":Ljava/lang/Long;
@@ -903,7 +903,7 @@
     .local v4, "firstOfMonth":Ljava/lang/Long;
     .local v5, "lastOfMonth":Ljava/lang/Long;
     .restart local v7    # "range":Landroidx/core/util/Pair;, "Landroidx/core/util/Pair<Ljava/lang/Long;Ljava/lang/Long;>;"
-    :cond_e
+    :cond_1ae
     move-object/from16 v22, v1
 
     move-object/from16 v18, v2
@@ -924,7 +924,7 @@
     .restart local v22    # "monthAdapter":Lcom/google/android/material/datepicker/MonthAdapter;
     move-object/from16 v0, p0
 
-    goto/16 :goto_0
+    goto/16 :goto_27
 
     .line 195
     .end local v7    # "range":Landroidx/core/util/Pair;, "Landroidx/core/util/Pair<Ljava/lang/Long;Ljava/lang/Long;>;"
@@ -936,37 +936,37 @@
     .restart local v2    # "dateSelector":Lcom/google/android/material/datepicker/DateSelector;, "Lcom/google/android/material/datepicker/DateSelector<*>;"
     .restart local v4    # "firstOfMonth":Ljava/lang/Long;
     .restart local v5    # "lastOfMonth":Ljava/lang/Long;
-    :cond_f
+    :cond_1bc
     return-void
 .end method
 
 .method protected onFocusChanged(ZILandroid/graphics/Rect;)V
-    .locals 1
+    .registers 5
     .param p1, "gainFocus"    # Z
     .param p2, "direction"    # I
     .param p3, "previouslyFocusedRect"    # Landroid/graphics/Rect;
 
     .line 213
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_6
 
     .line 214
     invoke-direct {p0, p2, p3}, Lcom/google/android/material/datepicker/MaterialCalendarGridView;->gainFocus(ILandroid/graphics/Rect;)V
 
-    goto :goto_0
+    goto :goto_a
 
     .line 216
-    :cond_0
+    :cond_6
     const/4 v0, 0x0
 
     invoke-super {p0, v0, p2, p3}, Landroid/widget/GridView;->onFocusChanged(ZILandroid/graphics/Rect;)V
 
     .line 218
-    :goto_0
+    :goto_a
     return-void
 .end method
 
 .method public onKeyDown(ILandroid/view/KeyEvent;)Z
-    .locals 5
+    .registers 8
     .param p1, "keyCode"    # I
     .param p2, "event"    # Landroid/view/KeyEvent;
 
@@ -979,13 +979,13 @@
     .local v0, "result":Z
     const/4 v1, 0x0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_8
 
     .line 92
     return v1
 
     .line 94
-    :cond_0
+    :cond_8
     invoke-virtual {p0}, Landroid/widget/AdapterView;->getSelectedItemPosition()I
 
     move-result v2
@@ -994,7 +994,7 @@
 
     const/4 v4, 0x1
 
-    if-eq v2, v3, :cond_3
+    if-eq v2, v3, :cond_30
 
     .line 95
     invoke-virtual {p0}, Landroid/widget/AdapterView;->getSelectedItemPosition()I
@@ -1009,15 +1009,15 @@
 
     move-result v3
 
-    if-lt v2, v3, :cond_1
+    if-lt v2, v3, :cond_1f
 
-    goto :goto_0
+    goto :goto_30
 
     .line 98
-    :cond_1
+    :cond_1f
     const/16 v2, 0x13
 
-    if-ne v2, p1, :cond_2
+    if-ne v2, p1, :cond_2f
 
     .line 99
     invoke-virtual {p0}, Lcom/google/android/material/datepicker/MaterialCalendarGridView;->getAdapter()Lcom/google/android/material/datepicker/MonthAdapter;
@@ -1034,24 +1034,24 @@
     return v4
 
     .line 102
-    :cond_2
+    :cond_2f
     return v1
 
     .line 96
-    :cond_3
-    :goto_0
+    :cond_30
+    :goto_30
     return v4
 .end method
 
 .method public onMeasure(II)V
-    .locals 3
+    .registers 6
     .param p1, "widthMeasureSpec"    # I
     .param p2, "heightMeasureSpec"    # I
 
     .line 199
     iget-boolean v0, p0, Lcom/google/android/material/datepicker/MaterialCalendarGridView;->nestedScrollable:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1b
 
     .line 202
     const v0, 0xffffff
@@ -1082,19 +1082,19 @@
     .line 206
     .end local v0    # "expandSpec":I
     .end local v1    # "params":Landroid/view/ViewGroup$LayoutParams;
-    goto :goto_0
+    goto :goto_1e
 
     .line 207
-    :cond_0
+    :cond_1b
     invoke-super {p0, p1, p2}, Landroid/widget/GridView;->onMeasure(II)V
 
     .line 209
-    :goto_0
+    :goto_1e
     return-void
 .end method
 
 .method public bridge synthetic setAdapter(Landroid/widget/Adapter;)V
-    .locals 0
+    .registers 2
 
     .line 40
     check-cast p1, Landroid/widget/ListAdapter;
@@ -1105,13 +1105,13 @@
 .end method
 
 .method public final setAdapter(Landroid/widget/ListAdapter;)V
-    .locals 3
+    .registers 5
     .param p1, "adapter"    # Landroid/widget/ListAdapter;
 
     .line 113
     instance-of v0, p1, Lcom/google/android/material/datepicker/MonthAdapter;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_8
 
     .line 120
     invoke-super {p0, p1}, Landroid/widget/GridView;->setAdapter(Landroid/widget/ListAdapter;)V
@@ -1120,7 +1120,7 @@
     return-void
 
     .line 114
-    :cond_0
+    :cond_8
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     .line 117
@@ -1154,7 +1154,7 @@
 .end method
 
 .method public setSelection(I)V
-    .locals 1
+    .registers 3
     .param p1, "position"    # I
 
     .line 81
@@ -1166,7 +1166,7 @@
 
     move-result v0
 
-    if-ge p1, v0, :cond_0
+    if-ge p1, v0, :cond_16
 
     .line 82
     invoke-virtual {p0}, Lcom/google/android/material/datepicker/MaterialCalendarGridView;->getAdapter()Lcom/google/android/material/datepicker/MonthAdapter;
@@ -1179,13 +1179,13 @@
 
     invoke-super {p0, v0}, Landroid/widget/GridView;->setSelection(I)V
 
-    goto :goto_0
+    goto :goto_19
 
     .line 84
-    :cond_0
+    :cond_16
     invoke-super {p0, p1}, Landroid/widget/GridView;->setSelection(I)V
 
     .line 86
-    :goto_0
+    :goto_19
     return-void
 .end method

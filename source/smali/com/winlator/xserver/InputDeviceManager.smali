@@ -1,16 +1,3 @@
-# ============================================================================
-# 已修改 (MODIFIED) - 无忧win虚拟机 / Wuyou Winlator Mod
-# 修改者: wuyouxiaokang  <3266636647@qq.com>
-# 修改日期: 2026-11-25
-# 本项目: https://github.com/wuyouxiaokang/wuyou-winlator
-#
-# 本文件源自 Winlator (https://github.com/brunodev85/winlator)
-# 原始版权: Copyright (c) BrunoSX / brunodev85
-# 原始许可证: GNU Lesser General Public License v2.1 (见 LICENSE)
-#
-# 修改内容: 见仓库 CHANGES.md 中对应条目。主要涉及虚拟键盘接入、中文适配、
-#           UI 增强等，均以 LGPL-2.1 同样条款开放。
-# ============================================================================
 .class public Lcom/winlator/xserver/InputDeviceManager;
 .super Ljava/lang/Object;
 .source "InputDeviceManager.java"
@@ -30,7 +17,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/XServer;)V
-    .locals 1
+    .registers 3
     .param p1, "xServer"    # Lcom/winlator/xserver/XServer;
 
     .line 23
@@ -71,7 +58,7 @@
 .end method
 
 .method private createPointerEventMask()Lcom/winlator/core/Bitmask;
-    .locals 3
+    .registers 4
 
     .line 313
     new-instance v0, Lcom/winlator/core/Bitmask;
@@ -99,7 +86,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_4
+    if-nez v2, :cond_72
 
     .line 318
     const/16 v2, 0x2000
@@ -117,7 +104,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2e
 
     .line 321
     const/16 v2, 0x100
@@ -125,7 +112,7 @@
     invoke-virtual {v0, v2}, Lcom/winlator/core/Bitmask;->set(I)V
 
     .line 323
-    :cond_0
+    :cond_2e
     sget-object v2, Lcom/winlator/xserver/Pointer$Button;->BUTTON_MIDDLE:Lcom/winlator/xserver/Pointer$Button;
 
     invoke-virtual {v2}, Lcom/winlator/xserver/Pointer$Button;->flag()I
@@ -136,7 +123,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_3f
 
     .line 324
     const/16 v2, 0x200
@@ -144,7 +131,7 @@
     invoke-virtual {v0, v2}, Lcom/winlator/core/Bitmask;->set(I)V
 
     .line 326
-    :cond_1
+    :cond_3f
     sget-object v2, Lcom/winlator/xserver/Pointer$Button;->BUTTON_RIGHT:Lcom/winlator/xserver/Pointer$Button;
 
     invoke-virtual {v2}, Lcom/winlator/xserver/Pointer$Button;->flag()I
@@ -155,7 +142,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_50
 
     .line 327
     const/16 v2, 0x400
@@ -163,7 +150,7 @@
     invoke-virtual {v0, v2}, Lcom/winlator/core/Bitmask;->set(I)V
 
     .line 329
-    :cond_2
+    :cond_50
     sget-object v2, Lcom/winlator/xserver/Pointer$Button;->BUTTON_SCROLL_UP:Lcom/winlator/xserver/Pointer$Button;
 
     invoke-virtual {v2}, Lcom/winlator/xserver/Pointer$Button;->flag()I
@@ -174,7 +161,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_61
 
     .line 330
     const/16 v2, 0x800
@@ -182,7 +169,7 @@
     invoke-virtual {v0, v2}, Lcom/winlator/core/Bitmask;->set(I)V
 
     .line 332
-    :cond_3
+    :cond_61
     sget-object v2, Lcom/winlator/xserver/Pointer$Button;->BUTTON_SCROLL_DOWN:Lcom/winlator/xserver/Pointer$Button;
 
     invoke-virtual {v2}, Lcom/winlator/xserver/Pointer$Button;->flag()I
@@ -193,7 +180,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_72
 
     .line 333
     const/16 v2, 0x1000
@@ -201,12 +188,12 @@
     invoke-virtual {v0, v2}, Lcom/winlator/core/Bitmask;->set(I)V
 
     .line 336
-    :cond_4
+    :cond_72
     return-object v0
 .end method
 
 .method private sendEvent(Lcom/winlator/xserver/Window;ILcom/winlator/xserver/events/Event;)V
-    .locals 3
+    .registers 7
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "eventId"    # I
     .param p3, "event"    # Lcom/winlator/xserver/events/Event;
@@ -222,7 +209,7 @@
 
     .line 73
     .local v0, "grabWindow":Lcom/winlator/xserver/Window;
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_3c
 
     iget-object v1, v0, Lcom/winlator/xserver/Window;->attributes:Lcom/winlator/xserver/WindowAttributes;
 
@@ -230,7 +217,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_3c
 
     .line 74
     iget-object v1, p0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
@@ -251,9 +238,9 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_32
 
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_32
 
     .line 76
     iget-object v2, p0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
@@ -266,28 +253,28 @@
 
     invoke-virtual {p1, p2, p3, v2}, Lcom/winlator/xserver/Window;->sendEvent(ILcom/winlator/xserver/events/Event;Lcom/winlator/xserver/XClient;)V
 
-    goto :goto_0
+    goto :goto_3b
 
     .line 78
-    :cond_0
+    :cond_32
     invoke-virtual {v1, p2}, Lcom/winlator/xserver/EventListener;->isInterestedIn(I)Z
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_3b
 
     .line 79
     invoke-virtual {v1, p3}, Lcom/winlator/xserver/EventListener;->sendEvent(Lcom/winlator/xserver/events/Event;)V
 
     .line 81
     .end local v1    # "eventListener":Lcom/winlator/xserver/EventListener;
-    :cond_1
-    :goto_0
-    goto :goto_1
+    :cond_3b
+    :goto_3b
+    goto :goto_49
 
     .line 82
-    :cond_2
-    if-eqz p1, :cond_3
+    :cond_3c
+    if-eqz p1, :cond_49
 
     iget-object v1, p1, Lcom/winlator/xserver/Window;->attributes:Lcom/winlator/xserver/WindowAttributes;
 
@@ -295,19 +282,19 @@
 
     move-result v1
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_49
 
     .line 83
     invoke-virtual {p1, p2, p3}, Lcom/winlator/xserver/Window;->sendEvent(ILcom/winlator/xserver/events/Event;)V
 
     .line 85
-    :cond_3
-    :goto_1
+    :cond_49
+    :goto_49
     return-void
 .end method
 
 .method private sendEvent(Lcom/winlator/xserver/Window;Lcom/winlator/core/Bitmask;Lcom/winlator/xserver/events/Event;)V
-    .locals 3
+    .registers 7
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "eventMask"    # Lcom/winlator/core/Bitmask;
     .param p3, "event"    # Lcom/winlator/xserver/events/Event;
@@ -323,7 +310,7 @@
 
     .line 89
     .local v0, "grabWindow":Lcom/winlator/xserver/Window;
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_36
 
     iget-object v1, v0, Lcom/winlator/xserver/Window;->attributes:Lcom/winlator/xserver/WindowAttributes;
 
@@ -331,7 +318,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_36
 
     .line 90
     iget-object v1, p0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
@@ -352,37 +339,37 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2c
 
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_2c
 
     .line 92
     iget-object v2, v1, Lcom/winlator/xserver/EventListener;->client:Lcom/winlator/xserver/XClient;
 
     invoke-virtual {p1, p2, p3, v2}, Lcom/winlator/xserver/Window;->sendEvent(Lcom/winlator/core/Bitmask;Lcom/winlator/xserver/events/Event;Lcom/winlator/xserver/XClient;)V
 
-    goto :goto_0
+    goto :goto_35
 
     .line 94
-    :cond_0
+    :cond_2c
     invoke-virtual {v1, p2}, Lcom/winlator/xserver/EventListener;->isInterestedIn(Lcom/winlator/core/Bitmask;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_35
 
     .line 95
     invoke-virtual {v1, p3}, Lcom/winlator/xserver/EventListener;->sendEvent(Lcom/winlator/xserver/events/Event;)V
 
     .line 97
     .end local v1    # "eventListener":Lcom/winlator/xserver/EventListener;
-    :cond_1
-    :goto_0
-    goto :goto_1
+    :cond_35
+    :goto_35
+    goto :goto_43
 
     .line 98
-    :cond_2
-    if-eqz p1, :cond_3
+    :cond_36
+    if-eqz p1, :cond_43
 
     iget-object v1, p1, Lcom/winlator/xserver/Window;->attributes:Lcom/winlator/xserver/WindowAttributes;
 
@@ -390,19 +377,19 @@
 
     move-result v1
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_43
 
     .line 99
     invoke-virtual {p1, p2, p3}, Lcom/winlator/xserver/Window;->sendEvent(Lcom/winlator/core/Bitmask;Lcom/winlator/xserver/events/Event;)V
 
     .line 101
-    :cond_3
-    :goto_1
+    :cond_43
+    :goto_43
     return-void
 .end method
 
 .method private updatePointWindow()V
-    .locals 4
+    .registers 5
 
     .line 63
     iget-object v0, p0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
@@ -433,20 +420,20 @@
 
     .line 64
     .local v0, "pointWindow":Lcom/winlator/xserver/Window;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1d
 
     move-object v1, v0
 
-    goto :goto_0
+    goto :goto_23
 
-    :cond_0
+    :cond_1d
     iget-object v1, p0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
 
     iget-object v1, v1, Lcom/winlator/xserver/XServer;->windowManager:Lcom/winlator/xserver/WindowManager;
 
     iget-object v1, v1, Lcom/winlator/xserver/WindowManager;->rootWindow:Lcom/winlator/xserver/Window;
 
-    :goto_0
+    :goto_23
     iput-object v1, p0, Lcom/winlator/xserver/InputDeviceManager;->pointWindow:Lcom/winlator/xserver/Window;
 
     .line 65
@@ -456,7 +443,7 @@
 
 # virtual methods
 .method public getKeyButMask()Lcom/winlator/core/Bitmask;
-    .locals 2
+    .registers 3
 
     .line 340
     new-instance v0, Lcom/winlator/core/Bitmask;
@@ -491,7 +478,7 @@
 .end method
 
 .method public getPointWindow()Lcom/winlator/xserver/Window;
-    .locals 1
+    .registers 2
 
     .line 68
     iget-object v0, p0, Lcom/winlator/xserver/InputDeviceManager;->pointWindow:Lcom/winlator/xserver/Window;
@@ -500,7 +487,7 @@
 .end method
 
 .method public onChangeWindowZOrder(Lcom/winlator/xserver/Window;)V
-    .locals 0
+    .registers 2
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 44
@@ -511,7 +498,7 @@
 .end method
 
 .method public onCreateResource(Lcom/winlator/xserver/XResource;)V
-    .locals 0
+    .registers 2
     .param p1, "resource"    # Lcom/winlator/xserver/XResource;
 
     .line 54
@@ -522,7 +509,7 @@
 .end method
 
 .method public onFreeResource(Lcom/winlator/xserver/XResource;)V
-    .locals 0
+    .registers 2
     .param p1, "resource"    # Lcom/winlator/xserver/XResource;
 
     .line 59
@@ -533,7 +520,7 @@
 .end method
 
 .method public onKeyPress(BI)V
-    .locals 22
+    .registers 25
     .param p1, "keycode"    # B
     .param p2, "keysym"    # I
 
@@ -554,12 +541,12 @@
 
     .line 242
     .local v13, "focusedWindow":Lcom/winlator/xserver/Window;
-    if-nez v13, :cond_0
+    if-nez v13, :cond_11
 
     return-void
 
     .line 243
-    :cond_0
+    :cond_11
     invoke-direct/range {p0 .. p0}, Lcom/winlator/xserver/InputDeviceManager;->updatePointWindow()V
 
     .line 245
@@ -579,7 +566,7 @@
 
     const/4 v14, 0x1
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_34
 
     .line 248
     iget-object v3, v0, Lcom/winlator/xserver/InputDeviceManager;->pointWindow:Lcom/winlator/xserver/Window;
@@ -595,69 +582,69 @@
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_30
 
     iget-object v3, v0, Lcom/winlator/xserver/InputDeviceManager;->pointWindow:Lcom/winlator/xserver/Window;
 
-    goto :goto_0
+    goto :goto_31
 
-    :cond_1
+    :cond_30
     const/4 v3, 0x0
 
-    :goto_0
+    :goto_31
     move-object v2, v3
 
     move-object v15, v2
 
-    goto :goto_1
+    goto :goto_35
 
     .line 247
-    :cond_2
+    :cond_34
     move-object v15, v2
 
     .line 251
     .end local v2    # "child":Lcom/winlator/xserver/Window;
     .local v15, "child":Lcom/winlator/xserver/Window;
-    :goto_1
-    if-nez v1, :cond_4
+    :goto_35
+    if-nez v1, :cond_41
 
     .line 252
     invoke-virtual {v13, v14}, Lcom/winlator/xserver/Window;->hasEventListenerFor(I)Z
 
     move-result v2
 
-    if-nez v2, :cond_3
+    if-nez v2, :cond_3e
 
     return-void
 
     .line 253
-    :cond_3
+    :cond_3e
     move-object v1, v13
 
     move-object v10, v1
 
-    goto :goto_2
+    goto :goto_42
 
     .line 251
-    :cond_4
+    :cond_41
     move-object v10, v1
 
     .line 256
     .end local v1    # "eventWindow":Lcom/winlator/xserver/Window;
     .local v10, "eventWindow":Lcom/winlator/xserver/Window;
-    :goto_2
+    :goto_42
     iget-object v1, v10, Lcom/winlator/xserver/Window;->attributes:Lcom/winlator/xserver/WindowAttributes;
 
     invoke-virtual {v1}, Lcom/winlator/xserver/WindowAttributes;->isEnabled()Z
 
     move-result v1
 
-    if-nez v1, :cond_5
+    if-nez v1, :cond_4b
 
     return-void
 
     .line 258
-    :cond_5
+    :cond_4b
     invoke-virtual/range {p0 .. p0}, Lcom/winlator/xserver/InputDeviceManager;->getKeyButMask()Lcom/winlator/core/Bitmask;
 
     move-result-object v16
@@ -692,7 +679,7 @@
     .local v9, "fullscreenTransformation":Lcom/winlator/renderer/FullscreenTransformation;
     const/4 v3, 0x0
 
-    if-eqz v9, :cond_6
+    if-eqz v9, :cond_71
 
     .line 264
     invoke-virtual {v9, v1, v2}, Lcom/winlator/renderer/FullscreenTransformation;->transformPointerCoords(SS)[S
@@ -710,11 +697,11 @@
 
     move v7, v2
 
-    goto :goto_3
+    goto :goto_73
 
     .line 263
     .end local v4    # "transformedPoint":[S
-    :cond_6
+    :cond_71
     move v8, v1
 
     move v7, v2
@@ -724,14 +711,14 @@
     .end local v2    # "y":S
     .local v7, "y":S
     .local v8, "x":S
-    :goto_3
+    :goto_73
     invoke-virtual {v10, v8, v7}, Lcom/winlator/xserver/Window;->rootPointToLocal(SS)[S
 
     move-result-object v17
 
     .line 270
     .local v17, "localPoint":[S
-    if-eqz v12, :cond_7
+    if-eqz v12, :cond_94
 
     iget-object v1, v0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
 
@@ -741,7 +728,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_7
+    if-nez v1, :cond_94
 
     .line 271
     iget-object v1, v0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
@@ -760,7 +747,7 @@
     invoke-virtual {v10, v1}, Lcom/winlator/xserver/Window;->sendEvent(Lcom/winlator/xserver/events/Event;)V
 
     .line 275
-    :cond_7
+    :cond_94
     new-instance v6, Lcom/winlator/xserver/events/KeyPress;
 
     iget-object v1, v0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
@@ -818,7 +805,7 @@
 .end method
 
 .method public onKeyRelease(B)V
-    .locals 20
+    .registers 22
     .param p1, "keycode"    # B
 
     .line 280
@@ -834,12 +821,12 @@
 
     .line 281
     .local v1, "focusedWindow":Lcom/winlator/xserver/Window;
-    if-nez v1, :cond_0
+    if-nez v1, :cond_d
 
     return-void
 
     .line 282
-    :cond_0
+    :cond_d
     invoke-direct/range {p0 .. p0}, Lcom/winlator/xserver/InputDeviceManager;->updatePointWindow()V
 
     .line 284
@@ -859,7 +846,7 @@
 
     const/4 v5, 0x2
 
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_2e
 
     .line 287
     iget-object v4, v0, Lcom/winlator/xserver/InputDeviceManager;->pointWindow:Lcom/winlator/xserver/Window;
@@ -875,49 +862,49 @@
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2c
 
     iget-object v4, v0, Lcom/winlator/xserver/InputDeviceManager;->pointWindow:Lcom/winlator/xserver/Window;
 
-    goto :goto_0
+    goto :goto_2d
 
-    :cond_1
+    :cond_2c
     const/4 v4, 0x0
 
-    :goto_0
+    :goto_2d
     move-object v3, v4
 
     .line 290
-    :cond_2
-    if-nez v2, :cond_4
+    :cond_2e
+    if-nez v2, :cond_38
 
     .line 291
     invoke-virtual {v1, v5}, Lcom/winlator/xserver/Window;->hasEventListenerFor(I)Z
 
     move-result v4
 
-    if-nez v4, :cond_3
+    if-nez v4, :cond_37
 
     return-void
 
     .line 292
-    :cond_3
+    :cond_37
     move-object v2, v1
 
     .line 295
-    :cond_4
+    :cond_38
     iget-object v4, v2, Lcom/winlator/xserver/Window;->attributes:Lcom/winlator/xserver/WindowAttributes;
 
     invoke-virtual {v4}, Lcom/winlator/xserver/WindowAttributes;->isEnabled()Z
 
     move-result v4
 
-    if-nez v4, :cond_5
+    if-nez v4, :cond_41
 
     return-void
 
     .line 297
-    :cond_5
+    :cond_41
     invoke-virtual/range {p0 .. p0}, Lcom/winlator/xserver/InputDeviceManager;->getKeyButMask()Lcom/winlator/core/Bitmask;
 
     move-result-object v4
@@ -954,7 +941,7 @@
 
     const/4 v9, 0x0
 
-    if-eqz v15, :cond_6
+    if-eqz v15, :cond_68
 
     .line 303
     invoke-virtual {v15, v6, v7}, Lcom/winlator/renderer/FullscreenTransformation;->transformPointerCoords(SS)[S
@@ -972,11 +959,11 @@
 
     move v13, v7
 
-    goto :goto_1
+    goto :goto_6a
 
     .line 302
     .end local v10    # "transformedPoint":[S
-    :cond_6
+    :cond_68
     move v14, v6
 
     move v13, v7
@@ -986,7 +973,7 @@
     .end local v7    # "y":S
     .local v13, "y":S
     .local v14, "x":S
-    :goto_1
+    :goto_6a
     invoke-virtual {v2, v14, v13}, Lcom/winlator/xserver/Window;->rootPointToLocal(SS)[S
 
     move-result-object v16
@@ -1048,7 +1035,7 @@
 .end method
 
 .method public onMapWindow(Lcom/winlator/xserver/Window;)V
-    .locals 0
+    .registers 2
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 34
@@ -1059,7 +1046,7 @@
 .end method
 
 .method public onPointerButtonPress(Lcom/winlator/xserver/Pointer$Button;)V
-    .locals 20
+    .registers 22
     .param p1, "button"    # Lcom/winlator/xserver/Pointer$Button;
 
     .line 147
@@ -1077,7 +1064,7 @@
 
     const/4 v4, 0x0
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_2c
 
     .line 148
     iget-object v2, v0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
@@ -1090,27 +1077,27 @@
     .local v2, "winHandler":Lcom/winlator/winhandler/WinHandler;
     sget-object v5, Lcom/winlator/xserver/Pointer$Button;->BUTTON_SCROLL_UP:Lcom/winlator/xserver/Pointer$Button;
 
-    if-ne v1, v5, :cond_0
+    if-ne v1, v5, :cond_1b
 
     const/16 v5, 0x78
 
-    goto :goto_0
+    goto :goto_23
 
-    :cond_0
+    :cond_1b
     sget-object v5, Lcom/winlator/xserver/Pointer$Button;->BUTTON_SCROLL_DOWN:Lcom/winlator/xserver/Pointer$Button;
 
-    if-ne v1, v5, :cond_1
+    if-ne v1, v5, :cond_22
 
     const/16 v5, -0x78
 
-    goto :goto_0
+    goto :goto_23
 
-    :cond_1
+    :cond_22
     move v5, v4
 
     .line 150
     .local v5, "wheelDelta":I
-    :goto_0
+    :goto_23
     invoke-static {v1, v3}, Lcom/winlator/winhandler/MouseEventFlags;->getFlagFor(Lcom/winlator/xserver/Pointer$Button;Z)I
 
     move-result v3
@@ -1120,10 +1107,10 @@
     .line 151
     .end local v2    # "winHandler":Lcom/winlator/winhandler/WinHandler;
     .end local v5    # "wheelDelta":I
-    goto/16 :goto_4
+    goto/16 :goto_b3
 
     .line 153
-    :cond_2
+    :cond_2c
     iget-object v2, v0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
 
     iget-object v2, v2, Lcom/winlator/xserver/XServer;->grabManager:Lcom/winlator/xserver/GrabManager;
@@ -1136,7 +1123,7 @@
     .local v2, "grabWindow":Lcom/winlator/xserver/Window;
     const/4 v5, 0x4
 
-    if-nez v2, :cond_3
+    if-nez v2, :cond_46
 
     .line 155
     iget-object v6, v0, Lcom/winlator/xserver/InputDeviceManager;->pointWindow:Lcom/winlator/xserver/Window;
@@ -1146,7 +1133,7 @@
     move-result-object v2
 
     .line 156
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_46
 
     iget-object v6, v0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
 
@@ -1155,8 +1142,8 @@
     invoke-virtual {v6, v2}, Lcom/winlator/xserver/GrabManager;->activatePointerGrab(Lcom/winlator/xserver/Window;)V
 
     .line 159
-    :cond_3
-    if-eqz v2, :cond_6
+    :cond_46
+    if-eqz v2, :cond_b3
 
     iget-object v6, v2, Lcom/winlator/xserver/Window;->attributes:Lcom/winlator/xserver/WindowAttributes;
 
@@ -1164,7 +1151,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_6
+    if-eqz v6, :cond_b3
 
     .line 160
     invoke-direct/range {p0 .. p0}, Lcom/winlator/xserver/InputDeviceManager;->createPointerEventMask()Lcom/winlator/core/Bitmask;
@@ -1206,7 +1193,7 @@
 
     .line 167
     .local v15, "fullscreenTransformation":Lcom/winlator/renderer/FullscreenTransformation;
-    if-eqz v15, :cond_4
+    if-eqz v15, :cond_7c
 
     .line 168
     invoke-virtual {v15, v7, v8}, Lcom/winlator/renderer/FullscreenTransformation;->transformPointerCoords(SS)[S
@@ -1224,11 +1211,11 @@
 
     move v13, v8
 
-    goto :goto_1
+    goto :goto_7e
 
     .line 167
     .end local v9    # "transformedPoint":[S
-    :cond_4
+    :cond_7c
     move v14, v7
 
     move v13, v8
@@ -1238,7 +1225,7 @@
     .end local v8    # "y":S
     .local v13, "y":S
     .local v14, "x":S
-    :goto_1
+    :goto_7e
     invoke-virtual {v2, v14, v13}, Lcom/winlator/xserver/Window;->rootPointToLocal(SS)[S
 
     move-result-object v17
@@ -1251,23 +1238,23 @@
 
     move-result v7
 
-    if-eqz v7, :cond_5
+    if-eqz v7, :cond_8e
 
     iget-object v7, v0, Lcom/winlator/xserver/InputDeviceManager;->pointWindow:Lcom/winlator/xserver/Window;
 
-    :goto_2
+    :goto_8c
     move-object v11, v7
 
-    goto :goto_3
+    goto :goto_90
 
-    :cond_5
+    :cond_8e
     const/4 v7, 0x0
 
-    goto :goto_2
+    goto :goto_8c
 
     .line 175
     .local v11, "child":Lcom/winlator/xserver/Window;
-    :goto_3
+    :goto_90
     new-instance v12, Lcom/winlator/xserver/events/ButtonPress;
 
     invoke-virtual/range {p1 .. p1}, Lcom/winlator/xserver/Pointer$Button;->code()B
@@ -1322,13 +1309,13 @@
     .end local v17    # "localPoint":[S
     .end local v18    # "y":S
     .end local v19    # "x":S
-    :cond_6
-    :goto_4
+    :cond_b3
+    :goto_b3
     return-void
 .end method
 
 .method public onPointerButtonRelease(Lcom/winlator/xserver/Pointer$Button;)V
-    .locals 21
+    .registers 23
     .param p1, "button"    # Lcom/winlator/xserver/Pointer$Button;
 
     .line 182
@@ -1342,7 +1329,7 @@
 
     const/4 v2, 0x0
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1c
 
     .line 183
     iget-object v1, v0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
@@ -1363,10 +1350,10 @@
 
     .line 185
     .end local v1    # "winHandler":Lcom/winlator/winhandler/WinHandler;
-    goto/16 :goto_4
+    goto/16 :goto_c2
 
     .line 187
-    :cond_0
+    :cond_1c
     move-object/from16 v3, p1
 
     invoke-direct/range {p0 .. p0}, Lcom/winlator/xserver/InputDeviceManager;->createPointerEventMask()Lcom/winlator/core/Bitmask;
@@ -1387,7 +1374,7 @@
     .local v4, "grabWindow":Lcom/winlator/xserver/Window;
     const/4 v5, 0x0
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_37
 
     iget-object v6, v0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
 
@@ -1397,44 +1384,44 @@
 
     move-result v6
 
-    if-eqz v6, :cond_2
+    if-eqz v6, :cond_38
 
-    :cond_1
-    goto :goto_0
+    :cond_37
+    goto :goto_3a
 
-    :cond_2
+    :cond_38
     move-object v6, v5
 
-    goto :goto_1
+    goto :goto_40
 
-    :goto_0
+    :goto_3a
     iget-object v6, v0, Lcom/winlator/xserver/InputDeviceManager;->pointWindow:Lcom/winlator/xserver/Window;
 
     invoke-virtual {v6, v1}, Lcom/winlator/xserver/Window;->getAncestorWithEventMask(Lcom/winlator/core/Bitmask;)Lcom/winlator/xserver/Window;
 
     move-result-object v6
 
-    :goto_1
+    :goto_40
     move-object v15, v6
 
     .line 191
     .local v15, "window":Lcom/winlator/xserver/Window;
-    if-nez v4, :cond_3
+    if-nez v4, :cond_45
 
-    if-eqz v15, :cond_7
+    if-eqz v15, :cond_a3
 
     .line 192
-    :cond_3
-    if-eqz v15, :cond_4
+    :cond_45
+    if-eqz v15, :cond_49
 
     move-object v6, v15
 
-    goto :goto_2
+    goto :goto_4a
 
-    :cond_4
+    :cond_49
     move-object v6, v4
 
-    :goto_2
+    :goto_4a
     move-object v14, v6
 
     .line 194
@@ -1467,7 +1454,7 @@
     .local v13, "fullscreenTransformation":Lcom/winlator/renderer/FullscreenTransformation;
     const/4 v8, 0x1
 
-    if-eqz v13, :cond_5
+    if-eqz v13, :cond_6d
 
     .line 199
     invoke-virtual {v13, v6, v7}, Lcom/winlator/renderer/FullscreenTransformation;->transformPointerCoords(SS)[S
@@ -1485,11 +1472,11 @@
 
     move v11, v7
 
-    goto :goto_3
+    goto :goto_6f
 
     .line 198
     .end local v9    # "transformedPoint":[S
-    :cond_5
+    :cond_6d
     move v12, v6
 
     move v11, v7
@@ -1499,7 +1486,7 @@
     .end local v7    # "y":S
     .local v11, "y":S
     .local v12, "x":S
-    :goto_3
+    :goto_6f
     invoke-virtual {v14, v12, v11}, Lcom/winlator/xserver/Window;->rootPointToLocal(SS)[S
 
     move-result-object v16
@@ -1512,11 +1499,11 @@
 
     move-result v6
 
-    if-eqz v6, :cond_6
+    if-eqz v6, :cond_7d
 
     iget-object v5, v0, Lcom/winlator/xserver/InputDeviceManager;->pointWindow:Lcom/winlator/xserver/Window;
 
-    :cond_6
+    :cond_7d
     move-object v9, v5
 
     .line 206
@@ -1579,7 +1566,7 @@
     .end local v18    # "eventWindow":Lcom/winlator/xserver/Window;
     .end local v19    # "y":S
     .end local v20    # "x":S
-    :cond_7
+    :cond_a3
     iget-object v2, v0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
 
     iget-object v2, v2, Lcom/winlator/xserver/XServer;->pointer:Lcom/winlator/xserver/Pointer;
@@ -1592,7 +1579,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_8
+    if-eqz v2, :cond_c2
 
     iget-object v2, v0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
 
@@ -1602,7 +1589,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_8
+    if-eqz v2, :cond_c2
 
     .line 211
     iget-object v2, v0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
@@ -1615,13 +1602,13 @@
     .end local v1    # "eventMask":Lcom/winlator/core/Bitmask;
     .end local v4    # "grabWindow":Lcom/winlator/xserver/Window;
     .end local v15    # "window":Lcom/winlator/xserver/Window;
-    :cond_8
-    :goto_4
+    :cond_c2
+    :goto_c2
     return-void
 .end method
 
 .method public onPointerMove(SS)V
-    .locals 21
+    .registers 24
     .param p1, "x"    # S
     .param p2, "y"    # S
 
@@ -1649,7 +1636,7 @@
     .local v2, "grabWindow":Lcom/winlator/xserver/Window;
     const/4 v3, 0x0
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1e
 
     iget-object v4, v0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
 
@@ -1659,17 +1646,17 @@
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_1f
 
-    :cond_0
-    goto :goto_0
+    :cond_1e
+    goto :goto_21
 
-    :cond_1
+    :cond_1f
     move-object v4, v3
 
-    goto :goto_1
+    goto :goto_27
 
-    :goto_0
+    :goto_21
     iget-object v4, v0, Lcom/winlator/xserver/InputDeviceManager;->pointWindow:Lcom/winlator/xserver/Window;
 
     invoke-virtual {v4, v1}, Lcom/winlator/xserver/Window;->getAncestorWithEventMask(Lcom/winlator/core/Bitmask;)Lcom/winlator/xserver/Window;
@@ -1678,35 +1665,35 @@
 
     .line 223
     .local v4, "window":Lcom/winlator/xserver/Window;
-    :goto_1
-    if-nez v2, :cond_2
+    :goto_27
+    if-nez v2, :cond_2b
 
-    if-eqz v4, :cond_3
+    if-eqz v4, :cond_2c
 
-    :cond_2
-    goto :goto_2
+    :cond_2b
+    goto :goto_32
 
-    :cond_3
+    :cond_2c
     move/from16 v17, p1
 
     move/from16 v20, p2
 
-    goto/16 :goto_5
+    goto/16 :goto_8a
 
     .line 224
-    :goto_2
-    if-eqz v4, :cond_4
+    :goto_32
+    if-eqz v4, :cond_36
 
     move-object v5, v4
 
-    goto :goto_3
+    goto :goto_37
 
-    :cond_4
+    :cond_36
     move-object v5, v2
 
     .line 226
     .local v5, "eventWindow":Lcom/winlator/xserver/Window;
-    :goto_3
+    :goto_37
     invoke-virtual {v5}, Lcom/winlator/xserver/Window;->getFullscreenTransformation()Lcom/winlator/renderer/FullscreenTransformation;
 
     move-result-object v15
@@ -1717,7 +1704,7 @@
 
     const/4 v7, 0x0
 
-    if-eqz v15, :cond_5
+    if-eqz v15, :cond_4e
 
     .line 228
     move/from16 v8, p1
@@ -1743,7 +1730,7 @@
 
     .end local p2    # "y":S
     .local v9, "y":S
-    goto :goto_4
+    goto :goto_54
 
     .line 227
     .end local v8    # "x":S
@@ -1751,7 +1738,7 @@
     .end local v10    # "transformedPoint":[S
     .restart local p1    # "x":S
     .restart local p2    # "y":S
-    :cond_5
+    :cond_4e
     move/from16 v8, p1
 
     move/from16 v9, p2
@@ -1765,7 +1752,7 @@
     .end local p2    # "y":S
     .local v13, "y":S
     .local v14, "x":S
-    :goto_4
+    :goto_54
     invoke-virtual {v5, v14, v13}, Lcom/winlator/xserver/Window;->rootPointToLocal(SS)[S
 
     move-result-object v16
@@ -1778,11 +1765,11 @@
 
     move-result v8
 
-    if-eqz v8, :cond_6
+    if-eqz v8, :cond_62
 
     iget-object v3, v0, Lcom/winlator/xserver/InputDeviceManager;->pointWindow:Lcom/winlator/xserver/Window;
 
-    :cond_6
+    :cond_62
     move-object v10, v3
 
     .line 235
@@ -1840,12 +1827,12 @@
     .end local v10    # "child":Lcom/winlator/xserver/Window;
     .end local v16    # "localPoint":[S
     .end local v18    # "fullscreenTransformation":Lcom/winlator/renderer/FullscreenTransformation;
-    :goto_5
+    :goto_8a
     return-void
 .end method
 
 .method public onUnmapWindow(Lcom/winlator/xserver/Window;)V
-    .locals 0
+    .registers 2
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 39
@@ -1856,7 +1843,7 @@
 .end method
 
 .method public onUpdateWindowGeometry(Lcom/winlator/xserver/Window;Z)V
-    .locals 0
+    .registers 3
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "resized"    # Z
 
@@ -1868,7 +1855,7 @@
 .end method
 
 .method public sendEnterLeaveNotify(Lcom/winlator/xserver/Window;Lcom/winlator/xserver/Window;Lcom/winlator/xserver/events/PointerWindowEvent$Mode;)V
-    .locals 30
+    .registers 34
     .param p1, "windowA"    # Lcom/winlator/xserver/Window;
     .param p2, "windowB"    # Lcom/winlator/xserver/Window;
     .param p3, "mode"    # Lcom/winlator/xserver/events/PointerWindowEvent$Mode;
@@ -1880,12 +1867,12 @@
 
     move-object/from16 v14, p2
 
-    if-ne v13, v14, :cond_0
+    if-ne v13, v14, :cond_9
 
     return-void
 
     .line 106
-    :cond_0
+    :cond_9
     iget-object v1, v0, Lcom/winlator/xserver/InputDeviceManager;->xServer:Lcom/winlator/xserver/XServer;
 
     iget-object v1, v1, Lcom/winlator/xserver/XServer;->windowManager:Lcom/winlator/xserver/WindowManager;
@@ -1912,7 +1899,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_28
 
     .line 111
     sget-object v1, Lcom/winlator/xserver/events/PointerWindowEvent$Detail;->ANCESTOR:Lcom/winlator/xserver/events/PointerWindowEvent$Detail;
@@ -1924,15 +1911,15 @@
 
     move-object/from16 v17, v2
 
-    goto :goto_0
+    goto :goto_3b
 
     .line 114
-    :cond_1
+    :cond_28
     invoke-virtual {v14, v13}, Lcom/winlator/xserver/Window;->isAncestorOf(Lcom/winlator/xserver/Window;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_37
 
     .line 115
     sget-object v2, Lcom/winlator/xserver/events/PointerWindowEvent$Detail;->ANCESTOR:Lcom/winlator/xserver/events/PointerWindowEvent$Detail;
@@ -1944,10 +1931,10 @@
 
     move-object/from16 v17, v2
 
-    goto :goto_0
+    goto :goto_3b
 
     .line 114
-    :cond_2
+    :cond_37
     move-object/from16 v16, v1
 
     move-object/from16 v17, v2
@@ -1957,7 +1944,7 @@
     .end local v2    # "detailB":Lcom/winlator/xserver/events/PointerWindowEvent$Detail;
     .local v16, "detailA":Lcom/winlator/xserver/events/PointerWindowEvent$Detail;
     .local v17, "detailB":Lcom/winlator/xserver/events/PointerWindowEvent$Detail;
-    :goto_0
+    :goto_3b
     invoke-virtual/range {p0 .. p0}, Lcom/winlator/xserver/InputDeviceManager;->getKeyButMask()Lcom/winlator/core/Bitmask;
 
     move-result-object v18
@@ -1994,7 +1981,7 @@
 
     const/16 v20, 0x0
 
-    if-eqz v12, :cond_3
+    if-eqz v12, :cond_64
 
     .line 125
     invoke-virtual {v12, v1, v2}, Lcom/winlator/renderer/FullscreenTransformation;->transformPointerCoords(SS)[S
@@ -2012,11 +1999,11 @@
 
     move v10, v2
 
-    goto :goto_1
+    goto :goto_66
 
     .line 124
     .end local v3    # "transformedPoint":[S
-    :cond_3
+    :cond_64
     move v11, v1
 
     move v10, v2
@@ -2026,7 +2013,7 @@
     .end local v2    # "yA":S
     .local v10, "yA":S
     .local v11, "xA":S
-    :goto_1
+    :goto_66
     invoke-virtual {v13, v11, v10}, Lcom/winlator/xserver/Window;->rootPointToLocal(SS)[S
 
     move-result-object v21
@@ -2059,7 +2046,7 @@
 
     .line 134
     .local v9, "fullscreenTransformationA":Lcom/winlator/renderer/FullscreenTransformation;
-    if-eqz v9, :cond_4
+    if-eqz v9, :cond_8b
 
     .line 135
     invoke-virtual {v9, v1, v2}, Lcom/winlator/renderer/FullscreenTransformation;->transformPointerCoords(SS)[S
@@ -2077,11 +2064,11 @@
 
     move v7, v2
 
-    goto :goto_2
+    goto :goto_8d
 
     .line 134
     .end local v3    # "transformedPoint":[S
-    :cond_4
+    :cond_8b
     move v8, v1
 
     move v7, v2
@@ -2091,7 +2078,7 @@
     .end local v2    # "yB":S
     .local v7, "yB":S
     .local v8, "xB":S
-    :goto_2
+    :goto_8d
     invoke-virtual {v14, v8, v7}, Lcom/winlator/xserver/Window;->rootPointToLocal(SS)[S
 
     move-result-object v22

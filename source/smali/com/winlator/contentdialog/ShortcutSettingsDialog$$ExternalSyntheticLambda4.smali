@@ -38,7 +38,7 @@
 
 # direct methods
 .method public synthetic constructor <init>(Lcom/winlator/contentdialog/ShortcutSettingsDialog;Landroid/widget/EditText;Lcom/winlator/container/GraphicsDriverPicker;Lcom/winlator/container/DXWrapperPicker;Landroid/view/View;Landroid/widget/Spinner;Landroid/widget/EditText;Landroid/widget/CheckBox;Lcom/winlator/widget/EnvVarsView;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Ljava/lang/String;Landroid/content/Context;)V
-    .locals 0
+    .registers 15
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -77,7 +77,7 @@
 
 # virtual methods
 .method public final run()V
-    .locals 14
+    .registers 15
 
     .line 0
     iget-object v0, p0, Lcom/winlator/contentdialog/ShortcutSettingsDialog$$ExternalSyntheticLambda4;->f$0:Lcom/winlator/contentdialog/ShortcutSettingsDialog;

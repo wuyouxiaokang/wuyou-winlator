@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$W_bkNoRKCb7yZsxUs_ABWcJPdK0(Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 0
+    .registers 9
 
     .line 0
     invoke-static/range {p0 .. p8}, Lcom/winlator/contentdialog/WineD3DConfigDialog;->lambda$new$0(Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/widget/Spinner;Landroid/view/View;)V
@@ -14,7 +14,7 @@
 .end method
 
 .method public constructor <init>(Landroid/view/View;)V
-    .locals 26
+    .registers 28
     .param p1, "anchor"    # Landroid/view/View;
 
     .line 25
@@ -176,16 +176,16 @@
 
     const/4 v5, 0x1
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_99
 
     move v3, v5
 
-    goto :goto_0
+    goto :goto_9a
 
-    :cond_0
+    :cond_99
     move v3, v4
 
-    :goto_0
+    :goto_9a
     invoke-virtual {v11, v3}, Landroid/widget/CompoundButton;->setChecked(Z)V
 
     .line 45
@@ -291,11 +291,11 @@
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_fe
 
     move v4, v5
 
-    :cond_1
+    :cond_fe
     invoke-virtual {v6, v4}, Landroid/widget/CompoundButton;->setChecked(Z)V
 
     .line 58
@@ -391,7 +391,7 @@
 .end method
 
 .method private static synthetic lambda$new$0(Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 7
+    .registers 16
     .param p0, "sVersion"    # Landroid/widget/Spinner;
     .param p1, "cbCSMT"    # Landroid/widget/CheckBox;
     .param p2, "sDDrawWrapper"    # Landroid/widget/Spinner;
@@ -428,16 +428,16 @@
 
     const-string v2, "0"
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1d
 
     const-string v1, "3"
 
-    goto :goto_0
+    goto :goto_1e
 
-    :cond_0
+    :cond_1d
     move-object v1, v2
 
-    :goto_0
+    :goto_1e
     const-string v3, "csmt"
 
     invoke-virtual {v0, v3, v1}, Lcom/winlator/core/KeyValueSet;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/KeyValueSet;
@@ -459,14 +459,14 @@
 
     move-result v3
 
-    if-nez v3, :cond_1
+    if-nez v3, :cond_38
 
     const-string v3, "ddrawWrapper"
 
     invoke-virtual {v0, v3, v1}, Lcom/winlator/core/KeyValueSet;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/KeyValueSet;
 
     .line 70
-    :cond_1
+    :cond_38
     invoke-virtual {p3}, Landroid/widget/AdapterView;->getSelectedItem()Ljava/lang/Object;
 
     move-result-object v3
@@ -483,14 +483,14 @@
 
     move-result v4
 
-    if-nez v4, :cond_2
+    if-nez v4, :cond_4d
 
     const-string v4, "renderer"
 
     invoke-virtual {v0, v4, v3}, Lcom/winlator/core/KeyValueSet;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/KeyValueSet;
 
     .line 73
-    :cond_2
+    :cond_4d
     invoke-virtual {p4}, Landroid/widget/AdapterView;->getSelectedItem()Ljava/lang/Object;
 
     move-result-object v4
@@ -544,11 +544,11 @@
 
     move-result v5
 
-    if-eqz v5, :cond_3
+    if-eqz v5, :cond_84
 
     const-string v2, "1"
 
-    :cond_3
+    :cond_84
     const-string v5, "strict_shader_math"
 
     invoke-virtual {v0, v5, v2}, Lcom/winlator/core/KeyValueSet;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/KeyValueSet;
@@ -578,7 +578,7 @@
 .end method
 
 .method public static setEnvVars(Lcom/winlator/core/KeyValueSet;Lcom/winlator/core/EnvVars;)V
-    .locals 11
+    .registers 13
     .param p0, "config"    # Lcom/winlator/core/KeyValueSet;
     .param p1, "envVars"    # Lcom/winlator/core/EnvVars;
 

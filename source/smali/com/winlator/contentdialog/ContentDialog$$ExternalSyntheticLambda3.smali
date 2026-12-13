@@ -14,7 +14,7 @@
 
 # direct methods
 .method public synthetic constructor <init>(Landroid/widget/ListView;Lcom/winlator/core/Callback;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -29,7 +29,7 @@
 
 # virtual methods
 .method public final run()V
-    .locals 2
+    .registers 3
 
     .line 0
     iget-object v0, p0, Lcom/winlator/contentdialog/ContentDialog$$ExternalSyntheticLambda3;->f$0:Landroid/widget/ListView;

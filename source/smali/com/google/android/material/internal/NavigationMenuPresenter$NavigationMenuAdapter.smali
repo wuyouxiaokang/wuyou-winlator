@@ -26,7 +26,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/internal/NavigationMenuPresenter;)V
-    .locals 0
+    .registers 2
 
     .line 443
     iput-object p1, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->this$0:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -48,7 +48,7 @@
 .end method
 
 .method private appendTransparentIconIfMissing(II)V
-    .locals 3
+    .registers 6
     .param p1, "startIndex"    # I
     .param p2, "endIndex"    # I
 
@@ -56,8 +56,8 @@
     move v0, p1
 
     .local v0, "i":I
-    :goto_0
-    if-ge v0, p2, :cond_0
+    :goto_1
+    if-ge v0, p2, :cond_11
 
     .line 625
     iget-object v1, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->items:Ljava/util/ArrayList;
@@ -78,9 +78,9 @@
     .end local v1    # "textItem":Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuTextItem;
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_1
 
-    :cond_0
+    :cond_11
     nop
 
     .line 628
@@ -89,20 +89,20 @@
 .end method
 
 .method private prepareMenuItems()V
-    .locals 16
+    .registers 17
 
     .line 555
     move-object/from16 v0, p0
 
     iget-boolean v1, v0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->updateSuspended:Z
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_7
 
     .line 556
     return-void
 
     .line 558
-    :cond_0
+    :cond_7
     const/4 v1, 0x1
 
     iput-boolean v1, v0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->updateSuspended:Z
@@ -150,10 +150,10 @@
     move-result v6
 
     .local v6, "totalSize":I
-    :goto_0
+    :goto_29
     const/4 v7, 0x0
 
-    if-ge v5, v6, :cond_e
+    if-ge v5, v6, :cond_115
 
     .line 566
     iget-object v8, v0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->this$0:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -176,29 +176,29 @@
 
     move-result v9
 
-    if-eqz v9, :cond_1
+    if-eqz v9, :cond_43
 
     .line 568
     invoke-virtual {v0, v8}, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->setCheckedItem(Landroidx/appcompat/view/menu/MenuItemImpl;)V
 
     .line 570
-    :cond_1
+    :cond_43
     invoke-virtual {v8}, Landroidx/appcompat/view/menu/MenuItemImpl;->isCheckable()Z
 
     move-result v9
 
-    if-eqz v9, :cond_2
+    if-eqz v9, :cond_4c
 
     .line 571
     invoke-virtual {v8, v7}, Landroidx/appcompat/view/menu/MenuItemImpl;->setExclusiveCheckable(Z)V
 
     .line 573
-    :cond_2
+    :cond_4c
     invoke-virtual {v8}, Landroidx/appcompat/view/menu/MenuItemImpl;->hasSubMenu()Z
 
     move-result v9
 
-    if-eqz v9, :cond_a
+    if-eqz v9, :cond_c6
 
     .line 574
     invoke-virtual {v8}, Landroidx/appcompat/view/menu/MenuItemImpl;->getSubMenu()Landroid/view/SubMenu;
@@ -211,10 +211,10 @@
 
     move-result v10
 
-    if-eqz v10, :cond_9
+    if-eqz v10, :cond_c5
 
     .line 576
-    if-eqz v5, :cond_3
+    if-eqz v5, :cond_6c
 
     .line 577
     iget-object v10, v0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->items:Ljava/util/ArrayList;
@@ -230,7 +230,7 @@
     invoke-virtual {v10, v11}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 579
-    :cond_3
+    :cond_6c
     iget-object v10, v0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->items:Ljava/util/ArrayList;
 
     new-instance v11, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuTextItem;
@@ -260,8 +260,8 @@
     move-result v13
 
     .local v13, "size":I
-    :goto_1
-    if-ge v12, v13, :cond_8
+    :goto_82
+    if-ge v12, v13, :cond_b9
 
     .line 583
     invoke-interface {v9, v12}, Landroid/view/Menu;->getItem(I)Landroid/view/MenuItem;
@@ -276,44 +276,44 @@
 
     move-result v15
 
-    if-eqz v15, :cond_7
+    if-eqz v15, :cond_b5
 
     .line 585
-    if-nez v10, :cond_4
+    if-nez v10, :cond_99
 
     invoke-virtual {v14}, Landroidx/appcompat/view/menu/MenuItemImpl;->getIcon()Landroid/graphics/drawable/Drawable;
 
     move-result-object v15
 
-    if-eqz v15, :cond_4
+    if-eqz v15, :cond_99
 
     .line 586
     const/4 v10, 0x1
 
     .line 588
-    :cond_4
+    :cond_99
     invoke-virtual {v14}, Landroidx/appcompat/view/menu/MenuItemImpl;->isCheckable()Z
 
     move-result v15
 
-    if-eqz v15, :cond_5
+    if-eqz v15, :cond_a2
 
     .line 589
     invoke-virtual {v14, v7}, Landroidx/appcompat/view/menu/MenuItemImpl;->setExclusiveCheckable(Z)V
 
     .line 591
-    :cond_5
+    :cond_a2
     invoke-virtual {v8}, Landroidx/appcompat/view/menu/MenuItemImpl;->isChecked()Z
 
     move-result v15
 
-    if-eqz v15, :cond_6
+    if-eqz v15, :cond_ab
 
     .line 592
     invoke-virtual {v0, v8}, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->setCheckedItem(Landroidx/appcompat/view/menu/MenuItemImpl;)V
 
     .line 594
-    :cond_6
+    :cond_ab
     iget-object v15, v0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->items:Ljava/util/ArrayList;
 
     new-instance v1, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuTextItem;
@@ -324,20 +324,20 @@
 
     .line 582
     .end local v14    # "subMenuItem":Landroidx/appcompat/view/menu/MenuItemImpl;
-    :cond_7
+    :cond_b5
     add-int/lit8 v12, v12, 0x1
 
     const/4 v1, 0x1
 
-    goto :goto_1
+    goto :goto_82
 
-    :cond_8
+    :cond_b9
     nop
 
     .line 597
     .end local v12    # "j":I
     .end local v13    # "size":I
-    if-eqz v10, :cond_9
+    if-eqz v10, :cond_c5
 
     .line 598
     iget-object v1, v0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->items:Ljava/util/ArrayList;
@@ -352,18 +352,18 @@
     .end local v9    # "subMenu":Landroid/view/SubMenu;
     .end local v10    # "subMenuHasIcon":Z
     .end local v11    # "subMenuStart":I
-    :cond_9
-    goto :goto_3
+    :cond_c5
+    goto :goto_110
 
     .line 602
-    :cond_a
+    :cond_c6
     invoke-virtual {v8}, Landroidx/appcompat/view/menu/MenuItemImpl;->getGroupId()I
 
     move-result v1
 
     .line 603
     .local v1, "groupId":I
-    if-eq v1, v2, :cond_c
+    if-eq v1, v2, :cond_f1
 
     .line 604
     iget-object v9, v0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->items:Ljava/util/ArrayList;
@@ -377,15 +377,15 @@
 
     move-result-object v9
 
-    if-eqz v9, :cond_b
+    if-eqz v9, :cond_d9
 
     const/4 v7, 0x1
 
-    :cond_b
+    :cond_d9
     move v4, v7
 
     .line 606
-    if-eqz v5, :cond_d
+    if-eqz v5, :cond_103
 
     .line 607
     add-int/lit8 v3, v3, 0x1
@@ -407,17 +407,17 @@
 
     invoke-virtual {v7, v9}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    goto :goto_2
+    goto :goto_103
 
     .line 610
-    :cond_c
-    if-nez v4, :cond_d
+    :cond_f1
+    if-nez v4, :cond_103
 
     invoke-virtual {v8}, Landroidx/appcompat/view/menu/MenuItemImpl;->getIcon()Landroid/graphics/drawable/Drawable;
 
     move-result-object v7
 
-    if-eqz v7, :cond_d
+    if-eqz v7, :cond_103
 
     .line 611
     const/4 v4, 0x1
@@ -432,8 +432,8 @@
     invoke-direct {v0, v3, v7}, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->appendTransparentIconIfMissing(II)V
 
     .line 614
-    :cond_d
-    :goto_2
+    :cond_103
+    :goto_103
     new-instance v7, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuTextItem;
 
     invoke-direct {v7, v8}, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuTextItem;-><init>(Landroidx/appcompat/view/menu/MenuItemImpl;)V
@@ -454,14 +454,14 @@
     .end local v1    # "groupId":I
     .end local v7    # "textItem":Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuTextItem;
     .end local v8    # "item":Landroidx/appcompat/view/menu/MenuItemImpl;
-    :goto_3
+    :goto_110
     add-int/lit8 v5, v5, 0x1
 
     const/4 v1, 0x1
 
-    goto/16 :goto_0
+    goto/16 :goto_29
 
-    :cond_e
+    :cond_115
     nop
 
     .line 620
@@ -476,7 +476,7 @@
 
 # virtual methods
 .method public createInstanceState()Landroid/os/Bundle;
-    .locals 9
+    .registers 10
 
     .line 647
     new-instance v0, Landroid/os/Bundle;
@@ -487,7 +487,7 @@
     .local v0, "state":Landroid/os/Bundle;
     iget-object v1, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->checkedItem:Landroidx/appcompat/view/menu/MenuItemImpl;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_14
 
     .line 649
     iget-object v1, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->checkedItem:Landroidx/appcompat/view/menu/MenuItemImpl;
@@ -501,7 +501,7 @@
     invoke-virtual {v0, v2, v1}, Landroid/os/BaseBundle;->putInt(Ljava/lang/String;I)V
 
     .line 652
-    :cond_0
+    :cond_14
     new-instance v1, Landroid/util/SparseArray;
 
     invoke-direct {v1}, Landroid/util/SparseArray;-><init>()V
@@ -518,8 +518,8 @@
     move-result v3
 
     .local v3, "size":I
-    :goto_0
-    if-ge v2, v3, :cond_3
+    :goto_20
+    if-ge v2, v3, :cond_51
 
     .line 654
     iget-object v4, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->items:Ljava/util/ArrayList;
@@ -534,7 +534,7 @@
     .local v4, "navigationMenuItem":Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuItem;
     instance-of v5, v4, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuTextItem;
 
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_4e
 
     .line 656
     move-object v5, v4
@@ -547,21 +547,21 @@
 
     .line 657
     .local v5, "item":Landroidx/appcompat/view/menu/MenuItemImpl;
-    if-eqz v5, :cond_1
+    if-eqz v5, :cond_3c
 
     invoke-virtual {v5}, Landroidx/appcompat/view/menu/MenuItemImpl;->getActionView()Landroid/view/View;
 
     move-result-object v6
 
-    goto :goto_1
+    goto :goto_3d
 
-    :cond_1
+    :cond_3c
     const/4 v6, 0x0
 
     .line 658
     .local v6, "actionView":Landroid/view/View;
-    :goto_1
-    if-eqz v6, :cond_2
+    :goto_3d
+    if-eqz v6, :cond_4e
 
     .line 659
     new-instance v7, Lcom/google/android/material/internal/ParcelableSparseArray;
@@ -584,12 +584,12 @@
     .end local v5    # "item":Landroidx/appcompat/view/menu/MenuItemImpl;
     .end local v6    # "actionView":Landroid/view/View;
     .end local v7    # "container":Lcom/google/android/material/internal/ParcelableSparseArray;
-    :cond_2
+    :cond_4e
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_20
 
-    :cond_3
+    :cond_51
     nop
 
     .line 665
@@ -604,7 +604,7 @@
 .end method
 
 .method public getCheckedItem()Landroidx/appcompat/view/menu/MenuItemImpl;
-    .locals 1
+    .registers 2
 
     .line 642
     iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->checkedItem:Landroidx/appcompat/view/menu/MenuItemImpl;
@@ -613,7 +613,7 @@
 .end method
 
 .method public getItemCount()I
-    .locals 1
+    .registers 2
 
     .line 454
     iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->items:Ljava/util/ArrayList;
@@ -626,7 +626,7 @@
 .end method
 
 .method public getItemId(I)J
-    .locals 2
+    .registers 4
     .param p1, "position"    # I
 
     .line 449
@@ -636,7 +636,7 @@
 .end method
 
 .method public getItemViewType(I)I
-    .locals 3
+    .registers 5
     .param p1, "position"    # I
 
     .line 459
@@ -652,7 +652,7 @@
     .local v0, "item":Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuItem;
     instance-of v1, v0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuSeparatorItem;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_e
 
     .line 461
     const/4 v1, 0x2
@@ -660,10 +660,10 @@
     return v1
 
     .line 462
-    :cond_0
+    :cond_e
     instance-of v1, v0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuHeaderItem;
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_14
 
     .line 463
     const/4 v1, 0x3
@@ -671,10 +671,10 @@
     return v1
 
     .line 464
-    :cond_1
+    :cond_14
     instance-of v1, v0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuTextItem;
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_29
 
     .line 465
     move-object v1, v0
@@ -691,7 +691,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_27
 
     .line 467
     const/4 v2, 0x1
@@ -699,14 +699,14 @@
     return v2
 
     .line 469
-    :cond_2
+    :cond_27
     const/4 v2, 0x0
 
     return v2
 
     .line 472
     .end local v1    # "textItem":Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuTextItem;
-    :cond_3
+    :cond_29
     new-instance v1, Ljava/lang/RuntimeException;
 
     const-string v2, "Unknown item type."
@@ -717,7 +717,7 @@
 .end method
 
 .method getRowCount()I
-    .locals 3
+    .registers 4
 
     .line 718
     iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->this$0:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -728,22 +728,22 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_c
 
     const/4 v0, 0x0
 
-    goto :goto_0
+    goto :goto_d
 
-    :cond_0
+    :cond_c
     const/4 v0, 0x1
 
     .line 719
     .local v0, "itemCount":I
-    :goto_0
+    :goto_d
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_1
+    :goto_e
     iget-object v2, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->this$0:Lcom/google/android/material/internal/NavigationMenuPresenter;
 
     iget-object v2, v2, Lcom/google/android/material/internal/NavigationMenuPresenter;->adapter:Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;
@@ -752,7 +752,7 @@
 
     move-result v2
 
-    if-ge v1, v2, :cond_2
+    if-ge v1, v2, :cond_27
 
     .line 720
     iget-object v2, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->this$0:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -763,18 +763,18 @@
 
     move-result v2
 
-    if-nez v2, :cond_1
+    if-nez v2, :cond_24
 
     .line 721
     add-int/lit8 v0, v0, 0x1
 
     .line 719
-    :cond_1
+    :cond_24
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_1
+    goto :goto_e
 
-    :cond_2
+    :cond_27
     nop
 
     .line 724
@@ -783,7 +783,7 @@
 .end method
 
 .method public bridge synthetic onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V
-    .locals 0
+    .registers 3
 
     .line 429
     check-cast p1, Lcom/google/android/material/internal/NavigationMenuPresenter$ViewHolder;
@@ -794,7 +794,7 @@
 .end method
 
 .method public onBindViewHolder(Lcom/google/android/material/internal/NavigationMenuPresenter$ViewHolder;I)V
-    .locals 5
+    .registers 8
     .param p1, "holder"    # Lcom/google/android/material/internal/NavigationMenuPresenter$ViewHolder;
     .param p2, "position"    # I
 
@@ -805,12 +805,12 @@
 
     const/4 v1, 0x0
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_b0
 
-    goto/16 :goto_1
+    goto/16 :goto_ae
 
     .line 527
-    :pswitch_0
+    :pswitch_a
     iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->items:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -834,11 +834,11 @@
     invoke-virtual {v2, v1, v3, v1, v4}, Landroid/view/View;->setPadding(IIII)V
 
     .line 529
-    goto/16 :goto_1
+    goto/16 :goto_ae
 
     .line 520
     .end local v0    # "item":Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuSeparatorItem;
-    :pswitch_1
+    :pswitch_21
     iget-object v0, p1, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;
 
     check-cast v0, Landroid/widget/TextView;
@@ -866,12 +866,12 @@
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 523
-    goto :goto_1
+    goto :goto_ae
 
     .line 496
     .end local v0    # "subHeader":Landroid/widget/TextView;
     .end local v1    # "item":Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuTextItem;
-    :pswitch_2
+    :pswitch_39
     iget-object v0, p1, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;
 
     check-cast v0, Lcom/google/android/material/internal/NavigationMenuItemView;
@@ -889,7 +889,7 @@
 
     iget-boolean v2, v2, Lcom/google/android/material/internal/NavigationMenuPresenter;->textAppearanceSet:Z
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_51
 
     .line 499
     iget-object v2, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->this$0:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -899,12 +899,12 @@
     invoke-virtual {v0, v2}, Lcom/google/android/material/internal/NavigationMenuItemView;->setTextAppearance(I)V
 
     .line 501
-    :cond_0
+    :cond_51
     iget-object v2, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->this$0:Lcom/google/android/material/internal/NavigationMenuPresenter;
 
     iget-object v2, v2, Lcom/google/android/material/internal/NavigationMenuPresenter;->textColor:Landroid/content/res/ColorStateList;
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_5e
 
     .line 502
     iget-object v2, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->this$0:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -914,12 +914,12 @@
     invoke-virtual {v0, v2}, Lcom/google/android/material/internal/NavigationMenuItemView;->setTextColor(Landroid/content/res/ColorStateList;)V
 
     .line 504
-    :cond_1
+    :cond_5e
     iget-object v2, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->this$0:Lcom/google/android/material/internal/NavigationMenuPresenter;
 
     iget-object v2, v2, Lcom/google/android/material/internal/NavigationMenuPresenter;->itemBackground:Landroid/graphics/drawable/Drawable;
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_71
 
     iget-object v2, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->this$0:Lcom/google/android/material/internal/NavigationMenuPresenter;
 
@@ -934,13 +934,13 @@
 
     move-result-object v2
 
-    goto :goto_0
+    goto :goto_72
 
-    :cond_2
+    :cond_71
     const/4 v2, 0x0
 
     .line 504
-    :goto_0
+    :goto_72
     invoke-static {v0, v2}, Landroidx/core/view/ViewCompat;->setBackground(Landroid/view/View;Landroid/graphics/drawable/Drawable;)V
 
     .line 507
@@ -977,7 +977,7 @@
 
     iget-boolean v3, v3, Lcom/google/android/material/internal/NavigationMenuPresenter;->hasCustomItemIconSize:Z
 
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_9d
 
     .line 512
     iget-object v3, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->this$0:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -987,9 +987,10 @@
     invoke-virtual {v0, v3}, Lcom/google/android/material/internal/NavigationMenuItemView;->setIconSize(I)V
 
     .line 514
-    :cond_3
+    :cond_9d
     iget-object v3, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->this$0:Lcom/google/android/material/internal/NavigationMenuPresenter;
 
+    # getter for: Lcom/google/android/material/internal/NavigationMenuPresenter;->itemMaxLines:I
     invoke-static {v3}, Lcom/google/android/material/internal/NavigationMenuPresenter;->access$000(Lcom/google/android/material/internal/NavigationMenuPresenter;)I
 
     move-result v3
@@ -1009,21 +1010,21 @@
     .line 536
     .end local v0    # "itemView":Lcom/google/android/material/internal/NavigationMenuItemView;
     .end local v2    # "item":Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuTextItem;
-    :goto_1
+    :goto_ae
     return-void
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_b0
     .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_39
+        :pswitch_21
+        :pswitch_a
     .end packed-switch
 .end method
 
 .method public bridge synthetic onCreateViewHolder(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;
-    .locals 0
+    .registers 3
 
     .line 429
     invoke-virtual {p0, p1, p2}, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->onCreateViewHolder(Landroid/view/ViewGroup;I)Lcom/google/android/material/internal/NavigationMenuPresenter$ViewHolder;
@@ -1034,12 +1035,12 @@
 .end method
 
 .method public onCreateViewHolder(Landroid/view/ViewGroup;I)Lcom/google/android/material/internal/NavigationMenuPresenter$ViewHolder;
-    .locals 3
+    .registers 6
     .param p1, "parent"    # Landroid/view/ViewGroup;
     .param p2, "viewType"    # I
 
     .line 478
-    packed-switch p2, :pswitch_data_0
+    packed-switch p2, :pswitch_data_32
 
     .line 488
     const/4 v0, 0x0
@@ -1047,7 +1048,7 @@
     return-object v0
 
     .line 486
-    :pswitch_0
+    :pswitch_5
     new-instance v0, Lcom/google/android/material/internal/NavigationMenuPresenter$HeaderViewHolder;
 
     iget-object v1, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->this$0:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -1059,7 +1060,7 @@
     return-object v0
 
     .line 484
-    :pswitch_1
+    :pswitch_f
     new-instance v0, Lcom/google/android/material/internal/NavigationMenuPresenter$SeparatorViewHolder;
 
     iget-object v1, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->this$0:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -1071,7 +1072,7 @@
     return-object v0
 
     .line 482
-    :pswitch_2
+    :pswitch_19
     new-instance v0, Lcom/google/android/material/internal/NavigationMenuPresenter$SubheaderViewHolder;
 
     iget-object v1, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->this$0:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -1083,7 +1084,7 @@
     return-object v0
 
     .line 480
-    :pswitch_3
+    :pswitch_23
     new-instance v0, Lcom/google/android/material/internal/NavigationMenuPresenter$NormalViewHolder;
 
     iget-object v1, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->this$0:Lcom/google/android/material/internal/NavigationMenuPresenter;
@@ -1100,17 +1101,17 @@
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_32
     .packed-switch 0x0
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_23
+        :pswitch_19
+        :pswitch_f
+        :pswitch_5
     .end packed-switch
 .end method
 
 .method public bridge synthetic onViewRecycled(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V
-    .locals 0
+    .registers 2
 
     .line 429
     check-cast p1, Lcom/google/android/material/internal/NavigationMenuPresenter$ViewHolder;
@@ -1121,13 +1122,13 @@
 .end method
 
 .method public onViewRecycled(Lcom/google/android/material/internal/NavigationMenuPresenter$ViewHolder;)V
-    .locals 1
+    .registers 3
     .param p1, "holder"    # Lcom/google/android/material/internal/NavigationMenuPresenter$ViewHolder;
 
     .line 540
     instance-of v0, p1, Lcom/google/android/material/internal/NavigationMenuPresenter$NormalViewHolder;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_b
 
     .line 541
     iget-object v0, p1, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;
@@ -1137,12 +1138,12 @@
     invoke-virtual {v0}, Lcom/google/android/material/internal/NavigationMenuItemView;->recycle()V
 
     .line 543
-    :cond_0
+    :cond_b
     return-void
 .end method
 
 .method public restoreInstanceState(Landroid/os/Bundle;)V
-    .locals 8
+    .registers 10
     .param p1, "state"    # Landroid/os/Bundle;
 
     .line 670
@@ -1156,7 +1157,7 @@
 
     .line 671
     .local v0, "checkedItem":I
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_3c
 
     .line 672
     const/4 v2, 0x1
@@ -1174,8 +1175,8 @@
     move-result v3
 
     .local v3, "size":I
-    :goto_0
-    if-ge v2, v3, :cond_1
+    :goto_13
+    if-ge v2, v3, :cond_37
 
     .line 674
     iget-object v4, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->items:Ljava/util/ArrayList;
@@ -1190,7 +1191,7 @@
     .local v4, "item":Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuItem;
     instance-of v5, v4, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuTextItem;
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_34
 
     .line 676
     move-object v5, v4
@@ -1203,40 +1204,40 @@
 
     .line 677
     .local v5, "menuItem":Landroidx/appcompat/view/menu/MenuItemImpl;
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_34
 
     invoke-virtual {v5}, Landroidx/appcompat/view/menu/MenuItemImpl;->getItemId()I
 
     move-result v6
 
-    if-ne v6, v0, :cond_0
+    if-ne v6, v0, :cond_34
 
     .line 678
     invoke-virtual {p0, v5}, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->setCheckedItem(Landroidx/appcompat/view/menu/MenuItemImpl;)V
 
     .line 679
-    goto :goto_1
+    goto :goto_37
 
     .line 673
     .end local v4    # "item":Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuItem;
     .end local v5    # "menuItem":Landroidx/appcompat/view/menu/MenuItemImpl;
-    :cond_0
+    :cond_34
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_13
 
     .line 683
     .end local v2    # "i":I
     .end local v3    # "size":I
-    :cond_1
-    :goto_1
+    :cond_37
+    :goto_37
     iput-boolean v1, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->updateSuspended:Z
 
     .line 684
     invoke-direct {p0}, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->prepareMenuItems()V
 
     .line 687
-    :cond_2
+    :cond_3c
     nop
 
     .line 688
@@ -1248,7 +1249,7 @@
 
     .line 689
     .local v1, "actionViewStates":Landroid/util/SparseArray;, "Landroid/util/SparseArray<Lcom/google/android/material/internal/ParcelableSparseArray;>;"
-    if-eqz v1, :cond_7
+    if-eqz v1, :cond_7f
 
     .line 690
     const/4 v2, 0x0
@@ -1261,8 +1262,8 @@
     move-result v3
 
     .restart local v3    # "size":I
-    :goto_2
-    if-ge v2, v3, :cond_7
+    :goto_4c
+    if-ge v2, v3, :cond_7f
 
     .line 691
     iget-object v4, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->items:Ljava/util/ArrayList;
@@ -1277,13 +1278,13 @@
     .local v4, "navigationMenuItem":Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuItem;
     instance-of v5, v4, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuTextItem;
 
-    if-nez v5, :cond_3
+    if-nez v5, :cond_5b
 
     .line 693
-    goto :goto_3
+    goto :goto_7c
 
     .line 695
-    :cond_3
+    :cond_5b
     move-object v5, v4
 
     check-cast v5, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuTextItem;
@@ -1294,26 +1295,26 @@
 
     .line 696
     .local v5, "item":Landroidx/appcompat/view/menu/MenuItemImpl;
-    if-nez v5, :cond_4
+    if-nez v5, :cond_65
 
     .line 697
-    goto :goto_3
+    goto :goto_7c
 
     .line 699
-    :cond_4
+    :cond_65
     invoke-virtual {v5}, Landroidx/appcompat/view/menu/MenuItemImpl;->getActionView()Landroid/view/View;
 
     move-result-object v6
 
     .line 700
     .local v6, "actionView":Landroid/view/View;
-    if-nez v6, :cond_5
+    if-nez v6, :cond_6c
 
     .line 701
-    goto :goto_3
+    goto :goto_7c
 
     .line 703
-    :cond_5
+    :cond_6c
     invoke-virtual {v5}, Landroidx/appcompat/view/menu/MenuItemImpl;->getItemId()I
 
     move-result v7
@@ -1326,13 +1327,13 @@
 
     .line 704
     .local v7, "container":Lcom/google/android/material/internal/ParcelableSparseArray;
-    if-nez v7, :cond_6
+    if-nez v7, :cond_79
 
     .line 705
-    goto :goto_3
+    goto :goto_7c
 
     .line 707
-    :cond_6
+    :cond_79
     invoke-virtual {v6, v7}, Landroid/view/View;->restoreHierarchyState(Landroid/util/SparseArray;)V
 
     .line 690
@@ -1340,41 +1341,41 @@
     .end local v5    # "item":Landroidx/appcompat/view/menu/MenuItemImpl;
     .end local v6    # "actionView":Landroid/view/View;
     .end local v7    # "container":Lcom/google/android/material/internal/ParcelableSparseArray;
-    :goto_3
+    :goto_7c
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_2
+    goto :goto_4c
 
     .line 710
     .end local v2    # "i":I
     .end local v3    # "size":I
-    :cond_7
+    :cond_7f
     return-void
 .end method
 
 .method public setCheckedItem(Landroidx/appcompat/view/menu/MenuItemImpl;)V
-    .locals 2
+    .registers 4
     .param p1, "checkedItem"    # Landroidx/appcompat/view/menu/MenuItemImpl;
 
     .line 631
     iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->checkedItem:Landroidx/appcompat/view/menu/MenuItemImpl;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_a
 
     invoke-virtual {p1}, Landroidx/appcompat/view/menu/MenuItemImpl;->isCheckable()Z
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_b
 
-    :cond_0
-    goto :goto_0
+    :cond_a
+    goto :goto_1c
 
     .line 634
-    :cond_1
+    :cond_b
     iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->checkedItem:Landroidx/appcompat/view/menu/MenuItemImpl;
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_15
 
     .line 635
     iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->checkedItem:Landroidx/appcompat/view/menu/MenuItemImpl;
@@ -1384,7 +1385,7 @@
     invoke-virtual {v0, v1}, Landroidx/appcompat/view/menu/MenuItemImpl;->setChecked(Z)Landroid/view/MenuItem;
 
     .line 637
-    :cond_2
+    :cond_15
     iput-object p1, p0, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->checkedItem:Landroidx/appcompat/view/menu/MenuItemImpl;
 
     .line 638
@@ -1396,12 +1397,12 @@
     return-void
 
     .line 632
-    :goto_0
+    :goto_1c
     return-void
 .end method
 
 .method public setUpdateSuspended(Z)V
-    .locals 0
+    .registers 2
     .param p1, "updateSuspended"    # Z
 
     .line 713
@@ -1412,7 +1413,7 @@
 .end method
 
 .method public update()V
-    .locals 0
+    .registers 1
 
     .line 546
     invoke-direct {p0}, Lcom/google/android/material/internal/NavigationMenuPresenter$NavigationMenuAdapter;->prepareMenuItems()V

@@ -27,7 +27,7 @@
 
 # direct methods
 .method constructor <init>([I[Ljava/lang/String;Ljava/lang/String;)V
-    .locals 0
+    .registers 4
 
     .line 105
     iput-object p1, p0, Lcom/winlator/box64/Box64PresetManager$1;->val$index:[I
@@ -44,7 +44,7 @@
 
 # virtual methods
 .method public hasNext()Z
-    .locals 3
+    .registers 4
 
     .line 108
     iget-object v0, p0, Lcom/winlator/box64/Box64PresetManager$1;->val$index:[I
@@ -57,7 +57,7 @@
 
     array-length v2, v2
 
-    if-ge v0, v2, :cond_0
+    if-ge v0, v2, :cond_13
 
     iget-object v0, p0, Lcom/winlator/box64/Box64PresetManager$1;->val$customPresetsStr:Ljava/lang/String;
 
@@ -65,16 +65,16 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_13
 
     const/4 v1, 0x1
 
-    :cond_0
+    :cond_13
     return v1
 .end method
 
 .method public bridge synthetic next()Ljava/lang/Object;
-    .locals 1
+    .registers 2
 
     .line 105
     invoke-virtual {p0}, Lcom/winlator/box64/Box64PresetManager$1;->next()[Ljava/lang/String;
@@ -85,7 +85,7 @@
 .end method
 
 .method public next()[Ljava/lang/String;
-    .locals 5
+    .registers 6
 
     .line 113
     iget-object v0, p0, Lcom/winlator/box64/Box64PresetManager$1;->val$customPresets:[Ljava/lang/String;

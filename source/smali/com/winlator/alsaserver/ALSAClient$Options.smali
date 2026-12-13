@@ -24,7 +24,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 41
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -48,23 +48,23 @@
 .end method
 
 .method public static fromKeyValueSet(Lcom/winlator/core/KeyValueSet;)Lcom/winlator/alsaserver/ALSAClient$Options;
-    .locals 6
+    .registers 7
     .param p0, "config"    # Lcom/winlator/core/KeyValueSet;
 
     .line 47
-    if-eqz p0, :cond_0
+    if-eqz p0, :cond_8
 
     invoke-virtual {p0}, Lcom/winlator/core/KeyValueSet;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_9
 
-    :cond_0
-    goto :goto_3
+    :cond_8
+    goto :goto_61
 
     .line 48
-    :cond_1
+    :cond_9
     new-instance v0, Lcom/winlator/alsaserver/ALSAClient$Options;
 
     invoke-direct {v0}, Lcom/winlator/alsaserver/ALSAClient$Options;-><init>()V
@@ -87,80 +87,80 @@
 
     const/4 v5, 0x2
 
-    packed-switch v2, :pswitch_data_0
+    packed-switch v2, :pswitch_data_68
 
-    :cond_2
-    goto :goto_0
+    :cond_1e
+    goto :goto_3d
 
-    :pswitch_0
+    :pswitch_1f
     const-string v2, "2"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_1e
 
     move v1, v5
 
-    goto :goto_1
+    goto :goto_3e
 
-    :pswitch_1
+    :pswitch_29
     const-string v2, "1"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_1e
 
     move v1, v4
 
-    goto :goto_1
+    goto :goto_3e
 
-    :pswitch_2
+    :pswitch_33
     const-string v2, "0"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_1e
 
     move v1, v3
 
-    goto :goto_1
+    goto :goto_3e
 
-    :goto_0
+    :goto_3d
     const/4 v1, -0x1
 
-    :goto_1
-    packed-switch v1, :pswitch_data_1
+    :goto_3e
+    packed-switch v1, :pswitch_data_72
 
-    goto :goto_2
+    goto :goto_4b
 
     .line 57
-    :pswitch_3
+    :pswitch_42
     iput-byte v5, v0, Lcom/winlator/alsaserver/ALSAClient$Options;->performanceMode:B
 
-    goto :goto_2
+    goto :goto_4b
 
     .line 54
-    :pswitch_4
+    :pswitch_45
     iput-byte v4, v0, Lcom/winlator/alsaserver/ALSAClient$Options;->performanceMode:B
 
     .line 55
-    goto :goto_2
+    goto :goto_4b
 
     .line 51
-    :pswitch_5
+    :pswitch_48
     iput-byte v3, v0, Lcom/winlator/alsaserver/ALSAClient$Options;->performanceMode:B
 
     .line 52
     nop
 
     .line 61
-    :goto_2
+    :goto_4b
     const-string v1, "volume"
 
     const/high16 v2, 0x3f800000    # 1.0f
@@ -189,7 +189,7 @@
 
     .line 47
     .end local v0    # "options":Lcom/winlator/alsaserver/ALSAClient$Options;
-    :goto_3
+    :goto_61
     new-instance v0, Lcom/winlator/alsaserver/ALSAClient$Options;
 
     invoke-direct {v0}, Lcom/winlator/alsaserver/ALSAClient$Options;-><init>()V
@@ -198,17 +198,17 @@
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_68
     .packed-switch 0x30
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_33
+        :pswitch_29
+        :pswitch_1f
     .end packed-switch
 
-    :pswitch_data_1
+    :pswitch_data_72
     .packed-switch 0x0
-        :pswitch_5
-        :pswitch_4
-        :pswitch_3
+        :pswitch_48
+        :pswitch_45
+        :pswitch_42
     .end packed-switch
 .end method

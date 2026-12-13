@@ -12,10 +12,10 @@
         </LinearLayout>
         <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
             <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
-                <com.google.android.material.progressindicator.CircularProgressIndicator android:layout_gravity="center" android:id="@id/CircularProgressIndicator" android:layout_width="wrap_content" android:layout_height="wrap_content" app:indicatorColor="?colorAccent" app:indicatorSize="120.0dip" app:trackColor="#ffbdbdbd" app:trackThickness="16.0dip" />
+                <com.google.android.material.progressindicator.CircularProgressIndicator android:layout_gravity="center" android:id="@id/CircularProgressIndicator" android:layout_width="wrap_content" android:layout_height="wrap_content" app:indicatorColor="?colorAccent" app:indicatorSize="120.0dip" app:trackColor="#ffdedede" app:trackThickness="16.0dip" />
                 <TextView android:textSize="18.0dip" android:layout_gravity="center" android:id="@id/TVUsedSpace" android:layout_width="wrap_content" android:layout_height="wrap_content" />
             </FrameLayout>
-            <TextView android:textSize="12.0dip" android:textColor="#ffbdbdbd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="@string/estimated_used_space" />
+            <TextView android:textSize="12.0dip" android:textColor="?colorPrimaryVariant" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="@string/estimated_used_space" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

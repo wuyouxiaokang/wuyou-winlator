@@ -24,7 +24,7 @@
 
 # direct methods
 .method private constructor <init>()V
-    .locals 3
+    .registers 4
 
     .line 49
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -57,7 +57,7 @@
 .end method
 
 .method private cancelSnackbarLocked(Lcom/google/android/material/snackbar/SnackbarManager$SnackbarRecord;I)Z
-    .locals 2
+    .registers 5
     .param p1, "record"    # Lcom/google/android/material/snackbar/SnackbarManager$SnackbarRecord;
     .param p2, "event"    # I
 
@@ -72,7 +72,7 @@
 
     .line 206
     .local v0, "callback":Lcom/google/android/material/snackbar/SnackbarManager$Callback;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 208
     iget-object v1, p0, Lcom/google/android/material/snackbar/SnackbarManager;->handler:Landroid/os/Handler;
@@ -88,19 +88,19 @@
     return v1
 
     .line 212
-    :cond_0
+    :cond_14
     const/4 v1, 0x0
 
     return v1
 .end method
 
 .method static getInstance()Lcom/google/android/material/snackbar/SnackbarManager;
-    .locals 1
+    .registers 1
 
     .line 37
     sget-object v0, Lcom/google/android/material/snackbar/SnackbarManager;->snackbarManager:Lcom/google/android/material/snackbar/SnackbarManager;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_b
 
     .line 38
     new-instance v0, Lcom/google/android/material/snackbar/SnackbarManager;
@@ -110,14 +110,14 @@
     sput-object v0, Lcom/google/android/material/snackbar/SnackbarManager;->snackbarManager:Lcom/google/android/material/snackbar/SnackbarManager;
 
     .line 40
-    :cond_0
+    :cond_b
     sget-object v0, Lcom/google/android/material/snackbar/SnackbarManager;->snackbarManager:Lcom/google/android/material/snackbar/SnackbarManager;
 
     return-object v0
 .end method
 
 .method private isCurrentSnackbarLocked(Lcom/google/android/material/snackbar/SnackbarManager$Callback;)Z
-    .locals 1
+    .registers 3
     .param p1, "callback"    # Lcom/google/android/material/snackbar/SnackbarManager$Callback;
 
     .line 216
@@ -129,7 +129,7 @@
 
 # virtual methods
 .method handleTimeout(Lcom/google/android/material/snackbar/SnackbarManager$SnackbarRecord;)V
-    .locals 2
+    .registers 4
     .param p1, "record"    # Lcom/google/android/material/snackbar/SnackbarManager$SnackbarRecord;
 
     .line 240
@@ -138,37 +138,37 @@
     monitor-enter v0
 
     .line 241
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_7
 
-    if-nez p1, :cond_1
+    if-nez p1, :cond_b
 
     .line 242
-    :cond_0
+    :cond_7
     const/4 v1, 0x2
 
-    :try_start_0
+    :try_start_8
     invoke-direct {p0, p1, v1}, Lcom/google/android/material/snackbar/SnackbarManager;->cancelSnackbarLocked(Lcom/google/android/material/snackbar/SnackbarManager$SnackbarRecord;I)Z
 
     .line 244
-    :cond_1
+    :cond_b
     monitor-exit v0
 
     .line 245
     return-void
 
     .line 244
-    :catchall_0
+    :catchall_d
     move-exception v1
 
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_f
+    .catchall {:try_start_8 .. :try_end_f} :catchall_d
 
     throw v1
 .end method
 
 .method public pauseTimeout(Lcom/google/android/material/snackbar/SnackbarManager$Callback;)V
-    .locals 2
+    .registers 4
     .param p1, "callback"    # Lcom/google/android/material/snackbar/SnackbarManager$Callback;
 
     .line 145
@@ -177,14 +177,14 @@
     monitor-enter v0
 
     .line 146
-    :try_start_0
+    :try_start_3
     invoke-direct {p0, p1}, Lcom/google/android/material/snackbar/SnackbarManager;->isCurrentSnackbarLocked(Lcom/google/android/material/snackbar/SnackbarManager$Callback;)Z
 
     move-result v1
 
     nop
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_e
 
     .line 150
     monitor-exit v0
@@ -193,13 +193,13 @@
     return-void
 
     .line 150
-    :catchall_0
+    :catchall_c
     move-exception v1
 
-    goto :goto_0
+    goto :goto_10
 
     .line 146
-    :cond_0
+    :cond_e
     const/4 v1, 0x0
 
     .end local p1    # "callback":Lcom/google/android/material/snackbar/SnackbarManager$Callback;
@@ -207,16 +207,16 @@
 
     .line 150
     .restart local p1    # "callback":Lcom/google/android/material/snackbar/SnackbarManager$Callback;
-    :goto_0
+    :goto_10
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_11
+    .catchall {:try_start_3 .. :try_end_11} :catchall_c
 
     throw v1
 .end method
 
 .method public restoreTimeoutIfPaused(Lcom/google/android/material/snackbar/SnackbarManager$Callback;)V
-    .locals 2
+    .registers 4
     .param p1, "callback"    # Lcom/google/android/material/snackbar/SnackbarManager$Callback;
 
     .line 154
@@ -225,14 +225,14 @@
     monitor-enter v0
 
     .line 155
-    :try_start_0
+    :try_start_3
     invoke-direct {p0, p1}, Lcom/google/android/material/snackbar/SnackbarManager;->isCurrentSnackbarLocked(Lcom/google/android/material/snackbar/SnackbarManager$Callback;)Z
 
     move-result v1
 
     nop
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_e
 
     .line 159
     monitor-exit v0
@@ -241,13 +241,13 @@
     return-void
 
     .line 159
-    :catchall_0
+    :catchall_c
     move-exception v1
 
-    goto :goto_0
+    goto :goto_10
 
     .line 155
-    :cond_0
+    :cond_e
     const/4 v1, 0x0
 
     .end local p1    # "callback":Lcom/google/android/material/snackbar/SnackbarManager$Callback;
@@ -255,10 +255,10 @@
 
     .line 159
     .restart local p1    # "callback":Lcom/google/android/material/snackbar/SnackbarManager$Callback;
-    :goto_0
+    :goto_10
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_11
+    .catchall {:try_start_3 .. :try_end_11} :catchall_c
 
     throw v1
 .end method

@@ -49,7 +49,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 53
     const/4 v0, 0x1
@@ -60,7 +60,7 @@
 .end method
 
 .method constructor <init>(Lcom/google/android/material/button/MaterialButton;Lcom/google/android/material/shape/ShapeAppearanceModel;)V
-    .locals 1
+    .registers 4
     .param p1, "button"    # Lcom/google/android/material/button/MaterialButton;
     .param p2, "shapeAppearanceModel"    # Lcom/google/android/material/shape/ShapeAppearanceModel;
 
@@ -89,7 +89,7 @@
 .end method
 
 .method private createBackground()Landroid/graphics/drawable/Drawable;
-    .locals 9
+    .registers 10
 
     .line 203
     const/4 v0, 0x1
@@ -124,7 +124,7 @@
     .line 207
     iget-object v5, p0, Lcom/google/android/material/button/MaterialButtonHelper;->backgroundTintMode:Landroid/graphics/PorterDuff$Mode;
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_21
 
     .line 208
     iget-object v5, p0, Lcom/google/android/material/button/MaterialButtonHelper;->backgroundTintMode:Landroid/graphics/PorterDuff$Mode;
@@ -132,7 +132,7 @@
     invoke-static {v3, v5}, Landroidx/core/graphics/drawable/DrawableCompat;->setTintMode(Landroid/graphics/drawable/Drawable;Landroid/graphics/PorterDuff$Mode;)V
 
     .line 210
-    :cond_0
+    :cond_21
     iget v5, p0, Lcom/google/android/material/button/MaterialButtonHelper;->strokeWidth:I
 
     int-to-float v5, v5
@@ -159,7 +159,7 @@
 
     iget-boolean v7, p0, Lcom/google/android/material/button/MaterialButtonHelper;->shouldDrawSurfaceColorStroke:Z
 
-    if-eqz v7, :cond_1
+    if-eqz v7, :cond_43
 
     iget-object v7, p0, Lcom/google/android/material/button/MaterialButtonHelper;->materialButton:Lcom/google/android/material/button/MaterialButton;
 
@@ -170,19 +170,19 @@
 
     move-result v7
 
-    goto :goto_0
+    goto :goto_44
 
-    :cond_1
+    :cond_43
     move v7, v2
 
     .line 215
-    :goto_0
+    :goto_44
     invoke-virtual {v5, v6, v7}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setStroke(FI)V
 
     .line 221
     sget-boolean v6, Lcom/google/android/material/button/MaterialButtonHelper;->IS_LOLLIPOP:Z
 
-    if-eqz v6, :cond_2
+    if-eqz v6, :cond_7b
 
     .line 222
     new-instance v6, Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -237,7 +237,7 @@
     return-object v0
 
     .line 233
-    :cond_2
+    :cond_7b
     new-instance v6, Lcom/google/android/material/ripple/RippleDrawableCompat;
 
     iget-object v7, p0, Lcom/google/android/material/button/MaterialButtonHelper;->shapeAppearanceModel:Lcom/google/android/material/shape/ShapeAppearanceModel;
@@ -289,13 +289,13 @@
 .end method
 
 .method private getMaterialShapeDrawable(Z)Lcom/google/android/material/shape/MaterialShapeDrawable;
-    .locals 3
+    .registers 5
     .param p1, "getSurfaceColorStrokeDrawable"    # Z
 
     .line 328
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->rippleDrawable:Landroid/graphics/drawable/LayerDrawable;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_34
 
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->rippleDrawable:Landroid/graphics/drawable/LayerDrawable;
 
@@ -303,12 +303,12 @@
 
     move-result v0
 
-    if-lez v0, :cond_1
+    if-lez v0, :cond_34
 
     .line 329
     sget-boolean v0, Lcom/google/android/material/button/MaterialButtonHelper;->IS_LOLLIPOP:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_29
 
     .line 330
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->rippleDrawable:Landroid/graphics/drawable/LayerDrawable;
@@ -348,7 +348,7 @@
     .line 335
     .end local v0    # "insetDrawable":Landroid/graphics/drawable/InsetDrawable;
     .end local v1    # "layerDrawable":Landroid/graphics/drawable/LayerDrawable;
-    :cond_0
+    :cond_29
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->rippleDrawable:Landroid/graphics/drawable/LayerDrawable;
 
     .line 336
@@ -364,14 +364,14 @@
     return-object v0
 
     .line 340
-    :cond_1
+    :cond_34
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method private getSurfaceColorStrokeDrawable()Lcom/google/android/material/shape/MaterialShapeDrawable;
-    .locals 1
+    .registers 2
 
     .line 358
     const/4 v0, 0x1
@@ -384,7 +384,7 @@
 .end method
 
 .method private setVerticalInsets(II)V
-    .locals 9
+    .registers 12
     .param p1, "newInsetTop"    # I
     .param p2, "newInsetBottom"    # I
 
@@ -437,13 +437,13 @@
     .line 419
     iget-boolean v6, p0, Lcom/google/android/material/button/MaterialButtonHelper;->backgroundOverwritten:Z
 
-    if-nez v6, :cond_0
+    if-nez v6, :cond_27
 
     .line 420
     invoke-direct {p0}, Lcom/google/android/material/button/MaterialButtonHelper;->updateBackground()V
 
     .line 423
-    :cond_0
+    :cond_27
     iget-object v6, p0, Lcom/google/android/material/button/MaterialButtonHelper;->materialButton:Lcom/google/android/material/button/MaterialButton;
 
     add-int v7, v1, p1
@@ -461,7 +461,7 @@
 .end method
 
 .method private updateBackground()V
-    .locals 2
+    .registers 3
 
     .line 137
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->materialButton:Lcom/google/android/material/button/MaterialButton;
@@ -479,7 +479,7 @@
 
     .line 139
     .local v0, "materialShapeDrawable":Lcom/google/android/material/shape/MaterialShapeDrawable;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_15
 
     .line 140
     iget v1, p0, Lcom/google/android/material/button/MaterialButtonHelper;->elevation:I
@@ -489,12 +489,12 @@
     invoke-virtual {v0, v1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setElevation(F)V
 
     .line 142
-    :cond_0
+    :cond_15
     return-void
 .end method
 
 .method private updateButtonShape(Lcom/google/android/material/shape/ShapeAppearanceModel;)V
-    .locals 1
+    .registers 3
     .param p1, "shapeAppearanceModel"    # Lcom/google/android/material/shape/ShapeAppearanceModel;
 
     .line 362
@@ -502,7 +502,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_d
 
     .line 363
     invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButtonHelper;->getMaterialShapeDrawable()Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -512,12 +512,12 @@
     invoke-virtual {v0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setShapeAppearanceModel(Lcom/google/android/material/shape/ShapeAppearanceModel;)V
 
     .line 365
-    :cond_0
+    :cond_d
     invoke-direct {p0}, Lcom/google/android/material/button/MaterialButtonHelper;->getSurfaceColorStrokeDrawable()Lcom/google/android/material/shape/MaterialShapeDrawable;
 
     move-result-object v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1a
 
     .line 366
     invoke-direct {p0}, Lcom/google/android/material/button/MaterialButtonHelper;->getSurfaceColorStrokeDrawable()Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -527,12 +527,12 @@
     invoke-virtual {v0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setShapeAppearanceModel(Lcom/google/android/material/shape/ShapeAppearanceModel;)V
 
     .line 368
-    :cond_1
+    :cond_1a
     invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButtonHelper;->getMaskDrawable()Lcom/google/android/material/shape/Shapeable;
 
     move-result-object v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_27
 
     .line 369
     invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButtonHelper;->getMaskDrawable()Lcom/google/android/material/shape/Shapeable;
@@ -542,12 +542,12 @@
     invoke-interface {v0, p1}, Lcom/google/android/material/shape/Shapeable;->setShapeAppearanceModel(Lcom/google/android/material/shape/ShapeAppearanceModel;)V
 
     .line 371
-    :cond_2
+    :cond_27
     return-void
 .end method
 
 .method private updateStroke()V
-    .locals 5
+    .registers 6
 
     .line 297
     invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButtonHelper;->getMaterialShapeDrawable()Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -562,7 +562,7 @@
 
     .line 299
     .local v1, "surfaceColorStrokeDrawable":Lcom/google/android/material/shape/MaterialShapeDrawable;
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_28
 
     .line 300
     iget v2, p0, Lcom/google/android/material/button/MaterialButtonHelper;->strokeWidth:I
@@ -574,7 +574,7 @@
     invoke-virtual {v0, v2, v3}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setStroke(FLandroid/content/res/ColorStateList;)V
 
     .line 301
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_28
 
     .line 302
     iget v2, p0, Lcom/google/android/material/button/MaterialButtonHelper;->strokeWidth:I
@@ -583,7 +583,7 @@
 
     iget-boolean v3, p0, Lcom/google/android/material/button/MaterialButtonHelper;->shouldDrawSurfaceColorStroke:Z
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_24
 
     iget-object v3, p0, Lcom/google/android/material/button/MaterialButtonHelper;->materialButton:Lcom/google/android/material/button/MaterialButton;
 
@@ -594,22 +594,22 @@
 
     move-result v3
 
-    goto :goto_0
+    goto :goto_25
 
-    :cond_0
+    :cond_24
     const/4 v3, 0x0
 
     .line 302
-    :goto_0
+    :goto_25
     invoke-virtual {v1, v2, v3}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setStroke(FI)V
 
     .line 309
-    :cond_1
+    :cond_28
     return-void
 .end method
 
 .method private wrapDrawableWithInset(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/InsetDrawable;
-    .locals 7
+    .registers 9
     .param p1, "drawable"    # Landroid/graphics/drawable/Drawable;
 
     .line 163
@@ -635,7 +635,7 @@
 
 # virtual methods
 .method getCornerRadius()I
-    .locals 1
+    .registers 2
 
     .line 323
     iget v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->cornerRadius:I
@@ -644,7 +644,7 @@
 .end method
 
 .method public getInsetBottom()I
-    .locals 1
+    .registers 2
 
     .line 402
     iget v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->insetBottom:I
@@ -653,7 +653,7 @@
 .end method
 
 .method public getInsetTop()I
-    .locals 1
+    .registers 2
 
     .line 432
     iget v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->insetTop:I
@@ -662,12 +662,12 @@
 .end method
 
 .method public getMaskDrawable()Lcom/google/android/material/shape/Shapeable;
-    .locals 3
+    .registers 4
 
     .line 375
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->rippleDrawable:Landroid/graphics/drawable/LayerDrawable;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_28
 
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->rippleDrawable:Landroid/graphics/drawable/LayerDrawable;
 
@@ -677,7 +677,7 @@
 
     const/4 v1, 0x1
 
-    if-le v0, v1, :cond_1
+    if-le v0, v1, :cond_28
 
     .line 376
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->rippleDrawable:Landroid/graphics/drawable/LayerDrawable;
@@ -688,7 +688,7 @@
 
     const/4 v2, 0x2
 
-    if-le v0, v2, :cond_0
+    if-le v0, v2, :cond_1f
 
     .line 378
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->rippleDrawable:Landroid/graphics/drawable/LayerDrawable;
@@ -702,7 +702,7 @@
     return-object v0
 
     .line 381
-    :cond_0
+    :cond_1f
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->rippleDrawable:Landroid/graphics/drawable/LayerDrawable;
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/LayerDrawable;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -714,14 +714,14 @@
     return-object v0
 
     .line 384
-    :cond_1
+    :cond_28
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method getMaterialShapeDrawable()Lcom/google/android/material/shape/MaterialShapeDrawable;
-    .locals 1
+    .registers 2
 
     .line 345
     const/4 v0, 0x0
@@ -734,7 +734,7 @@
 .end method
 
 .method getRippleColor()Landroid/content/res/ColorStateList;
-    .locals 1
+    .registers 2
 
     .line 270
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->rippleColor:Landroid/content/res/ColorStateList;
@@ -743,7 +743,7 @@
 .end method
 
 .method getShapeAppearanceModel()Lcom/google/android/material/shape/ShapeAppearanceModel;
-    .locals 1
+    .registers 2
 
     .line 394
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->shapeAppearanceModel:Lcom/google/android/material/shape/ShapeAppearanceModel;
@@ -752,7 +752,7 @@
 .end method
 
 .method getStrokeColor()Landroid/content/res/ColorStateList;
-    .locals 1
+    .registers 2
 
     .line 282
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->strokeColor:Landroid/content/res/ColorStateList;
@@ -761,7 +761,7 @@
 .end method
 
 .method getStrokeWidth()I
-    .locals 1
+    .registers 2
 
     .line 293
     iget v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->strokeWidth:I
@@ -770,7 +770,7 @@
 .end method
 
 .method getSupportBackgroundTintList()Landroid/content/res/ColorStateList;
-    .locals 1
+    .registers 2
 
     .line 176
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->backgroundTint:Landroid/content/res/ColorStateList;
@@ -779,7 +779,7 @@
 .end method
 
 .method getSupportBackgroundTintMode()Landroid/graphics/PorterDuff$Mode;
-    .locals 1
+    .registers 2
 
     .line 189
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->backgroundTintMode:Landroid/graphics/PorterDuff$Mode;
@@ -788,7 +788,7 @@
 .end method
 
 .method isBackgroundOverwritten()Z
-    .locals 1
+    .registers 2
 
     .line 158
     iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->backgroundOverwritten:Z
@@ -797,7 +797,7 @@
 .end method
 
 .method isCheckable()Z
-    .locals 1
+    .registers 2
 
     .line 353
     iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->checkable:Z
@@ -806,7 +806,7 @@
 .end method
 
 .method loadFromAttributes(Landroid/content/res/TypedArray;)V
-    .locals 9
+    .registers 11
     .param p1, "attributes"    # Landroid/content/res/TypedArray;
 
     .line 83
@@ -858,7 +858,7 @@
 
     const/4 v2, -0x1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_41
 
     .line 92
     sget v0, Lcom/google/android/material/R$styleable;->MaterialButton_cornerRadius:I
@@ -888,7 +888,7 @@
     iput-boolean v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->cornerRadiusSet:Z
 
     .line 97
-    :cond_0
+    :cond_41
     sget v0, Lcom/google/android/material/R$styleable;->MaterialButton_strokeWidth:I
 
     invoke-virtual {p1, v0, v1}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
@@ -1022,19 +1022,19 @@
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_b5
 
     .line 123
     invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButtonHelper;->setBackgroundOverwritten()V
 
-    goto :goto_0
+    goto :goto_b8
 
     .line 125
-    :cond_1
+    :cond_b5
     invoke-direct {p0}, Lcom/google/android/material/button/MaterialButtonHelper;->updateBackground()V
 
     .line 128
-    :goto_0
+    :goto_b8
     iget-object v4, p0, Lcom/google/android/material/button/MaterialButtonHelper;->materialButton:Lcom/google/android/material/button/MaterialButton;
 
     iget v5, p0, Lcom/google/android/material/button/MaterialButtonHelper;->insetLeft:I
@@ -1060,7 +1060,7 @@
 .end method
 
 .method setBackgroundColor(I)V
-    .locals 1
+    .registers 3
     .param p1, "color"    # I
 
     .line 250
@@ -1068,7 +1068,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_d
 
     .line 251
     invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButtonHelper;->getMaterialShapeDrawable()Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -1078,12 +1078,12 @@
     invoke-virtual {v0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setTint(I)V
 
     .line 253
-    :cond_0
+    :cond_d
     return-void
 .end method
 
 .method setBackgroundOverwritten()V
-    .locals 2
+    .registers 3
 
     .line 150
     const/4 v0, 0x1
@@ -1109,7 +1109,7 @@
 .end method
 
 .method setCheckable(Z)V
-    .locals 0
+    .registers 2
     .param p1, "checkable"    # Z
 
     .line 349
@@ -1120,20 +1120,20 @@
 .end method
 
 .method setCornerRadius(I)V
-    .locals 2
+    .registers 4
     .param p1, "cornerRadius"    # I
 
     .line 314
     iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->cornerRadiusSet:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_8
 
     iget v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->cornerRadius:I
 
-    if-eq v0, p1, :cond_1
+    if-eq v0, p1, :cond_17
 
     .line 315
-    :cond_0
+    :cond_8
     iput p1, p0, Lcom/google/android/material/button/MaterialButtonHelper;->cornerRadius:I
 
     .line 316
@@ -1153,12 +1153,12 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/button/MaterialButtonHelper;->setShapeAppearanceModel(Lcom/google/android/material/shape/ShapeAppearanceModel;)V
 
     .line 320
-    :cond_1
+    :cond_17
     return-void
 .end method
 
 .method public setInsetBottom(I)V
-    .locals 1
+    .registers 3
     .param p1, "newInsetBottom"    # I
 
     .line 398
@@ -1171,7 +1171,7 @@
 .end method
 
 .method public setInsetTop(I)V
-    .locals 1
+    .registers 3
     .param p1, "newInsetTop"    # I
 
     .line 406
@@ -1184,13 +1184,13 @@
 .end method
 
 .method setRippleColor(Landroid/content/res/ColorStateList;)V
-    .locals 2
+    .registers 4
     .param p1, "rippleColor"    # Landroid/content/res/ColorStateList;
 
     .line 256
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->rippleColor:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_1
+    if-eq v0, p1, :cond_41
 
     .line 257
     iput-object p1, p0, Lcom/google/android/material/button/MaterialButtonHelper;->rippleColor:Landroid/content/res/ColorStateList;
@@ -1198,7 +1198,7 @@
     .line 258
     sget-boolean v0, Lcom/google/android/material/button/MaterialButtonHelper;->IS_LOLLIPOP:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_24
 
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->materialButton:Lcom/google/android/material/button/MaterialButton;
 
@@ -1208,7 +1208,7 @@
 
     instance-of v0, v0, Landroid/graphics/drawable/RippleDrawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_24
 
     .line 259
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->materialButton:Lcom/google/android/material/button/MaterialButton;
@@ -1226,13 +1226,13 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/RippleDrawable;->setColor(Landroid/content/res/ColorStateList;)V
 
-    goto :goto_0
+    goto :goto_41
 
     .line 261
-    :cond_0
+    :cond_24
     sget-boolean v0, Lcom/google/android/material/button/MaterialButtonHelper;->IS_LOLLIPOP:Z
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_41
 
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->materialButton:Lcom/google/android/material/button/MaterialButton;
 
@@ -1242,7 +1242,7 @@
 
     instance-of v0, v0, Lcom/google/android/material/ripple/RippleDrawableCompat;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_41
 
     .line 262
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->materialButton:Lcom/google/android/material/button/MaterialButton;
@@ -1262,13 +1262,13 @@
     invoke-virtual {v0, v1}, Lcom/google/android/material/ripple/RippleDrawableCompat;->setTintList(Landroid/content/res/ColorStateList;)V
 
     .line 266
-    :cond_1
-    :goto_0
+    :cond_41
+    :goto_41
     return-void
 .end method
 
 .method setShapeAppearanceModel(Lcom/google/android/material/shape/ShapeAppearanceModel;)V
-    .locals 0
+    .registers 2
     .param p1, "shapeAppearanceModel"    # Lcom/google/android/material/shape/ShapeAppearanceModel;
 
     .line 388
@@ -1282,7 +1282,7 @@
 .end method
 
 .method setShouldDrawSurfaceColorStroke(Z)V
-    .locals 0
+    .registers 2
     .param p1, "shouldDrawSurfaceColorStroke"    # Z
 
     .line 193
@@ -1296,13 +1296,13 @@
 .end method
 
 .method setStrokeColor(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "strokeColor"    # Landroid/content/res/ColorStateList;
 
     .line 274
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->strokeColor:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_9
 
     .line 275
     iput-object p1, p0, Lcom/google/android/material/button/MaterialButtonHelper;->strokeColor:Landroid/content/res/ColorStateList;
@@ -1311,18 +1311,18 @@
     invoke-direct {p0}, Lcom/google/android/material/button/MaterialButtonHelper;->updateStroke()V
 
     .line 278
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method setStrokeWidth(I)V
-    .locals 1
+    .registers 3
     .param p1, "strokeWidth"    # I
 
     .line 286
     iget v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->strokeWidth:I
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_9
 
     .line 287
     iput p1, p0, Lcom/google/android/material/button/MaterialButtonHelper;->strokeWidth:I
@@ -1331,18 +1331,18 @@
     invoke-direct {p0}, Lcom/google/android/material/button/MaterialButtonHelper;->updateStroke()V
 
     .line 290
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method setSupportBackgroundTintList(Landroid/content/res/ColorStateList;)V
-    .locals 2
+    .registers 4
     .param p1, "tintList"    # Landroid/content/res/ColorStateList;
 
     .line 167
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->backgroundTint:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_15
 
     .line 168
     iput-object p1, p0, Lcom/google/android/material/button/MaterialButtonHelper;->backgroundTint:Landroid/content/res/ColorStateList;
@@ -1352,7 +1352,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_15
 
     .line 170
     invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButtonHelper;->getMaterialShapeDrawable()Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -1364,18 +1364,18 @@
     invoke-static {v0, v1}, Landroidx/core/graphics/drawable/DrawableCompat;->setTintList(Landroid/graphics/drawable/Drawable;Landroid/content/res/ColorStateList;)V
 
     .line 173
-    :cond_0
+    :cond_15
     return-void
 .end method
 
 .method setSupportBackgroundTintMode(Landroid/graphics/PorterDuff$Mode;)V
-    .locals 2
+    .registers 4
     .param p1, "mode"    # Landroid/graphics/PorterDuff$Mode;
 
     .line 180
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->backgroundTintMode:Landroid/graphics/PorterDuff$Mode;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_19
 
     .line 181
     iput-object p1, p0, Lcom/google/android/material/button/MaterialButtonHelper;->backgroundTintMode:Landroid/graphics/PorterDuff$Mode;
@@ -1385,11 +1385,11 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_19
 
     iget-object v0, p0, Lcom/google/android/material/button/MaterialButtonHelper;->backgroundTintMode:Landroid/graphics/PorterDuff$Mode;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_19
 
     .line 183
     invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButtonHelper;->getMaterialShapeDrawable()Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -1401,6 +1401,6 @@
     invoke-static {v0, v1}, Landroidx/core/graphics/drawable/DrawableCompat;->setTintMode(Landroid/graphics/drawable/Drawable;Landroid/graphics/PorterDuff$Mode;)V
 
     .line 186
-    :cond_0
+    :cond_19
     return-void
 .end method

@@ -17,7 +17,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$aBRQubSAzGbJbseQpQoLThvxjgY(Landroidx/collection/ArrayMap;Landroid/content/Context;Ljava/lang/Thread;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/core/GPUHelper;->lambda$loadGPUInformation$0(Landroidx/collection/ArrayMap;Landroid/content/Context;Ljava/lang/Thread;)V
@@ -26,7 +26,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 3
+    .registers 3
 
     .line 31
     const/4 v0, 0x3
@@ -57,7 +57,7 @@
 .end method
 
 .method public static getAdrenoModelId(Landroid/content/Context;)S
-    .locals 2
+    .registers 3
     .param p0, "context"    # Landroid/content/Context;
 
     .line 127
@@ -83,7 +83,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1f
 
     const/4 v1, 0x1
 
@@ -95,19 +95,19 @@
 
     move-result v1
 
-    goto :goto_0
+    goto :goto_20
 
-    :cond_0
+    :cond_1f
     const/4 v1, 0x0
 
-    :goto_0
+    :goto_20
     int-to-short v1, v1
 
     return v1
 .end method
 
 .method public static glGetRenderer(Landroid/content/Context;)Ljava/lang/String;
-    .locals 4
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
 
     .line 100
@@ -131,12 +131,12 @@
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_13
 
     return-object v1
 
     .line 104
-    :cond_0
+    :cond_13
     invoke-static {p0}, Lcom/winlator/core/GPUHelper;->loadGPUInformation(Landroid/content/Context;)Landroidx/collection/ArrayMap;
 
     move-result-object v2
@@ -155,7 +155,7 @@
 .end method
 
 .method private static synthetic lambda$loadGPUInformation$0(Landroidx/collection/ArrayMap;Landroid/content/Context;Ljava/lang/Thread;)V
-    .locals 15
+    .registers 18
     .param p0, "gpuInfo"    # Landroidx/collection/ArrayMap;
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "thread"    # Ljava/lang/Thread;
@@ -173,7 +173,7 @@
 
     new-array v7, v4, [I
 
-    fill-array-data v7, :array_0
+    fill-array-data v7, :array_a0
 
     .line 54
     .local v7, "attribList":[I
@@ -356,7 +356,7 @@
     monitor-enter p2
 
     .line 86
-    :try_start_0
+    :try_start_98
     invoke-virtual/range {p2 .. p2}, Ljava/lang/Object;->notify()V
 
     .line 87
@@ -366,16 +366,16 @@
     return-void
 
     .line 87
-    :catchall_0
+    :catchall_9d
     move-exception v0
 
     monitor-exit p2
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_9f
+    .catchall {:try_start_98 .. :try_end_9f} :catchall_9d
 
     throw v0
 
-    :array_0
+    :array_a0
     .array-data 4
         0x3033
         0x1
@@ -394,7 +394,7 @@
 .end method
 
 .method private static loadGPUInformation(Landroid/content/Context;)Landroidx/collection/ArrayMap;
-    .locals 4
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
 
     .line 38
@@ -446,41 +446,41 @@
     monitor-enter v0
 
     .line 92
-    :try_start_0
+    :try_start_2c
     invoke-virtual {v0}, Ljava/lang/Object;->wait()V
-    :try_end_0
-    .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_2f
+    .catch Ljava/lang/InterruptedException; {:try_start_2c .. :try_end_2f} :catch_32
+    .catchall {:try_start_2c .. :try_end_2f} :catchall_30
 
     .line 94
-    :goto_0
-    goto :goto_1
+    :goto_2f
+    goto :goto_34
 
     .line 95
-    :catchall_0
+    :catchall_30
     move-exception v2
 
-    goto :goto_2
+    goto :goto_36
 
     .line 94
-    :catch_0
+    :catch_32
     move-exception v2
 
-    goto :goto_0
+    goto :goto_2f
 
     .line 95
-    :goto_1
-    :try_start_1
+    :goto_34
+    :try_start_34
     monitor-exit v0
 
     .line 96
     return-object v1
 
     .line 95
-    :goto_2
+    :goto_36
     monitor-exit v0
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_37
+    .catchall {:try_start_34 .. :try_end_37} :catchall_30
 
     throw v2
 .end method
@@ -497,7 +497,7 @@
 .end method
 
 .method public static vkMakeVersion(III)I
-    .locals 2
+    .registers 5
     .param p0, "major"    # I
     .param p1, "minor"    # I
     .param p2, "patch"    # I
@@ -515,7 +515,7 @@
 .end method
 
 .method public static vkMakeVersion(Ljava/lang/String;)I
-    .locals 8
+    .registers 9
     .param p0, "value"    # Ljava/lang/String;
 
     .line 132
@@ -539,17 +539,17 @@
 
     const/4 v3, 0x0
 
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_56
 
     .line 136
     const/4 v2, 0x1
 
-    :try_start_0
+    :try_start_12
     invoke-virtual {v1, v2}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
     move-result-object v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_23
 
     invoke-virtual {v1, v2}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
@@ -559,28 +559,28 @@
 
     move-result v4
 
-    goto :goto_0
+    goto :goto_24
 
     .line 142
-    :catch_0
+    :catch_21
     move-exception v2
 
-    goto :goto_3
+    goto :goto_54
 
     .line 136
-    :cond_0
+    :cond_23
     move v4, v3
 
     .line 137
     .local v4, "major":I
-    :goto_0
+    :goto_24
     const/4 v5, 0x2
 
     invoke-virtual {v1, v5}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
     move-result-object v6
 
-    if-eqz v6, :cond_1
+    if-eqz v6, :cond_34
 
     invoke-virtual {v1, v5}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
@@ -590,21 +590,21 @@
 
     move-result v5
 
-    goto :goto_1
+    goto :goto_35
 
-    :cond_1
+    :cond_34
     move v5, v3
 
     .line 138
     .local v5, "minor":I
-    :goto_1
+    :goto_35
     const/4 v6, 0x3
 
     invoke-virtual {v1, v6}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
     move-result-object v7
 
-    if-eqz v7, :cond_2
+    if-eqz v7, :cond_45
 
     invoke-virtual {v1, v6}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
@@ -614,31 +614,31 @@
 
     move-result v6
 
-    goto :goto_2
+    goto :goto_46
 
-    :cond_2
+    :cond_45
     move v6, v3
 
     .line 139
     .local v6, "patch":I
-    :goto_2
+    :goto_46
     invoke-virtual {v1, v2}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
     move-result-object v2
 
-    if-nez v2, :cond_3
+    if-nez v2, :cond_4f
 
-    if-nez v6, :cond_3
+    if-nez v6, :cond_4f
 
     move v6, v5
 
     .line 140
-    :cond_3
+    :cond_4f
     invoke-static {v4, v5, v6}, Lcom/winlator/core/GPUHelper;->vkMakeVersion(III)I
 
     move-result v2
-    :try_end_0
-    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_53
+    .catch Ljava/lang/NumberFormatException; {:try_start_12 .. :try_end_53} :catch_21
 
     return v2
 
@@ -646,7 +646,7 @@
     .end local v4    # "major":I
     .end local v5    # "minor":I
     .end local v6    # "patch":I
-    :goto_3
+    :goto_54
     nop
 
     .line 143
@@ -655,12 +655,12 @@
 
     .line 146
     .end local v2    # "e":Ljava/lang/NumberFormatException;
-    :cond_4
+    :cond_56
     return v3
 .end method
 
 .method public static vkVersionMajor(I)I
-    .locals 1
+    .registers 2
     .param p0, "version"    # I
 
     .line 154
@@ -670,7 +670,7 @@
 .end method
 
 .method public static vkVersionMinor(I)I
-    .locals 1
+    .registers 2
     .param p0, "version"    # I
 
     .line 158

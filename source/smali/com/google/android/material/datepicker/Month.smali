@@ -37,7 +37,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 202
     new-instance v0, Lcom/google/android/material/datepicker/Month$1;
@@ -50,7 +50,7 @@
 .end method
 
 .method private constructor <init>(Ljava/util/Calendar;)V
-    .locals 4
+    .registers 6
     .param p1, "rawCalendar"    # Ljava/util/Calendar;
 
     .line 60
@@ -124,7 +124,7 @@
 .end method
 
 .method static create(II)Lcom/google/android/material/datepicker/Month;
-    .locals 2
+    .registers 4
     .param p0, "year"    # I
     .param p1, "month"    # I
 
@@ -153,7 +153,7 @@
 .end method
 
 .method static create(J)Lcom/google/android/material/datepicker/Month;
-    .locals 2
+    .registers 4
     .param p0, "timeInMillis"    # J
 
     .line 76
@@ -174,7 +174,7 @@
 .end method
 
 .method static current()Lcom/google/android/material/datepicker/Month;
-    .locals 2
+    .registers 2
 
     .line 103
     new-instance v0, Lcom/google/android/material/datepicker/Month;
@@ -191,7 +191,7 @@
 
 # virtual methods
 .method public compareTo(Lcom/google/android/material/datepicker/Month;)I
-    .locals 2
+    .registers 4
     .param p1, "other"    # Lcom/google/android/material/datepicker/Month;
 
     .line 134
@@ -207,7 +207,7 @@
 .end method
 
 .method public bridge synthetic compareTo(Ljava/lang/Object;)I
-    .locals 0
+    .registers 2
 
     .line 31
     check-cast p1, Lcom/google/android/material/datepicker/Month;
@@ -220,7 +220,7 @@
 .end method
 
 .method daysFromStartOfWeekToFirstOfMonth()I
-    .locals 2
+    .registers 3
 
     .line 107
     iget-object v0, p0, Lcom/google/android/material/datepicker/Month;->firstOfMonth:Ljava/util/Calendar;
@@ -241,7 +241,7 @@
 
     .line 108
     .local v0, "difference":I
-    if-gez v0, :cond_0
+    if-gez v0, :cond_13
 
     .line 109
     iget v1, p0, Lcom/google/android/material/datepicker/Month;->daysInWeek:I
@@ -249,12 +249,12 @@
     add-int/2addr v0, v1
 
     .line 111
-    :cond_0
+    :cond_13
     return v0
 .end method
 
 .method public describeContents()I
-    .locals 1
+    .registers 2
 
     .line 221
     const/4 v0, 0x0
@@ -263,30 +263,30 @@
 .end method
 
 .method public equals(Ljava/lang/Object;)Z
-    .locals 5
+    .registers 7
     .param p1, "o"    # Ljava/lang/Object;
 
     .line 116
     const/4 v0, 0x1
 
-    if-ne p0, p1, :cond_0
+    if-ne p0, p1, :cond_4
 
     .line 117
     return v0
 
     .line 119
-    :cond_0
+    :cond_4
     instance-of v1, p1, Lcom/google/android/material/datepicker/Month;
 
     const/4 v2, 0x0
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_a
 
     .line 120
     return v2
 
     .line 122
-    :cond_1
+    :cond_a
     move-object v1, p1
 
     check-cast v1, Lcom/google/android/material/datepicker/Month;
@@ -297,25 +297,25 @@
 
     iget v4, v1, Lcom/google/android/material/datepicker/Month;->month:I
 
-    if-ne v3, v4, :cond_2
+    if-ne v3, v4, :cond_1a
 
     iget v3, p0, Lcom/google/android/material/datepicker/Month;->year:I
 
     iget v4, v1, Lcom/google/android/material/datepicker/Month;->year:I
 
-    if-ne v3, v4, :cond_2
+    if-ne v3, v4, :cond_1a
 
-    goto :goto_0
+    goto :goto_1b
 
-    :cond_2
+    :cond_1a
     move v0, v2
 
-    :goto_0
+    :goto_1b
     return v0
 .end method
 
 .method getDay(I)J
-    .locals 3
+    .registers 5
     .param p1, "day"    # I
 
     .line 168
@@ -340,7 +340,7 @@
 .end method
 
 .method getDayOfMonth(J)I
-    .locals 2
+    .registers 5
     .param p1, "date"    # J
 
     .line 174
@@ -365,13 +365,13 @@
 .end method
 
 .method getLongName(Landroid/content/Context;)Ljava/lang/String;
-    .locals 2
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
 
     .line 193
     iget-object v0, p0, Lcom/google/android/material/datepicker/Month;->longName:Ljava/lang/String;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_10
 
     .line 194
     iget-object v0, p0, Lcom/google/android/material/datepicker/Month;->firstOfMonth:Ljava/util/Calendar;
@@ -387,14 +387,14 @@
     iput-object v0, p0, Lcom/google/android/material/datepicker/Month;->longName:Ljava/lang/String;
 
     .line 196
-    :cond_0
+    :cond_10
     iget-object v0, p0, Lcom/google/android/material/datepicker/Month;->longName:Ljava/lang/String;
 
     return-object v0
 .end method
 
 .method getStableId()J
-    .locals 2
+    .registers 3
 
     .line 155
     iget-object v0, p0, Lcom/google/android/material/datepicker/Month;->firstOfMonth:Ljava/util/Calendar;
@@ -407,7 +407,7 @@
 .end method
 
 .method public hashCode()I
-    .locals 2
+    .registers 3
 
     .line 128
     iget v0, p0, Lcom/google/android/material/datepicker/Month;->month:I
@@ -436,7 +436,7 @@
 .end method
 
 .method monthsLater(I)Lcom/google/android/material/datepicker/Month;
-    .locals 2
+    .registers 4
     .param p1, "months"    # I
 
     .line 185
@@ -461,7 +461,7 @@
 .end method
 
 .method monthsUntil(Lcom/google/android/material/datepicker/Month;)I
-    .locals 3
+    .registers 5
     .param p1, "other"    # Lcom/google/android/material/datepicker/Month;
 
     .line 147
@@ -469,7 +469,7 @@
 
     instance-of v0, v0, Ljava/util/GregorianCalendar;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 148
     iget v0, p1, Lcom/google/android/material/datepicker/Month;->year:I
@@ -491,7 +491,7 @@
     return v0
 
     .line 150
-    :cond_0
+    :cond_14
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Only Gregorian calendars are supported."
@@ -502,7 +502,7 @@
 .end method
 
 .method public writeToParcel(Landroid/os/Parcel;I)V
-    .locals 1
+    .registers 4
     .param p1, "dest"    # Landroid/os/Parcel;
     .param p2, "flags"    # I
 

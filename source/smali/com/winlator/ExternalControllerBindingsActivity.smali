@@ -25,7 +25,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$KT8vD2WgVnSH3aYpkwjPxmd0uuU(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;ILandroid/animation/ValueAnimator;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/ExternalControllerBindingsActivity;->lambda$animateItemView$0(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;ILandroid/animation/ValueAnimator;)V
@@ -34,7 +34,7 @@
 .end method
 
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 39
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatActivity;-><init>()V
@@ -43,7 +43,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/winlator/ExternalControllerBindingsActivity;)Lcom/winlator/inputcontrols/ExternalController;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ExternalControllerBindingsActivity;
 
     .line 39
@@ -53,7 +53,7 @@
 .end method
 
 .method static synthetic access$600(Lcom/winlator/ExternalControllerBindingsActivity;)Lcom/winlator/inputcontrols/ControlsProfile;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ExternalControllerBindingsActivity;
 
     .line 39
@@ -63,7 +63,7 @@
 .end method
 
 .method static synthetic access$800(Lcom/winlator/ExternalControllerBindingsActivity;)V
-    .locals 0
+    .registers 1
     .param p0, "x0"    # Lcom/winlator/ExternalControllerBindingsActivity;
 
     .line 39
@@ -73,7 +73,7 @@
 .end method
 
 .method private animateItemView(I)V
-    .locals 5
+    .registers 7
     .param p1, "position"    # I
 
     .line 281
@@ -87,7 +87,7 @@
 
     .line 282
     .local v0, "holder":Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_33
 
     .line 283
     const v1, 0x7f0400c1
@@ -102,7 +102,7 @@
 
     new-array v2, v2, [F
 
-    fill-array-data v2, :array_0
+    fill-array-data v2, :array_34
 
     invoke-static {v2}, Landroid/animation/ValueAnimator;->ofFloat([F)Landroid/animation/ValueAnimator;
 
@@ -134,10 +134,10 @@
     .line 293
     .end local v1    # "color":I
     .end local v2    # "animator":Landroid/animation/ValueAnimator;
-    :cond_0
+    :cond_33
     return-void
 
-    :array_0
+    :array_34
     .array-data 4
         0x3f59999a    # 0.85f
         0x0
@@ -145,7 +145,7 @@
 .end method
 
 .method private static synthetic lambda$animateItemView$0(Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;ILandroid/animation/ValueAnimator;)V
-    .locals 6
+    .registers 9
     .param p0, "holder"    # Lcom/winlator/ExternalControllerBindingsActivity$ControllerBindingsAdapter$ViewHolder;
     .param p1, "color"    # I
     .param p2, "animation"    # Landroid/animation/ValueAnimator;
@@ -194,7 +194,7 @@
 .end method
 
 .method private processJoystickInput()V
-    .locals 16
+    .registers 17
 
     .line 108
     move-object/from16 v0, p0
@@ -219,7 +219,7 @@
 
     new-array v10, v9, [I
 
-    fill-array-data v10, :array_0
+    fill-array-data v10, :array_9c
 
     .line 111
     .local v10, "axes":[I
@@ -280,10 +280,10 @@
     const/4 v4, 0x0
 
     .local v4, "i":I
-    :goto_0
+    :goto_3d
     array-length v5, v10
 
-    if-ge v4, v5, :cond_b
+    if-ge v4, v5, :cond_97
 
     .line 116
     aget v5, v3, v4
@@ -295,112 +295,112 @@
     move v9, v5
 
     .local v9, "sign":B
-    if-eqz v5, :cond_a
+    if-eqz v5, :cond_91
 
     .line 117
     aget v5, v10, v4
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_51
 
     aget v5, v10, v4
 
-    if-ne v5, v7, :cond_1
+    if-ne v5, v7, :cond_52
 
-    :cond_0
-    goto :goto_5
+    :cond_51
+    goto :goto_82
 
     .line 120
-    :cond_1
+    :cond_52
     aget v5, v10, v4
 
-    if-eq v5, v6, :cond_2
+    if-eq v5, v6, :cond_5a
 
     aget v5, v10, v4
 
-    if-ne v5, v8, :cond_3
+    if-ne v5, v8, :cond_5b
 
-    :cond_2
-    goto :goto_3
+    :cond_5a
+    goto :goto_79
 
     .line 123
-    :cond_3
+    :cond_5b
     aget v5, v10, v4
 
     const/16 v12, 0xf
 
-    if-ne v5, v12, :cond_5
+    if-ne v5, v12, :cond_6a
 
     .line 124
-    if-lez v9, :cond_4
+    if-lez v9, :cond_66
 
     sget-object v5, Lcom/winlator/inputcontrols/Binding;->KEY_D:Lcom/winlator/inputcontrols/Binding;
 
-    goto :goto_1
+    goto :goto_68
 
-    :cond_4
+    :cond_66
     sget-object v5, Lcom/winlator/inputcontrols/Binding;->KEY_A:Lcom/winlator/inputcontrols/Binding;
 
-    :goto_1
+    :goto_68
     move-object v2, v5
 
-    goto :goto_7
+    goto :goto_8a
 
     .line 126
-    :cond_5
+    :cond_6a
     aget v5, v10, v4
 
     const/16 v13, 0x10
 
-    if-ne v5, v13, :cond_9
+    if-ne v5, v13, :cond_8a
 
     .line 127
-    if-lez v9, :cond_6
+    if-lez v9, :cond_75
 
     sget-object v5, Lcom/winlator/inputcontrols/Binding;->KEY_S:Lcom/winlator/inputcontrols/Binding;
 
-    goto :goto_2
+    goto :goto_77
 
-    :cond_6
+    :cond_75
     sget-object v5, Lcom/winlator/inputcontrols/Binding;->KEY_W:Lcom/winlator/inputcontrols/Binding;
 
-    :goto_2
+    :goto_77
     move-object v2, v5
 
-    goto :goto_7
+    goto :goto_8a
 
     .line 121
-    :goto_3
-    if-lez v9, :cond_7
+    :goto_79
+    if-lez v9, :cond_7e
 
     sget-object v5, Lcom/winlator/inputcontrols/Binding;->MOUSE_MOVE_DOWN:Lcom/winlator/inputcontrols/Binding;
 
-    goto :goto_4
+    goto :goto_80
 
-    :cond_7
+    :cond_7e
     sget-object v5, Lcom/winlator/inputcontrols/Binding;->MOUSE_MOVE_UP:Lcom/winlator/inputcontrols/Binding;
 
-    :goto_4
+    :goto_80
     move-object v2, v5
 
-    goto :goto_7
+    goto :goto_8a
 
     .line 118
-    :goto_5
-    if-lez v9, :cond_8
+    :goto_82
+    if-lez v9, :cond_87
 
     sget-object v5, Lcom/winlator/inputcontrols/Binding;->MOUSE_MOVE_RIGHT:Lcom/winlator/inputcontrols/Binding;
 
-    goto :goto_6
+    goto :goto_89
 
-    :cond_8
+    :cond_87
     sget-object v5, Lcom/winlator/inputcontrols/Binding;->MOUSE_MOVE_LEFT:Lcom/winlator/inputcontrols/Binding;
 
-    :goto_6
+    :goto_89
     move-object v2, v5
 
     .line 130
-    :cond_9
-    :goto_7
+    :cond_8a
+    :goto_8a
     aget v5, v10, v4
 
     invoke-static {v5, v9}, Lcom/winlator/inputcontrols/ExternalControllerBinding;->getKeyCodeForAxis(IB)I
@@ -408,23 +408,23 @@
     move-result v1
 
     .line 131
-    goto :goto_8
+    goto :goto_97
 
     .line 115
-    :cond_a
+    :cond_91
     const/16 v12, 0xf
 
     const/16 v13, 0x10
 
     add-int/2addr v4, v6
 
-    goto :goto_0
+    goto :goto_3d
 
     .line 135
     .end local v4    # "i":I
     .end local v9    # "sign":B
-    :cond_b
-    :goto_8
+    :cond_97
+    :goto_97
     invoke-direct {v0, v1, v2}, Lcom/winlator/ExternalControllerBindingsActivity;->updateControllerBinding(ILcom/winlator/inputcontrols/Binding;)V
 
     .line 136
@@ -432,7 +432,7 @@
 
     nop
 
-    :array_0
+    :array_9c
     .array-data 4
         0x0
         0x1
@@ -444,17 +444,17 @@
 .end method
 
 .method private updateControllerBinding(ILcom/winlator/inputcontrols/Binding;)V
-    .locals 3
+    .registers 6
     .param p1, "keyCode"    # I
     .param p2, "binding"    # Lcom/winlator/inputcontrols/Binding;
 
     .line 88
-    if-nez p1, :cond_0
+    if-nez p1, :cond_3
 
     return-void
 
     .line 90
-    :cond_0
+    :cond_3
     iget-object v0, p0, Lcom/winlator/ExternalControllerBindingsActivity;->controller:Lcom/winlator/inputcontrols/ExternalController;
 
     invoke-virtual {v0, p1}, Lcom/winlator/inputcontrols/ExternalController;->getControllerBinding(I)Lcom/winlator/inputcontrols/ExternalControllerBinding;
@@ -463,7 +463,7 @@
 
     .line 92
     .local v0, "controllerBinding":Lcom/winlator/inputcontrols/ExternalControllerBinding;
-    if-nez v0, :cond_1
+    if-nez v0, :cond_30
 
     .line 93
     new-instance v1, Lcom/winlator/inputcontrols/ExternalControllerBinding;
@@ -504,11 +504,11 @@
     move-result v1
 
     .local v1, "position":I
-    goto :goto_0
+    goto :goto_3a
 
     .line 103
     .end local v1    # "position":I
-    :cond_1
+    :cond_30
     iget-object v1, p0, Lcom/winlator/ExternalControllerBindingsActivity;->controller:Lcom/winlator/inputcontrols/ExternalController;
 
     invoke-virtual {v1, v0}, Lcom/winlator/inputcontrols/ExternalController;->getPosition(Lcom/winlator/inputcontrols/ExternalControllerBinding;)I
@@ -523,7 +523,7 @@
     .line 104
     .end local v2    # "position":I
     .restart local v1    # "position":I
-    :goto_0
+    :goto_3a
     iget-object v2, p0, Lcom/winlator/ExternalControllerBindingsActivity;->recyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v2, v1}, Landroidx/recyclerview/widget/RecyclerView;->scrollToPosition(I)V
@@ -533,7 +533,7 @@
 .end method
 
 .method private updateEmptyTextView()V
-    .locals 2
+    .registers 3
 
     .line 277
     iget-object v0, p0, Lcom/winlator/ExternalControllerBindingsActivity;->emptyTextView:Landroid/widget/TextView;
@@ -544,16 +544,16 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_c
 
     const/4 v1, 0x0
 
-    goto :goto_0
+    goto :goto_e
 
-    :cond_0
+    :cond_c
     const/16 v1, 0x8
 
-    :goto_0
+    :goto_e
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
     .line 278
@@ -563,7 +563,7 @@
 
 # virtual methods
 .method protected attachBaseContext(Landroid/content/Context;)V
-    .locals 1
+    .registers 3
     .param p1, "newBase"    # Landroid/content/Context;
 
     .line 84
@@ -578,7 +578,7 @@
 .end method
 
 .method public dispatchGenericMotionEvent(Landroid/view/MotionEvent;)Z
-    .locals 3
+    .registers 5
     .param p1, "event"    # Landroid/view/MotionEvent;
 
     .line 140
@@ -592,7 +592,7 @@
 
     move-result v1
 
-    if-ne v0, v1, :cond_2
+    if-ne v0, v1, :cond_3d
 
     iget-object v0, p0, Lcom/winlator/ExternalControllerBindingsActivity;->controller:Lcom/winlator/inputcontrols/ExternalController;
 
@@ -600,7 +600,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_3d
 
     .line 141
     iget-object v0, p0, Lcom/winlator/ExternalControllerBindingsActivity;->controller:Lcom/winlator/inputcontrols/ExternalController;
@@ -617,7 +617,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_29
 
     const/16 v1, 0x68
 
@@ -626,14 +626,14 @@
     invoke-direct {p0, v1, v2}, Lcom/winlator/ExternalControllerBindingsActivity;->updateControllerBinding(ILcom/winlator/inputcontrols/Binding;)V
 
     .line 143
-    :cond_0
+    :cond_29
     const/16 v1, 0xb
 
     invoke-virtual {v0, v1}, Lcom/winlator/inputcontrols/GamepadState;->isPressed(I)Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_38
 
     const/16 v1, 0x69
 
@@ -642,7 +642,7 @@
     invoke-direct {p0, v1, v2}, Lcom/winlator/ExternalControllerBindingsActivity;->updateControllerBinding(ILcom/winlator/inputcontrols/Binding;)V
 
     .line 144
-    :cond_1
+    :cond_38
     invoke-direct {p0}, Lcom/winlator/ExternalControllerBindingsActivity;->processJoystickInput()V
 
     .line 145
@@ -652,7 +652,7 @@
 
     .line 147
     .end local v0    # "state":Lcom/winlator/inputcontrols/GamepadState;
-    :cond_2
+    :cond_3d
     invoke-super {p0, p1}, Landroid/app/Activity;->dispatchGenericMotionEvent(Landroid/view/MotionEvent;)Z
 
     move-result v0
@@ -661,7 +661,7 @@
 .end method
 
 .method public dispatchKeyEvent(Landroid/view/KeyEvent;)Z
-    .locals 2
+    .registers 4
     .param p1, "event"    # Landroid/view/KeyEvent;
 
     .line 152
@@ -675,20 +675,20 @@
 
     move-result v1
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_23
 
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getRepeatCount()I
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_23
 
     .line 153
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_21
 
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I
 
@@ -699,13 +699,13 @@
     invoke-direct {p0, v0, v1}, Lcom/winlator/ExternalControllerBindingsActivity;->updateControllerBinding(ILcom/winlator/inputcontrols/Binding;)V
 
     .line 154
-    :cond_0
+    :cond_21
     const/4 v0, 0x1
 
     return v0
 
     .line 156
-    :cond_1
+    :cond_23
     invoke-super {p0, p1}, Landroidx/appcompat/app/AppCompatActivity;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
 
     move-result v0
@@ -714,7 +714,7 @@
 .end method
 
 .method protected onCreate(Landroid/os/Bundle;)V
-    .locals 9
+    .registers 11
     .param p1, "savedInstanceState"    # Landroid/os/Bundle;
 
     .line 48
@@ -775,7 +775,7 @@
     .line 58
     iget-object v3, p0, Lcom/winlator/ExternalControllerBindingsActivity;->controller:Lcom/winlator/inputcontrols/ExternalController;
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_40
 
     .line 59
     iget-object v3, p0, Lcom/winlator/ExternalControllerBindingsActivity;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
@@ -792,7 +792,7 @@
     invoke-virtual {v3}, Lcom/winlator/inputcontrols/ControlsProfile;->save()V
 
     .line 63
-    :cond_0
+    :cond_40
     const v3, 0x7f0900fb
 
     invoke-virtual {p0, v3}, Landroidx/appcompat/app/AppCompatActivity;->findViewById(I)Landroid/view/View;
@@ -904,7 +904,7 @@
 .end method
 
 .method public onOptionsItemSelected(Landroid/view/MenuItem;)Z
-    .locals 1
+    .registers 3
     .param p1, "menuItem"    # Landroid/view/MenuItem;
 
     .line 161

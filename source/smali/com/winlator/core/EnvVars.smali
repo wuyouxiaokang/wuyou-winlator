@@ -12,7 +12,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 11
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -29,7 +29,7 @@
 .end method
 
 .method public constructor <init>(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "values"    # Ljava/lang/String;
 
     .line 13
@@ -52,7 +52,7 @@
 
 # virtual methods
 .method public clear()V
-    .locals 1
+    .registers 2
 
     .line 54
     iget-object v0, p0, Lcom/winlator/core/EnvVars;->data:Ljava/util/LinkedHashMap;
@@ -64,7 +64,7 @@
 .end method
 
 .method public get(Ljava/lang/String;)Ljava/lang/String;
-    .locals 2
+    .registers 4
     .param p1, "name"    # Ljava/lang/String;
 
     .line 42
@@ -82,7 +82,7 @@
 .end method
 
 .method public has(Ljava/lang/String;)Z
-    .locals 1
+    .registers 3
     .param p1, "name"    # Ljava/lang/String;
 
     .line 50
@@ -96,7 +96,7 @@
 .end method
 
 .method public iterator()Ljava/util/Iterator;
-    .locals 1
+    .registers 2
 
     .line 87
     iget-object v0, p0, Lcom/winlator/core/EnvVars;->data:Ljava/util/LinkedHashMap;
@@ -113,7 +113,7 @@
 .end method
 
 .method public put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
-    .locals 2
+    .registers 5
     .param p1, "name"    # Ljava/lang/String;
     .param p2, "value"    # Ljava/lang/Object;
 
@@ -131,7 +131,7 @@
 .end method
 
 .method public putAll(Lcom/winlator/core/EnvVars;)V
-    .locals 2
+    .registers 4
     .param p1, "envVars"    # Lcom/winlator/core/EnvVars;
 
     .line 38
@@ -146,23 +146,23 @@
 .end method
 
 .method public putAll(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "values"    # Ljava/lang/String;
 
     .line 33
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_8
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_9
 
-    :cond_0
-    goto :goto_0
+    :cond_8
+    goto :goto_13
 
     .line 34
-    :cond_1
+    :cond_9
     const-string v0, " "
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -175,29 +175,29 @@
     return-void
 
     .line 33
-    :goto_0
+    :goto_13
     return-void
 .end method
 
 .method public putAll([Ljava/lang/String;)V
-    .locals 8
+    .registers 10
     .param p1, "items"    # [Ljava/lang/String;
 
     .line 23
-    if-nez p1, :cond_0
+    if-nez p1, :cond_3
 
     return-void
 
     .line 24
-    :cond_0
+    :cond_3
     array-length v0, p1
 
     const/4 v1, 0x0
 
     move v2, v1
 
-    :goto_0
-    if-ge v2, v0, :cond_1
+    :goto_6
+    if-ge v2, v0, :cond_22
 
     aget-object v3, p1, v2
 
@@ -236,15 +236,15 @@
     .end local v6    # "value":Ljava/lang/String;
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_6
 
     .line 30
-    :cond_1
+    :cond_22
     return-void
 .end method
 
 .method public remove(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "name"    # Ljava/lang/String;
 
     .line 46
@@ -257,7 +257,7 @@
 .end method
 
 .method public toString()Ljava/lang/String;
-    .locals 2
+    .registers 3
 
     .line 64
     const-string v0, " "
@@ -274,7 +274,7 @@
 .end method
 
 .method public toStringArray()[Ljava/lang/String;
-    .locals 7
+    .registers 8
 
     .line 78
     iget-object v0, p0, Lcom/winlator/core/EnvVars;->data:Ljava/util/LinkedHashMap;
@@ -301,12 +301,12 @@
 
     move-result-object v2
 
-    :goto_0
+    :goto_13
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_41
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -348,11 +348,11 @@
     move v1, v4
 
     .end local v3    # "key":Ljava/lang/String;
-    goto :goto_0
+    goto :goto_13
 
     .line 81
     .end local v4    # "index":I
     .restart local v1    # "index":I
-    :cond_0
+    :cond_41
     return-object v0
 .end method

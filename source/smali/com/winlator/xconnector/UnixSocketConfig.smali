@@ -9,7 +9,7 @@
 
 # direct methods
 .method private constructor <init>(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "path"    # Ljava/lang/String;
 
     .line 16
@@ -23,7 +23,7 @@
 .end method
 
 .method public static create(Ljava/lang/String;Ljava/lang/String;)Lcom/winlator/xconnector/UnixSocketConfig;
-    .locals 4
+    .registers 6
     .param p0, "rootPath"    # Ljava/lang/String;
     .param p1, "relativePath"    # Ljava/lang/String;
 
@@ -46,7 +46,7 @@
 
     move-result v2
 
-    if-lez v2, :cond_0
+    if-lez v2, :cond_21
 
     .line 25
     new-instance v2, Ljava/io/File;
@@ -66,14 +66,14 @@
 
     .line 28
     .end local v2    # "socketDir":Ljava/io/File;
-    goto :goto_0
+    goto :goto_24
 
     .line 29
-    :cond_0
+    :cond_21
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
     .line 31
-    :goto_0
+    :goto_24
     new-instance v2, Lcom/winlator/xconnector/UnixSocketConfig;
 
     invoke-virtual {v0}, Ljava/io/File;->getPath()Ljava/lang/String;

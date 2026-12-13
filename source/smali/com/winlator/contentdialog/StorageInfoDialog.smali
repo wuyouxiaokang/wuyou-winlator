@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$47KVEB7kyaJ7EqEtdbPulZr1QjY(Ljava/util/concurrent/atomic/AtomicLong;Lcom/winlator/core/Callback;Ljava/lang/Long;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/contentdialog/StorageInfoDialog;->lambda$new$3(Ljava/util/concurrent/atomic/AtomicLong;Lcom/winlator/core/Callback;Ljava/lang/Long;)V
@@ -14,7 +14,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$5ya8mG3JJHcMZ069qG9x5stga4I(Ljava/io/File;Ljava/io/File;Lcom/winlator/container/Container;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/contentdialog/StorageInfoDialog;->lambda$new$5(Ljava/io/File;Ljava/io/File;Lcom/winlator/container/Container;)V
@@ -23,7 +23,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$VkO6EhD_csWtDM1yglTy1i2YnhI(Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicLong;Landroid/app/Activity;Ljava/lang/Runnable;Ljava/lang/Long;)V
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-static {p0, p1, p2, p3, p4}, Lcom/winlator/contentdialog/StorageInfoDialog;->lambda$new$1(Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicLong;Landroid/app/Activity;Ljava/lang/Runnable;Ljava/lang/Long;)V
@@ -32,7 +32,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$WoLmvIpQWIL1XK0VgHOPEBuf3sI(Ljava/util/concurrent/atomic/AtomicLong;Lcom/winlator/core/Callback;Ljava/lang/Long;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/contentdialog/StorageInfoDialog;->lambda$new$2(Ljava/util/concurrent/atomic/AtomicLong;Lcom/winlator/core/Callback;Ljava/lang/Long;)V
@@ -41,7 +41,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$ZfFKoPa61fYJAU4HrtY4a7ocOoQ(Ljava/util/concurrent/atomic/AtomicLong;Lcom/winlator/core/Callback;Ljava/lang/Long;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/contentdialog/StorageInfoDialog;->lambda$new$4(Ljava/util/concurrent/atomic/AtomicLong;Lcom/winlator/core/Callback;Ljava/lang/Long;)V
@@ -50,7 +50,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$uE7uBIrHbbQ0YRyz2CS_t7f2g8Y(Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicLong;Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicLong;Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicLong;JLandroid/widget/TextView;Lcom/google/android/material/progressindicator/CircularProgressIndicator;)V
-    .locals 0
+    .registers 10
 
     .line 0
     invoke-static/range {p0 .. p9}, Lcom/winlator/contentdialog/StorageInfoDialog;->lambda$new$0(Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicLong;Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicLong;Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicLong;JLandroid/widget/TextView;Lcom/google/android/material/progressindicator/CircularProgressIndicator;)V
@@ -59,7 +59,7 @@
 .end method
 
 .method public constructor <init>(Landroid/app/Activity;Lcom/winlator/container/Container;)V
-    .locals 24
+    .registers 27
     .param p1, "activity"    # Landroid/app/Activity;
     .param p2, "container"    # Lcom/winlator/container/Container;
 
@@ -299,7 +299,7 @@
 .end method
 
 .method private static synthetic lambda$new$0(Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicLong;Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicLong;Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicLong;JLandroid/widget/TextView;Lcom/google/android/material/progressindicator/CircularProgressIndicator;)V
-    .locals 4
+    .registers 14
     .param p0, "tvDriveCSize"    # Landroid/widget/TextView;
     .param p1, "driveCSize"    # Ljava/util/concurrent/atomic/AtomicLong;
     .param p2, "tvCacheSize"    # Landroid/widget/TextView;
@@ -388,7 +388,7 @@
 .end method
 
 .method private static synthetic lambda$new$1(Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicLong;Landroid/app/Activity;Ljava/lang/Runnable;Ljava/lang/Long;)V
-    .locals 4
+    .registers 9
     .param p0, "totalSize"    # Ljava/util/concurrent/atomic/AtomicLong;
     .param p1, "lastTime"    # Ljava/util/concurrent/atomic/AtomicLong;
     .param p2, "activity"    # Landroid/app/Activity;
@@ -421,7 +421,7 @@
     .local v2, "elapsedTime":I
     const/16 v3, 0x1e
 
-    if-le v2, v3, :cond_0
+    if-le v2, v3, :cond_1c
 
     .line 63
     invoke-virtual {p2, p3}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
@@ -430,12 +430,12 @@
     invoke-virtual {p1, v0, v1}, Ljava/util/concurrent/atomic/AtomicLong;->set(J)V
 
     .line 66
-    :cond_0
+    :cond_1c
     return-void
 .end method
 
 .method private static synthetic lambda$new$2(Ljava/util/concurrent/atomic/AtomicLong;Lcom/winlator/core/Callback;Ljava/lang/Long;)V
-    .locals 2
+    .registers 5
     .param p0, "driveCSize"    # Ljava/util/concurrent/atomic/AtomicLong;
     .param p1, "onAddSize"    # Lcom/winlator/core/Callback;
     .param p2, "size"    # Ljava/lang/Long;
@@ -455,7 +455,7 @@
 .end method
 
 .method private static synthetic lambda$new$3(Ljava/util/concurrent/atomic/AtomicLong;Lcom/winlator/core/Callback;Ljava/lang/Long;)V
-    .locals 2
+    .registers 5
     .param p0, "cacheSize"    # Ljava/util/concurrent/atomic/AtomicLong;
     .param p1, "onAddSize"    # Lcom/winlator/core/Callback;
     .param p2, "size"    # Ljava/lang/Long;
@@ -475,7 +475,7 @@
 .end method
 
 .method private static synthetic lambda$new$4(Ljava/util/concurrent/atomic/AtomicLong;Lcom/winlator/core/Callback;Ljava/lang/Long;)V
-    .locals 2
+    .registers 5
     .param p0, "cacheSize"    # Ljava/util/concurrent/atomic/AtomicLong;
     .param p1, "onAddSize"    # Lcom/winlator/core/Callback;
     .param p2, "size"    # Ljava/lang/Long;
@@ -495,7 +495,7 @@
 .end method
 
 .method private static synthetic lambda$new$5(Ljava/io/File;Ljava/io/File;Lcom/winlator/container/Container;)V
-    .locals 2
+    .registers 5
     .param p0, "containerCacheDir"    # Ljava/io/File;
     .param p1, "globalCacheDir"    # Ljava/io/File;
     .param p2, "container"    # Lcom/winlator/container/Container;

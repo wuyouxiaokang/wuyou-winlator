@@ -1,16 +1,3 @@
-# ============================================================================
-# 已修改 (MODIFIED) - 无忧win虚拟机 / Wuyou Winlator Mod
-# 修改者: wuyouxiaokang  <3266636647@qq.com>
-# 修改日期: 2026-11-25
-# 本项目: https://github.com/wuyouxiaokang/wuyou-winlator
-#
-# 本文件源自 Winlator (https://github.com/brunodev85/winlator)
-# 原始版权: Copyright (c) BrunoSX / brunodev85
-# 原始许可证: GNU Lesser General Public License v2.1 (见 LICENSE)
-#
-# 修改内容: 见仓库 CHANGES.md 中对应条目。主要涉及虚拟键盘接入、中文适配、
-#           UI 增强等，均以 LGPL-2.1 同样条款开放。
-# ============================================================================
 .class public Lcom/winlator/MainActivity;
 .super Landroidx/appcompat/app/AppCompatActivity;
 .source "MainActivity.java"
@@ -37,7 +24,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 35
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatActivity;-><init>()V
@@ -58,7 +45,7 @@
 .end method
 
 .method private requestAppPermissions()Z
-    .locals 3
+    .registers 4
 
     .line 148
     const-string v0, "android.permission.WRITE_EXTERNAL_STORAGE"
@@ -69,21 +56,21 @@
 
     const-string v2, "android.permission.READ_EXTERNAL_STORAGE"
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_12
 
     .line 149
     invoke-static {p0, v2}, Landroidx/core/content/ContextCompat;->checkSelfPermission(Landroid/content/Context;Ljava/lang/String;)I
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_12
 
     const/4 v0, 0x0
 
     return v0
 
     .line 151
-    :cond_0
+    :cond_12
     filled-new-array {v0, v2}, [Ljava/lang/String;
 
     move-result-object v0
@@ -101,7 +88,7 @@
 
 # virtual methods
 .method protected attachBaseContext(Landroid/content/Context;)V
-    .locals 1
+    .registers 3
     .param p1, "newBase"    # Landroid/content/Context;
 
     .line 94
@@ -116,7 +103,7 @@
 .end method
 
 .method public onActivityResult(IILandroid/content/Intent;)V
-    .locals 2
+    .registers 6
     .param p1, "requestCode"    # I
     .param p2, "resultCode"    # I
     .param p3, "data"    # Landroid/content/Intent;
@@ -127,16 +114,16 @@
     .line 111
     const/4 v0, 0x2
 
-    if-ne p1, v0, :cond_0
+    if-ne p1, v0, :cond_19
 
     const/4 v0, -0x1
 
-    if-ne p2, v0, :cond_0
+    if-ne p2, v0, :cond_19
 
     .line 112
     iget-object v0, p0, Lcom/winlator/MainActivity;->openFileCallback:Lcom/winlator/core/Callback;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_19
 
     .line 113
     iget-object v0, p0, Lcom/winlator/MainActivity;->openFileCallback:Lcom/winlator/core/Callback;
@@ -153,17 +140,17 @@
     iput-object v0, p0, Lcom/winlator/MainActivity;->openFileCallback:Lcom/winlator/core/Callback;
 
     .line 117
-    :cond_0
+    :cond_19
     return-void
 .end method
 
 .method public onBackPressed()V
-    .locals 2
+    .registers 3
 
     .line 130
     iget-object v0, p0, Lcom/winlator/MainActivity;->currentFragment:Landroidx/fragment/app/Fragment;
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_27
 
     iget-object v0, p0, Lcom/winlator/MainActivity;->currentFragment:Landroidx/fragment/app/Fragment;
 
@@ -171,14 +158,14 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_27
 
     .line 131
     iget-object v0, p0, Lcom/winlator/MainActivity;->currentFragment:Landroidx/fragment/app/Fragment;
 
     instance-of v0, v0, Lcom/winlator/BaseFileManagerFragment;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1e
 
     .line 132
     iget-object v0, p0, Lcom/winlator/MainActivity;->currentFragment:Landroidx/fragment/app/Fragment;
@@ -191,29 +178,29 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1d
 
     return-void
 
     .line 134
     .end local v0    # "fileManagerFragment":Lcom/winlator/BaseFileManagerFragment;
-    :cond_0
-    goto :goto_0
+    :cond_1d
+    goto :goto_27
 
     .line 135
-    :cond_1
+    :cond_1e
     iget-object v0, p0, Lcom/winlator/MainActivity;->currentFragment:Landroidx/fragment/app/Fragment;
 
     instance-of v0, v0, Lcom/winlator/ContainersFragment;
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_27
 
     .line 136
     invoke-virtual {p0}, Landroid/app/Activity;->finish()V
 
     .line 140
-    :cond_2
-    :goto_0
+    :cond_27
+    :goto_27
     new-instance v0, Lcom/winlator/ContainersFragment;
 
     invoke-direct {v0}, Lcom/winlator/ContainersFragment;-><init>()V
@@ -225,7 +212,7 @@
 .end method
 
 .method public onConfigurationChanged(Landroid/content/res/Configuration;)V
-    .locals 2
+    .registers 4
     .param p1, "newConfig"    # Landroid/content/res/Configuration;
 
     .line 121
@@ -236,20 +223,20 @@
 
     const/4 v1, 0x2
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_d
 
     iget v0, p1, Landroid/content/res/Configuration;->orientation:I
 
     const/4 v1, 0x1
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_1a
 
-    :cond_0
+    :cond_d
     iget-object v0, p0, Lcom/winlator/MainActivity;->currentFragment:Landroidx/fragment/app/Fragment;
 
     instance-of v0, v0, Lcom/winlator/BaseFileManagerFragment;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1a
 
     .line 124
     iget-object v0, p0, Lcom/winlator/MainActivity;->currentFragment:Landroidx/fragment/app/Fragment;
@@ -259,12 +246,12 @@
     invoke-virtual {v0}, Lcom/winlator/BaseFileManagerFragment;->onOrientationChanged()V
 
     .line 126
-    :cond_1
+    :cond_1a
     return-void
 .end method
 
 .method protected onCreate(Landroid/os/Bundle;)V
-    .locals 9
+    .registers 11
     .param p1, "savedInstanceState"    # Landroid/os/Bundle;
 
     .line 50
@@ -280,6 +267,8 @@
     const v0, 0x7f0c0056
 
     invoke-virtual {p0, v0}, Landroidx/appcompat/app/AppCompatActivity;->setContentView(I)V
+
+    invoke-static {p0}, Lcom/wuyou/ui/WlBottomBar;->install(Landroid/app/Activity;)V
 
     invoke-static {p0}, Lcom/wuyou/WlAbout;->maybeShow(Landroid/app/Activity;)V
 
@@ -356,7 +345,7 @@
     .line 68
     iget-boolean v3, p0, Lcom/winlator/MainActivity;->editInputControls:Z
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_77
 
     .line 69
     const-string v3, "selected_profile_id"
@@ -388,10 +377,10 @@
     .line 72
     invoke-virtual {v0, v4}, Lcom/google/android/material/navigation/NavigationView;->setCheckedItem(I)V
 
-    goto :goto_1
+    goto :goto_c7
 
     .line 75
-    :cond_0
+    :cond_77
     iget-object v3, p0, Lcom/winlator/MainActivity;->preferences:Landroid/content/SharedPreferences;
 
     const-string v5, "show_shortcuts_first"
@@ -410,25 +399,25 @@
 
     .line 77
     .local v5, "selectedMenuItemId":I
-    if-lez v5, :cond_1
+    if-lez v5, :cond_89
 
     move v6, v5
 
-    goto :goto_0
+    goto :goto_92
 
-    :cond_1
-    if-eqz v3, :cond_2
+    :cond_89
+    if-eqz v3, :cond_8f
 
     const v6, 0x7f0901f5
 
-    goto :goto_0
+    goto :goto_92
 
-    :cond_2
+    :cond_8f
     const v6, 0x7f0901da
 
     .line 79
     .local v6, "menuItemId":I
-    :goto_0
+    :goto_92
     const v7, 0x7f080095
 
     invoke-virtual {v1, v7}, Landroidx/appcompat/app/ActionBar;->setHomeAsUpIndicator(I)V
@@ -452,12 +441,12 @@
 
     move-result v7
 
-    if-nez v7, :cond_3
+    if-nez v7, :cond_af
 
     invoke-static {p0}, Lcom/winlator/xenvironment/RootFSInstaller;->installIfNeeded(Lcom/winlator/MainActivity;)V
 
     .line 84
-    :cond_3
+    :cond_af
     const-string v7, "container_id"
 
     invoke-virtual {v2, v7, v4}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
@@ -474,9 +463,9 @@
 
     .line 86
     .local v7, "startPath":Ljava/lang/String;
-    if-lez v4, :cond_4
+    if-lez v4, :cond_c7
 
-    if-eqz v7, :cond_4
+    if-eqz v7, :cond_c7
 
     .line 87
     new-instance v8, Lcom/winlator/ContainerFileManagerFragment;
@@ -491,13 +480,13 @@
     .end local v5    # "selectedMenuItemId":I
     .end local v6    # "menuItemId":I
     .end local v7    # "startPath":Ljava/lang/String;
-    :cond_4
-    :goto_1
+    :cond_c7
+    :goto_c7
     return-void
 .end method
 
 .method public onNavigationItemSelected(Landroid/view/MenuItem;)Z
-    .locals 5
+    .registers 7
     .param p1, "item"    # Landroid/view/MenuItem;
 
     .line 183
@@ -513,7 +502,7 @@
 
     const/4 v2, 0x1
 
-    if-lez v1, :cond_0
+    if-lez v1, :cond_f
 
     .line 185
     const/4 v1, 0x0
@@ -521,19 +510,19 @@
     invoke-virtual {v0, v1, v2}, Landroidx/fragment/app/FragmentManager;->popBackStack(Ljava/lang/String;I)V
 
     .line 188
-    :cond_0
+    :cond_f
     invoke-interface {p1}, Landroid/view/MenuItem;->getItemId()I
 
     move-result v1
 
     const-string v3, "show_shortcuts_first"
 
-    sparse-switch v1, :sswitch_data_0
+    sparse-switch v1, :sswitch_data_64
 
-    goto :goto_0
+    goto :goto_62
 
     .line 190
-    :sswitch_0
+    :sswitch_19
     iget-object v1, p0, Lcom/winlator/MainActivity;->preferences:Landroid/content/SharedPreferences;
 
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -554,10 +543,10 @@
     invoke-virtual {p0, v1}, Lcom/winlator/MainActivity;->showFragment(Landroidx/fragment/app/Fragment;)V
 
     .line 192
-    goto :goto_0
+    goto :goto_62
 
     .line 201
-    :sswitch_1
+    :sswitch_2f
     new-instance v1, Lcom/winlator/SettingsFragment;
 
     invoke-direct {v1}, Lcom/winlator/SettingsFragment;-><init>()V
@@ -565,10 +554,10 @@
     invoke-virtual {p0, v1}, Lcom/winlator/MainActivity;->showFragment(Landroidx/fragment/app/Fragment;)V
 
     .line 202
-    goto :goto_0
+    goto :goto_62
 
     .line 198
-    :sswitch_2
+    :sswitch_38
     new-instance v1, Lcom/winlator/InputControlsFragment;
 
     iget v3, p0, Lcom/winlator/MainActivity;->selectedProfileId:I
@@ -578,10 +567,10 @@
     invoke-virtual {p0, v1}, Lcom/winlator/MainActivity;->showFragment(Landroidx/fragment/app/Fragment;)V
 
     .line 199
-    goto :goto_0
+    goto :goto_62
 
     .line 194
-    :sswitch_3
+    :sswitch_43
     iget-object v1, p0, Lcom/winlator/MainActivity;->preferences:Landroid/content/SharedPreferences;
 
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -604,34 +593,34 @@
     invoke-virtual {p0, v1}, Lcom/winlator/MainActivity;->showFragment(Landroidx/fragment/app/Fragment;)V
 
     .line 196
-    goto :goto_0
+    goto :goto_62
 
     .line 204
-    :sswitch_4
-    new-instance v1, Lcom/winlator/contentdialog/AboutDialog;
+    :sswitch_5a
+    new-instance v1, Lcom/wuyou/ui/WlAboutFragment;
 
-    invoke-direct {v1, p0}, Lcom/winlator/contentdialog/AboutDialog;-><init>(Landroid/content/Context;)V
+    invoke-direct {v1}, Lcom/wuyou/ui/WlAboutFragment;-><init>()V
 
-    invoke-virtual {v1}, Landroid/app/Dialog;->show()V
+    invoke-virtual {p0, v1}, Lcom/winlator/MainActivity;->showFragment(Landroidx/fragment/app/Fragment;)V
 
     .line 207
-    :goto_0
+    :goto_62
     return v2
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_64
     .sparse-switch
-        0x7f0901d5 -> :sswitch_4
-        0x7f0901da -> :sswitch_3
-        0x7f0901e6 -> :sswitch_2
-        0x7f0901f4 -> :sswitch_1
-        0x7f0901f5 -> :sswitch_0
+        0x7f0901d5 -> :sswitch_5a
+        0x7f0901da -> :sswitch_43
+        0x7f0901e6 -> :sswitch_38
+        0x7f0901f4 -> :sswitch_2f
+        0x7f0901f5 -> :sswitch_19
     .end sparse-switch
 .end method
 
 .method public onOptionsItemSelected(Landroid/view/MenuItem;)Z
-    .locals 4
+    .registers 6
     .param p1, "menuItem"    # Landroid/view/MenuItem;
 
     .line 158
@@ -643,30 +632,30 @@
     .local v0, "itemId":I
     const v1, 0x7f0901d7
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_18
 
     const v1, 0x7f0901e4
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_18
 
     const v1, 0x7f0901f9
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_18
 
     const v1, 0x7f0901ec
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_19
 
-    :cond_0
-    goto :goto_1
+    :cond_18
+    goto :goto_40
 
     .line 166
-    :cond_1
+    :cond_19
     iget-boolean v1, p0, Lcom/winlator/MainActivity;->editInputControls:Z
 
     const/4 v2, 0x1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_26
 
     .line 167
     const/4 v1, -0x1
@@ -676,15 +665,15 @@
     .line 168
     invoke-virtual {p0}, Landroid/app/Activity;->finish()V
 
-    goto :goto_0
+    goto :goto_3f
 
     .line 171
-    :cond_2
+    :cond_26
     iget-object v1, p0, Lcom/winlator/MainActivity;->currentFragment:Landroidx/fragment/app/Fragment;
 
     instance-of v1, v1, Lcom/winlator/BaseFileManagerFragment;
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_37
 
     .line 172
     iget-object v1, p0, Lcom/winlator/MainActivity;->currentFragment:Landroidx/fragment/app/Fragment;
@@ -697,13 +686,13 @@
 
     move-result v3
 
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_37
 
     return v2
 
     .line 175
     .end local v1    # "fileManagerFragment":Lcom/winlator/BaseFileManagerFragment;
-    :cond_3
+    :cond_37
     iget-object v1, p0, Lcom/winlator/MainActivity;->drawerLayout:Landroidx/drawerlayout/widget/DrawerLayout;
 
     const v3, 0x800003
@@ -711,11 +700,11 @@
     invoke-virtual {v1, v3}, Landroidx/drawerlayout/widget/DrawerLayout;->openDrawer(I)V
 
     .line 177
-    :goto_0
+    :goto_3f
     return v2
 
     .line 163
-    :goto_1
+    :goto_40
     invoke-super {p0, p1}, Landroid/app/Activity;->onOptionsItemSelected(Landroid/view/MenuItem;)Z
 
     move-result v1
@@ -724,7 +713,7 @@
 .end method
 
 .method public onRequestPermissionsResult(I[Ljava/lang/String;[I)V
-    .locals 1
+    .registers 5
     .param p1, "requestCode"    # I
     .param p2, "permissions"    # [Ljava/lang/String;
     .param p3, "grantResults"    # [I
@@ -735,18 +724,18 @@
     .line 100
     const/4 v0, 0x1
 
-    if-ne p1, v0, :cond_0
+    if-ne p1, v0, :cond_9
 
     .line 102
     invoke-static {p0}, Lcom/winlator/xenvironment/RootFSInstaller;->installIfNeeded(Lcom/winlator/MainActivity;)V
 
     .line 106
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method public setOpenFileCallback(Lcom/winlator/core/Callback;)V
-    .locals 0
+    .registers 2
 
     .line 144
     .local p1, "openFileCallback":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Landroid/net/Uri;>;"
@@ -757,7 +746,7 @@
 .end method
 
 .method public showFragment(Landroidx/fragment/app/Fragment;)V
-    .locals 4
+    .registers 6
     .param p1, "fragment"    # Landroidx/fragment/app/Fragment;
 
     .line 211

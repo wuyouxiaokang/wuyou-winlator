@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static dpToPx(F)F
-    .locals 1
+    .registers 2
     .param p0, "dp"    # F
 
     .line 7
@@ -25,7 +25,7 @@
 .end method
 
 .method public static pxToDp(F)F
-    .locals 1
+    .registers 2
     .param p0, "px"    # F
 
     .line 11

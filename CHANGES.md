@@ -139,3 +139,22 @@ v15.1 曾将包名迁移至 `com.wuyouwin`，但因以下 native 层问题导致
 在 native 层方案成熟前，保持 `com.winlator` 以确保功能可用。
 
 **v16.0 保留的功能**：使用教程界面、启动说明弹窗、原创图标、键盘相关代码（注入仍不稳定）。
+
+---
+
+## 附：2026-12-13 追加修改
+
+| 文件 / 目录 | 修改内容 |
+|---|---|
+| `com/wuyou/ui/*`（新增 12 个类） | 容器列表页、列表项、输入控制页、底部导航栏、关于页改为**纯代码构建**，规避原「XML 布局 + 强转」结构改动后的 `ClassCastException` 闪退 |
+| `com/winlator/MainActivity` | 注入 `WlBottomBar.install()`；「关于」由弹窗改为独立 Fragment 页面 |
+| `com/winlator/ContainersFragment` | `onCreateView` 改用 `WlContainersScreen.create()` |
+| `com/winlator/ContainersFragment$ContainersAdapter` | `onCreateViewHolder` 改用 `WlContainerItem.create()` |
+| `com/winlator/InputControlsFragment` | `onCreateView` 改用 `WlInputControlsScreen.create()` |
+| `com/winlator/container/Container` | 新建容器默认图形驱动由 `vortek,gladio` 改为 `turnip,gladio` |
+| `com/winlator/core/WineThemeManager` | `apply()` 取消「仅主题变化时才执行」的短路，改为每次启动都应用；桌面底色强制纯黑并清空壁纸，Windows 主题配色不变 |
+| `res/values/styles.xml` | 主题色板改为中性墨黑；`FieldSetLabel` 去掉负边距、颜色改主题属性；圆角对齐 10/17/19/26dp |
+| `res/drawable/*` | 共享背景改为主题属性引用，补暗色适配 |
+| `res/layout/containers_fragment.xml` 等 | 布局结构调整；`containers_menu.xml` 的 ＋ 图标改为黑色 |
+
+源码位置：`source/java-new/com/wuyou/ui/`、`source/smali/`、`source/res/`。

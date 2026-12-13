@@ -5,7 +5,7 @@
 
 # direct methods
 .method public constructor <init>(ZLcom/winlator/xserver/Window;Lcom/winlator/xserver/Window;Lcom/winlator/xserver/Window;SSSSLcom/winlator/core/Bitmask;)V
-    .locals 12
+    .registers 22
     .param p1, "detail"    # Z
     .param p2, "root"    # Lcom/winlator/xserver/Window;
     .param p3, "event"    # Lcom/winlator/xserver/Window;

@@ -21,7 +21,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$jc4crj36e6GLIoxaakbj0F7LxZM(Lcom/winlator/ShortcutsFragment;Lcom/winlator/container/Container;Ljava/lang/String;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/ShortcutsFragment;->lambda$createFolder$0(Lcom/winlator/container/Container;Ljava/lang/String;)V
@@ -30,7 +30,7 @@
 .end method
 
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 34
     invoke-direct {p0}, Lcom/winlator/BaseFileManagerFragment;-><init>()V
@@ -39,7 +39,7 @@
 .end method
 
 .method static synthetic access$600(Lcom/winlator/ShortcutsFragment;Lcom/winlator/container/Shortcut;Z)V
-    .locals 0
+    .registers 3
     .param p0, "x0"    # Lcom/winlator/ShortcutsFragment;
     .param p1, "x1"    # Lcom/winlator/container/Shortcut;
     .param p2, "x2"    # Z
@@ -51,7 +51,7 @@
 .end method
 
 .method private createFolder()V
-    .locals 2
+    .registers 3
 
     .line 58
     invoke-virtual {p0}, Lcom/winlator/BaseFileManagerFragment;->clearClipboard()V
@@ -67,12 +67,12 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_10
 
     return-void
 
     .line 60
-    :cond_0
+    :cond_10
     new-instance v0, Lcom/winlator/contentdialog/CreateFolderDialog;
 
     iget-object v1, p0, Lcom/winlator/BaseFileManagerFragment;->manager:Lcom/winlator/container/ContainerManager;
@@ -95,7 +95,7 @@
 .end method
 
 .method private instantiateClipboard(Lcom/winlator/container/Shortcut;Z)V
-    .locals 5
+    .registers 8
     .param p1, "shortcut"    # Lcom/winlator/container/Shortcut;
     .param p2, "cutMode"    # Z
 
@@ -131,13 +131,13 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_46
 
     invoke-virtual {p1}, Lcom/winlator/container/Shortcut;->isLinkPath()Z
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_46
 
     .line 92
     invoke-virtual {p1}, Lcom/winlator/container/Shortcut;->getLinkFile()Ljava/io/File;
@@ -176,7 +176,7 @@
 
     .line 96
     .end local v1    # "linkFile":Ljava/io/File;
-    :cond_0
+    :cond_46
     new-instance v1, Lcom/winlator/BaseFileManagerFragment$Clipboard;
 
     invoke-direct {v1, v0, p2}, Lcom/winlator/BaseFileManagerFragment$Clipboard;-><init>([Ljava/io/File;Z)V
@@ -195,7 +195,7 @@
 .end method
 
 .method private synthetic lambda$createFolder$0(Lcom/winlator/container/Container;Ljava/lang/String;)V
-    .locals 5
+    .registers 8
     .param p1, "container"    # Lcom/winlator/container/Container;
     .param p2, "name"    # Ljava/lang/String;
 
@@ -218,7 +218,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_1e
 
     iget-object v1, p0, Lcom/winlator/BaseFileManagerFragment;->folderStack:Ljava/util/Stack;
 
@@ -230,14 +230,14 @@
 
     iget-object v1, v1, Lcom/winlator/container/Shortcut;->file:Ljava/io/File;
 
-    goto :goto_0
+    goto :goto_1f
 
-    :cond_0
+    :cond_1e
     move-object v1, v0
 
     .line 64
     .local v1, "parent":Ljava/io/File;
-    :goto_0
+    :goto_1f
     new-instance v2, Ljava/io/File;
 
     invoke-direct {v2, v1, p2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
@@ -248,7 +248,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_35
 
     .line 66
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
@@ -259,24 +259,24 @@
 
     invoke-static {v3, v4}, Lcom/winlator/core/AppUtils;->showToast(Landroid/content/Context;I)Landroid/widget/Toast;
 
-    goto :goto_1
+    goto :goto_3b
 
     .line 69
-    :cond_1
+    :cond_35
     invoke-virtual {v2}, Ljava/io/File;->mkdir()Z
 
     .line 70
     invoke-virtual {p0}, Lcom/winlator/ShortcutsFragment;->refreshContent()V
 
     .line 72
-    :goto_1
+    :goto_3b
     return-void
 .end method
 
 
 # virtual methods
 .method protected getHomeTitle()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 118
     const v0, 0x7f10016e
@@ -289,7 +289,7 @@
 .end method
 
 .method public onCreate(Landroid/os/Bundle;)V
-    .locals 3
+    .registers 5
     .param p1, "savedInstanceState"    # Landroid/os/Bundle;
 
     .line 37
@@ -317,7 +317,7 @@
 .end method
 
 .method public onCreateOptionsMenu(Landroid/view/Menu;Landroid/view/MenuInflater;)V
-    .locals 1
+    .registers 4
     .param p1, "menu"    # Landroid/view/Menu;
     .param p2, "menuInflater"    # Landroid/view/MenuInflater;
 
@@ -340,7 +340,7 @@
 .end method
 
 .method public onOptionsItemSelected(Landroid/view/MenuItem;)Z
-    .locals 5
+    .registers 7
     .param p1, "menuItem"    # Landroid/view/MenuItem;
 
     .line 102
@@ -354,23 +354,23 @@
 
     const/4 v2, 0x1
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_31
 
     .line 104
     iget-object v1, p0, Lcom/winlator/BaseFileManagerFragment;->viewStyle:Lcom/winlator/BaseFileManagerFragment$ViewStyle;
 
     sget-object v3, Lcom/winlator/BaseFileManagerFragment$ViewStyle;->GRID:Lcom/winlator/BaseFileManagerFragment$ViewStyle;
 
-    if-ne v1, v3, :cond_0
+    if-ne v1, v3, :cond_13
 
     sget-object v1, Lcom/winlator/BaseFileManagerFragment$ViewStyle;->LIST:Lcom/winlator/BaseFileManagerFragment$ViewStyle;
 
-    goto :goto_0
+    goto :goto_15
 
-    :cond_0
+    :cond_13
     sget-object v1, Lcom/winlator/BaseFileManagerFragment$ViewStyle;->GRID:Lcom/winlator/BaseFileManagerFragment$ViewStyle;
 
-    :goto_0
+    :goto_15
     invoke-virtual {p0, v1}, Lcom/winlator/BaseFileManagerFragment;->setViewStyle(Lcom/winlator/BaseFileManagerFragment$ViewStyle;)V
 
     .line 105
@@ -401,10 +401,10 @@
     return v2
 
     .line 109
-    :cond_1
+    :cond_31
     const v1, 0x7f0901ec
 
-    if-ne v0, v1, :cond_2
+    if-ne v0, v1, :cond_3a
 
     .line 110
     invoke-direct {p0}, Lcom/winlator/ShortcutsFragment;->createFolder()V
@@ -413,7 +413,7 @@
     return v2
 
     .line 113
-    :cond_2
+    :cond_3a
     invoke-super {p0, p1}, Landroidx/fragment/app/Fragment;->onOptionsItemSelected(Landroid/view/MenuItem;)Z
 
     move-result v1
@@ -422,7 +422,7 @@
 .end method
 
 .method protected pasteFiles()V
-    .locals 2
+    .registers 3
 
     .line 78
     iget-object v0, p0, Lcom/winlator/BaseFileManagerFragment;->folderStack:Ljava/util/Stack;
@@ -431,7 +431,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_16
 
     .line 79
     invoke-virtual {p0}, Lcom/winlator/BaseFileManagerFragment;->clearClipboard()V
@@ -449,7 +449,7 @@
     return-void
 
     .line 84
-    :cond_0
+    :cond_16
     iget-object v0, p0, Lcom/winlator/BaseFileManagerFragment;->clipboard:Lcom/winlator/BaseFileManagerFragment$Clipboard;
 
     iget-object v1, p0, Lcom/winlator/BaseFileManagerFragment;->folderStack:Ljava/util/Stack;
@@ -472,7 +472,7 @@
 .end method
 
 .method public refreshContent()V
-    .locals 4
+    .registers 5
 
     .line 43
     invoke-super {p0}, Lcom/winlator/BaseFileManagerFragment;->refreshContent()V
@@ -484,7 +484,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_14
 
     iget-object v0, p0, Lcom/winlator/BaseFileManagerFragment;->folderStack:Ljava/util/Stack;
 
@@ -494,14 +494,14 @@
 
     check-cast v0, Lcom/winlator/container/Shortcut;
 
-    goto :goto_0
+    goto :goto_15
 
-    :cond_0
+    :cond_14
     const/4 v0, 0x0
 
     .line 46
     .local v0, "selectedFolder":Lcom/winlator/container/Shortcut;
-    :goto_0
+    :goto_15
     iget-object v1, p0, Lcom/winlator/BaseFileManagerFragment;->manager:Lcom/winlator/container/ContainerManager;
 
     invoke-virtual {v1, v0}, Lcom/winlator/container/ContainerManager;->loadShortcuts(Lcom/winlator/container/Shortcut;)Ljava/util/ArrayList;
@@ -525,16 +525,16 @@
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_2f
 
     const/4 v3, 0x0
 
-    goto :goto_1
+    goto :goto_31
 
-    :cond_1
+    :cond_2f
     const/16 v3, 0x8
 
-    :goto_1
+    :goto_31
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
     .line 49

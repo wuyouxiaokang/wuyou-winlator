@@ -40,7 +40,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/Window;)V
-    .locals 4
+    .registers 6
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 43
@@ -117,7 +117,7 @@
 
 # virtual methods
 .method public getBackingPixel()I
-    .locals 1
+    .registers 2
 
     .line 48
     iget v0, p0, Lcom/winlator/xserver/WindowAttributes;->backingPixel:I
@@ -126,7 +126,7 @@
 .end method
 
 .method public getBackingPlanes()I
-    .locals 1
+    .registers 2
 
     .line 52
     iget v0, p0, Lcom/winlator/xserver/WindowAttributes;->backingPlanes:I
@@ -135,7 +135,7 @@
 .end method
 
 .method public getBackingStore()Lcom/winlator/xserver/WindowAttributes$BackingStore;
-    .locals 1
+    .registers 2
 
     .line 56
     iget-object v0, p0, Lcom/winlator/xserver/WindowAttributes;->backingStore:Lcom/winlator/xserver/WindowAttributes$BackingStore;
@@ -144,7 +144,7 @@
 .end method
 
 .method public getBitGravity()Lcom/winlator/xserver/WindowAttributes$BitGravity;
-    .locals 1
+    .registers 2
 
     .line 60
     iget-object v0, p0, Lcom/winlator/xserver/WindowAttributes;->bitGravity:Lcom/winlator/xserver/WindowAttributes$BitGravity;
@@ -153,7 +153,7 @@
 .end method
 
 .method public getCursor()Lcom/winlator/xserver/Cursor;
-    .locals 2
+    .registers 3
 
     .line 64
     iget-object v0, p0, Lcom/winlator/xserver/WindowAttributes;->window:Lcom/winlator/xserver/Window;
@@ -166,9 +166,9 @@
     .local v0, "parent":Lcom/winlator/xserver/Window;
     iget-object v1, p0, Lcom/winlator/xserver/WindowAttributes;->cursor:Lcom/winlator/xserver/Cursor;
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_13
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_13
 
     iget-object v1, v0, Lcom/winlator/xserver/Window;->attributes:Lcom/winlator/xserver/WindowAttributes;
 
@@ -176,17 +176,17 @@
 
     move-result-object v1
 
-    goto :goto_0
+    goto :goto_15
 
-    :cond_0
+    :cond_13
     iget-object v1, p0, Lcom/winlator/xserver/WindowAttributes;->cursor:Lcom/winlator/xserver/Cursor;
 
-    :goto_0
+    :goto_15
     return-object v1
 .end method
 
 .method public getDoNotPropagateMask()Lcom/winlator/core/Bitmask;
-    .locals 1
+    .registers 2
 
     .line 73
     iget-object v0, p0, Lcom/winlator/xserver/WindowAttributes;->doNotPropagateMask:Lcom/winlator/core/Bitmask;
@@ -195,7 +195,7 @@
 .end method
 
 .method public getEventMask()Lcom/winlator/core/Bitmask;
-    .locals 1
+    .registers 2
 
     .line 69
     iget-object v0, p0, Lcom/winlator/xserver/WindowAttributes;->eventMask:Lcom/winlator/core/Bitmask;
@@ -204,7 +204,7 @@
 .end method
 
 .method public getWinGravity()Lcom/winlator/xserver/WindowAttributes$WinGravity;
-    .locals 1
+    .registers 2
 
     .line 93
     iget-object v0, p0, Lcom/winlator/xserver/WindowAttributes;->winGravity:Lcom/winlator/xserver/WindowAttributes$WinGravity;
@@ -213,7 +213,7 @@
 .end method
 
 .method public getWindowClass()Lcom/winlator/xserver/WindowAttributes$WindowClass;
-    .locals 1
+    .registers 2
 
     .line 97
     iget-object v0, p0, Lcom/winlator/xserver/WindowAttributes;->windowClass:Lcom/winlator/xserver/WindowAttributes$WindowClass;
@@ -222,7 +222,7 @@
 .end method
 
 .method public isEnabled()Z
-    .locals 2
+    .registers 3
 
     .line 109
     iget-object v0, p0, Lcom/winlator/xserver/WindowAttributes;->attributeFlags:Lcom/winlator/core/Bitmask;
@@ -237,7 +237,7 @@
 .end method
 
 .method public isMapped()Z
-    .locals 2
+    .registers 3
 
     .line 77
     iget-object v0, p0, Lcom/winlator/xserver/WindowAttributes;->attributeFlags:Lcom/winlator/core/Bitmask;
@@ -252,7 +252,7 @@
 .end method
 
 .method public isOverrideRedirect()Z
-    .locals 2
+    .registers 3
 
     .line 85
     iget-object v0, p0, Lcom/winlator/xserver/WindowAttributes;->attributeFlags:Lcom/winlator/core/Bitmask;
@@ -267,7 +267,7 @@
 .end method
 
 .method public isRenderSubwindows()Z
-    .locals 2
+    .registers 3
 
     .line 117
     iget-object v0, p0, Lcom/winlator/xserver/WindowAttributes;->attributeFlags:Lcom/winlator/core/Bitmask;
@@ -282,7 +282,7 @@
 .end method
 
 .method public isSaveUnder()Z
-    .locals 2
+    .registers 3
 
     .line 89
     iget-object v0, p0, Lcom/winlator/xserver/WindowAttributes;->attributeFlags:Lcom/winlator/core/Bitmask;
@@ -297,7 +297,7 @@
 .end method
 
 .method public isTransparent()Z
-    .locals 2
+    .registers 3
 
     .line 179
     iget-object v0, p0, Lcom/winlator/xserver/WindowAttributes;->attributeFlags:Lcom/winlator/core/Bitmask;
@@ -312,7 +312,7 @@
 .end method
 
 .method public isViewable()Z
-    .locals 2
+    .registers 3
 
     .line 125
     iget-object v0, p0, Lcom/winlator/xserver/WindowAttributes;->attributeFlags:Lcom/winlator/core/Bitmask;
@@ -327,7 +327,7 @@
 .end method
 
 .method public setEnabled(Z)V
-    .locals 2
+    .registers 4
     .param p1, "enabled"    # Z
 
     .line 113
@@ -342,7 +342,7 @@
 .end method
 
 .method public setMapped(Z)V
-    .locals 2
+    .registers 4
     .param p1, "mapped"    # Z
 
     .line 81
@@ -357,7 +357,7 @@
 .end method
 
 .method public setRenderSubwindows(Z)V
-    .locals 2
+    .registers 4
     .param p1, "renderSubwindows"    # Z
 
     .line 121
@@ -372,7 +372,7 @@
 .end method
 
 .method public setTransparent(Z)V
-    .locals 2
+    .registers 4
     .param p1, "transparent"    # Z
 
     .line 183
@@ -387,7 +387,7 @@
 .end method
 
 .method public setViewable(Z)V
-    .locals 2
+    .registers 4
     .param p1, "viewable"    # Z
 
     .line 129
@@ -402,7 +402,7 @@
 .end method
 
 .method public setWindowClass(Lcom/winlator/xserver/WindowAttributes$WindowClass;)V
-    .locals 0
+    .registers 2
     .param p1, "windowClass"    # Lcom/winlator/xserver/WindowAttributes$WindowClass;
 
     .line 101
@@ -413,7 +413,7 @@
 .end method
 
 .method public update(Lcom/winlator/core/Bitmask;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xserver/XClient;)V
-    .locals 5
+    .registers 9
     .param p1, "valueMask"    # Lcom/winlator/core/Bitmask;
     .param p2, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p3, "client"    # Lcom/winlator/xserver/XClient;
@@ -423,12 +423,12 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_4
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_99
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -442,12 +442,12 @@
 
     .line 134
     .local v1, "index":I
-    sparse-switch v1, :sswitch_data_0
+    sparse-switch v1, :sswitch_data_a4
 
-    goto/16 :goto_2
+    goto/16 :goto_97
 
     .line 164
-    :sswitch_0
+    :sswitch_19
     iget-object v2, p3, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
 
     iget-object v2, v2, Lcom/winlator/xserver/XServer;->cursorManager:Lcom/winlator/xserver/CursorManager;
@@ -463,10 +463,10 @@
     iput-object v2, p0, Lcom/winlator/xserver/WindowAttributes;->cursor:Lcom/winlator/xserver/Cursor;
 
     .line 165
-    goto/16 :goto_2
+    goto/16 :goto_97
 
     .line 161
-    :sswitch_1
+    :sswitch_29
     new-instance v2, Lcom/winlator/core/Bitmask;
 
     invoke-virtual {p2}, Lcom/winlator/xconnector/XInputStream;->readInt()I
@@ -478,10 +478,10 @@
     iput-object v2, p0, Lcom/winlator/xserver/WindowAttributes;->doNotPropagateMask:Lcom/winlator/core/Bitmask;
 
     .line 162
-    goto :goto_2
+    goto :goto_97
 
     .line 158
-    :sswitch_2
+    :sswitch_35
     new-instance v2, Lcom/winlator/core/Bitmask;
 
     invoke-virtual {p2}, Lcom/winlator/xconnector/XInputStream;->readInt()I
@@ -493,10 +493,10 @@
     iput-object v2, p0, Lcom/winlator/xserver/WindowAttributes;->eventMask:Lcom/winlator/core/Bitmask;
 
     .line 159
-    goto :goto_2
+    goto :goto_97
 
     .line 155
-    :sswitch_3
+    :sswitch_41
     iget-object v2, p0, Lcom/winlator/xserver/WindowAttributes;->attributeFlags:Lcom/winlator/core/Bitmask;
 
     invoke-virtual {p2}, Lcom/winlator/xconnector/XInputStream;->readInt()I
@@ -505,21 +505,21 @@
 
     const/4 v4, 0x1
 
-    if-ne v3, v4, :cond_0
+    if-ne v3, v4, :cond_4b
 
-    goto :goto_1
+    goto :goto_4c
 
-    :cond_0
+    :cond_4b
     const/4 v4, 0x0
 
-    :goto_1
+    :goto_4c
     invoke-virtual {v2, v1, v4}, Lcom/winlator/core/Bitmask;->set(IZ)V
 
     .line 156
-    goto :goto_2
+    goto :goto_97
 
     .line 139
-    :sswitch_4
+    :sswitch_50
     invoke-virtual {p2}, Lcom/winlator/xconnector/XInputStream;->readInt()I
 
     move-result v2
@@ -527,10 +527,10 @@
     iput v2, p0, Lcom/winlator/xserver/WindowAttributes;->backingPixel:I
 
     .line 140
-    goto :goto_2
+    goto :goto_97
 
     .line 142
-    :sswitch_5
+    :sswitch_57
     invoke-virtual {p2}, Lcom/winlator/xconnector/XInputStream;->readInt()I
 
     move-result v2
@@ -538,10 +538,10 @@
     iput v2, p0, Lcom/winlator/xserver/WindowAttributes;->backingPlanes:I
 
     .line 143
-    goto :goto_2
+    goto :goto_97
 
     .line 151
-    :sswitch_6
+    :sswitch_5e
     invoke-static {}, Lcom/winlator/xserver/WindowAttributes$BackingStore;->values()[Lcom/winlator/xserver/WindowAttributes$BackingStore;
 
     move-result-object v2
@@ -555,10 +555,10 @@
     iput-object v2, p0, Lcom/winlator/xserver/WindowAttributes;->backingStore:Lcom/winlator/xserver/WindowAttributes$BackingStore;
 
     .line 152
-    goto :goto_2
+    goto :goto_97
 
     .line 148
-    :sswitch_7
+    :sswitch_6b
     invoke-static {}, Lcom/winlator/xserver/WindowAttributes$WinGravity;->values()[Lcom/winlator/xserver/WindowAttributes$WinGravity;
 
     move-result-object v2
@@ -572,10 +572,10 @@
     iput-object v2, p0, Lcom/winlator/xserver/WindowAttributes;->winGravity:Lcom/winlator/xserver/WindowAttributes$WinGravity;
 
     .line 149
-    goto :goto_2
+    goto :goto_97
 
     .line 145
-    :sswitch_8
+    :sswitch_78
     invoke-static {}, Lcom/winlator/xserver/WindowAttributes$BitGravity;->values()[Lcom/winlator/xserver/WindowAttributes$BitGravity;
 
     move-result-object v2
@@ -589,10 +589,10 @@
     iput-object v2, p0, Lcom/winlator/xserver/WindowAttributes;->bitGravity:Lcom/winlator/xserver/WindowAttributes$BitGravity;
 
     .line 146
-    goto :goto_2
+    goto :goto_97
 
     .line 136
-    :sswitch_9
+    :sswitch_85
     iget-object v2, p0, Lcom/winlator/xserver/WindowAttributes;->window:Lcom/winlator/xserver/Window;
 
     invoke-virtual {v2}, Lcom/winlator/xserver/Window;->getContent()Lcom/winlator/xserver/Drawable;
@@ -606,21 +606,21 @@
     invoke-virtual {v2, v3}, Lcom/winlator/xserver/Drawable;->fillColor(I)V
 
     .line 137
-    goto :goto_2
+    goto :goto_97
 
     .line 170
-    :sswitch_a
+    :sswitch_93
     const/4 v2, 0x4
 
     invoke-virtual {p2, v2}, Lcom/winlator/xconnector/XInputStream;->skip(I)V
 
     .line 173
     .end local v1    # "index":I
-    :goto_2
-    goto/16 :goto_0
+    :goto_97
+    goto/16 :goto_4
 
     .line 175
-    :cond_1
+    :cond_99
     iget-object v0, p3, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
 
     iget-object v0, v0, Lcom/winlator/xserver/XServer;->windowManager:Lcom/winlator/xserver/WindowManager;
@@ -634,22 +634,22 @@
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_a4
     .sparse-switch
-        0x1 -> :sswitch_a
-        0x2 -> :sswitch_9
-        0x4 -> :sswitch_a
-        0x8 -> :sswitch_a
-        0x10 -> :sswitch_8
-        0x20 -> :sswitch_7
-        0x40 -> :sswitch_6
-        0x80 -> :sswitch_5
-        0x100 -> :sswitch_4
-        0x200 -> :sswitch_3
-        0x400 -> :sswitch_3
-        0x800 -> :sswitch_2
-        0x1000 -> :sswitch_1
-        0x2000 -> :sswitch_a
-        0x4000 -> :sswitch_0
+        0x1 -> :sswitch_93
+        0x2 -> :sswitch_85
+        0x4 -> :sswitch_93
+        0x8 -> :sswitch_93
+        0x10 -> :sswitch_78
+        0x20 -> :sswitch_6b
+        0x40 -> :sswitch_5e
+        0x80 -> :sswitch_57
+        0x100 -> :sswitch_50
+        0x200 -> :sswitch_41
+        0x400 -> :sswitch_41
+        0x800 -> :sswitch_35
+        0x1000 -> :sswitch_29
+        0x2000 -> :sswitch_93
+        0x4000 -> :sswitch_19
     .end sparse-switch
 .end method

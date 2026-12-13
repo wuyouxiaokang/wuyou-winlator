@@ -17,7 +17,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$-MPGFsOA4THbtCTBiA38K5qI_rI(Lcom/winlator/ContainerDetailFragment;Landroid/widget/Spinner;Ljava/lang/Integer;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/ContainerDetailFragment;->lambda$onCreateView$2(Landroid/widget/Spinner;Ljava/lang/Integer;)V
@@ -26,7 +26,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$99BtkziM3RCW6hHAickz_hu2SG0(Landroid/widget/LinearLayout;Landroid/view/View;Landroid/view/View;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-static {p0, p1, p2, p3}, Lcom/winlator/ContainerDetailFragment;->lambda$createDrivesTab$8(Landroid/widget/LinearLayout;Landroid/view/View;Landroid/view/View;Landroid/view/View;)V
@@ -35,7 +35,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$A4UtrhibZBsD0XCmE8xDegJzno4(Landroid/widget/LinearLayout;[Ljava/lang/String;Lcom/winlator/core/Callback;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-static {p0, p1, p2, p3}, Lcom/winlator/ContainerDetailFragment;->lambda$createDrivesTab$10(Landroid/widget/LinearLayout;[Ljava/lang/String;Lcom/winlator/core/Callback;Landroid/view/View;)V
@@ -44,7 +44,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$C9Ngl0pJd8FG8jB2jt8txPaVZpE(Landroid/content/Context;Lcom/winlator/widget/EnvVarsView;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/ContainerDetailFragment;->lambda$createEnvVarsTab$6(Landroid/content/Context;Lcom/winlator/widget/EnvVarsView;Landroid/view/View;)V
@@ -53,7 +53,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$D07xqAD0fDT3bOug-av7_FIvLoI(Lcom/winlator/ContainerDetailFragment;Landroid/widget/EditText;Landroid/view/View;Lcom/winlator/widget/EnvVarsView;Lcom/winlator/container/GraphicsDriverPicker;Lcom/winlator/container/DXWrapperPicker;Landroid/view/View;Landroid/widget/Spinner;Landroid/widget/Spinner;Lcom/winlator/widget/CPUListView;Lcom/winlator/widget/CPUListView;Landroid/widget/Spinner;Landroid/widget/Spinner;Ljava/lang/String;Landroid/content/Context;Ljava/util/ArrayList;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 0
+    .registers 18
 
     .line 0
     invoke-direct/range {p0 .. p17}, Lcom/winlator/ContainerDetailFragment;->lambda$onCreateView$5(Landroid/widget/EditText;Landroid/view/View;Lcom/winlator/widget/EnvVarsView;Lcom/winlator/container/GraphicsDriverPicker;Lcom/winlator/container/DXWrapperPicker;Landroid/view/View;Landroid/widget/Spinner;Landroid/widget/Spinner;Lcom/winlator/widget/CPUListView;Lcom/winlator/widget/CPUListView;Landroid/widget/Spinner;Landroid/widget/Spinner;Ljava/lang/String;Landroid/content/Context;Ljava/util/ArrayList;Landroid/widget/Spinner;Landroid/view/View;)V
@@ -62,7 +62,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$NfqXnorB-xLU_RibPOMnGADuhHI(Landroid/content/Context;Landroid/view/View;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/ContainerDetailFragment;->lambda$onCreateView$0(Landroid/content/Context;Landroid/view/View;)V
@@ -71,7 +71,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$V_dxDKOxSUbDBxqkt9W1l8EkTHs(Lcom/winlator/ContainerDetailFragment;Landroid/view/View;Lcom/winlator/container/Container;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/ContainerDetailFragment;->lambda$onCreateView$4(Landroid/view/View;Lcom/winlator/container/Container;)V
@@ -80,7 +80,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$Y29i0OjE8N0D8FKgBM1NDQm_tl0(Landroid/view/View;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-static {p0}, Lcom/winlator/ContainerDetailFragment;->lambda$onCreateView$1(Landroid/view/View;)V
@@ -89,7 +89,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$e3AUXtbZUzCKG8S-KScO3Xpwmc8(Landroid/content/Context;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-static {p0}, Lcom/winlator/ContainerDetailFragment;->lambda$onCreateView$3(Landroid/content/Context;)V
@@ -98,7 +98,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$hhac9c3D2JoYvtzfO1gUHkNXhNQ(Lcom/winlator/ContainerDetailFragment;Lcom/winlator/container/Drive;Landroid/widget/EditText;Landroidx/fragment/app/FragmentActivity;Landroidx/fragment/app/Fragment;Landroid/view/MenuItem;)Z
-    .locals 0
+    .registers 6
 
     .line 0
     invoke-direct/range {p0 .. p5}, Lcom/winlator/ContainerDetailFragment;->lambda$showDriveSearchPopupMenu$12(Lcom/winlator/container/Drive;Landroid/widget/EditText;Landroidx/fragment/app/FragmentActivity;Landroidx/fragment/app/Fragment;Landroid/view/MenuItem;)Z
@@ -109,7 +109,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$j0uazgrox9Wkl12eGbFgluGSAYo(Lcom/winlator/container/Drive;Landroid/widget/EditText;Ljava/lang/String;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/ContainerDetailFragment;->lambda$showDriveSearchPopupMenu$11(Lcom/winlator/container/Drive;Landroid/widget/EditText;Ljava/lang/String;)V
@@ -118,7 +118,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$mB_DvHXLxz2IJyz-nVCYo3nwO08(Lcom/winlator/ContainerDetailFragment;Landroid/view/LayoutInflater;Landroid/widget/LinearLayout;Landroid/content/Context;[Ljava/lang/String;Landroid/view/View;Lcom/winlator/container/Drive;)V
-    .locals 0
+    .registers 7
 
     .line 0
     invoke-direct/range {p0 .. p6}, Lcom/winlator/ContainerDetailFragment;->lambda$createDrivesTab$9(Landroid/view/LayoutInflater;Landroid/widget/LinearLayout;Landroid/content/Context;[Ljava/lang/String;Landroid/view/View;Lcom/winlator/container/Drive;)V
@@ -127,7 +127,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$r_S6WWP_mtKqMdlXJn5KCbh4iNQ(Lcom/winlator/ContainerDetailFragment;Lcom/winlator/container/Drive;Landroid/widget/EditText;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/ContainerDetailFragment;->lambda$createDrivesTab$7(Lcom/winlator/container/Drive;Landroid/widget/EditText;Landroid/view/View;)V
@@ -136,7 +136,7 @@
 .end method
 
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 82
     const/4 v0, 0x0
@@ -148,7 +148,7 @@
 .end method
 
 .method public constructor <init>(I)V
-    .locals 0
+    .registers 2
     .param p1, "containerId"    # I
 
     .line 85
@@ -162,7 +162,7 @@
 .end method
 
 .method private createDrivesTab(Landroid/view/View;)V
-    .locals 14
+    .registers 16
     .param p1, "view"    # Landroid/view/View;
 
     .line 459
@@ -202,7 +202,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_26
 
     iget-object v0, p0, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
@@ -210,12 +210,12 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_28
 
-    :cond_0
+    :cond_26
     sget-object v0, Lcom/winlator/container/Container;->DEFAULT_DRIVES:Ljava/lang/String;
 
-    :goto_0
+    :goto_28
     move-object v11, v0
 
     .line 465
@@ -229,10 +229,10 @@
     const/4 v0, 0x0
 
     .local v0, "i":I
-    :goto_1
+    :goto_2e
     array-length v1, v12
 
-    if-ge v0, v1, :cond_1
+    if-ge v0, v1, :cond_4a
 
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -256,11 +256,11 @@
 
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_1
+    goto :goto_2e
 
     .line 468
     .end local v0    # "i":I
-    :cond_1
+    :cond_4a
     new-instance v13, Lcom/winlator/ContainerDetailFragment$$ExternalSyntheticLambda8;
 
     move-object v0, v13
@@ -289,12 +289,12 @@
 
     move-result-object v1
 
-    :goto_2
+    :goto_5e
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_6e
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -306,10 +306,10 @@
     invoke-interface {v0, v2}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
 
     .end local v2    # "drive":Lcom/winlator/container/Drive;
-    goto :goto_2
+    goto :goto_5e
 
     .line 486
-    :cond_2
+    :cond_6e
     const v1, 0x7f090006
 
     invoke-virtual {p1, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -327,19 +327,19 @@
 
     move-result v1
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_87
 
     const/4 v1, 0x0
 
     invoke-virtual {v9, v1}, Landroid/view/View;->setVisibility(I)V
 
     .line 493
-    :cond_3
+    :cond_87
     return-void
 .end method
 
 .method private createEnvVarsTab(Landroid/view/View;)Lcom/winlator/widget/EnvVarsView;
-    .locals 4
+    .registers 6
     .param p1, "view"    # Landroid/view/View;
 
     .line 437
@@ -365,7 +365,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_1c
 
     iget-object v3, p0, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
@@ -373,12 +373,12 @@
 
     move-result-object v3
 
-    goto :goto_0
+    goto :goto_1e
 
-    :cond_0
+    :cond_1c
     const-string v3, "ZINK_DESCRIPTORS=lazy ZINK_DEBUG=compact MESA_SHADER_CACHE_DISABLE=false MESA_SHADER_CACHE_MAX_SIZE=512MB mesa_glthread=true WINEESYNC=1 TU_DEBUG=noconform"
 
-    :goto_0
+    :goto_1e
     invoke-direct {v2, v3}, Lcom/winlator/core/EnvVars;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v1, v2}, Lcom/winlator/widget/EnvVarsView;->setEnvVars(Lcom/winlator/core/EnvVars;)V
@@ -401,7 +401,7 @@
 .end method
 
 .method public static createWinComponentsTab(Landroid/view/View;Ljava/lang/String;)V
-    .locals 13
+    .registers 15
     .param p0, "view"    # Landroid/view/View;
     .param p1, "wincomponents"    # Ljava/lang/String;
 
@@ -456,12 +456,12 @@
 
     move-result-object v5
 
-    :goto_0
+    :goto_2c
     invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v6
 
-    if-eqz v6, :cond_2
+    if-eqz v6, :cond_80
 
     invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -483,7 +483,7 @@
 
     move-result v9
 
-    if-nez v9, :cond_0
+    if-nez v9, :cond_4b
 
     const-string v9, "x"
 
@@ -491,22 +491,22 @@
 
     move-result v9
 
-    if-eqz v9, :cond_1
+    if-eqz v9, :cond_4c
 
-    :cond_0
-    goto :goto_1
+    :cond_4b
+    goto :goto_4e
 
-    :cond_1
+    :cond_4c
     move-object v9, v4
 
-    goto :goto_2
+    goto :goto_4f
 
-    :goto_1
+    :goto_4e
     move-object v9, v3
 
     .line 427
     .local v9, "parent":Landroid/view/ViewGroup;
-    :goto_2
+    :goto_4f
     const v10, 0x7f0c00be
 
     invoke-virtual {v1, v10, v9, v7}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
@@ -562,15 +562,15 @@
     .end local v9    # "parent":Landroid/view/ViewGroup;
     .end local v10    # "itemView":Landroid/view/View;
     .end local v11    # "spinner":Landroid/widget/Spinner;
-    goto :goto_0
+    goto :goto_2c
 
     .line 434
-    :cond_2
+    :cond_80
     return-void
 .end method
 
 .method private createWineConfigurationTab(Landroid/view/View;)V
-    .locals 18
+    .registers 20
     .param p1, "view"    # Landroid/view/View;
 
     .line 298
@@ -590,7 +590,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_17
 
     iget-object v4, v1, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
@@ -598,12 +598,12 @@
 
     move-result-object v4
 
-    goto :goto_0
+    goto :goto_19
 
-    :cond_0
+    :cond_17
     sget-object v4, Lcom/winlator/core/WineThemeManager;->DEFAULT_DESKTOP_THEME:Ljava/lang/String;
 
-    :goto_0
+    :goto_19
     invoke-direct {v0, v4}, Lcom/winlator/core/WineThemeManager$ThemeInfo;-><init>(Ljava/lang/String;)V
 
     move-object v4, v0
@@ -626,16 +626,16 @@
 
     sget-object v6, Lcom/winlator/core/WineThemeManager$Theme;->LIGHT:Lcom/winlator/core/WineThemeManager$Theme;
 
-    if-ne v0, v6, :cond_1
+    if-ne v0, v6, :cond_31
 
     const v0, 0x7f09009c
 
-    goto :goto_1
+    goto :goto_34
 
-    :cond_1
+    :cond_31
     const v0, 0x7f090099
 
-    :goto_1
+    :goto_34
     invoke-virtual {v5, v0}, Landroid/widget/RadioGroup;->check(I)V
 
     .line 303
@@ -705,7 +705,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_7d
 
     iget-object v0, v1, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
@@ -713,12 +713,12 @@
 
     move-result-object v0
 
-    goto :goto_2
+    goto :goto_7e
 
-    :cond_2
+    :cond_7d
     const/4 v0, 0x0
 
-    :goto_2
+    :goto_7e
     move-object v9, v0
 
     .line 330
@@ -743,7 +743,7 @@
     .local v11, "registryEditor":Lcom/winlator/core/WineRegistryEditor;
     const v0, 0x7f0900d8
 
-    :try_start_0
+    :try_start_90
     invoke-virtual {v2, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v0
@@ -876,8 +876,8 @@
     move-result-object v0
 
     invoke-static {v14, v0}, Lcom/winlator/core/AppUtils;->setSpinnerSelectionFromValue(Landroid/widget/Spinner;Ljava/lang/String;)Z
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_10f
+    .catchall {:try_start_90 .. :try_end_10f} :catchall_114
 
     .line 344
     nop
@@ -895,31 +895,31 @@
 
     .line 332
     .restart local v11    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :catchall_0
+    :catchall_114
     move-exception v0
 
     move-object v1, v0
 
-    :try_start_1
+    :try_start_116
     invoke-virtual {v11}, Lcom/winlator/core/WineRegistryEditor;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_119
+    .catchall {:try_start_116 .. :try_end_119} :catchall_11a
 
-    goto :goto_3
+    goto :goto_11f
 
-    :catchall_1
+    :catchall_11a
     move-exception v0
 
     move-object v12, v0
 
     invoke-virtual {v1, v12}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_3
+    :goto_11f
     throw v1
 .end method
 
 .method private getDesktopTheme(Landroid/view/View;)Ljava/lang/String;
-    .locals 14
+    .registers 16
     .param p1, "view"    # Landroid/view/View;
 
     .line 364
@@ -981,18 +981,18 @@
 
     const v6, 0x7f09009c
 
-    if-ne v5, v6, :cond_0
+    if-ne v5, v6, :cond_3a
 
     sget-object v5, Lcom/winlator/core/WineThemeManager$Theme;->LIGHT:Lcom/winlator/core/WineThemeManager$Theme;
 
-    goto :goto_0
+    goto :goto_3c
 
-    :cond_0
+    :cond_3a
     sget-object v5, Lcom/winlator/core/WineThemeManager$Theme;->DARK:Lcom/winlator/core/WineThemeManager$Theme;
 
     .line 371
     .local v5, "theme":Lcom/winlator/core/WineThemeManager$Theme;
-    :goto_0
+    :goto_3c
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -1021,7 +1021,7 @@
     .local v6, "desktopTheme":Ljava/lang/String;
     sget-object v8, Lcom/winlator/core/WineThemeManager$BackgroundType;->IMAGE:Lcom/winlator/core/WineThemeManager$BackgroundType;
 
-    if-ne v1, v8, :cond_3
+    if-ne v1, v8, :cond_a8
 
     .line 373
     invoke-virtual {v3}, Lcom/winlator/widget/ImagePickerView;->getSelectedSource()Ljava/lang/String;
@@ -1036,7 +1036,7 @@
 
     move-result v9
 
-    if-nez v9, :cond_1
+    if-nez v9, :cond_74
 
     const-string v9, "wallpaper-"
 
@@ -1044,18 +1044,18 @@
 
     move-result v9
 
-    if-eqz v9, :cond_1
+    if-eqz v9, :cond_74
 
     move-object v9, v8
 
-    goto :goto_1
+    goto :goto_76
 
-    :cond_1
+    :cond_74
     const-string v9, "0"
 
     .line 375
     .local v9, "wallpaperId":Ljava/lang/String;
-    :goto_1
+    :goto_76
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
 
     move-result-object v10
@@ -1078,7 +1078,7 @@
 
     move-result v7
 
-    if-eqz v7, :cond_2
+    if-eqz v7, :cond_a0
 
     const-string v7, "user-wallpaper"
 
@@ -1086,7 +1086,7 @@
 
     move-result v7
 
-    if-eqz v7, :cond_2
+    if-eqz v7, :cond_a0
 
     invoke-virtual {v10}, Ljava/io/File;->lastModified()J
 
@@ -1096,12 +1096,12 @@
 
     move-result-object v7
 
-    goto :goto_2
+    goto :goto_a1
 
-    :cond_2
+    :cond_a0
     move-object v7, v9
 
-    :goto_2
+    :goto_a1
     invoke-virtual {v11, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
@@ -1112,12 +1112,12 @@
     .end local v8    # "selectedSource":Ljava/lang/String;
     .end local v9    # "wallpaperId":Ljava/lang/String;
     .end local v10    # "userWallpaperFile":Ljava/io/File;
-    :cond_3
+    :cond_a8
     return-object v6
 .end method
 
 .method private getDrives(Landroid/view/View;)Ljava/lang/String;
-    .locals 9
+    .registers 11
     .param p1, "view"    # Landroid/view/View;
 
     .line 445
@@ -1138,12 +1138,12 @@
     const/4 v2, 0x0
 
     .local v2, "i":I
-    :goto_0
+    :goto_c
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v3
 
-    if-ge v2, v3, :cond_1
+    if-ge v2, v3, :cond_5b
 
     .line 449
     invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -1198,7 +1198,7 @@
 
     move-result v7
 
-    if-nez v7, :cond_0
+    if-nez v7, :cond_58
 
     new-instance v7, Ljava/lang/StringBuilder;
 
@@ -1223,12 +1223,12 @@
     .end local v4    # "spinner":Landroid/widget/Spinner;
     .end local v5    # "editText":Landroid/widget/EditText;
     .end local v6    # "path":Ljava/lang/String;
-    :cond_0
+    :cond_58
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_c
 
-    :cond_1
+    :cond_5b
     nop
 
     .line 455
@@ -1237,7 +1237,7 @@
 .end method
 
 .method public static getScreenSize(Landroid/view/View;)Ljava/lang/String;
-    .locals 8
+    .registers 9
     .param p0, "view"    # Landroid/view/View;
 
     .line 348
@@ -1265,7 +1265,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_76
 
     .line 351
     const-string v1, "1280x720"
@@ -1321,13 +1321,13 @@
 
     move-result v5
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_76
 
     invoke-virtual {v3, v4}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_76
 
     .line 355
     invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
@@ -1344,11 +1344,11 @@
     .local v5, "height":I
     rem-int/lit8 v6, v4, 0x2
 
-    if-nez v6, :cond_0
+    if-nez v6, :cond_76
 
     rem-int/lit8 v6, v5, 0x2
 
-    if-nez v6, :cond_0
+    if-nez v6, :cond_76
 
     new-instance v6, Ljava/lang/StringBuilder;
 
@@ -1373,7 +1373,7 @@
     .end local v3    # "strHeight":Ljava/lang/String;
     .end local v4    # "width":I
     .end local v5    # "height":I
-    :cond_0
+    :cond_76
     invoke-static {v1}, Lcom/winlator/core/StringUtils;->parseIdentifier(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v2
@@ -1382,7 +1382,7 @@
 .end method
 
 .method public static getWinComponents(Landroid/view/View;)Ljava/lang/String;
-    .locals 7
+    .registers 8
     .param p0, "view"    # Landroid/view/View;
 
     .line 405
@@ -1418,12 +1418,12 @@
     const/4 v3, 0x0
 
     .local v3, "i":I
-    :goto_0
+    :goto_1a
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
     move-result v4
 
-    if-ge v3, v4, :cond_0
+    if-ge v3, v4, :cond_47
 
     .line 411
     invoke-virtual {v1, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -1464,9 +1464,9 @@
     .end local v4    # "spinner":Landroid/widget/Spinner;
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_1a
 
-    :cond_0
+    :cond_47
     nop
 
     .line 414
@@ -1481,7 +1481,7 @@
 .end method
 
 .method private static synthetic lambda$createDrivesTab$10(Landroid/widget/LinearLayout;[Ljava/lang/String;Lcom/winlator/core/Callback;Landroid/view/View;)V
-    .locals 3
+    .registers 7
     .param p0, "parent"    # Landroid/widget/LinearLayout;
     .param p1, "driveLetters"    # [Ljava/lang/String;
     .param p2, "addItem"    # Lcom/winlator/core/Callback;
@@ -1494,12 +1494,12 @@
 
     const/16 v1, 0x8
 
-    if-lt v0, v1, :cond_0
+    if-lt v0, v1, :cond_9
 
     return-void
 
     .line 488
-    :cond_0
+    :cond_9
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v0
@@ -1531,7 +1531,7 @@
 .end method
 
 .method private synthetic lambda$createDrivesTab$7(Lcom/winlator/container/Drive;Landroid/widget/EditText;Landroid/view/View;)V
-    .locals 0
+    .registers 4
     .param p1, "drive"    # Lcom/winlator/container/Drive;
     .param p2, "editText"    # Landroid/widget/EditText;
     .param p3, "v"    # Landroid/view/View;
@@ -1543,7 +1543,7 @@
 .end method
 
 .method private static synthetic lambda$createDrivesTab$8(Landroid/widget/LinearLayout;Landroid/view/View;Landroid/view/View;Landroid/view/View;)V
-    .locals 1
+    .registers 5
     .param p0, "parent"    # Landroid/widget/LinearLayout;
     .param p1, "itemView"    # Landroid/view/View;
     .param p2, "emptyTextView"    # Landroid/view/View;
@@ -1557,19 +1557,19 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_d
 
     const/4 v0, 0x0
 
     invoke-virtual {p2, v0}, Landroid/view/View;->setVisibility(I)V
 
     .line 481
-    :cond_0
+    :cond_d
     return-void
 .end method
 
 .method private synthetic lambda$createDrivesTab$9(Landroid/view/LayoutInflater;Landroid/widget/LinearLayout;Landroid/content/Context;[Ljava/lang/String;Landroid/view/View;Lcom/winlator/container/Drive;)V
-    .locals 5
+    .registers 12
     .param p1, "inflater"    # Landroid/view/LayoutInflater;
     .param p2, "parent"    # Landroid/widget/LinearLayout;
     .param p3, "context"    # Landroid/content/Context;
@@ -1674,7 +1674,7 @@
 .end method
 
 .method private static synthetic lambda$createEnvVarsTab$6(Landroid/content/Context;Lcom/winlator/widget/EnvVarsView;Landroid/view/View;)V
-    .locals 1
+    .registers 4
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "envVarsView"    # Lcom/winlator/widget/EnvVarsView;
     .param p2, "v"    # Landroid/view/View;
@@ -1690,7 +1690,7 @@
 .end method
 
 .method private static synthetic lambda$onCreateView$0(Landroid/content/Context;Landroid/view/View;)V
-    .locals 1
+    .registers 3
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "v"    # Landroid/view/View;
 
@@ -1703,7 +1703,7 @@
 .end method
 
 .method private static synthetic lambda$onCreateView$1(Landroid/view/View;)V
-    .locals 1
+    .registers 2
     .param p0, "v"    # Landroid/view/View;
 
     .line 154
@@ -1717,7 +1717,7 @@
 .end method
 
 .method private synthetic lambda$onCreateView$2(Landroid/widget/Spinner;Ljava/lang/Integer;)V
-    .locals 2
+    .registers 5
     .param p1, "sWinVersion"    # Landroid/widget/Spinner;
     .param p2, "tabResId"    # Ljava/lang/Integer;
 
@@ -1728,7 +1728,7 @@
 
     const v1, 0x7f090082
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_1b
 
     invoke-virtual {p1}, Landroid/view/View;->getTag()Ljava/lang/Object;
 
@@ -1742,19 +1742,19 @@
 
     const/4 v1, -0x1
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_1b
 
     iget-object v0, p0, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
     invoke-static {v0, p1}, Lcom/winlator/win32/WinVersions;->loadSpinner(Lcom/winlator/container/Container;Landroid/widget/Spinner;)V
 
     .line 182
-    :cond_0
+    :cond_1b
     return-void
 .end method
 
 .method private static synthetic lambda$onCreateView$3(Landroid/content/Context;)V
-    .locals 0
+    .registers 1
     .param p0, "context"    # Landroid/content/Context;
 
     .line 227
@@ -1764,12 +1764,12 @@
 .end method
 
 .method private synthetic lambda$onCreateView$4(Landroid/view/View;Lcom/winlator/container/Container;)V
-    .locals 1
+    .registers 4
     .param p1, "view"    # Landroid/view/View;
     .param p2, "container"    # Lcom/winlator/container/Container;
 
     .line 257
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_7
 
     .line 258
     iput-object p2, p0, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
@@ -1778,7 +1778,7 @@
     invoke-direct {p0, p1}, Lcom/winlator/ContainerDetailFragment;->saveWineRegistryKeys(Landroid/view/View;)V
 
     .line 261
-    :cond_0
+    :cond_7
     iget-object v0, p0, Lcom/winlator/ContainerDetailFragment;->preloaderDialog:Lcom/winlator/core/PreloaderDialog;
 
     invoke-virtual {v0}, Lcom/winlator/core/PreloaderDialog;->close()V
@@ -1795,7 +1795,7 @@
 .end method
 
 .method private synthetic lambda$onCreateView$5(Landroid/widget/EditText;Landroid/view/View;Lcom/winlator/widget/EnvVarsView;Lcom/winlator/container/GraphicsDriverPicker;Lcom/winlator/container/DXWrapperPicker;Landroid/view/View;Landroid/widget/Spinner;Landroid/widget/Spinner;Lcom/winlator/widget/CPUListView;Lcom/winlator/widget/CPUListView;Landroid/widget/Spinner;Landroid/widget/Spinner;Ljava/lang/String;Landroid/content/Context;Ljava/util/ArrayList;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 22
+    .registers 40
     .param p1, "etName"    # Landroid/widget/EditText;
     .param p2, "view"    # Landroid/view/View;
     .param p3, "envVarsView"    # Lcom/winlator/widget/EnvVarsView;
@@ -1821,7 +1821,7 @@
 
     move-object/from16 v3, p14
 
-    :try_start_0
+    :try_start_6
     invoke-virtual/range {p1 .. p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
     move-result-object v0
@@ -1949,13 +1949,13 @@
     invoke-virtual/range {p0 .. p0}, Lcom/winlator/ContainerDetailFragment;->isEditMode()Z
 
     move-result v16
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_6
+    :try_end_62
+    .catch Lorg/json/JSONException; {:try_start_6 .. :try_end_62} :catch_1d1
 
-    if-eqz v16, :cond_3
+    if-eqz v16, :cond_11b
 
     .line 205
-    :try_start_1
+    :try_start_64
     iget-object v2, v1, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
     invoke-virtual {v2, v0}, Lcom/winlator/container/Container;->setName(Ljava/lang/String;)V
@@ -2077,25 +2077,25 @@
     invoke-virtual {v6, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
-    :try_end_1
-    .catch Lorg/json/JSONException; {:try_start_1 .. :try_end_1} :catch_2
+    :try_end_d5
+    .catch Lorg/json/JSONException; {:try_start_64 .. :try_end_d5} :catch_106
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_e8
 
     move-object/from16 v2, p13
 
-    :try_start_2
+    :try_start_d9
     invoke-static {v2, v9}, Lcom/winlator/contentdialog/VortekConfigDialog;->isRequireRestart(Ljava/lang/String;Ljava/lang/String;)Z
 
     move-result v19
-    :try_end_2
-    .catch Lorg/json/JSONException; {:try_start_2 .. :try_end_2} :catch_0
+    :try_end_dd
+    .catch Lorg/json/JSONException; {:try_start_d9 .. :try_end_dd} :catch_e2
 
-    if-eqz v19, :cond_1
+    if-eqz v19, :cond_ea
 
     const/16 v16, 0x1
 
-    goto :goto_0
+    goto :goto_ec
 
     .line 266
     .end local v0    # "name":Ljava/lang/String;
@@ -2115,14 +2115,14 @@
     .end local v17    # "startupSelection":B
     .end local v18    # "box64Preset":Ljava/lang/String;
     .end local v20    # "cpuList":Ljava/lang/String;
-    :catch_0
+    :catch_e2
     move-exception v0
 
     move-object/from16 v4, p2
 
     move-object v3, v1
 
-    goto/16 :goto_5
+    goto/16 :goto_1cb
 
     .line 226
     .restart local v0    # "name":Ljava/lang/String;
@@ -2142,27 +2142,27 @@
     .restart local v17    # "startupSelection":B
     .restart local v18    # "box64Preset":Ljava/lang/String;
     .restart local v20    # "cpuList":Ljava/lang/String;
-    :cond_0
+    :cond_e8
     move-object/from16 v2, p13
 
-    :cond_1
+    :cond_ea
     const/16 v16, 0x0
 
-    :goto_0
+    :goto_ec
     nop
 
     .line 227
     .local v16, "requireRestart":Z
-    if-eqz v16, :cond_2
+    if-eqz v16, :cond_10a
 
-    :try_start_3
+    :try_start_ef
     new-instance v2, Lcom/winlator/ContainerDetailFragment$$ExternalSyntheticLambda6;
-    :try_end_3
-    .catch Lorg/json/JSONException; {:try_start_3 .. :try_end_3} :catch_2
+    :try_end_f1
+    .catch Lorg/json/JSONException; {:try_start_ef .. :try_end_f1} :catch_106
 
     move-object/from16 v1, p14
 
-    :try_start_4
+    :try_start_f3
     invoke-direct {v2, v1}, Lcom/winlator/ContainerDetailFragment$$ExternalSyntheticLambda6;-><init>(Landroid/content/Context;)V
 
     move-object/from16 v19, v3
@@ -2173,7 +2173,7 @@
 
     invoke-static {v1, v3, v2}, Lcom/winlator/contentdialog/ContentDialog;->confirm(Landroid/content/Context;ILjava/lang/Runnable;)V
 
-    goto :goto_3
+    goto :goto_10e
 
     .line 266
     .end local v0    # "name":Ljava/lang/String;
@@ -2194,23 +2194,23 @@
     .end local v18    # "box64Preset":Ljava/lang/String;
     .end local v19    # "desktopTheme":Ljava/lang/String;
     .end local v20    # "cpuList":Ljava/lang/String;
-    :catch_1
+    :catch_ff
     move-exception v0
 
-    :goto_1
+    :goto_100
     move-object/from16 v3, p0
 
-    :goto_2
+    :goto_102
     move-object/from16 v4, p2
 
-    goto/16 :goto_5
+    goto/16 :goto_1cb
 
-    :catch_2
+    :catch_106
     move-exception v0
 
     move-object/from16 v1, p14
 
-    goto :goto_1
+    goto :goto_100
 
     .line 227
     .restart local v0    # "name":Ljava/lang/String;
@@ -2231,7 +2231,7 @@
     .restart local v17    # "startupSelection":B
     .restart local v18    # "box64Preset":Ljava/lang/String;
     .restart local v20    # "cpuList":Ljava/lang/String;
-    :cond_2
+    :cond_10a
     move-object/from16 v1, p14
 
     move-object/from16 v19, v3
@@ -2239,7 +2239,7 @@
     .line 229
     .end local v3    # "desktopTheme":Ljava/lang/String;
     .restart local v19    # "desktopTheme":Ljava/lang/String;
-    :goto_3
+    :goto_10e
     invoke-virtual/range {p0 .. p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
 
     move-result-object v2
@@ -2252,14 +2252,14 @@
 
     move-object/from16 v4, p2
 
-    goto/16 :goto_5
+    goto/16 :goto_1cb
 
     .line 232
     .end local v20    # "cpuList":Ljava/lang/String;
     .local v3, "startupSelection":B
     .local v15, "cpuList":Ljava/lang/String;
     .local v17, "cpuListWoW64":Ljava/lang/String;
-    :cond_3
+    :cond_11b
     move-object/from16 v1, p14
 
     move-object/from16 v20, v15
@@ -2394,8 +2394,8 @@
     invoke-virtual/range {p15 .. p15}, Ljava/util/ArrayList;->size()I
 
     move-result v3
-    :try_end_4
-    .catch Lorg/json/JSONException; {:try_start_4 .. :try_end_4} :catch_1
+    :try_end_191
+    .catch Lorg/json/JSONException; {:try_start_f3 .. :try_end_191} :catch_ff
 
     move-object/from16 v19, v0
 
@@ -2403,21 +2403,21 @@
 
     .end local v0    # "desktopTheme":Ljava/lang/String;
     .restart local v19    # "desktopTheme":Ljava/lang/String;
-    if-le v3, v0, :cond_4
+    if-le v3, v0, :cond_1b1
 
     .line 252
-    :try_start_5
+    :try_start_196
     const-string v0, "wineVersion"
 
     invoke-virtual/range {p16 .. p16}, Landroid/widget/AdapterView;->getSelectedItemPosition()I
 
     move-result v3
-    :try_end_5
-    .catch Lorg/json/JSONException; {:try_start_5 .. :try_end_5} :catch_3
+    :try_end_19c
+    .catch Lorg/json/JSONException; {:try_start_196 .. :try_end_19c} :catch_1ac
 
     move-object/from16 v1, p15
 
-    :try_start_6
+    :try_start_19e
     invoke-virtual {v1, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v3
@@ -2429,10 +2429,10 @@
     move-result-object v3
 
     invoke-virtual {v2, v0, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
-    :try_end_6
-    .catch Lorg/json/JSONException; {:try_start_6 .. :try_end_6} :catch_1
+    :try_end_1ab
+    .catch Lorg/json/JSONException; {:try_start_19e .. :try_end_1ab} :catch_ff
 
-    goto :goto_4
+    goto :goto_1b3
 
     .line 266
     .end local v2    # "data":Lorg/json/JSONObject;
@@ -2453,12 +2453,12 @@
     .end local v19    # "desktopTheme":Ljava/lang/String;
     .end local v20    # "cpuList":Ljava/lang/String;
     .end local v21    # "name":Ljava/lang/String;
-    :catch_3
+    :catch_1ac
     move-exception v0
 
     move-object/from16 v1, p15
 
-    goto/16 :goto_1
+    goto/16 :goto_100
 
     .line 251
     .restart local v2    # "data":Lorg/json/JSONObject;
@@ -2479,14 +2479,14 @@
     .restart local v19    # "desktopTheme":Ljava/lang/String;
     .restart local v20    # "cpuList":Ljava/lang/String;
     .restart local v21    # "name":Ljava/lang/String;
-    :cond_4
+    :cond_1b1
     move-object/from16 v1, p15
 
     .line 255
-    :goto_4
+    :goto_1b3
     move-object/from16 v3, p0
 
-    :try_start_7
+    :try_start_1b5
     iget-object v0, v3, Lcom/winlator/ContainerDetailFragment;->preloaderDialog:Lcom/winlator/core/PreloaderDialog;
 
     const v1, 0x7f100060
@@ -2497,8 +2497,8 @@
     iget-object v0, v3, Lcom/winlator/ContainerDetailFragment;->manager:Lcom/winlator/container/ContainerManager;
 
     new-instance v1, Lcom/winlator/ContainerDetailFragment$$ExternalSyntheticLambda7;
-    :try_end_7
-    .catch Lorg/json/JSONException; {:try_start_7 .. :try_end_7} :catch_5
+    :try_end_1c1
+    .catch Lorg/json/JSONException; {:try_start_1b5 .. :try_end_1c1} :catch_1ce
 
     move-object/from16 v16, v4
 
@@ -2506,12 +2506,12 @@
 
     .end local v4    # "screenSize":Ljava/lang/String;
     .local v16, "screenSize":Ljava/lang/String;
-    :try_start_8
+    :try_start_1c5
     invoke-direct {v1, v3, v4}, Lcom/winlator/ContainerDetailFragment$$ExternalSyntheticLambda7;-><init>(Lcom/winlator/ContainerDetailFragment;Landroid/view/View;)V
 
     invoke-virtual {v0, v2, v1}, Lcom/winlator/container/ContainerManager;->createContainerAsync(Lorg/json/JSONObject;Lcom/winlator/core/Callback;)V
-    :try_end_8
-    .catch Lorg/json/JSONException; {:try_start_8 .. :try_end_8} :catch_4
+    :try_end_1cb
+    .catch Lorg/json/JSONException; {:try_start_1c5 .. :try_end_1cb} :catch_1cc
 
     .line 266
     .end local v2    # "data":Lorg/json/JSONObject;
@@ -2532,35 +2532,35 @@
     .end local v19    # "desktopTheme":Ljava/lang/String;
     .end local v20    # "cpuList":Ljava/lang/String;
     .end local v21    # "name":Ljava/lang/String;
-    :goto_5
-    goto :goto_6
+    :goto_1cb
+    goto :goto_1d5
 
-    :catch_4
+    :catch_1cc
     move-exception v0
 
-    goto :goto_5
+    goto :goto_1cb
 
-    :catch_5
+    :catch_1ce
     move-exception v0
 
-    goto/16 :goto_2
+    goto/16 :goto_102
 
-    :catch_6
+    :catch_1d1
     move-exception v0
 
     move-object v3, v1
 
     move-object v4, v2
 
-    goto :goto_5
+    goto :goto_1cb
 
     .line 267
-    :goto_6
+    :goto_1d5
     return-void
 .end method
 
 .method private static synthetic lambda$showDriveSearchPopupMenu$11(Lcom/winlator/container/Drive;Landroid/widget/EditText;Ljava/lang/String;)V
-    .locals 0
+    .registers 3
     .param p0, "drive"    # Lcom/winlator/container/Drive;
     .param p1, "editText"    # Landroid/widget/EditText;
     .param p2, "path"    # Ljava/lang/String;
@@ -2576,7 +2576,7 @@
 .end method
 
 .method private synthetic lambda$showDriveSearchPopupMenu$12(Lcom/winlator/container/Drive;Landroid/widget/EditText;Landroidx/fragment/app/FragmentActivity;Landroidx/fragment/app/Fragment;Landroid/view/MenuItem;)Z
-    .locals 4
+    .registers 10
     .param p1, "drive"    # Lcom/winlator/container/Drive;
     .param p2, "editText"    # Landroid/widget/EditText;
     .param p3, "activity"    # Landroidx/fragment/app/FragmentActivity;
@@ -2590,7 +2590,7 @@
 
     .line 512
     .local v0, "itemId":I
-    sparse-switch v0, :sswitch_data_0
+    sparse-switch v0, :sswitch_data_62
 
     .line 532
     iget-object v1, p0, Lcom/winlator/ContainerDetailFragment;->manager:Lcom/winlator/container/ContainerManager;
@@ -2605,7 +2605,7 @@
 
     .line 533
     .local v1, "container":Lcom/winlator/container/Container;
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_60
 
     .line 534
     new-instance v2, Ljava/lang/StringBuilder;
@@ -2633,12 +2633,12 @@
     .line 536
     invoke-virtual {p2, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    goto :goto_0
+    goto :goto_60
 
     .line 514
     .end local v1    # "container":Lcom/winlator/container/Container;
     .end local v2    # "path":Ljava/lang/String;
-    :sswitch_0
+    :sswitch_2e
     new-instance v1, Lcom/winlator/ContainerDetailFragment$$ExternalSyntheticLambda13;
 
     invoke-direct {v1, p1, p2}, Lcom/winlator/ContainerDetailFragment$$ExternalSyntheticLambda13;-><init>(Lcom/winlator/container/Drive;Landroid/widget/EditText;)V
@@ -2672,12 +2672,12 @@
     invoke-virtual {p3, p4, v1, v2}, Landroidx/fragment/app/FragmentActivity;->startActivityFromFragment(Landroidx/fragment/app/Fragment;Landroid/content/Intent;I)V
 
     .line 522
-    goto :goto_0
+    goto :goto_60
 
     .line 528
     .end local v1    # "intent":Landroid/content/Intent;
-    :sswitch_1
-    const-string v1, "/data/data/com.winlator/storage"
+    :sswitch_4e
+    const-string v1, "/data/data/com.wuyou.wl/storage"
 
     iput-object v1, p1, Lcom/winlator/container/Drive;->path:Ljava/lang/String;
 
@@ -2685,10 +2685,10 @@
     invoke-virtual {p2, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 530
-    goto :goto_0
+    goto :goto_60
 
     .line 524
-    :sswitch_2
+    :sswitch_56
     sget-object v1, Lcom/winlator/core/AppUtils;->DIRECTORY_DOWNLOADS:Ljava/lang/String;
 
     iput-object v1, p1, Lcom/winlator/container/Drive;->path:Ljava/lang/String;
@@ -2702,22 +2702,22 @@
     nop
 
     .line 540
-    :cond_0
-    :goto_0
+    :cond_60
+    :goto_60
     const/4 v1, 0x1
 
     return v1
 
-    :sswitch_data_0
+    :sswitch_data_62
     .sparse-switch
-        0x7f0901de -> :sswitch_2
-        0x7f0901e7 -> :sswitch_1
-        0x7f0901ed -> :sswitch_0
+        0x7f0901de -> :sswitch_56
+        0x7f0901e7 -> :sswitch_4e
+        0x7f0901ed -> :sswitch_2e
     .end sparse-switch
 .end method
 
 .method public static loadScreenSizeSpinner(Landroid/view/View;Ljava/lang/String;)V
-    .locals 6
+    .registers 8
     .param p0, "view"    # Landroid/view/View;
     .param p1, "selectedValue"    # Ljava/lang/String;
 
@@ -2755,7 +2755,7 @@
 
     .line 396
     .local v2, "found":Z
-    if-nez v2, :cond_0
+    if-nez v2, :cond_47
 
     .line 397
     const/4 v3, 0x0
@@ -2800,12 +2800,12 @@
 
     .line 402
     .end local v4    # "screenSize":[Ljava/lang/String;
-    :cond_0
+    :cond_47
     return-void
 .end method
 
 .method private loadWineVersionSpinner(Landroid/view/View;Landroid/widget/Spinner;Ljava/util/ArrayList;)V
-    .locals 3
+    .registers 7
     .param p1, "view"    # Landroid/view/View;
     .param p2, "sWineVersion"    # Landroid/widget/Spinner;
 
@@ -2850,7 +2850,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_3a
 
     iget-object v1, p0, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
@@ -2869,12 +2869,12 @@
     invoke-static {p2, v1}, Lcom/winlator/core/AppUtils;->setSpinnerSelectionFromValue(Landroid/widget/Spinner;Ljava/lang/String;)Z
 
     .line 552
-    :cond_0
+    :cond_3a
     return-void
 .end method
 
 .method private saveWineRegistryKeys(Landroid/view/View;)V
-    .locals 10
+    .registers 12
     .param p1, "view"    # Landroid/view/View;
 
     .line 272
@@ -2902,7 +2902,7 @@
     .local v2, "registryEditor":Lcom/winlator/core/WineRegistryEditor;
     const v3, 0x7f0900d8
 
-    :try_start_0
+    :try_start_17
     invoke-virtual {p1, v3}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v3
@@ -2992,8 +2992,8 @@
     const-string v8, "enabled"
 
     invoke-virtual {v2, v0, v7, v8}, Lcom/winlator/core/WineRegistryEditor;->setStringValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_6b
+    .catchall {:try_start_17 .. :try_end_6b} :catchall_90
 
     .line 287
     .end local v3    # "sSystemFont":Landroid/widget/Spinner;
@@ -3028,7 +3028,7 @@
     .local v2, "oldPosition":I
     const/4 v3, -0x1
 
-    if-eq v2, v3, :cond_0
+    if-eq v2, v3, :cond_8f
 
     .line 292
     invoke-virtual {v0}, Landroid/widget/AdapterView;->getSelectedItemPosition()I
@@ -3037,7 +3037,7 @@
 
     .line 293
     .local v3, "newPosition":I
-    if-eq v2, v3, :cond_0
+    if-eq v2, v3, :cond_8f
 
     iget-object v4, p0, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
@@ -3045,33 +3045,33 @@
 
     .line 295
     .end local v3    # "newPosition":I
-    :cond_0
+    :cond_8f
     return-void
 
     .line 273
     .end local v0    # "sWinVersion":Landroid/widget/Spinner;
     .local v2, "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :catchall_0
+    :catchall_90
     move-exception v0
 
-    :try_start_1
+    :try_start_91
     invoke-virtual {v2}, Lcom/winlator/core/WineRegistryEditor;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_94
+    .catchall {:try_start_91 .. :try_end_94} :catchall_95
 
-    goto :goto_0
+    goto :goto_99
 
-    :catchall_1
+    :catchall_95
     move-exception v3
 
     invoke-virtual {v0, v3}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_0
+    :goto_99
     throw v0
 .end method
 
 .method private showDriveSearchPopupMenu(Landroid/view/View;Lcom/winlator/container/Drive;Landroid/widget/EditText;)V
-    .locals 12
+    .registers 16
     .param p1, "anchorView"    # Landroid/view/View;
     .param p2, "drive"    # Lcom/winlator/container/Drive;
     .param p3, "editText"    # Landroid/widget/EditText;
@@ -3099,14 +3099,14 @@
 
     const/16 v1, 0x1d
 
-    if-lt v0, v1, :cond_0
+    if-lt v0, v1, :cond_15
 
     const/4 v0, 0x1
 
     invoke-static {v7, v0}, Lcom/winlator/ContainerDetailFragment$$ExternalSyntheticApiModelOutline0;->m(Landroid/widget/PopupMenu;Z)V
 
     .line 501
-    :cond_0
+    :cond_15
     const v0, 0x7f0d0003
 
     invoke-virtual {v7, v0}, Landroid/widget/PopupMenu;->inflate(I)V
@@ -3141,12 +3141,12 @@
     const/4 v0, 0x0
 
     .local v0, "i":I
-    :goto_0
+    :goto_31
     invoke-virtual {v10}, Ljava/util/ArrayList;->size()I
 
     move-result v1
 
-    if-ge v0, v1, :cond_1
+    if-ge v0, v1, :cond_5b
 
     .line 506
     invoke-virtual {v10, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -3185,9 +3185,9 @@
     .end local v1    # "container":Lcom/winlator/container/Container;
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_31
 
-    :cond_1
+    :cond_5b
     nop
 
     .line 510
@@ -3218,26 +3218,26 @@
 
 # virtual methods
 .method public isEditMode()Z
-    .locals 1
+    .registers 2
 
     .line 114
     iget-object v0, p0, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_6
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_7
 
-    :cond_0
+    :cond_6
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_7
     return v0
 .end method
 
 .method public onActivityResult(IILandroid/content/Intent;)V
-    .locals 2
+    .registers 6
     .param p1, "requestCode"    # I
     .param p2, "resultCode"    # I
     .param p3, "data"    # Landroid/content/Intent;
@@ -3245,14 +3245,14 @@
     .line 98
     const/4 v0, 0x4
 
-    if-ne p1, v0, :cond_1
+    if-ne p1, v0, :cond_1e
 
     const/4 v0, -0x1
 
-    if-ne p2, v0, :cond_1
+    if-ne p2, v0, :cond_1e
 
     .line 99
-    if-eqz p3, :cond_0
+    if-eqz p3, :cond_1b
 
     .line 100
     invoke-virtual {p3}, Landroid/content/Intent;->getData()Landroid/net/Uri;
@@ -3265,11 +3265,11 @@
 
     .line 101
     .local v0, "path":Ljava/lang/String;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1b
 
     iget-object v1, p0, Lcom/winlator/ContainerDetailFragment;->openDirectoryCallback:Lcom/winlator/core/Callback;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1b
 
     iget-object v1, p0, Lcom/winlator/ContainerDetailFragment;->openDirectoryCallback:Lcom/winlator/core/Callback;
 
@@ -3277,18 +3277,18 @@
 
     .line 103
     .end local v0    # "path":Ljava/lang/String;
-    :cond_0
+    :cond_1b
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/winlator/ContainerDetailFragment;->openDirectoryCallback:Lcom/winlator/core/Callback;
 
     .line 105
-    :cond_1
+    :cond_1e
     return-void
 .end method
 
 .method public onCreate(Landroid/os/Bundle;)V
-    .locals 2
+    .registers 4
     .param p1, "savedInstanceState"    # Landroid/os/Bundle;
 
     .line 91
@@ -3315,7 +3315,7 @@
 .end method
 
 .method public onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;
-    .locals 41
+    .registers 45
     .param p1, "inflater"    # Landroid/view/LayoutInflater;
     .param p2, "root"    # Landroid/view/ViewGroup;
     .param p3, "savedInstanceState"    # Landroid/os/Bundle;
@@ -3358,7 +3358,7 @@
     .line 124
     iget v0, v15, Lcom/winlator/ContainerDetailFragment;->containerId:I
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_2a
 
     iget-object v0, v15, Lcom/winlator/ContainerDetailFragment;->manager:Lcom/winlator/container/ContainerManager;
 
@@ -3368,12 +3368,12 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_2b
 
-    :cond_0
+    :cond_2a
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_2b
     iput-object v0, v15, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
     .line 126
@@ -3393,7 +3393,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_47
 
     .line 129
     iget-object v0, v15, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
@@ -3404,10 +3404,10 @@
 
     invoke-virtual {v9, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    goto :goto_1
+    goto :goto_6b
 
     .line 131
-    :cond_1
+    :cond_47
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -3439,7 +3439,7 @@
     invoke-virtual {v9, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 133
-    :goto_1
+    :goto_6b
     invoke-static {v14}, Lcom/winlator/core/WineInstaller;->getInstalledWineInfos(Landroid/content/Context;)Ljava/util/ArrayList;
 
     move-result-object v8
@@ -3464,17 +3464,17 @@
 
     const/4 v1, 0x1
 
-    if-le v0, v1, :cond_2
+    if-le v0, v1, :cond_83
 
     invoke-direct {v15, v10, v7, v8}, Lcom/winlator/ContainerDetailFragment;->loadWineVersionSpinner(Landroid/view/View;Landroid/widget/Spinner;Ljava/util/ArrayList;)V
 
     .line 137
-    :cond_2
+    :cond_83
     invoke-virtual/range {p0 .. p0}, Lcom/winlator/ContainerDetailFragment;->isEditMode()Z
 
     move-result v0
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_90
 
     iget-object v0, v15, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
@@ -3482,12 +3482,12 @@
 
     move-result-object v0
 
-    goto :goto_2
+    goto :goto_92
 
-    :cond_3
+    :cond_90
     const-string v0, "1280x720"
 
-    :goto_2
+    :goto_92
     invoke-static {v10, v0}, Lcom/winlator/ContainerDetailFragment;->loadScreenSizeSpinner(Landroid/view/View;Ljava/lang/String;)V
 
     .line 139
@@ -3497,7 +3497,7 @@
 
     const-string v2, ""
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_a4
 
     iget-object v0, v15, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
@@ -3505,12 +3505,12 @@
 
     move-result-object v0
 
-    goto :goto_3
+    goto :goto_a5
 
-    :cond_4
+    :cond_a4
     move-object v0, v2
 
-    :goto_3
+    :goto_a5
     move-object v5, v0
 
     .line 140
@@ -3519,7 +3519,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_5
+    if-eqz v0, :cond_b3
 
     iget-object v0, v15, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
@@ -3527,14 +3527,14 @@
 
     move-result-object v0
 
-    goto :goto_4
+    goto :goto_b7
 
-    :cond_5
+    :cond_b3
     invoke-static {v14}, Lcom/winlator/container/GraphicsDrivers;->getDefaultDriver(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
 
-    :goto_4
+    :goto_b7
     move-object v4, v0
 
     .line 141
@@ -3559,7 +3559,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_6
+    if-eqz v0, :cond_d4
 
     iget-object v0, v15, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
@@ -3567,19 +3567,19 @@
 
     move-result-object v0
 
-    goto :goto_5
+    goto :goto_d5
 
-    :cond_6
+    :cond_d4
     move-object v0, v2
 
     .line 144
     .local v0, "oldDXWrapperConfig":Ljava/lang/String;
-    :goto_5
+    :goto_d5
     invoke-virtual/range {p0 .. p0}, Lcom/winlator/ContainerDetailFragment;->isEditMode()Z
 
     move-result v6
 
-    if-eqz v6, :cond_7
+    if-eqz v6, :cond_e2
 
     iget-object v6, v15, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
@@ -3587,14 +3587,14 @@
 
     move-result-object v6
 
-    goto :goto_6
+    goto :goto_e4
 
-    :cond_7
+    :cond_e2
     const-string v6, "dxvk"
 
     .line 145
     .local v6, "selectedDXWrapper":Ljava/lang/String;
-    :goto_6
+    :goto_e4
     new-instance v1, Lcom/winlator/container/DXWrapperPicker;
 
     move-object/from16 v17, v2
@@ -3646,7 +3646,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_8
+    if-eqz v1, :cond_11d
 
     iget-object v1, v15, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
@@ -3654,12 +3654,12 @@
 
     move-result-object v1
 
-    goto :goto_7
+    goto :goto_11f
 
-    :cond_8
+    :cond_11d
     const-string v1, "alsa"
 
-    :goto_7
+    :goto_11f
     invoke-static {v2, v1}, Lcom/winlator/core/AppUtils;->setSpinnerSelectionFromIdentifier(Landroid/widget/Spinner;Ljava/lang/String;)Z
 
     .line 152
@@ -3675,7 +3675,7 @@
 
     move-result v19
 
-    if-eqz v19, :cond_9
+    if-eqz v19, :cond_138
 
     move-object/from16 v19, v0
 
@@ -3687,18 +3687,18 @@
 
     move-result-object v0
 
-    goto :goto_8
+    goto :goto_13c
 
     .end local v19    # "oldDXWrapperConfig":Ljava/lang/String;
     .restart local v0    # "oldDXWrapperConfig":Ljava/lang/String;
-    :cond_9
+    :cond_138
     move-object/from16 v19, v0
 
     .end local v0    # "oldDXWrapperConfig":Ljava/lang/String;
     .restart local v19    # "oldDXWrapperConfig":Ljava/lang/String;
     move-object/from16 v0, v17
 
-    :goto_8
+    :goto_13c
     invoke-virtual {v1, v0}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
     .line 154
@@ -3723,7 +3723,7 @@
 
     move-result v17
 
-    if-eqz v17, :cond_a
+    if-eqz v17, :cond_15f
 
     move-object/from16 v17, v1
 
@@ -3735,11 +3735,11 @@
 
     move-result v1
 
-    goto :goto_9
+    goto :goto_167
 
     .end local v17    # "vAudioDriverConfig":Landroid/view/View;
     .restart local v1    # "vAudioDriverConfig":Landroid/view/View;
-    :cond_a
+    :cond_15f
     move-object/from16 v17, v1
 
     .end local v1    # "vAudioDriverConfig":Landroid/view/View;
@@ -3750,7 +3750,7 @@
 
     move-result v1
 
-    :goto_9
+    :goto_167
     invoke-virtual {v0, v1}, Landroid/widget/AdapterView;->setSelection(I)V
 
     .line 159
@@ -3772,7 +3772,7 @@
 
     .end local v0    # "sHUDMode":Landroid/widget/Spinner;
     .local v21, "sHUDMode":Landroid/widget/Spinner;
-    if-eqz v20, :cond_b
+    if-eqz v20, :cond_182
 
     iget-object v0, v15, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
@@ -3780,30 +3780,30 @@
 
     move-result v0
 
-    goto :goto_a
+    goto :goto_183
 
-    :cond_b
+    :cond_182
     const/4 v0, -0x1
 
     .line 161
     .local v0, "oldStartupSelection":B
-    :goto_a
+    :goto_183
     move-object/from16 v22, v2
 
     const/4 v2, -0x1
 
     .end local v2    # "sAudioDriver":Landroid/widget/Spinner;
     .local v22, "sAudioDriver":Landroid/widget/Spinner;
-    if-eq v0, v2, :cond_c
+    if-eq v0, v2, :cond_18a
 
     move v2, v0
 
-    goto :goto_b
+    goto :goto_18b
 
-    :cond_c
+    :cond_18a
     const/4 v2, 0x1
 
-    :goto_b
+    :goto_18b
     invoke-virtual {v1, v2}, Landroid/widget/AdapterView;->setSelection(I)V
 
     .line 163
@@ -3844,7 +3844,7 @@
 
     move-result v20
 
-    if-eqz v20, :cond_d
+    if-eqz v20, :cond_1bc
 
     move-object/from16 v20, v1
 
@@ -3858,11 +3858,11 @@
 
     move-object/from16 v24, v3
 
-    goto :goto_c
+    goto :goto_1c8
 
     .end local v20    # "sStartupSelection":Landroid/widget/Spinner;
     .restart local v1    # "sStartupSelection":Landroid/widget/Spinner;
-    :cond_d
+    :cond_1bc
     move-object/from16 v20, v1
 
     .end local v1    # "sStartupSelection":Landroid/widget/Spinner;
@@ -3879,7 +3879,7 @@
 
     move-result-object v1
 
-    :goto_c
+    :goto_1c8
     invoke-static {v0, v1}, Lcom/winlator/box64/Box64PresetManager;->loadSpinner(Landroid/widget/Spinner;Ljava/lang/String;)V
 
     .line 169
@@ -3909,7 +3909,7 @@
 
     move-result v25
 
-    if-eqz v25, :cond_e
+    if-eqz v25, :cond_1f0
 
     move-object/from16 v25, v0
 
@@ -3927,13 +3927,13 @@
 
     move-result-object v0
 
-    goto :goto_d
+    goto :goto_1f8
 
     .end local v25    # "sBox64Preset":Landroid/widget/Spinner;
     .end local v26    # "selectedGraphicsDriver":Ljava/lang/String;
     .restart local v0    # "sBox64Preset":Landroid/widget/Spinner;
     .restart local v4    # "selectedGraphicsDriver":Ljava/lang/String;
-    :cond_e
+    :cond_1f0
     move-object/from16 v25, v0
 
     move-object/from16 v26, v4
@@ -3946,7 +3946,7 @@
 
     move-result-object v0
 
-    :goto_d
+    :goto_1f8
     invoke-virtual {v3, v0}, Lcom/winlator/widget/CPUListView;->setCheckedCPUList(Ljava/lang/String;)V
 
     .line 173
@@ -3954,7 +3954,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_f
+    if-eqz v0, :cond_209
 
     iget-object v0, v15, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
@@ -3964,14 +3964,14 @@
 
     move-result-object v0
 
-    goto :goto_e
+    goto :goto_20d
 
-    :cond_f
+    :cond_209
     invoke-static {}, Lcom/winlator/container/Container;->getFallbackCPUList()Ljava/lang/String;
 
     move-result-object v0
 
-    :goto_e
+    :goto_20d
     invoke-virtual {v1, v0}, Lcom/winlator/widget/CPUListView;->setCheckedCPUList(Ljava/lang/String;)V
 
     .line 175
@@ -3988,7 +3988,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_10
+    if-eqz v0, :cond_224
 
     iget-object v0, v15, Lcom/winlator/ContainerDetailFragment;->container:Lcom/winlator/container/Container;
 
@@ -3996,12 +3996,12 @@
 
     move-result-object v0
 
-    goto :goto_f
+    goto :goto_226
 
-    :cond_10
+    :cond_224
     const-string v0, "direct3d=1,directsound=1,directmusic=1,directshow=0,directplay=0,xaudio=1,vcrun2005=0,vcrun2010=1,wmdecoder=1"
 
-    :goto_f
+    :goto_226
     invoke-static {v10, v0}, Lcom/winlator/ContainerDetailFragment;->createWinComponentsTab(Landroid/view/View;Ljava/lang/String;)V
 
     .line 178
@@ -4141,7 +4141,7 @@
 .end method
 
 .method public onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
-    .locals 2
+    .registers 5
     .param p1, "view"    # Landroid/view/View;
     .param p2, "savedInstanceState"    # Landroid/os/Bundle;
 
@@ -4163,16 +4163,16 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_17
 
     const v1, 0x7f100095
 
-    goto :goto_0
+    goto :goto_1a
 
-    :cond_0
+    :cond_17
     const v1, 0x7f10012c
 
-    :goto_0
+    :goto_1a
     invoke-virtual {v0, v1}, Landroidx/appcompat/app/ActionBar;->setTitle(I)V
 
     .line 111

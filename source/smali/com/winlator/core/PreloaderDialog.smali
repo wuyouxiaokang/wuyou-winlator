@@ -11,7 +11,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$s8xysdVGDsRTUer9TPCKvS1LZV8(Lcom/winlator/core/PreloaderDialog;I)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/core/PreloaderDialog;->lambda$showOnUiThread$0(I)V
@@ -20,7 +20,7 @@
 .end method
 
 .method public constructor <init>(Landroid/app/Activity;)V
-    .locals 0
+    .registers 2
     .param p1, "activity"    # Landroid/app/Activity;
 
     .line 15
@@ -34,17 +34,17 @@
 .end method
 
 .method private create()V
-    .locals 3
+    .registers 4
 
     .line 20
     iget-object v0, p0, Lcom/winlator/core/PreloaderDialog;->dialog:Landroid/app/Dialog;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_5
 
     return-void
 
     .line 21
-    :cond_0
+    :cond_5
     new-instance v0, Landroid/app/Dialog;
 
     iget-object v1, p0, Lcom/winlator/core/PreloaderDialog;->activity:Landroid/app/Activity;
@@ -90,7 +90,7 @@
 
     .line 28
     .local v0, "window":Landroid/view/Window;
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_3c
 
     .line 29
     const/16 v1, 0x10
@@ -103,12 +103,12 @@
     invoke-virtual {v0, v1}, Landroid/view/Window;->clearFlags(I)V
 
     .line 32
-    :cond_1
+    :cond_3c
     return-void
 .end method
 
 .method private synthetic lambda$showOnUiThread$0(I)V
-    .locals 0
+    .registers 2
     .param p1, "textResId"    # I
 
     .line 43
@@ -120,56 +120,56 @@
 
 # virtual methods
 .method public declared-synchronized close()V
-    .locals 1
+    .registers 2
 
     monitor-enter p0
 
     .line 48
-    :try_start_0
+    :try_start_1
     iget-object v0, p0, Lcom/winlator/core/PreloaderDialog;->dialog:Landroid/app/Dialog;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     .line 49
     iget-object v0, p0, Lcom/winlator/core/PreloaderDialog;->dialog:Landroid/app/Dialog;
 
     invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_a
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_a} :catch_d
+    .catchall {:try_start_1 .. :try_end_a} :catchall_b
 
-    goto :goto_0
+    goto :goto_e
 
     .line 47
     .end local p0    # "this":Lcom/winlator/core/PreloaderDialog;
-    :catchall_0
+    :catchall_b
     move-exception v0
 
-    goto :goto_1
+    goto :goto_f
 
     .line 52
-    :catch_0
+    :catch_d
     move-exception v0
 
-    :cond_0
-    :goto_0
-    goto :goto_2
+    :cond_e
+    :goto_e
+    goto :goto_11
 
     .line 47
-    :goto_1
+    :goto_f
     monitor-exit p0
 
     throw v0
 
     .line 53
-    :goto_2
+    :goto_11
     monitor-exit p0
 
     return-void
 .end method
 
 .method public closeOnUiThread()V
-    .locals 2
+    .registers 3
 
     .line 56
     iget-object v0, p0, Lcom/winlator/core/PreloaderDialog;->activity:Landroid/app/Activity;
@@ -185,12 +185,12 @@
 .end method
 
 .method public isShowing()Z
-    .locals 1
+    .registers 2
 
     .line 60
     iget-object v0, p0, Lcom/winlator/core/PreloaderDialog;->dialog:Landroid/app/Dialog;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     iget-object v0, p0, Lcom/winlator/core/PreloaderDialog;->dialog:Landroid/app/Dialog;
 
@@ -198,65 +198,65 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_0
+    :cond_e
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_f
     return v0
 .end method
 
 .method public declared-synchronized show(I)V
-    .locals 2
+    .registers 4
     .param p1, "textResId"    # I
 
     monitor-enter p0
 
     .line 35
-    :try_start_0
+    :try_start_1
     invoke-virtual {p0}, Lcom/winlator/core/PreloaderDialog;->isShowing()Z
 
     move-result v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_5
+    .catchall {:try_start_1 .. :try_end_5} :catchall_14
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     monitor-exit p0
 
     return-void
 
     .line 36
-    :cond_0
-    :try_start_1
+    :cond_9
+    :try_start_9
     invoke-virtual {p0}, Lcom/winlator/core/PreloaderDialog;->close()V
 
     .line 37
     iget-object v0, p0, Lcom/winlator/core/PreloaderDialog;->dialog:Landroid/app/Dialog;
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_16
 
     invoke-direct {p0}, Lcom/winlator/core/PreloaderDialog;->create()V
 
-    goto :goto_0
+    goto :goto_16
 
     .line 34
     .end local p0    # "this":Lcom/winlator/core/PreloaderDialog;
     .end local p1    # "textResId":I
-    :catchall_0
+    :catchall_14
     move-exception p1
 
-    goto :goto_1
+    goto :goto_2b
 
     .line 38
     .restart local p1    # "textResId":I
-    :cond_1
-    :goto_0
+    :cond_16
+    :goto_16
     iget-object v0, p0, Lcom/winlator/core/PreloaderDialog;->dialog:Landroid/app/Dialog;
 
     const v1, 0x7f0900f9
@@ -273,8 +273,8 @@
     iget-object v0, p0, Lcom/winlator/core/PreloaderDialog;->dialog:Landroid/app/Dialog;
 
     invoke-virtual {v0}, Landroid/app/Dialog;->show()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_29
+    .catchall {:try_start_9 .. :try_end_29} :catchall_14
 
     .line 40
     monitor-exit p0
@@ -283,14 +283,14 @@
 
     .line 34
     .end local p1    # "textResId":I
-    :goto_1
+    :goto_2b
     monitor-exit p0
 
     throw p1
 .end method
 
 .method public showOnUiThread(I)V
-    .locals 2
+    .registers 4
     .param p1, "textResId"    # I
 
     .line 43

@@ -21,7 +21,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$ao0w8-Z1QuIKt0FJV0IPhv_SFmI(Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;Ljava/lang/Integer;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->lambda$execGuestProgram$0(Ljava/lang/Integer;)V
@@ -30,7 +30,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 28
     const/4 v0, -0x1
@@ -48,7 +48,7 @@
 .end method
 
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 26
     invoke-direct {p0}, Lcom/winlator/xenvironment/EnvironmentComponent;-><init>()V
@@ -62,7 +62,7 @@
 .end method
 
 .method private addBox64EnvVars(Lcom/winlator/core/EnvVars;)V
-    .locals 10
+    .registers 12
     .param p1, "envVars"    # Lcom/winlator/core/EnvVars;
 
     .line 137
@@ -112,16 +112,16 @@
 
     const/4 v7, 0x1
 
-    if-lt v3, v7, :cond_0
+    if-lt v3, v7, :cond_26
 
     move-object v8, v5
 
-    goto :goto_0
+    goto :goto_27
 
-    :cond_0
+    :cond_26
     move-object v8, v6
 
-    :goto_0
+    :goto_27
     const-string v9, "BOX64_NOBANNER"
 
     invoke-virtual {p1, v9, v8}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
@@ -142,7 +142,7 @@
     invoke-virtual {p1, v8, v5}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
     .line 148
-    if-lt v3, v7, :cond_2
+    if-lt v3, v7, :cond_a3
 
     .line 149
     const-string v5, "BOX64_LOG"
@@ -157,7 +157,7 @@
     .line 152
     const/4 v5, 0x2
 
-    if-ne v3, v5, :cond_2
+    if-ne v3, v5, :cond_a3
 
     .line 153
     const-string v5, "BOX64_SHOWSEGV"
@@ -177,7 +177,7 @@
     invoke-virtual {p1, v6, v5}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
     .line 157
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_a3
 
     .line 158
     new-instance v5, Ljava/io/File;
@@ -204,13 +204,13 @@
 
     .line 159
     .local v5, "parent":Ljava/io/File;
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_a3
 
     invoke-virtual {v5}, Ljava/io/File;->isDirectory()Z
 
     move-result v7
 
-    if-eqz v7, :cond_2
+    if-eqz v7, :cond_a3
 
     .line 160
     new-instance v7, Ljava/io/File;
@@ -225,12 +225,12 @@
 
     move-result v8
 
-    if-nez v8, :cond_1
+    if-nez v8, :cond_8c
 
     invoke-virtual {v7}, Ljava/io/File;->mkdirs()Z
 
     .line 162
-    :cond_1
+    :cond_8c
     invoke-static {v7}, Lcom/winlator/core/FileUtils;->clear(Ljava/io/File;)Z
 
     .line 164
@@ -253,7 +253,7 @@
     .line 170
     .end local v5    # "parent":Ljava/io/File;
     .end local v7    # "traceDir":Ljava/io/File;
-    :cond_2
+    :cond_a3
     iget-object v5, p0, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->box64Preset:Ljava/lang/String;
 
     invoke-static {v0, v5}, Lcom/winlator/box64/Box64PresetManager;->getEnvVars(Landroid/content/Context;Ljava/lang/String;)Lcom/winlator/core/EnvVars;
@@ -288,7 +288,7 @@
 .end method
 
 .method private copyDefaultBox64RCFile()V
-    .locals 5
+    .registers 6
 
     .line 131
     iget-object v0, p0, Lcom/winlator/xenvironment/EnvironmentComponent;->environment:Lcom/winlator/xenvironment/XEnvironment;
@@ -326,7 +326,7 @@
 .end method
 
 .method private execGuestProgram()I
-    .locals 6
+    .registers 7
 
     .line 87
     iget-object v0, p0, Lcom/winlator/xenvironment/EnvironmentComponent;->environment:Lcom/winlator/xenvironment/XEnvironment;
@@ -499,14 +499,14 @@
     .line 103
     iget-object v3, p0, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->envVars:Lcom/winlator/core/EnvVars;
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_c1
 
     iget-object v3, p0, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->envVars:Lcom/winlator/core/EnvVars;
 
     invoke-virtual {v2, v3}, Lcom/winlator/core/EnvVars;->putAll(Lcom/winlator/core/EnvVars;)V
 
     .line 105
-    :cond_0
+    :cond_c1
     new-instance v3, Ljava/io/File;
 
     const-string v4, "/tmp/shm"
@@ -519,12 +519,12 @@
 
     move-result v4
 
-    if-nez v4, :cond_1
+    if-nez v4, :cond_d1
 
     invoke-virtual {v3}, Ljava/io/File;->mkdirs()Z
 
     .line 108
-    :cond_1
+    :cond_d1
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -557,7 +557,7 @@
 .end method
 
 .method private extractBox64File()V
-    .locals 7
+    .registers 8
 
     .line 119
     iget-object v0, p0, Lcom/winlator/xenvironment/EnvironmentComponent;->environment:Lcom/winlator/xenvironment/XEnvironment;
@@ -598,7 +598,7 @@
 
     move-result v6
 
-    if-nez v6, :cond_0
+    if-nez v6, :cond_30
 
     .line 125
     sget-object v6, Lcom/winlator/core/GeneralComponents$Type;->BOX64:Lcom/winlator/core/GeneralComponents$Type;
@@ -617,12 +617,12 @@
     invoke-interface {v3}, Landroid/content/SharedPreferences$Editor;->apply()V
 
     .line 128
-    :cond_0
+    :cond_30
     return-void
 .end method
 
 .method private synthetic lambda$execGuestProgram$0(Ljava/lang/Integer;)V
-    .locals 2
+    .registers 4
     .param p1, "status"    # Ljava/lang/Integer;
 
     .line 111
@@ -633,35 +633,35 @@
     .line 112
     const/4 v1, -0x1
 
-    :try_start_0
+    :try_start_4
     sput v1, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->pid:I
 
     .line 113
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_7
+    .catchall {:try_start_4 .. :try_end_7} :catchall_11
 
     .line 114
     iget-object v0, p0, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->terminationCallback:Lcom/winlator/core/Callback;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_10
 
     iget-object v0, p0, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->terminationCallback:Lcom/winlator/core/Callback;
 
     invoke-interface {v0, p1}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
 
     .line 115
-    :cond_0
+    :cond_10
     return-void
 
     .line 113
-    :catchall_0
+    :catchall_11
     move-exception v1
 
-    :try_start_1
+    :try_start_12
     monitor-exit v0
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_13
+    .catchall {:try_start_12 .. :try_end_13} :catchall_11
 
     throw v1
 .end method
@@ -669,7 +669,7 @@
 
 # virtual methods
 .method public onPause()V
-    .locals 6
+    .registers 7
 
     .line 178
     sget-object v0, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->lock:Ljava/lang/Object;
@@ -677,12 +677,12 @@
     monitor-enter v0
 
     .line 179
-    :try_start_0
+    :try_start_3
     sget v1, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->pid:I
 
     const/4 v2, -0x1
 
-    if-eq v1, v2, :cond_1
+    if-eq v1, v2, :cond_2f
 
     .line 180
     invoke-static {}, Lcom/winlator/core/ProcessHelper;->getChildProcesses()Ljava/util/List;
@@ -698,8 +698,8 @@
     add-int/lit8 v2, v2, -0x1
 
     .local v2, "i":I
-    :goto_0
-    if-ltz v2, :cond_1
+    :goto_12
+    if-ltz v2, :cond_2f
 
     .line 182
     invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -712,59 +712,59 @@
     .local v3, "process":Lcom/winlator/core/ProcessHelper$PStat;
     iget-boolean v4, v3, Lcom/winlator/core/ProcessHelper$PStat;->guestProcess:Z
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_2c
 
     iget-object v4, v3, Lcom/winlator/core/ProcessHelper$PStat;->state:Lcom/winlator/core/ProcessHelper$PState;
 
     sget-object v5, Lcom/winlator/core/ProcessHelper$PState;->STOPPED:Lcom/winlator/core/ProcessHelper$PState;
 
-    if-eq v4, v5, :cond_0
+    if-eq v4, v5, :cond_2c
 
     .line 184
     iget v4, v3, Lcom/winlator/core/ProcessHelper$PStat;->pid:I
 
     invoke-static {v4}, Lcom/winlator/core/ProcessHelper;->suspendProcess(I)V
 
-    goto :goto_1
+    goto :goto_2c
 
     .line 188
     .end local v1    # "processes":Ljava/util/List;, "Ljava/util/List<Lcom/winlator/core/ProcessHelper$PStat;>;"
     .end local v2    # "i":I
     .end local v3    # "process":Lcom/winlator/core/ProcessHelper$PStat;
-    :catchall_0
+    :catchall_2a
     move-exception v1
 
-    goto :goto_2
+    goto :goto_31
 
     .line 181
     .restart local v1    # "processes":Ljava/util/List;, "Ljava/util/List<Lcom/winlator/core/ProcessHelper$PStat;>;"
     .restart local v2    # "i":I
-    :cond_0
-    :goto_1
+    :cond_2c
+    :goto_2c
     add-int/lit8 v2, v2, -0x1
 
-    goto :goto_0
+    goto :goto_12
 
     .line 188
     .end local v1    # "processes":Ljava/util/List;, "Ljava/util/List<Lcom/winlator/core/ProcessHelper$PStat;>;"
     .end local v2    # "i":I
-    :cond_1
+    :cond_2f
     monitor-exit v0
 
     .line 189
     return-void
 
     .line 188
-    :goto_2
+    :goto_31
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_32
+    .catchall {:try_start_3 .. :try_end_32} :catchall_2a
 
     throw v1
 .end method
 
 .method public onResume()V
-    .locals 6
+    .registers 7
 
     .line 193
     sget-object v0, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->lock:Ljava/lang/Object;
@@ -772,12 +772,12 @@
     monitor-enter v0
 
     .line 194
-    :try_start_0
+    :try_start_3
     sget v1, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->pid:I
 
     const/4 v2, -0x1
 
-    if-eq v1, v2, :cond_1
+    if-eq v1, v2, :cond_2e
 
     .line 195
     invoke-static {}, Lcom/winlator/core/ProcessHelper;->getChildProcesses()Ljava/util/List;
@@ -789,12 +789,12 @@
     const/4 v2, 0x0
 
     .local v2, "i":I
-    :goto_0
+    :goto_d
     invoke-interface {v1}, Ljava/util/List;->size()I
 
     move-result v3
 
-    if-ge v2, v3, :cond_1
+    if-ge v2, v3, :cond_2e
 
     .line 197
     invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -807,59 +807,59 @@
     .local v3, "process":Lcom/winlator/core/ProcessHelper$PStat;
     iget-boolean v4, v3, Lcom/winlator/core/ProcessHelper$PStat;->guestProcess:Z
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_2b
 
     iget-object v4, v3, Lcom/winlator/core/ProcessHelper$PStat;->state:Lcom/winlator/core/ProcessHelper$PState;
 
     sget-object v5, Lcom/winlator/core/ProcessHelper$PState;->STOPPED:Lcom/winlator/core/ProcessHelper$PState;
 
-    if-ne v4, v5, :cond_0
+    if-ne v4, v5, :cond_2b
 
     .line 199
     iget v4, v3, Lcom/winlator/core/ProcessHelper$PStat;->pid:I
 
     invoke-static {v4}, Lcom/winlator/core/ProcessHelper;->resumeProcess(I)V
 
-    goto :goto_1
+    goto :goto_2b
 
     .line 203
     .end local v1    # "processes":Ljava/util/List;, "Ljava/util/List<Lcom/winlator/core/ProcessHelper$PStat;>;"
     .end local v2    # "i":I
     .end local v3    # "process":Lcom/winlator/core/ProcessHelper$PStat;
-    :catchall_0
+    :catchall_29
     move-exception v1
 
-    goto :goto_2
+    goto :goto_30
 
     .line 196
     .restart local v1    # "processes":Ljava/util/List;, "Ljava/util/List<Lcom/winlator/core/ProcessHelper$PStat;>;"
     .restart local v2    # "i":I
-    :cond_0
-    :goto_1
+    :cond_2b
+    :goto_2b
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_d
 
     .line 203
     .end local v1    # "processes":Ljava/util/List;, "Ljava/util/List<Lcom/winlator/core/ProcessHelper$PStat;>;"
     .end local v2    # "i":I
-    :cond_1
+    :cond_2e
     monitor-exit v0
 
     .line 204
     return-void
 
     .line 203
-    :goto_2
+    :goto_30
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_31
+    .catchall {:try_start_3 .. :try_end_31} :catchall_29
 
     throw v1
 .end method
 
 .method public setBox64Preset(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "box64Preset"    # Ljava/lang/String;
 
     .line 83
@@ -870,7 +870,7 @@
 .end method
 
 .method public setEnvVars(Lcom/winlator/core/EnvVars;)V
-    .locals 0
+    .registers 2
     .param p1, "envVars"    # Lcom/winlator/core/EnvVars;
 
     .line 75
@@ -881,7 +881,7 @@
 .end method
 
 .method public setGuestExecutable(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "guestExecutable"    # Ljava/lang/String;
 
     .line 67
@@ -892,7 +892,7 @@
 .end method
 
 .method public setTerminationCallback(Lcom/winlator/core/Callback;)V
-    .locals 0
+    .registers 2
 
     .line 59
     .local p1, "terminationCallback":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Ljava/lang/Integer;>;"
@@ -903,7 +903,7 @@
 .end method
 
 .method public start()V
-    .locals 2
+    .registers 3
 
     .line 36
     sget-object v0, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->lock:Ljava/lang/Object;
@@ -911,7 +911,7 @@
     monitor-enter v0
 
     .line 37
-    :try_start_0
+    :try_start_3
     invoke-virtual {p0}, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->stop()V
 
     .line 38
@@ -934,18 +934,18 @@
     return-void
 
     .line 41
-    :catchall_0
+    :catchall_14
     move-exception v1
 
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_16
+    .catchall {:try_start_3 .. :try_end_16} :catchall_14
 
     throw v1
 .end method
 
 .method public stop()V
-    .locals 3
+    .registers 4
 
     .line 46
     sget-object v0, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->lock:Ljava/lang/Object;
@@ -953,12 +953,12 @@
     monitor-enter v0
 
     .line 47
-    :try_start_0
+    :try_start_3
     sget v1, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->pid:I
 
     const/4 v2, -0x1
 
-    if-eq v1, v2, :cond_0
+    if-eq v1, v2, :cond_12
 
     .line 48
     sget v1, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->pid:I
@@ -968,26 +968,26 @@
     .line 49
     sput v2, Lcom/winlator/xenvironment/components/GuestProgramLauncherComponent;->pid:I
 
-    goto :goto_0
+    goto :goto_12
 
     .line 51
-    :catchall_0
+    :catchall_10
     move-exception v1
 
-    goto :goto_1
+    goto :goto_14
 
-    :cond_0
-    :goto_0
+    :cond_12
+    :goto_12
     monitor-exit v0
 
     .line 52
     return-void
 
     .line 51
-    :goto_1
+    :goto_14
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_15
+    .catchall {:try_start_3 .. :try_end_15} :catchall_10
 
     throw v1
 .end method

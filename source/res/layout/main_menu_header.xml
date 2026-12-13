@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:gravity="bottom" android:orientation="vertical" android:background="@drawable/wl_nav_header_background" android:paddingLeft="20.0dip" android:paddingRight="20.0dip" android:paddingBottom="22.0dip" android:layout_width="fill_parent" android:layout_height="196.0dip"
+<LinearLayout android:gravity="bottom" android:orientation="vertical" android:background="@drawable/wl_nav_header_background" android:paddingLeft="20.0dip" android:paddingRight="20.0dip" android:paddingBottom="22.0dip" android:layout_width="fill_parent" android:layout_height="184.0dip"
   xmlns:android="http://schemas.android.com/apk/res/android">
-    <ImageView android:layout_width="60.0dip" android:layout_height="60.0dip" android:src="@mipmap/ic_launcher" />
-    <TextView android:textSize="21.0sp" android:textStyle="bold" android:textColor="#ff16202e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="@string/app_name" />
-    <TextView android:textSize="11.0sp" android:textColor="#ff1e9fbe" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:text="@string/wl_brand_tagline" android:letterSpacing="0.14" />
+    <FrameLayout android:layout_width="56.0dip" android:layout_height="56.0dip">
+        <ImageView android:layout_width="56.0dip" android:layout_height="56.0dip" android:src="@mipmap/ic_launcher" />
+    </FrameLayout>
+    <TextView android:textSize="19.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14.0dip" android:text="@string/app_name" android:letterSpacing="-0.01" />
+    <TextView android:textSize="10.5sp" android:textStyle="bold" android:textColor="?colorAccent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:text="@string/wl_brand_tagline" android:letterSpacing="0.12" />
 </LinearLayout>

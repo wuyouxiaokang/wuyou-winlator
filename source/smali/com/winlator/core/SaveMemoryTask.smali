@@ -11,7 +11,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 7
     invoke-direct {p0}, Ljava/util/TimerTask;-><init>()V
@@ -27,7 +27,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 9
+    .registers 10
 
     .line 27
     invoke-static {}, Lcom/winlator/core/ProcessHelper;->getChildProcesses()Ljava/util/List;
@@ -48,14 +48,14 @@
 
     move-result-object v3
 
-    :goto_0
+    :goto_a
     invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v4
 
     nop
 
-    if-eqz v4, :cond_5
+    if-eqz v4, :cond_70
 
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -73,16 +73,16 @@
 
     move-result v5
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_24
 
     .line 32
     iget v1, v4, Lcom/winlator/core/ProcessHelper$PStat;->pid:I
 
-    goto :goto_2
+    goto :goto_6c
 
     .line 34
-    :cond_0
-    if-lez v1, :cond_1
+    :cond_24
+    if-lez v1, :cond_32
 
     iget-object v5, v4, Lcom/winlator/core/ProcessHelper$PStat;->name:Ljava/lang/String;
 
@@ -92,20 +92,20 @@
 
     move-result v5
 
-    if-eqz v5, :cond_1
+    if-eqz v5, :cond_32
 
     .line 35
     const/4 v2, 0x1
 
-    goto :goto_2
+    goto :goto_6c
 
     .line 37
-    :cond_1
-    if-lez v1, :cond_3
+    :cond_32
+    if-lez v1, :cond_6c
 
     iget v5, v4, Lcom/winlator/core/ProcessHelper$PStat;->pid:I
 
-    if-le v5, v1, :cond_3
+    if-le v5, v1, :cond_6c
 
     iget v5, v4, Lcom/winlator/core/ProcessHelper$PStat;->pid:I
 
@@ -117,7 +117,7 @@
 
     cmp-long v5, v5, v7
 
-    if-lez v5, :cond_3
+    if-lez v5, :cond_6c
 
     .line 38
     iget v5, v4, Lcom/winlator/core/ProcessHelper$PStat;->pid:I
@@ -132,14 +132,14 @@
 
     move-result-object v6
 
-    :goto_1
+    :goto_4f
     invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v7
 
     nop
 
-    if-eqz v7, :cond_3
+    if-eqz v7, :cond_6c
 
     invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -155,7 +155,7 @@
 
     move-result v8
 
-    if-eqz v8, :cond_2
+    if-eqz v8, :cond_6a
 
     .line 41
     iget-object v6, v4, Lcom/winlator/core/ProcessHelper$PStat;->name:Ljava/lang/String;
@@ -166,45 +166,45 @@
     const/4 v2, 0x1
 
     .line 43
-    goto :goto_2
+    goto :goto_6c
 
     .line 40
-    :cond_2
+    :cond_6a
     nop
 
     .line 45
     .end local v7    # "cmd":Ljava/lang/String;
-    goto :goto_1
+    goto :goto_4f
 
     .line 47
     .end local v5    # "cmdLine":Ljava/util/List;, "Ljava/util/List<Ljava/lang/String;>;"
-    :cond_3
-    :goto_2
-    if-eqz v2, :cond_4
+    :cond_6c
+    :goto_6c
+    if-eqz v2, :cond_6f
 
-    goto :goto_3
+    goto :goto_70
 
     .line 48
     .end local v4    # "process":Lcom/winlator/core/ProcessHelper$PStat;
-    :cond_4
-    goto :goto_0
+    :cond_6f
+    goto :goto_a
 
     .line 50
-    :cond_5
-    :goto_3
-    if-eqz v2, :cond_8
+    :cond_70
+    :goto_70
+    if-eqz v2, :cond_93
 
     .line 51
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v3
 
-    :goto_4
+    :goto_76
     invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v4
 
-    if-eqz v4, :cond_7
+    if-eqz v4, :cond_92
 
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -222,7 +222,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_6
+    if-eqz v5, :cond_91
 
     .line 53
     iget v5, v4, Lcom/winlator/core/ProcessHelper$PStat;->pid:I
@@ -231,43 +231,43 @@
 
     .line 55
     .end local v4    # "process":Lcom/winlator/core/ProcessHelper$PStat;
-    :cond_6
-    goto :goto_4
+    :cond_91
+    goto :goto_76
 
-    :cond_7
-    goto :goto_5
+    :cond_92
+    goto :goto_96
 
     .line 57
-    :cond_8
+    :cond_93
     const/4 v3, 0x0
 
     iput-object v3, p0, Lcom/winlator/core/SaveMemoryTask;->cachedProcessName:Ljava/lang/String;
 
     .line 58
-    :goto_5
+    :goto_96
     return-void
 .end method
 
 .method public declared-synchronized start()V
-    .locals 7
+    .registers 8
 
     monitor-enter p0
 
     .line 12
-    :try_start_0
+    :try_start_1
     iget-object v0, p0, Lcom/winlator/core/SaveMemoryTask;->timer:Ljava/util/Timer;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_3
+    .catchall {:try_start_1 .. :try_end_3} :catchall_1a
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     monitor-exit p0
 
     return-void
 
     .line 13
-    :cond_0
-    :try_start_1
+    :cond_7
+    :try_start_7
     new-instance v0, Ljava/util/Timer;
 
     invoke-direct {v0}, Ljava/util/Timer;-><init>()V
@@ -284,8 +284,8 @@
     move-object v2, p0
 
     invoke-virtual/range {v1 .. v6}, Ljava/util/Timer;->schedule(Ljava/util/TimerTask;JJ)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_18
+    .catchall {:try_start_7 .. :try_end_18} :catchall_1a
 
     .line 15
     monitor-exit p0
@@ -294,7 +294,7 @@
 
     .line 11
     .end local p0    # "this":Lcom/winlator/core/SaveMemoryTask;
-    :catchall_0
+    :catchall_1a
     move-exception v0
 
     monitor-exit p0

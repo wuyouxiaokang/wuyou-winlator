@@ -13,7 +13,7 @@
 
 # direct methods
 .method protected constructor <init>(Landroid/content/Context;)V
-    .locals 5
+    .registers 7
     .param p1, "context"    # Landroid/content/Context;
 
     .line 17
@@ -49,7 +49,7 @@
 
     const/16 v3, 0x1f
 
-    if-lt v2, v3, :cond_0
+    if-lt v2, v3, :cond_23
 
     .line 22
     const-string v2, "vibrator_manager"
@@ -62,10 +62,10 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_2c
 
     .line 24
-    :cond_0
+    :cond_23
     const-string v2, "vibrator"
 
     invoke-virtual {p1, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -77,7 +77,7 @@
     check-cast v1, Landroid/os/Vibrator;
 
     .line 26
-    :goto_0
+    :goto_2c
     iget-object v2, p0, Lcom/winlator/inputcontrols/GamepadVibration;->vibrators:[Landroid/os/Vibrator;
 
     const/4 v3, 0x0
@@ -104,7 +104,7 @@
 .end method
 
 .method protected constructor <init>(Ljava/lang/String;)V
-    .locals 9
+    .registers 11
     .param p1, "id"    # Ljava/lang/String;
 
     .line 30
@@ -146,10 +146,10 @@
 
     move v5, v4
 
-    :goto_0
+    :goto_19
     nop
 
-    if-ge v5, v3, :cond_2
+    if-ge v5, v3, :cond_41
 
     aget v6, v2, v5
 
@@ -161,7 +161,7 @@
 
     .line 36
     .local v7, "device":Landroid/view/InputDevice;
-    if-eqz v7, :cond_1
+    if-eqz v7, :cond_3e
 
     invoke-virtual {v7}, Landroid/view/InputDevice;->getDescriptor()Ljava/lang/String;
 
@@ -171,42 +171,42 @@
 
     move-result v8
 
-    if-eqz v8, :cond_1
+    if-eqz v8, :cond_3e
 
     .line 37
     sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v3, 0x1f
 
-    if-lt v2, v3, :cond_0
+    if-lt v2, v3, :cond_39
 
     .line 38
     invoke-static {v7}, Lcom/winlator/inputcontrols/GamepadVibration$$ExternalSyntheticApiModelOutline1;->m(Landroid/view/InputDevice;)Landroid/os/VibratorManager;
 
     move-result-object v0
 
-    goto :goto_1
+    goto :goto_41
 
     .line 40
-    :cond_0
+    :cond_39
     invoke-virtual {v7}, Landroid/view/InputDevice;->getVibrator()Landroid/os/Vibrator;
 
     move-result-object v1
 
     .line 41
-    goto :goto_1
+    goto :goto_41
 
     .line 34
     .end local v6    # "deviceId":I
     .end local v7    # "device":Landroid/view/InputDevice;
-    :cond_1
+    :cond_3e
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_0
+    goto :goto_19
 
     .line 45
-    :cond_2
-    :goto_1
+    :cond_41
+    :goto_41
     iget-object v2, p0, Lcom/winlator/inputcontrols/GamepadVibration;->vibrators:[Landroid/os/Vibrator;
 
     invoke-static {v4, v0, v1}, Lcom/winlator/inputcontrols/GamepadVibration;->getVibratorAt(ILandroid/os/VibratorManager;Landroid/os/Vibrator;)Landroid/os/Vibrator;
@@ -231,19 +231,19 @@
 .end method
 
 .method private static getVibratorAt(ILandroid/os/VibratorManager;Landroid/os/Vibrator;)Landroid/os/Vibrator;
-    .locals 3
+    .registers 6
     .param p0, "index"    # I
     .param p1, "manager"    # Landroid/os/VibratorManager;
     .param p2, "defaultVibrator"    # Landroid/os/Vibrator;
 
     .line 51
-    if-eqz p1, :cond_1
+    if-eqz p1, :cond_1e
 
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1f
 
-    if-lt v0, v1, :cond_1
+    if-lt v0, v1, :cond_1e
 
     .line 52
     invoke-static {p1}, Lcom/winlator/inputcontrols/GamepadVibration$$ExternalSyntheticApiModelOutline2;->m(Landroid/os/VibratorManager;)[I
@@ -256,59 +256,59 @@
 
     const/4 v2, 0x2
 
-    if-lt v1, v2, :cond_0
+    if-lt v1, v2, :cond_18
 
     array-length v1, v0
 
-    if-ge p0, v1, :cond_0
+    if-ge p0, v1, :cond_18
 
     invoke-static {p1, p0}, Lcom/winlator/inputcontrols/GamepadVibration$$ExternalSyntheticApiModelOutline3;->m(Landroid/os/VibratorManager;I)Landroid/os/Vibrator;
 
     move-result-object v1
 
-    goto :goto_0
+    goto :goto_1c
 
-    :cond_0
+    :cond_18
     invoke-static {p1}, Lcom/winlator/inputcontrols/GamepadVibration$$ExternalSyntheticApiModelOutline4;->m(Landroid/os/VibratorManager;)Landroid/os/Vibrator;
 
     move-result-object v1
 
-    :goto_0
+    :goto_1c
     move-object v0, v1
 
     .line 54
     .local v0, "result":Landroid/os/Vibrator;
-    goto :goto_1
+    goto :goto_1f
 
     .line 55
     .end local v0    # "result":Landroid/os/Vibrator;
-    :cond_1
+    :cond_1e
     move-object v0, p2
 
     .line 56
     .restart local v0    # "result":Landroid/os/Vibrator;
-    :goto_1
-    if-eqz v0, :cond_2
+    :goto_1f
+    if-eqz v0, :cond_29
 
     invoke-virtual {v0}, Landroid/os/Vibrator;->hasVibrator()Z
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_29
 
     move-object v1, v0
 
-    goto :goto_2
+    goto :goto_2a
 
-    :cond_2
+    :cond_29
     const/4 v1, 0x0
 
-    :goto_2
+    :goto_2a
     return-object v1
 .end method
 
 .method private parseAmplitude(I)S
-    .locals 2
+    .registers 4
     .param p1, "motorSpeed"    # I
 
     .line 73
@@ -336,20 +336,20 @@
 .end method
 
 .method private vibrateAt(ISI)V
-    .locals 3
+    .registers 7
     .param p1, "index"    # I
     .param p2, "newSpeed"    # S
     .param p3, "durationMs"    # I
 
     .line 60
-    if-nez p2, :cond_1
+    if-nez p2, :cond_15
 
     .line 61
     iget-object v0, p0, Lcom/winlator/inputcontrols/GamepadVibration;->vibrating:[Z
 
     aget-boolean v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     iget-object v0, p0, Lcom/winlator/inputcontrols/GamepadVibration;->vibrators:[Landroid/os/Vibrator;
 
@@ -358,22 +358,22 @@
     invoke-virtual {v0}, Landroid/os/Vibrator;->cancel()V
 
     .line 62
-    :cond_0
+    :cond_f
     iget-object v0, p0, Lcom/winlator/inputcontrols/GamepadVibration;->vibrating:[Z
 
     const/4 v1, 0x0
 
     aput-boolean v1, v0, p1
 
-    goto :goto_0
+    goto :goto_2c
 
     .line 64
-    :cond_1
+    :cond_15
     iget-object v0, p0, Lcom/winlator/inputcontrols/GamepadVibration;->currentSpeed:[S
 
     aget-short v0, v0, p1
 
-    if-eq p2, v0, :cond_2
+    if-eq p2, v0, :cond_2c
 
     .line 65
     iget-object v0, p0, Lcom/winlator/inputcontrols/GamepadVibration;->vibrators:[Landroid/os/Vibrator;
@@ -396,8 +396,8 @@
     aput-boolean v1, v0, p1
 
     .line 69
-    :cond_2
-    :goto_0
+    :cond_2c
+    :goto_2c
     iget-object v0, p0, Lcom/winlator/inputcontrols/GamepadVibration;->currentSpeed:[S
 
     aput-short p2, v0, p1
@@ -409,7 +409,7 @@
 
 # virtual methods
 .method public vibrate(III)V
-    .locals 6
+    .registers 10
     .param p1, "leftMotorSpeed"    # I
     .param p2, "rightMotorSpeed"    # I
     .param p3, "durationMs"    # I
@@ -421,7 +421,7 @@
 
     aget-object v0, v0, v1
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_32
 
     iget-object v0, p0, Lcom/winlator/inputcontrols/GamepadVibration;->vibrators:[Landroid/os/Vibrator;
 
@@ -429,7 +429,7 @@
 
     aget-object v0, v0, v2
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_32
 
     .line 88
     invoke-direct {p0, p1}, Lcom/winlator/inputcontrols/GamepadVibration;->parseAmplitude(I)S
@@ -452,7 +452,7 @@
 
     aget-object v5, v5, v2
 
-    if-ne v4, v5, :cond_0
+    if-ne v4, v5, :cond_2c
 
     .line 92
     add-int v2, v0, v3
@@ -473,10 +473,10 @@
 
     .line 94
     .end local v2    # "avgSpeed":S
-    goto :goto_0
+    goto :goto_32
 
     .line 96
-    :cond_0
+    :cond_2c
     invoke-direct {p0, v1, v0, p3}, Lcom/winlator/inputcontrols/GamepadVibration;->vibrateAt(ISI)V
 
     .line 97
@@ -485,7 +485,7 @@
     .line 100
     .end local v0    # "speedX":S
     .end local v3    # "speedY":S
-    :cond_1
-    :goto_0
+    :cond_32
+    :goto_32
     return-void
 .end method

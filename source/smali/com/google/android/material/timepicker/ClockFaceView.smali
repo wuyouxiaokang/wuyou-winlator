@@ -38,7 +38,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -52,7 +52,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 8
+    .registers 12
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -86,7 +86,7 @@
 
     new-array v0, v0, [F
 
-    fill-array-data v0, :array_0
+    fill-array-data v0, :array_ce
 
     iput-object v0, p0, Lcom/google/android/material/timepicker/ClockFaceView;->gradientPositions:[F
 
@@ -213,20 +213,20 @@
 
     .line 127
     .local v5, "backgroundColor":Landroid/content/res/ColorStateList;
-    if-nez v5, :cond_0
+    if-nez v5, :cond_88
 
     move v6, v3
 
-    goto :goto_0
+    goto :goto_8c
 
     .line 128
-    :cond_0
+    :cond_88
     invoke-virtual {v5}, Landroid/content/res/ColorStateList;->getDefaultColor()I
 
     move-result v6
 
     .line 127
-    :goto_0
+    :goto_8c
     invoke-virtual {p0, v6}, Lcom/google/android/material/timepicker/RadialViewGroup;->setBackgroundColor(I)V
 
     .line 130
@@ -300,7 +300,7 @@
     .line 178
     return-void
 
-    :array_0
+    :array_ce
     .array-data 4
         0x0
         0x3f666666    # 0.9f
@@ -309,7 +309,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/google/android/material/timepicker/ClockFaceView;)Lcom/google/android/material/timepicker/ClockHandView;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/timepicker/ClockFaceView;
 
     .line 62
@@ -319,7 +319,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/google/android/material/timepicker/ClockFaceView;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/timepicker/ClockFaceView;
 
     .line 62
@@ -329,7 +329,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/google/android/material/timepicker/ClockFaceView;)Landroid/util/SparseArray;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/timepicker/ClockFaceView;
 
     .line 62
@@ -339,7 +339,7 @@
 .end method
 
 .method private findIntersectingTextView()V
-    .locals 6
+    .registers 7
 
     .line 251
     iget-object v0, p0, Lcom/google/android/material/timepicker/ClockFaceView;->clockHandView:Lcom/google/android/material/timepicker/ClockHandView;
@@ -353,14 +353,14 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_7
     iget-object v2, p0, Lcom/google/android/material/timepicker/ClockFaceView;->textViewPool:Landroid/util/SparseArray;
 
     invoke-virtual {v2}, Landroid/util/SparseArray;->size()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_4b
 
     .line 253
     iget-object v2, p0, Lcom/google/android/material/timepicker/ClockFaceView;->textViewPool:Landroid/util/SparseArray;
@@ -373,13 +373,13 @@
 
     .line 254
     .local v2, "tv":Landroid/widget/TextView;
-    if-nez v2, :cond_0
+    if-nez v2, :cond_1a
 
     .line 255
-    goto :goto_1
+    goto :goto_48
 
     .line 257
-    :cond_0
+    :cond_1a
     iget-object v3, p0, Lcom/google/android/material/timepicker/ClockFaceView;->textViewRect:Landroid/graphics/Rect;
 
     invoke-virtual {v2, v3}, Landroid/view/View;->getDrawingRect(Landroid/graphics/Rect;)V
@@ -430,12 +430,12 @@
     .line 252
     .end local v2    # "tv":Landroid/widget/TextView;
     .end local v3    # "radialGradient":Landroid/graphics/RadialGradient;
-    :goto_1
+    :goto_48
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_7
 
-    :cond_1
+    :cond_4b
     nop
 
     .line 266
@@ -444,7 +444,7 @@
 .end method
 
 .method private getGradientForTextView(Landroid/graphics/RectF;Landroid/graphics/RectF;)Landroid/graphics/RadialGradient;
-    .locals 8
+    .registers 11
     .param p1, "selectorBox"    # Landroid/graphics/RectF;
     .param p2, "tvBox"    # Landroid/graphics/RectF;
 
@@ -453,7 +453,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_8
 
     .line 270
     const/4 v0, 0x0
@@ -461,7 +461,7 @@
     return-object v0
 
     .line 273
-    :cond_0
+    :cond_8
     new-instance v0, Landroid/graphics/RadialGradient;
 
     .line 274
@@ -510,7 +510,7 @@
 .end method
 
 .method private static max3(FFF)F
-    .locals 1
+    .registers 4
     .param p0, "a"    # F
     .param p1, "b"    # F
     .param p2, "c"    # F
@@ -528,7 +528,7 @@
 .end method
 
 .method private updateTextViews(I)V
-    .locals 6
+    .registers 8
     .param p1, "contentDescription"    # I
 
     .line 190
@@ -553,7 +553,7 @@
     const/4 v2, 0x0
 
     .local v2, "i":I
-    :goto_0
+    :goto_f
     iget-object v3, p0, Lcom/google/android/material/timepicker/ClockFaceView;->values:[Ljava/lang/String;
 
     array-length v3, v3
@@ -562,7 +562,7 @@
 
     move-result v3
 
-    if-ge v2, v3, :cond_3
+    if-ge v2, v3, :cond_77
 
     .line 193
     iget-object v3, p0, Lcom/google/android/material/timepicker/ClockFaceView;->textViewPool:Landroid/util/SparseArray;
@@ -579,7 +579,7 @@
 
     array-length v4, v4
 
-    if-lt v2, v4, :cond_0
+    if-lt v2, v4, :cond_2e
 
     .line 195
     invoke-virtual {p0, v3}, Landroidx/constraintlayout/widget/ConstraintLayout;->removeView(Landroid/view/View;)V
@@ -590,13 +590,13 @@
     invoke-virtual {v4, v2}, Landroid/util/SparseArray;->remove(I)V
 
     .line 197
-    goto :goto_1
+    goto :goto_74
 
     .line 200
-    :cond_0
+    :cond_2e
     const/4 v4, 0x0
 
-    if-nez v3, :cond_1
+    if-nez v3, :cond_42
 
     .line 201
     sget v5, Lcom/google/android/material/R$layout;->material_clockface_textview:I
@@ -618,7 +618,7 @@
     invoke-virtual {p0, v3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 206
-    :cond_1
+    :cond_42
     invoke-virtual {v3, v4}, Landroid/view/View;->setVisibility(I)V
 
     .line 207
@@ -648,7 +648,7 @@
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(Landroid/content/res/ColorStateList;)V
 
     .line 212
-    if-eqz p1, :cond_2
+    if-eqz p1, :cond_74
 
     .line 213
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -674,13 +674,13 @@
     .line 192
     .end local v3    # "textView":Landroid/widget/TextView;
     .end local v4    # "res":Landroid/content/res/Resources;
-    :cond_2
-    :goto_1
+    :cond_74
+    :goto_74
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_3
+    :cond_77
     nop
 
     .line 217
@@ -691,7 +691,7 @@
 
 # virtual methods
 .method public onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
-    .locals 4
+    .registers 6
     .param p1, "info"    # Landroid/view/accessibility/AccessibilityNodeInfo;
 
     .line 221
@@ -725,7 +725,7 @@
 .end method
 
 .method protected onLayout(ZIIII)V
-    .locals 0
+    .registers 6
     .param p1, "changed"    # Z
     .param p2, "left"    # I
     .param p3, "top"    # I
@@ -743,7 +743,7 @@
 .end method
 
 .method protected onMeasure(II)V
-    .locals 8
+    .registers 11
     .param p1, "widthMeasureSpec"    # I
     .param p2, "heightMeasureSpec"    # I
 
@@ -818,7 +818,7 @@
 .end method
 
 .method public onRotate(FZ)V
-    .locals 2
+    .registers 5
     .param p1, "rotation"    # F
     .param p2, "animating"    # Z
 
@@ -835,7 +835,7 @@
 
     cmpl-float v0, v0, v1
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_13
 
     .line 285
     iput p1, p0, Lcom/google/android/material/timepicker/ClockFaceView;->currentHandRotation:F
@@ -844,12 +844,12 @@
     invoke-direct {p0}, Lcom/google/android/material/timepicker/ClockFaceView;->findIntersectingTextView()V
 
     .line 288
-    :cond_0
+    :cond_13
     return-void
 .end method
 
 .method public setRadius(I)V
-    .locals 2
+    .registers 4
     .param p1, "radius"    # I
 
     .line 233
@@ -857,7 +857,7 @@
 
     move-result v0
 
-    if-eq p1, v0, :cond_0
+    if-eq p1, v0, :cond_12
 
     .line 234
     invoke-super {p0, p1}, Lcom/google/android/material/timepicker/RadialViewGroup;->setRadius(I)V
@@ -872,12 +872,12 @@
     invoke-virtual {v0, v1}, Lcom/google/android/material/timepicker/ClockHandView;->setCircleRadius(I)V
 
     .line 237
-    :cond_0
+    :cond_12
     return-void
 .end method
 
 .method public setValues([Ljava/lang/String;I)V
-    .locals 0
+    .registers 3
     .param p1, "values"    # [Ljava/lang/String;
     .param p2, "contentDescription"    # I
 

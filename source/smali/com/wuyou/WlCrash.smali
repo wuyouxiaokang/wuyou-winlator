@@ -18,7 +18,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;)V
-    .locals 0
+    .registers 2
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -27,16 +27,14 @@
     return-void
 .end method
 
-
-# virtual methods
 .method public static install(Landroid/content/Context;)V
-    .locals 3
+    .registers 4
 
-    if-nez p0, :cond_0
+    if-nez p0, :cond_3
 
     return-void
 
-    :cond_0
+    :cond_3
     invoke-static {}, Ljava/lang/Thread;->getDefaultUncaughtExceptionHandler()Ljava/lang/Thread$UncaughtExceptionHandler;
 
     move-result-object v0
@@ -45,7 +43,7 @@
 
     sget-object v0, Lcom/wuyou/WlCrash;->dir:Ljava/lang/String;
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_1a
 
     const/4 v0, 0x0
 
@@ -53,7 +51,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1a
 
     invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
@@ -61,7 +59,7 @@
 
     sput-object v0, Lcom/wuyou/WlCrash;->dir:Ljava/lang/String;
 
-    :cond_1
+    :cond_1a
     new-instance v0, Lcom/wuyou/WlCrash;
 
     invoke-direct {v0, p0}, Lcom/wuyou/WlCrash;-><init>(Landroid/content/Context;)V
@@ -71,31 +69,16 @@
     return-void
 .end method
 
-.method public uncaughtException(Ljava/lang/Thread;Ljava/lang/Throwable;)V
-    .locals 1
-
-    invoke-direct {p0, p2}, Lcom/wuyou/WlCrash;->wlDump(Ljava/lang/Throwable;)V
-
-    sget-object v0, Lcom/wuyou/WlCrash;->previous:Ljava/lang/Thread$UncaughtExceptionHandler;
-
-    if-eqz v0, :cond_0
-
-    invoke-interface {v0, p1, p2}, Ljava/lang/Thread$UncaughtExceptionHandler;->uncaughtException(Ljava/lang/Thread;Ljava/lang/Throwable;)V
-
-    :cond_0
-    return-void
-.end method
-
 .method private wlDump(Ljava/lang/Throwable;)V
-    .locals 5
+    .registers 7
 
     sget-object v0, Lcom/wuyou/WlCrash;->dir:Ljava/lang/String;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_5
 
     return-void
 
-    :cond_0
+    :cond_5
     new-instance v1, Ljava/io/StringWriter;
 
     invoke-direct {v1}, Ljava/io/StringWriter;-><init>()V
@@ -152,5 +135,22 @@
 
     invoke-static {v0, v1}, Lcom/wuyou/WlLog;->w(Ljava/lang/String;Ljava/lang/String;)V
 
+    return-void
+.end method
+
+
+# virtual methods
+.method public uncaughtException(Ljava/lang/Thread;Ljava/lang/Throwable;)V
+    .registers 4
+
+    invoke-direct {p0, p2}, Lcom/wuyou/WlCrash;->wlDump(Ljava/lang/Throwable;)V
+
+    sget-object v0, Lcom/wuyou/WlCrash;->previous:Ljava/lang/Thread$UncaughtExceptionHandler;
+
+    if-eqz v0, :cond_a
+
+    invoke-interface {v0, p1, p2}, Ljava/lang/Thread$UncaughtExceptionHandler;->uncaughtException(Ljava/lang/Thread;Ljava/lang/Throwable;)V
+
+    :cond_a
     return-void
 .end method

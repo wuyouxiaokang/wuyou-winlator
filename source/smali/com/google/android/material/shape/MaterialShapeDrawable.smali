@@ -68,7 +68,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 2
+    .registers 2
 
     .line 77
     const-class v0, Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -92,7 +92,7 @@
 .end method
 
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 181
     new-instance v0, Lcom/google/android/material/shape/ShapeAppearanceModel;
@@ -106,7 +106,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
-    .locals 1
+    .registers 6
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -128,7 +128,7 @@
 .end method
 
 .method private constructor <init>(Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;)V
-    .locals 3
+    .registers 5
     .param p1, "drawableState"    # Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
     .line 205
@@ -243,21 +243,21 @@
 
     move-result-object v2
 
-    if-ne v0, v2, :cond_0
+    if-ne v0, v2, :cond_70
 
     .line 139
     invoke-static {}, Lcom/google/android/material/shape/ShapeAppearancePathProvider;->getInstance()Lcom/google/android/material/shape/ShapeAppearancePathProvider;
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_75
 
-    :cond_0
+    :cond_70
     new-instance v0, Lcom/google/android/material/shape/ShapeAppearancePathProvider;
 
     invoke-direct {v0}, Lcom/google/android/material/shape/ShapeAppearancePathProvider;-><init>()V
 
-    :goto_0
+    :goto_75
     iput-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->pathProvider:Lcom/google/android/material/shape/ShapeAppearancePathProvider;
 
     .line 145
@@ -327,7 +327,7 @@
 .end method
 
 .method synthetic constructor <init>(Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;Lcom/google/android/material/shape/MaterialShapeDrawable$1;)V
-    .locals 0
+    .registers 3
     .param p1, "x0"    # Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
     .param p2, "x1"    # Lcom/google/android/material/shape/MaterialShapeDrawable$1;
 
@@ -338,7 +338,7 @@
 .end method
 
 .method public constructor <init>(Lcom/google/android/material/shape/ShapeAppearanceModel;)V
-    .locals 2
+    .registers 4
     .param p1, "shapeAppearanceModel"    # Lcom/google/android/material/shape/ShapeAppearanceModel;
 
     .line 202
@@ -355,7 +355,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/google/android/material/shape/MaterialShapeDrawable;)Ljava/util/BitSet;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/shape/MaterialShapeDrawable;
 
     .line 75
@@ -365,7 +365,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/google/android/material/shape/MaterialShapeDrawable;)[Lcom/google/android/material/shape/ShapePath$ShadowCompatOperation;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/shape/MaterialShapeDrawable;
 
     .line 75
@@ -375,7 +375,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/google/android/material/shape/MaterialShapeDrawable;)[Lcom/google/android/material/shape/ShapePath$ShadowCompatOperation;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/shape/MaterialShapeDrawable;
 
     .line 75
@@ -385,7 +385,7 @@
 .end method
 
 .method static synthetic access$402(Lcom/google/android/material/shape/MaterialShapeDrawable;Z)Z
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/shape/MaterialShapeDrawable;
     .param p1, "x1"    # Z
 
@@ -396,12 +396,12 @@
 .end method
 
 .method private calculatePaintColorTintFilter(Landroid/graphics/Paint;Z)Landroid/graphics/PorterDuffColorFilter;
-    .locals 4
+    .registers 7
     .param p1, "paint"    # Landroid/graphics/Paint;
     .param p2, "requiresElevationOverlay"    # Z
 
     .line 1251
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_14
 
     .line 1252
     invoke-virtual {p1}, Landroid/graphics/Paint;->getColor()I
@@ -416,7 +416,7 @@
 
     .line 1254
     .local v1, "tintColor":I
-    if-eq v1, v0, :cond_0
+    if-eq v1, v0, :cond_14
 
     .line 1255
     new-instance v2, Landroid/graphics/PorterDuffColorFilter;
@@ -430,14 +430,14 @@
     .line 1258
     .end local v0    # "paintColor":I
     .end local v1    # "tintColor":I
-    :cond_0
+    :cond_14
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method private calculatePath(Landroid/graphics/RectF;Landroid/graphics/Path;)V
-    .locals 6
+    .registers 9
     .param p1, "bounds"    # Landroid/graphics/RectF;
     .param p2, "path"    # Landroid/graphics/Path;
 
@@ -453,7 +453,7 @@
 
     cmpl-float v0, v0, v1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_30
 
     .line 1204
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->matrix:Landroid/graphics/Matrix;
@@ -495,7 +495,7 @@
     invoke-virtual {p2, v0}, Landroid/graphics/Path;->transform(Landroid/graphics/Matrix;)V
 
     .line 1211
-    :cond_0
+    :cond_30
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->pathBounds:Landroid/graphics/RectF;
 
     const/4 v1, 0x1
@@ -507,7 +507,7 @@
 .end method
 
 .method private calculateStrokePath()V
-    .locals 6
+    .registers 7
 
     .line 1152
     invoke-direct {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->getStrokeInsetLength()F
@@ -560,7 +560,7 @@
 .end method
 
 .method private calculateTintColorTintFilter(Landroid/content/res/ColorStateList;Landroid/graphics/PorterDuff$Mode;Z)Landroid/graphics/PorterDuffColorFilter;
-    .locals 2
+    .registers 6
     .param p1, "tintList"    # Landroid/content/res/ColorStateList;
     .param p2, "tintMode"    # Landroid/graphics/PorterDuff$Mode;
     .param p3, "requiresElevationOverlay"    # Z
@@ -578,7 +578,7 @@
 
     .line 1267
     .local v0, "tintColor":I
-    if-eqz p3, :cond_0
+    if-eqz p3, :cond_f
 
     .line 1268
     invoke-virtual {p0, v0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->compositeElevationOverlayIfNeeded(I)I
@@ -586,7 +586,7 @@
     move-result v0
 
     .line 1270
-    :cond_0
+    :cond_f
     new-instance v1, Landroid/graphics/PorterDuffColorFilter;
 
     invoke-direct {v1, v0, p2}, Landroid/graphics/PorterDuffColorFilter;-><init>(ILandroid/graphics/PorterDuff$Mode;)V
@@ -595,41 +595,41 @@
 .end method
 
 .method private calculateTintFilter(Landroid/content/res/ColorStateList;Landroid/graphics/PorterDuff$Mode;Landroid/graphics/Paint;Z)Landroid/graphics/PorterDuffColorFilter;
-    .locals 1
+    .registers 6
     .param p1, "tintList"    # Landroid/content/res/ColorStateList;
     .param p2, "tintMode"    # Landroid/graphics/PorterDuff$Mode;
     .param p3, "paint"    # Landroid/graphics/Paint;
     .param p4, "requiresElevationOverlay"    # Z
 
     .line 1243
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_4
 
-    if-nez p2, :cond_1
+    if-nez p2, :cond_5
 
-    :cond_0
-    goto :goto_0
+    :cond_4
+    goto :goto_a
 
     .line 1245
-    :cond_1
+    :cond_5
     invoke-direct {p0, p1, p2, p4}, Lcom/google/android/material/shape/MaterialShapeDrawable;->calculateTintColorTintFilter(Landroid/content/res/ColorStateList;Landroid/graphics/PorterDuff$Mode;Z)Landroid/graphics/PorterDuffColorFilter;
 
     move-result-object v0
 
-    goto :goto_1
+    goto :goto_e
 
     .line 1244
-    :goto_0
+    :goto_a
     invoke-direct {p0, p3, p4}, Lcom/google/android/material/shape/MaterialShapeDrawable;->calculatePaintColorTintFilter(Landroid/graphics/Paint;Z)Landroid/graphics/PorterDuffColorFilter;
 
     move-result-object v0
 
     .line 1243
-    :goto_1
+    :goto_e
     return-object v0
 .end method
 
 .method public static createWithElevationOverlay(Landroid/content/Context;F)Lcom/google/android/material/shape/MaterialShapeDrawable;
-    .locals 3
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "elevation"    # F
 
@@ -673,7 +673,7 @@
 .end method
 
 .method private drawCompatShadow(Landroid/graphics/Canvas;)V
-    .locals 4
+    .registers 6
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 1087
@@ -683,7 +683,7 @@
 
     move-result v0
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_f
 
     .line 1088
     sget-object v0, Lcom/google/android/material/shape/MaterialShapeDrawable;->TAG:Ljava/lang/String;
@@ -693,12 +693,12 @@
     invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 1093
-    :cond_0
+    :cond_f
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
     iget v0, v0, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;->shadowCompatOffset:I
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_20
 
     .line 1094
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->path:Landroid/graphics/Path;
@@ -712,14 +712,14 @@
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
     .line 1098
-    :cond_1
+    :cond_20
     const/4 v0, 0x0
 
     .local v0, "index":I
-    :goto_0
+    :goto_21
     const/4 v1, 0x4
 
-    if-ge v0, v1, :cond_2
+    if-ge v0, v1, :cond_41
 
     .line 1099
     iget-object v1, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->cornerShadowOperation:[Lcom/google/android/material/shape/ShapePath$ShadowCompatOperation;
@@ -750,16 +750,16 @@
     .line 1098
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_21
 
-    :cond_2
+    :cond_41
     nop
 
     .line 1103
     .end local v0    # "index":I
     iget-boolean v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->shadowBitmapDrawingEnable:Z
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_61
 
     .line 1104
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->getShadowOffsetX()I
@@ -801,12 +801,12 @@
     .line 1111
     .end local v0    # "shadowOffsetX":I
     .end local v1    # "shadowOffsetY":I
-    :cond_3
+    :cond_61
     return-void
 .end method
 
 .method private drawFillShape(Landroid/graphics/Canvas;)V
-    .locals 6
+    .registers 8
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 1049
@@ -833,7 +833,7 @@
 .end method
 
 .method private drawShape(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/Path;Lcom/google/android/material/shape/ShapeAppearanceModel;Landroid/graphics/RectF;)V
-    .locals 2
+    .registers 8
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "paint"    # Landroid/graphics/Paint;
     .param p3, "path"    # Landroid/graphics/Path;
@@ -845,7 +845,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_18
 
     .line 1039
     nop
@@ -871,19 +871,19 @@
 
     .line 1043
     .end local v0    # "cornerSize":F
-    goto :goto_0
+    goto :goto_1b
 
     .line 1044
-    :cond_0
+    :cond_18
     invoke-virtual {p1, p3, p2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
     .line 1046
-    :goto_0
+    :goto_1b
     return-void
 .end method
 
 .method private drawStrokeShape(Landroid/graphics/Canvas;)V
-    .locals 6
+    .registers 8
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 1053
@@ -910,7 +910,7 @@
 .end method
 
 .method private getBoundsInsetByStroke()Landroid/graphics/RectF;
-    .locals 2
+    .registers 3
 
     .line 1327
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->insetRectF:Landroid/graphics/RectF;
@@ -939,14 +939,14 @@
 .end method
 
 .method private getStrokeInsetLength()F
-    .locals 2
+    .registers 3
 
     .line 1319
     invoke-direct {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->hasStroke()Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_10
 
     .line 1320
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->strokePaint:Landroid/graphics/Paint;
@@ -962,14 +962,14 @@
     return v0
 
     .line 1322
-    :cond_0
+    :cond_10
     const/4 v0, 0x0
 
     return v0
 .end method
 
 .method private hasCompatShadow()Z
-    .locals 3
+    .registers 4
 
     .line 916
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -978,13 +978,13 @@
 
     const/4 v1, 0x1
 
-    if-eq v0, v1, :cond_1
+    if-eq v0, v1, :cond_1b
 
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
     iget v0, v0, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;->shadowCompatRadius:I
 
-    if-lez v0, :cond_1
+    if-lez v0, :cond_1b
 
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
@@ -992,28 +992,28 @@
 
     const/4 v2, 0x2
 
-    if-eq v0, v2, :cond_0
+    if-eq v0, v2, :cond_1a
 
     .line 918
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->requiresCompatShadow()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1b
 
-    :cond_0
-    goto :goto_0
+    :cond_1a
+    goto :goto_1c
 
-    :cond_1
+    :cond_1b
     const/4 v1, 0x0
 
     .line 916
-    :goto_0
+    :goto_1c
     return v1
 .end method
 
 .method private hasFill()Z
-    .locals 2
+    .registers 3
 
     .line 923
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -1022,7 +1022,7 @@
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL_AND_STROKE:Landroid/graphics/Paint$Style;
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_10
 
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
@@ -1030,25 +1030,25 @@
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_11
 
-    :cond_0
-    goto :goto_0
+    :cond_10
+    goto :goto_13
 
-    :cond_1
+    :cond_11
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_14
 
-    :goto_0
+    :goto_13
     const/4 v0, 0x1
 
-    :goto_1
+    :goto_14
     return v0
 .end method
 
 .method private hasStroke()Z
-    .locals 2
+    .registers 3
 
     .line 929
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -1057,7 +1057,7 @@
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL_AND_STROKE:Landroid/graphics/Paint$Style;
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_10
 
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
@@ -1065,9 +1065,9 @@
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_1d
 
-    :cond_0
+    :cond_10
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->strokePaint:Landroid/graphics/Paint;
 
     .line 931
@@ -1079,22 +1079,22 @@
 
     cmpl-float v0, v0, v1
 
-    if-lez v0, :cond_1
+    if-lez v0, :cond_1d
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_1e
 
-    :cond_1
+    :cond_1d
     const/4 v0, 0x0
 
     .line 929
-    :goto_0
+    :goto_1e
     return v0
 .end method
 
 .method private invalidateSelfIgnoreShape()V
-    .locals 0
+    .registers 1
 
     .line 863
     invoke-super {p0}, Landroid/graphics/drawable/Drawable;->invalidateSelf()V
@@ -1104,7 +1104,7 @@
 .end method
 
 .method private maybeDrawCompatShadow(Landroid/graphics/Canvas;)V
-    .locals 8
+    .registers 10
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 971
@@ -1112,13 +1112,13 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_7
 
     .line 972
     return-void
 
     .line 975
-    :cond_0
+    :cond_7
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
     .line 976
@@ -1127,7 +1127,7 @@
     .line 977
     iget-boolean v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->shadowBitmapDrawingEnable:Z
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_18
 
     .line 978
     invoke-direct {p0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawCompatShadow(Landroid/graphics/Canvas;)V
@@ -1139,7 +1139,7 @@
     return-void
 
     .line 985
-    :cond_1
+    :cond_18
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->pathBounds:Landroid/graphics/RectF;
 
     invoke-virtual {v0}, Landroid/graphics/RectF;->width()F
@@ -1184,9 +1184,9 @@
 
     .line 988
     .local v1, "pathExtraHeight":I
-    if-ltz v0, :cond_2
+    if-ltz v0, :cond_94
 
-    if-ltz v1, :cond_2
+    if-ltz v1, :cond_94
 
     .line 995
     iget-object v2, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->pathBounds:Landroid/graphics/RectF;
@@ -1306,7 +1306,7 @@
     .end local v3    # "shadowCanvas":Landroid/graphics/Canvas;
     .end local v4    # "shadowLeft":F
     .end local v5    # "shadowTop":F
-    :cond_2
+    :cond_94
     new-instance v2, Ljava/lang/IllegalStateException;
 
     const-string v3, "Invalid shadow bounds. Check that the treatments result in a valid path."
@@ -1317,7 +1317,7 @@
 .end method
 
 .method private static modulateAlpha(II)I
-    .locals 2
+    .registers 4
     .param p0, "paintAlpha"    # I
     .param p1, "alpha"    # I
 
@@ -1336,7 +1336,7 @@
 .end method
 
 .method private prepareCanvasForShadow(Landroid/graphics/Canvas;)V
-    .locals 4
+    .registers 6
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 1059
@@ -1366,7 +1366,7 @@
 .end method
 
 .method private updateColorsForState([I)Z
-    .locals 4
+    .registers 6
     .param p1, "state"    # [I
 
     .line 1294
@@ -1378,7 +1378,7 @@
 
     iget-object v1, v1, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;->fillColor:Landroid/content/res/ColorStateList;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1d
 
     .line 1297
     iget-object v1, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->fillPaint:Landroid/graphics/Paint;
@@ -1399,7 +1399,7 @@
 
     .line 1299
     .local v2, "newFillColor":I
-    if-eq v1, v2, :cond_0
+    if-eq v1, v2, :cond_1d
 
     .line 1300
     iget-object v3, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->fillPaint:Landroid/graphics/Paint;
@@ -1412,12 +1412,12 @@
     .line 1305
     .end local v1    # "previousFillColor":I
     .end local v2    # "newFillColor":I
-    :cond_0
+    :cond_1d
     iget-object v1, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
     iget-object v1, v1, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;->strokeColor:Landroid/content/res/ColorStateList;
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_39
 
     .line 1306
     iget-object v1, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->strokePaint:Landroid/graphics/Paint;
@@ -1439,7 +1439,7 @@
 
     .line 1309
     .local v2, "newStrokeColor":I
-    if-eq v1, v2, :cond_1
+    if-eq v1, v2, :cond_39
 
     .line 1310
     iget-object v3, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->strokePaint:Landroid/graphics/Paint;
@@ -1452,12 +1452,12 @@
     .line 1315
     .end local v1    # "previousStrokeColor":I
     .end local v2    # "newStrokeColor":I
-    :cond_1
+    :cond_39
     return v0
 .end method
 
 .method private updateTintFilter()Z
-    .locals 7
+    .registers 8
 
     .line 1215
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->tintFilter:Landroid/graphics/PorterDuffColorFilter;
@@ -1512,7 +1512,7 @@
 
     iget-boolean v2, v2, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;->useTintColorForShadow:Z
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_3d
 
     .line 1230
     iget-object v2, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->shadowRenderer:Lcom/google/android/material/shadow/ShadowRenderer;
@@ -1534,7 +1534,7 @@
     invoke-virtual {v2, v3}, Lcom/google/android/material/shadow/ShadowRenderer;->setShadowColor(I)V
 
     .line 1233
-    :cond_0
+    :cond_3d
     iget-object v2, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->tintFilter:Landroid/graphics/PorterDuffColorFilter;
 
     invoke-static {v0, v2}, Landroidx/core/util/ObjectsCompat;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
@@ -1543,7 +1543,7 @@
 
     nop
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_51
 
     iget-object v2, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->strokeTintFilter:Landroid/graphics/PorterDuffColorFilter;
 
@@ -1552,26 +1552,26 @@
 
     move-result v2
 
-    if-nez v2, :cond_1
+    if-nez v2, :cond_4f
 
-    goto :goto_0
+    goto :goto_51
 
-    :cond_1
+    :cond_4f
     move v5, v6
 
-    goto :goto_1
+    goto :goto_52
 
-    :cond_2
-    :goto_0
+    :cond_51
+    :goto_51
     nop
 
     .line 1233
-    :goto_1
+    :goto_52
     return v5
 .end method
 
 .method private updateZ()V
-    .locals 4
+    .registers 5
 
     .line 712
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->getZ()F
@@ -1626,7 +1626,7 @@
 
 # virtual methods
 .method protected final calculatePathForSize(Landroid/graphics/RectF;Landroid/graphics/Path;)V
-    .locals 6
+    .registers 9
     .param p1, "bounds"    # Landroid/graphics/RectF;
     .param p2, "path"    # Landroid/graphics/Path;
 
@@ -1654,7 +1654,7 @@
 .end method
 
 .method protected compositeElevationOverlayIfNeeded(I)I
-    .locals 2
+    .registers 4
     .param p1, "backgroundColor"    # I
 
     .line 606
@@ -1674,7 +1674,7 @@
 
     iget-object v1, v1, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;->elevationOverlayProvider:Lcom/google/android/material/elevation/ElevationOverlayProvider;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_18
 
     iget-object v1, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
@@ -1685,18 +1685,18 @@
 
     move-result v1
 
-    goto :goto_0
+    goto :goto_19
 
-    :cond_0
+    :cond_18
     move v1, p1
 
     .line 607
-    :goto_0
+    :goto_19
     return v1
 .end method
 
 .method public draw(Landroid/graphics/Canvas;)V
-    .locals 4
+    .registers 6
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 942
@@ -1767,7 +1767,7 @@
     .line 952
     iget-boolean v2, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->pathDirty:Z
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_50
 
     .line 953
     invoke-direct {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->calculateStrokePath()V
@@ -1787,7 +1787,7 @@
     iput-boolean v2, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->pathDirty:Z
 
     .line 958
-    :cond_0
+    :cond_50
     invoke-direct {p0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->maybeDrawCompatShadow(Landroid/graphics/Canvas;)V
 
     .line 959
@@ -1795,24 +1795,24 @@
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_5c
 
     .line 960
     invoke-direct {p0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawFillShape(Landroid/graphics/Canvas;)V
 
     .line 962
-    :cond_1
+    :cond_5c
     invoke-direct {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->hasStroke()Z
 
     move-result v2
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_65
 
     .line 963
     invoke-direct {p0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawStrokeShape(Landroid/graphics/Canvas;)V
 
     .line 966
-    :cond_2
+    :cond_65
     iget-object v2, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->fillPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v0}, Landroid/graphics/Paint;->setAlpha(I)V
@@ -1827,7 +1827,7 @@
 .end method
 
 .method protected drawShape(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/Path;Landroid/graphics/RectF;)V
-    .locals 7
+    .registers 12
     .param p1, "canvas"    # Landroid/graphics/Canvas;
     .param p2, "paint"    # Landroid/graphics/Paint;
     .param p3, "path"    # Landroid/graphics/Path;
@@ -1855,7 +1855,7 @@
 .end method
 
 .method public getBottomLeftCornerResolvedSize()F
-    .locals 2
+    .registers 3
 
     .line 1351
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -1881,7 +1881,7 @@
 .end method
 
 .method public getBottomRightCornerResolvedSize()F
-    .locals 2
+    .registers 3
 
     .line 1359
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -1907,7 +1907,7 @@
 .end method
 
 .method protected getBoundsAsRectF()Landroid/graphics/RectF;
-    .locals 2
+    .registers 3
 
     .line 473
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->rectF:Landroid/graphics/RectF;
@@ -1925,7 +1925,7 @@
 .end method
 
 .method public getConstantState()Landroid/graphics/drawable/Drawable$ConstantState;
-    .locals 1
+    .registers 2
 
     .line 234
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -1934,7 +1934,7 @@
 .end method
 
 .method public getElevation()F
-    .locals 1
+    .registers 2
 
     .line 657
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -1945,7 +1945,7 @@
 .end method
 
 .method public getFillColor()Landroid/content/res/ColorStateList;
-    .locals 1
+    .registers 2
 
     .line 317
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -1956,7 +1956,7 @@
 .end method
 
 .method public getOpacity()I
-    .locals 1
+    .registers 2
 
     .line 444
     const/4 v0, -0x3
@@ -1965,7 +1965,7 @@
 .end method
 
 .method public getOutline(Landroid/graphics/Outline;)V
-    .locals 2
+    .registers 4
     .param p1, "outline"    # Landroid/graphics/Outline;
 
     .line 1178
@@ -1975,18 +1975,18 @@
 
     const/4 v1, 0x2
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_8
 
     .line 1180
     return-void
 
     .line 1183
-    :cond_0
+    :cond_8
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->isRoundRect()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1f
 
     .line 1184
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->getTopLeftCornerResolvedSize()F
@@ -2012,7 +2012,7 @@
 
     .line 1189
     .end local v0    # "radius":F
-    :cond_1
+    :cond_1f
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->getBoundsAsRectF()Landroid/graphics/RectF;
 
     move-result-object v0
@@ -2028,38 +2028,38 @@
 
     move-result v0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_36
 
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1d
 
-    if-lt v0, v1, :cond_3
+    if-lt v0, v1, :cond_3d
 
     .line 1192
-    :cond_2
-    :try_start_0
+    :cond_36
+    :try_start_36
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->path:Landroid/graphics/Path;
 
     invoke-virtual {p1, v0}, Landroid/graphics/Outline;->setConvexPath(Landroid/graphics/Path;)V
-    :try_end_0
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_3b
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_36 .. :try_end_3b} :catch_3c
 
     .line 1196
-    goto :goto_0
+    goto :goto_3d
 
     .line 1193
-    :catch_0
+    :catch_3c
     move-exception v0
 
     .line 1198
-    :cond_3
-    :goto_0
+    :cond_3d
+    :goto_3d
     return-void
 .end method
 
 .method public getPadding(Landroid/graphics/Rect;)Z
-    .locals 1
+    .registers 3
     .param p1, "padding"    # Landroid/graphics/Rect;
 
     .line 507
@@ -2067,7 +2067,7 @@
 
     iget-object v0, v0, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;->padding:Landroid/graphics/Rect;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     .line 508
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2082,7 +2082,7 @@
     return v0
 
     .line 511
-    :cond_0
+    :cond_f
     invoke-super {p0, p1}, Landroid/graphics/drawable/Drawable;->getPadding(Landroid/graphics/Rect;)Z
 
     move-result v0
@@ -2091,7 +2091,7 @@
 .end method
 
 .method public getParentAbsoluteElevation()F
-    .locals 1
+    .registers 2
 
     .line 640
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2102,7 +2102,7 @@
 .end method
 
 .method public getShadowOffsetX()I
-    .locals 4
+    .registers 5
 
     .line 1115
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2135,7 +2135,7 @@
 .end method
 
 .method public getShadowOffsetY()I
-    .locals 4
+    .registers 5
 
     .line 1122
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2168,7 +2168,7 @@
 .end method
 
 .method public getShapeAppearanceModel()Lcom/google/android/material/shape/ShapeAppearanceModel;
-    .locals 1
+    .registers 2
 
     .line 271
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2179,7 +2179,7 @@
 .end method
 
 .method public getTopLeftCornerResolvedSize()F
-    .locals 2
+    .registers 3
 
     .line 1335
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2205,7 +2205,7 @@
 .end method
 
 .method public getTopRightCornerResolvedSize()F
-    .locals 2
+    .registers 3
 
     .line 1343
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2231,7 +2231,7 @@
 .end method
 
 .method public getTranslationZ()F
-    .locals 1
+    .registers 2
 
     .line 678
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2242,7 +2242,7 @@
 .end method
 
 .method public getTransparentRegion()Landroid/graphics/Region;
-    .locals 4
+    .registers 5
 
     .line 463
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->getBounds()Landroid/graphics/Rect;
@@ -2289,7 +2289,7 @@
 .end method
 
 .method public getZ()F
-    .locals 2
+    .registers 3
 
     .line 699
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->getElevation()F
@@ -2306,7 +2306,7 @@
 .end method
 
 .method public initializeElevationOverlay(Landroid/content/Context;)V
-    .locals 2
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
 
     .line 599
@@ -2326,7 +2326,7 @@
 .end method
 
 .method public invalidateSelf()V
-    .locals 1
+    .registers 2
 
     .line 854
     const/4 v0, 0x1
@@ -2341,7 +2341,7 @@
 .end method
 
 .method public isElevationOverlayEnabled()Z
-    .locals 1
+    .registers 2
 
     .line 583
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2350,7 +2350,7 @@
 
     nop
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_13
 
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
@@ -2361,22 +2361,22 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_13
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_14
 
-    :cond_0
+    :cond_13
     const/4 v0, 0x0
 
     .line 583
-    :goto_0
+    :goto_14
     return v0
 .end method
 
 .method public isRoundRect()Z
-    .locals 2
+    .registers 3
 
     .line 1373
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2395,7 +2395,7 @@
 .end method
 
 .method public isStateful()Z
-    .locals 1
+    .registers 2
 
     .line 1275
     invoke-super {p0}, Landroid/graphics/drawable/Drawable;->isStateful()Z
@@ -2404,7 +2404,7 @@
 
     nop
 
-    if-nez v0, :cond_4
+    if-nez v0, :cond_4e
 
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
@@ -2412,7 +2412,7 @@
 
     nop
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_18
 
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
@@ -2423,16 +2423,16 @@
 
     move-result v0
 
-    if-nez v0, :cond_4
+    if-nez v0, :cond_4e
 
-    :cond_0
+    :cond_18
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
     iget-object v0, v0, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;->strokeTintList:Landroid/content/res/ColorStateList;
 
     nop
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_29
 
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
@@ -2443,16 +2443,16 @@
 
     move-result v0
 
-    if-nez v0, :cond_4
+    if-nez v0, :cond_4e
 
-    :cond_1
+    :cond_29
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
     iget-object v0, v0, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;->strokeColor:Landroid/content/res/ColorStateList;
 
     nop
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_3a
 
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
@@ -2463,16 +2463,16 @@
 
     move-result v0
 
-    if-nez v0, :cond_4
+    if-nez v0, :cond_4e
 
-    :cond_2
+    :cond_3a
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
     iget-object v0, v0, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;->fillColor:Landroid/content/res/ColorStateList;
 
     nop
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_4c
 
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
@@ -2483,26 +2483,26 @@
 
     move-result v0
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_4c
 
-    goto :goto_0
+    goto :goto_4e
 
-    :cond_3
+    :cond_4c
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_4f
 
-    :cond_4
-    :goto_0
+    :cond_4e
+    :goto_4e
     const/4 v0, 0x1
 
     .line 1275
-    :goto_1
+    :goto_4f
     return v0
 .end method
 
 .method public mutate()Landroid/graphics/drawable/Drawable;
-    .locals 2
+    .registers 3
 
     .line 240
     new-instance v0, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2520,7 +2520,7 @@
 .end method
 
 .method protected onBoundsChange(Landroid/graphics/Rect;)V
-    .locals 1
+    .registers 3
     .param p1, "bounds"    # Landroid/graphics/Rect;
 
     .line 936
@@ -2536,7 +2536,7 @@
 .end method
 
 .method protected onStateChange([I)Z
-    .locals 3
+    .registers 5
     .param p1, "state"    # [I
 
     .line 1284
@@ -2552,36 +2552,36 @@
 
     .line 1286
     .local v1, "tintFilterChanged":Z
-    if-nez v0, :cond_0
+    if-nez v0, :cond_c
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_d
 
-    :cond_0
-    goto :goto_0
+    :cond_c
+    goto :goto_f
 
-    :cond_1
+    :cond_d
     const/4 v2, 0x0
 
-    goto :goto_1
+    goto :goto_10
 
-    :goto_0
+    :goto_f
     const/4 v2, 0x1
 
     .line 1287
     .local v2, "invalidateSelf":Z
-    :goto_1
-    if-eqz v2, :cond_2
+    :goto_10
+    if-eqz v2, :cond_15
 
     .line 1288
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelf()V
 
     .line 1290
-    :cond_2
+    :cond_15
     return v2
 .end method
 
 .method public requiresCompatShadow()Z
-    .locals 2
+    .registers 3
 
     .line 827
     nop
@@ -2591,7 +2591,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_17
 
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->path:Landroid/graphics/Path;
 
@@ -2599,28 +2599,28 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_17
 
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1d
 
-    if-ge v0, v1, :cond_0
+    if-ge v0, v1, :cond_17
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_18
 
-    :cond_0
+    :cond_17
     const/4 v0, 0x0
 
     .line 827
-    :goto_0
+    :goto_18
     return v0
 .end method
 
 .method public setAlpha(I)V
-    .locals 1
+    .registers 3
     .param p1, "alpha"    # I
 
     .line 449
@@ -2628,7 +2628,7 @@
 
     iget v0, v0, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;->alpha:I
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_d
 
     .line 450
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2639,12 +2639,12 @@
     invoke-direct {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelfIgnoreShape()V
 
     .line 453
-    :cond_0
+    :cond_d
     return-void
 .end method
 
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
-    .locals 1
+    .registers 3
     .param p1, "colorFilter"    # Landroid/graphics/ColorFilter;
 
     .line 457
@@ -2660,7 +2660,7 @@
 .end method
 
 .method public setCornerSize(F)V
-    .locals 1
+    .registers 3
     .param p1, "cornerSize"    # F
 
     .line 479
@@ -2679,7 +2679,7 @@
 .end method
 
 .method public setCornerSize(Lcom/google/android/material/shape/CornerSize;)V
-    .locals 1
+    .registers 3
     .param p1, "cornerSize"    # Lcom/google/android/material/shape/CornerSize;
 
     .line 484
@@ -2698,7 +2698,7 @@
 .end method
 
 .method public setElevation(F)V
-    .locals 1
+    .registers 3
     .param p1, "elevation"    # F
 
     .line 666
@@ -2708,7 +2708,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     .line 667
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2719,12 +2719,12 @@
     invoke-direct {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->updateZ()V
 
     .line 670
-    :cond_0
+    :cond_f
     return-void
 .end method
 
 .method public setFillColor(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "fillColor"    # Landroid/content/res/ColorStateList;
 
     .line 304
@@ -2732,7 +2732,7 @@
 
     iget-object v0, v0, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;->fillColor:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_11
 
     .line 305
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2747,12 +2747,12 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->onStateChange([I)Z
 
     .line 308
-    :cond_0
+    :cond_11
     return-void
 .end method
 
 .method public setInterpolation(F)V
-    .locals 1
+    .registers 3
     .param p1, "interpolation"    # F
 
     .line 631
@@ -2762,7 +2762,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
     .line 632
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2778,12 +2778,12 @@
     invoke-virtual {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelf()V
 
     .line 636
-    :cond_0
+    :cond_12
     return-void
 .end method
 
 .method public setPadding(IIII)V
-    .locals 2
+    .registers 7
     .param p1, "left"    # I
     .param p2, "top"    # I
     .param p3, "right"    # I
@@ -2794,7 +2794,7 @@
 
     iget-object v0, v0, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;->padding:Landroid/graphics/Rect;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_f
 
     .line 525
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2806,7 +2806,7 @@
     iput-object v1, v0, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;->padding:Landroid/graphics/Rect;
 
     .line 528
-    :cond_0
+    :cond_f
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
 
     iget-object v0, v0, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;->padding:Landroid/graphics/Rect;
@@ -2821,7 +2821,7 @@
 .end method
 
 .method public setParentAbsoluteElevation(F)V
-    .locals 1
+    .registers 3
     .param p1, "parentAbsoluteElevation"    # F
 
     .line 645
@@ -2831,7 +2831,7 @@
 
     cmpl-float v0, v0, p1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     .line 646
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2842,12 +2842,12 @@
     invoke-direct {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->updateZ()V
 
     .line 649
-    :cond_0
+    :cond_f
     return-void
 .end method
 
 .method public setShapeAppearanceModel(Lcom/google/android/material/shape/ShapeAppearanceModel;)V
-    .locals 1
+    .registers 3
     .param p1, "shapeAppearanceModel"    # Lcom/google/android/material/shape/ShapeAppearanceModel;
 
     .line 258
@@ -2863,7 +2863,7 @@
 .end method
 
 .method public setStroke(FI)V
-    .locals 1
+    .registers 4
     .param p1, "strokeWidth"    # F
     .param p2, "strokeColor"    # I
 
@@ -2882,7 +2882,7 @@
 .end method
 
 .method public setStroke(FLandroid/content/res/ColorStateList;)V
-    .locals 0
+    .registers 3
     .param p1, "strokeWidth"    # F
     .param p2, "strokeColor"    # Landroid/content/res/ColorStateList;
 
@@ -2897,7 +2897,7 @@
 .end method
 
 .method public setStrokeColor(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "strokeColor"    # Landroid/content/res/ColorStateList;
 
     .line 326
@@ -2905,7 +2905,7 @@
 
     iget-object v0, v0, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;->strokeColor:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_11
 
     .line 327
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2920,12 +2920,12 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->onStateChange([I)Z
 
     .line 330
-    :cond_0
+    :cond_11
     return-void
 .end method
 
 .method public setStrokeWidth(F)V
-    .locals 1
+    .registers 3
     .param p1, "strokeWidth"    # F
 
     .line 436
@@ -2941,7 +2941,7 @@
 .end method
 
 .method public setTint(I)V
-    .locals 1
+    .registers 3
     .param p1, "tintColor"    # I
 
     .line 376
@@ -2956,7 +2956,7 @@
 .end method
 
 .method public setTintList(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "tintList"    # Landroid/content/res/ColorStateList;
 
     .line 353
@@ -2975,7 +2975,7 @@
 .end method
 
 .method public setTintMode(Landroid/graphics/PorterDuff$Mode;)V
-    .locals 1
+    .registers 3
     .param p1, "tintMode"    # Landroid/graphics/PorterDuff$Mode;
 
     .line 344
@@ -2983,7 +2983,7 @@
 
     iget-object v0, v0, Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;->tintMode:Landroid/graphics/PorterDuff$Mode;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_10
 
     .line 345
     iget-object v0, p0, Lcom/google/android/material/shape/MaterialShapeDrawable;->drawableState:Lcom/google/android/material/shape/MaterialShapeDrawable$MaterialShapeDrawableState;
@@ -2997,6 +2997,6 @@
     invoke-direct {p0}, Lcom/google/android/material/shape/MaterialShapeDrawable;->invalidateSelfIgnoreShape()V
 
     .line 349
-    :cond_0
+    :cond_10
     return-void
 .end method

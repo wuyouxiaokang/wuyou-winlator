@@ -25,7 +25,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/core/Bitmask;[I)V
-    .locals 0
+    .registers 3
     .param p1, "this$0"    # Lcom/winlator/core/Bitmask;
 
     .line 59
@@ -41,7 +41,7 @@
 
 # virtual methods
 .method public hasNext()Z
-    .locals 2
+    .registers 3
 
     .line 62
     iget-object v0, p0, Lcom/winlator/core/Bitmask$1;->val$bits:[I
@@ -50,16 +50,16 @@
 
     aget v0, v0, v1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_8
 
     const/4 v1, 0x1
 
-    :cond_0
+    :cond_8
     return v1
 .end method
 
 .method public next()Ljava/lang/Integer;
-    .locals 5
+    .registers 6
 
     .line 67
     iget-object v0, p0, Lcom/winlator/core/Bitmask$1;->val$bits:[I
@@ -93,7 +93,7 @@
 .end method
 
 .method public bridge synthetic next()Ljava/lang/Object;
-    .locals 1
+    .registers 2
 
     .line 59
     invoke-virtual {p0}, Lcom/winlator/core/Bitmask$1;->next()Ljava/lang/Integer;

@@ -16,7 +16,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     const/4 v0, 0x0
 
@@ -26,7 +26,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/XServerDisplayActivity;)V
-    .locals 1
+    .registers 3
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -42,7 +42,7 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 3
+    .registers 5
 
     iget-object v0, p0, Lcom/wuyou/WlKbButtonListener;->activity:Ljava/lang/ref/WeakReference;
 
@@ -52,41 +52,41 @@
 
     check-cast v0, Lcom/winlator/XServerDisplayActivity;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_b
 
     return-void
 
-    :cond_0
+    :cond_b
     sget-boolean v1, Lcom/wuyou/WlKbButtonListener;->wlExpanded:Z
 
-    if-eqz v1, :cond_expand
+    if-eqz v1, :cond_1d
 
     const/4 v1, 0x0
 
     sput-boolean v1, Lcom/wuyou/WlKbButtonListener;->wlExpanded:Z
 
-    if-eqz p1, :cond_a
+    if-eqz p1, :cond_19
 
-    const-string v2, "⌨"
+    const-string v2, "\u2328"
 
     invoke-virtual {p1, v2}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    :cond_a
+    :cond_19
     invoke-virtual {v0}, Lcom/winlator/XServerDisplayActivity;->wlShowKeyboard()V
 
     return-void
 
-    :cond_expand
+    :cond_1d
     const/4 v1, 0x1
 
     sput-boolean v1, Lcom/wuyou/WlKbButtonListener;->wlExpanded:Z
 
-    if-eqz p1, :cond_b
+    if-eqz p1, :cond_27
 
-    const-string v2, "调出键盘"
+    const-string v2, "\u8c03\u51fa\u952e\u76d8"
 
     invoke-virtual {p1, v2}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    :cond_b
+    :cond_27
     return-void
 .end method

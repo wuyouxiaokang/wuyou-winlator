@@ -16,7 +16,7 @@
 
 # virtual methods
 .method public onPointerButtonPress(Lcom/winlator/xserver/Pointer$Button;)V
-    .locals 0
+    .registers 2
     .param p1, "button"    # Lcom/winlator/xserver/Pointer$Button;
 
     .line 28
@@ -24,7 +24,7 @@
 .end method
 
 .method public onPointerButtonRelease(Lcom/winlator/xserver/Pointer$Button;)V
-    .locals 0
+    .registers 2
     .param p1, "button"    # Lcom/winlator/xserver/Pointer$Button;
 
     .line 29
@@ -32,7 +32,7 @@
 .end method
 
 .method public onPointerMove(SS)V
-    .locals 0
+    .registers 3
     .param p1, "x"    # S
     .param p2, "y"    # S
 

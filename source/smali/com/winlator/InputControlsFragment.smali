@@ -17,7 +17,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$0aUHiaOHGSqwAIeEoavBaq2VDNc(Lcom/winlator/InputControlsFragment;Landroid/content/Context;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/InputControlsFragment;->lambda$onCreateView$9(Landroid/content/Context;Landroid/widget/Spinner;Landroid/view/View;)V
@@ -26,7 +26,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$3gssJIqBfBl-aZAUEBMCL3PQBEc(Lcom/winlator/InputControlsFragment;Lcom/winlator/MainActivity;Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/InputControlsFragment;->lambda$downloadProfileList$22(Lcom/winlator/MainActivity;Landroid/widget/Spinner;Ljava/lang/String;)V
@@ -35,7 +35,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$63nWRqN9AXsqoYhNBiYSoahoFOg(Lcom/winlator/InputControlsFragment;Lcom/winlator/inputcontrols/ExternalController;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/InputControlsFragment;->lambda$loadExternalControllers$23(Lcom/winlator/inputcontrols/ExternalController;Landroid/view/View;)V
@@ -44,7 +44,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$8PnuISC27ThINY-HWPVkFisFifw(Lcom/winlator/InputControlsFragment;Ljava/util/concurrent/atomic/AtomicInteger;Ljava/util/ArrayList;Lcom/winlator/MainActivity;Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 0
+    .registers 6
 
     .line 0
     invoke-direct/range {p0 .. p5}, Lcom/winlator/InputControlsFragment;->lambda$downloadSelectedProfiles$18(Ljava/util/concurrent/atomic/AtomicInteger;Ljava/util/ArrayList;Lcom/winlator/MainActivity;Landroid/widget/Spinner;Ljava/lang/String;)V
@@ -53,7 +53,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$8g6HfcZICQFU27cLCGCbXhtmJCg(Landroid/content/SharedPreferences;Lcom/winlator/widget/SeekBar;F)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/InputControlsFragment;->lambda$onCreateView$3(Landroid/content/SharedPreferences;Lcom/winlator/widget/SeekBar;F)V
@@ -62,7 +62,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$9Cm3ycUL8LB_l9s0RD54UTyFgcM(Lcom/winlator/InputControlsFragment;Lcom/winlator/MainActivity;Ljava/lang/String;Landroid/widget/Spinner;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/InputControlsFragment;->lambda$downloadProfileList$21(Lcom/winlator/MainActivity;Ljava/lang/String;Landroid/widget/Spinner;)V
@@ -71,7 +71,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$DG2Cmy3kJnFuQXVb455TIIlBogg(Lcom/winlator/InputControlsFragment;Landroid/widget/Spinner;Lcom/winlator/inputcontrols/ControlsProfile;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/InputControlsFragment;->lambda$openProfileFile$16(Landroid/widget/Spinner;Lcom/winlator/inputcontrols/ControlsProfile;)V
@@ -80,7 +80,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$FEy2cYAqtkXrC5qoi7QMPEJ2eA0(Lcom/winlator/InputControlsFragment;Landroid/content/Context;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/InputControlsFragment;->lambda$onCreateView$5(Landroid/content/Context;Landroid/widget/Spinner;Landroid/view/View;)V
@@ -89,7 +89,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$H9auiQoXYtFT8iUHv2RBOhGuzIU(Lcom/winlator/InputControlsFragment;Lcom/winlator/inputcontrols/ExternalController;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/InputControlsFragment;->lambda$loadExternalControllers$25(Lcom/winlator/inputcontrols/ExternalController;Landroid/view/View;)V
@@ -98,7 +98,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$JQCcLr66Atpc_I9a2MXtAnYGQiE(Lcom/winlator/InputControlsFragment;Landroid/content/Context;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/InputControlsFragment;->lambda$onCreateView$13(Landroid/content/Context;Landroid/widget/Spinner;Landroid/view/View;)V
@@ -107,7 +107,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$K711MGO0qt47KJVnkmpZ0_V-H8A(Lcom/winlator/InputControlsFragment;Landroid/content/Context;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/InputControlsFragment;->lambda$onCreateView$11(Landroid/content/Context;Landroid/widget/Spinner;Landroid/view/View;)V
@@ -116,7 +116,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$LsA7tskykqd-R-NhrlfRzhTwKGM(Lcom/winlator/InputControlsFragment;Lcom/winlator/widget/SeekBar;Landroid/widget/CheckBox;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/InputControlsFragment;->lambda$onCreateView$2(Lcom/winlator/widget/SeekBar;Landroid/widget/CheckBox;Landroid/view/View;)V
@@ -125,7 +125,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$Q49SrZIcXsVtoCUJczAiVRSZFqA(Lcom/winlator/InputControlsFragment;Landroid/widget/Spinner;Landroid/view/MenuItem;)Z
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/InputControlsFragment;->lambda$onCreateView$12(Landroid/widget/Spinner;Landroid/view/MenuItem;)Z
@@ -136,7 +136,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$S_lFa5ENsBZrwhfB5oyL_mQkKlI(Lcom/winlator/InputControlsFragment;Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/InputControlsFragment;->lambda$onCreateView$6(Landroid/widget/Spinner;Ljava/lang/String;)V
@@ -145,7 +145,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$UqOouBIO00GtKOS6Yz_2XZfDE4w(Lcom/winlator/InputControlsFragment;Landroid/widget/Spinner;[Ljava/lang/String;Ljava/util/ArrayList;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/InputControlsFragment;->lambda$downloadProfileList$19(Landroid/widget/Spinner;[Ljava/lang/String;Ljava/util/ArrayList;)V
@@ -154,7 +154,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$Vy1GEPd-AHTCOkQNCMwcV_OJE_s(Lcom/winlator/InputControlsFragment;Landroid/widget/Spinner;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/InputControlsFragment;->lambda$onCreateView$10(Landroid/widget/Spinner;)V
@@ -163,7 +163,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$eCwnZtAZmdduYBHe0kQulruCtpI(Lcom/winlator/InputControlsFragment;Landroid/widget/Spinner;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/InputControlsFragment;->lambda$onCreateView$8(Landroid/widget/Spinner;)V
@@ -172,7 +172,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$hLQixiYgmP4B9wNFqYW0UL4pPmI(Lcom/winlator/InputControlsFragment;Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/InputControlsFragment;->lambda$onCreateView$4(Landroid/widget/Spinner;Ljava/lang/String;)V
@@ -181,7 +181,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$m3wBowMDhtFr5KGPVEyNVXSjckI(Lcom/winlator/InputControlsFragment;Lcom/winlator/widget/SeekBar;F)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/InputControlsFragment;->lambda$onCreateView$0(Lcom/winlator/widget/SeekBar;F)V
@@ -190,7 +190,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$pVEx7IRPSXTq1Q43I-Ye8CU4u0w(Lcom/winlator/InputControlsFragment;Landroid/content/Context;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/InputControlsFragment;->lambda$onCreateView$7(Landroid/content/Context;Landroid/widget/Spinner;Landroid/view/View;)V
@@ -199,7 +199,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$qx4lUlx85Gwo-Hmj6PTX9oc1boc(Lcom/winlator/InputControlsFragment;Lcom/winlator/MainActivity;Landroid/widget/Spinner;[Ljava/lang/String;Ljava/util/ArrayList;)V
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/winlator/InputControlsFragment;->lambda$downloadProfileList$20(Lcom/winlator/MainActivity;Landroid/widget/Spinner;[Ljava/lang/String;Ljava/util/ArrayList;)V
@@ -208,7 +208,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$sC9Lm45SKiUyMKFec5K275gi0zM(Lcom/winlator/InputControlsFragment;Lcom/winlator/MainActivity;Landroid/widget/Spinner;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/InputControlsFragment;->lambda$downloadSelectedProfiles$17(Lcom/winlator/MainActivity;Landroid/widget/Spinner;)V
@@ -217,7 +217,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$uR26PSFuK9Z7cBluzxwCffTd9rM(Lcom/winlator/InputControlsFragment;Lcom/winlator/inputcontrols/ExternalController;Landroid/view/View;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/InputControlsFragment;->lambda$loadExternalControllers$24(Lcom/winlator/inputcontrols/ExternalController;Landroid/view/View;Landroid/view/View;)V
@@ -226,7 +226,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$uqxrNl0W_gaMCWwn6AqxFFAZv-4(Lcom/winlator/InputControlsFragment;Landroid/widget/CompoundButton;Z)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/InputControlsFragment;->lambda$onCreateView$1(Landroid/widget/CompoundButton;Z)V
@@ -235,7 +235,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$x1b9SGErG_RSdinlOTi44iPK4eI(Lcom/winlator/InputControlsFragment;Landroid/content/Context;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/InputControlsFragment;->lambda$onCreateView$14(Landroid/content/Context;Landroid/view/View;)V
@@ -244,7 +244,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$xK9v17B-9Ra-nWPDwh6UVpmE81k(Lcom/winlator/InputControlsFragment;Landroid/content/Context;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/InputControlsFragment;->lambda$onCreateView$15(Landroid/content/Context;Landroid/view/View;)V
@@ -253,7 +253,7 @@
 .end method
 
 .method public constructor <init>(I)V
-    .locals 0
+    .registers 2
     .param p1, "selectedProfileId"    # I
 
     .line 58
@@ -267,7 +267,7 @@
 .end method
 
 .method static synthetic access$002(Lcom/winlator/InputControlsFragment;Lcom/winlator/inputcontrols/ControlsProfile;)Lcom/winlator/inputcontrols/ControlsProfile;
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/InputControlsFragment;
     .param p1, "x1"    # Lcom/winlator/inputcontrols/ControlsProfile;
 
@@ -278,7 +278,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/winlator/InputControlsFragment;)Ljava/lang/Runnable;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/InputControlsFragment;
 
     .line 50
@@ -288,7 +288,7 @@
 .end method
 
 .method private downloadProfileList(Landroid/widget/Spinner;)V
-    .locals 3
+    .registers 5
     .param p1, "sProfile"    # Landroid/widget/Spinner;
 
     .line 251
@@ -330,7 +330,7 @@
 .end method
 
 .method private downloadSelectedProfiles(Landroid/widget/Spinner;[Ljava/lang/String;Ljava/util/ArrayList;)V
-    .locals 11
+    .registers 15
     .param p1, "sProfile"    # Landroid/widget/Spinner;
     .param p2, "items"    # [Ljava/lang/String;
 
@@ -366,12 +366,12 @@
 
     move-result-object v7
 
-    :goto_0
+    :goto_1a
     invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_44
 
     invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -415,15 +415,15 @@
 
     .line 247
     .end local v8    # "position":I
-    goto :goto_0
+    goto :goto_1a
 
     .line 248
-    :cond_0
+    :cond_44
     return-void
 .end method
 
 .method private synthetic lambda$downloadProfileList$19(Landroid/widget/Spinner;[Ljava/lang/String;Ljava/util/ArrayList;)V
-    .locals 0
+    .registers 4
     .param p1, "sProfile"    # Landroid/widget/Spinner;
     .param p2, "items"    # [Ljava/lang/String;
     .param p3, "positions"    # Ljava/util/ArrayList;
@@ -435,7 +435,7 @@
 .end method
 
 .method private synthetic lambda$downloadProfileList$20(Lcom/winlator/MainActivity;Landroid/widget/Spinner;[Ljava/lang/String;Ljava/util/ArrayList;)V
-    .locals 2
+    .registers 7
     .param p1, "activity"    # Lcom/winlator/MainActivity;
     .param p2, "sProfile"    # Landroid/widget/Spinner;
     .param p3, "items"    # [Ljava/lang/String;
@@ -446,7 +446,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_11
 
     .line 259
     new-instance v0, Lcom/winlator/InputControlsFragment$$ExternalSyntheticLambda23;
@@ -458,12 +458,12 @@
     invoke-static {p1, v1, v0}, Lcom/winlator/contentdialog/ContentDialog;->confirm(Landroid/content/Context;ILjava/lang/Runnable;)V
 
     .line 261
-    :cond_0
+    :cond_11
     return-void
 .end method
 
 .method private synthetic lambda$downloadProfileList$21(Lcom/winlator/MainActivity;Ljava/lang/String;Landroid/widget/Spinner;)V
-    .locals 4
+    .registers 8
     .param p1, "activity"    # Lcom/winlator/MainActivity;
     .param p2, "content"    # Ljava/lang/String;
     .param p3, "sProfile"    # Landroid/widget/Spinner;
@@ -474,7 +474,7 @@
     invoke-virtual {v0}, Lcom/winlator/core/PreloaderDialog;->close()V
 
     .line 255
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_1a
 
     .line 256
     const-string v0, "\n"
@@ -497,21 +497,21 @@
 
     .line 262
     .end local v0    # "items":[Ljava/lang/String;
-    goto :goto_0
+    goto :goto_20
 
     .line 263
-    :cond_0
+    :cond_1a
     const v0, 0x7f100001
 
     invoke-static {p1, v0}, Lcom/winlator/core/AppUtils;->showToast(Landroid/content/Context;I)Landroid/widget/Toast;
 
     .line 264
-    :goto_0
+    :goto_20
     return-void
 .end method
 
 .method private synthetic lambda$downloadProfileList$22(Lcom/winlator/MainActivity;Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 1
+    .registers 5
     .param p1, "activity"    # Lcom/winlator/MainActivity;
     .param p2, "sProfile"    # Landroid/widget/Spinner;
     .param p3, "content"    # Ljava/lang/String;
@@ -527,7 +527,7 @@
 .end method
 
 .method private synthetic lambda$downloadSelectedProfiles$17(Lcom/winlator/MainActivity;Landroid/widget/Spinner;)V
-    .locals 1
+    .registers 4
     .param p1, "activity"    # Lcom/winlator/MainActivity;
     .param p2, "sProfile"    # Landroid/widget/Spinner;
 
@@ -549,7 +549,7 @@
 .end method
 
 .method private synthetic lambda$downloadSelectedProfiles$18(Ljava/util/concurrent/atomic/AtomicInteger;Ljava/util/ArrayList;Lcom/winlator/MainActivity;Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 2
+    .registers 8
     .param p1, "processedItemCount"    # Ljava/util/concurrent/atomic/AtomicInteger;
     .param p2, "positions"    # Ljava/util/ArrayList;
     .param p3, "activity"    # Lcom/winlator/MainActivity;
@@ -557,9 +557,9 @@
     .param p5, "content"    # Ljava/lang/String;
 
     .line 236
-    if-eqz p5, :cond_0
+    if-eqz p5, :cond_e
 
-    :try_start_0
+    :try_start_2
     iget-object v0, p0, Lcom/winlator/InputControlsFragment;->manager:Lcom/winlator/inputcontrols/InputControlsManager;
 
     new-instance v1, Lorg/json/JSONObject;
@@ -567,17 +567,17 @@
     invoke-direct {v1, p5}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, v1}, Lcom/winlator/inputcontrols/InputControlsManager;->importProfile(Lorg/json/JSONObject;)Lcom/winlator/inputcontrols/ControlsProfile;
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_c
+    .catch Lorg/json/JSONException; {:try_start_2 .. :try_end_c} :catch_d
 
-    goto :goto_0
+    goto :goto_e
 
     .line 238
-    :catch_0
+    :catch_d
     move-exception v0
 
-    :cond_0
-    :goto_0
+    :cond_e
+    :goto_e
     nop
 
     .line 239
@@ -589,7 +589,7 @@
 
     move-result v1
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_21
 
     .line 240
     new-instance v0, Lcom/winlator/InputControlsFragment$$ExternalSyntheticLambda25;
@@ -599,12 +599,12 @@
     invoke-virtual {p3, v0}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
     .line 246
-    :cond_1
+    :cond_21
     return-void
 .end method
 
 .method private synthetic lambda$loadExternalControllers$23(Lcom/winlator/inputcontrols/ExternalController;Landroid/view/View;)V
-    .locals 1
+    .registers 4
     .param p1, "controller"    # Lcom/winlator/inputcontrols/ExternalController;
     .param p2, "view"    # Landroid/view/View;
 
@@ -626,7 +626,7 @@
 .end method
 
 .method private synthetic lambda$loadExternalControllers$24(Lcom/winlator/inputcontrols/ExternalController;Landroid/view/View;Landroid/view/View;)V
-    .locals 3
+    .registers 7
     .param p1, "controller"    # Lcom/winlator/inputcontrols/ExternalController;
     .param p2, "view"    # Landroid/view/View;
     .param p3, "v"    # Landroid/view/View;
@@ -648,14 +648,14 @@
 .end method
 
 .method private synthetic lambda$loadExternalControllers$25(Lcom/winlator/inputcontrols/ExternalController;Landroid/view/View;)V
-    .locals 3
+    .registers 6
     .param p1, "controller"    # Lcom/winlator/inputcontrols/ExternalController;
     .param p2, "v"    # Landroid/view/View;
 
     .line 336
     iget-object v0, p0, Lcom/winlator/InputControlsFragment;->currentProfile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_25
 
     .line 337
     new-instance v0, Landroid/content/Intent;
@@ -692,10 +692,10 @@
 
     .line 341
     .end local v0    # "intent":Landroid/content/Intent;
-    goto :goto_0
+    goto :goto_2f
 
     .line 342
-    :cond_0
+    :cond_25
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -705,19 +705,19 @@
     invoke-static {v0, v1}, Lcom/winlator/core/AppUtils;->showToast(Landroid/content/Context;I)Landroid/widget/Toast;
 
     .line 343
-    :goto_0
+    :goto_2f
     return-void
 .end method
 
 .method private synthetic lambda$onCreateView$0(Lcom/winlator/widget/SeekBar;F)V
-    .locals 2
+    .registers 5
     .param p1, "seekBar"    # Lcom/winlator/widget/SeekBar;
     .param p2, "value"    # F
 
     .line 103
     iget-object v0, p0, Lcom/winlator/InputControlsFragment;->currentProfile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
     .line 104
     iget-object v0, p0, Lcom/winlator/InputControlsFragment;->currentProfile:Lcom/winlator/inputcontrols/ControlsProfile;
@@ -734,19 +734,19 @@
     invoke-virtual {v0}, Lcom/winlator/inputcontrols/ControlsProfile;->save()V
 
     .line 107
-    :cond_0
+    :cond_12
     return-void
 .end method
 
 .method private synthetic lambda$onCreateView$1(Landroid/widget/CompoundButton;Z)V
-    .locals 1
+    .registers 4
     .param p1, "buttonView"    # Landroid/widget/CompoundButton;
     .param p2, "isChecked"    # Z
 
     .line 111
     iget-object v0, p0, Lcom/winlator/InputControlsFragment;->currentProfile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     .line 112
     iget-object v0, p0, Lcom/winlator/InputControlsFragment;->currentProfile:Lcom/winlator/inputcontrols/ControlsProfile;
@@ -759,12 +759,12 @@
     invoke-virtual {v0}, Lcom/winlator/inputcontrols/ControlsProfile;->save()V
 
     .line 115
-    :cond_0
+    :cond_e
     return-void
 .end method
 
 .method private synthetic lambda$onCreateView$10(Landroid/widget/Spinner;)V
-    .locals 2
+    .registers 4
     .param p1, "sProfile"    # Landroid/widget/Spinner;
 
     .line 166
@@ -792,7 +792,7 @@
 .end method
 
 .method private synthetic lambda$onCreateView$11(Landroid/content/Context;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 2
+    .registers 6
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "sProfile"    # Landroid/widget/Spinner;
     .param p3, "v"    # Landroid/view/View;
@@ -800,7 +800,7 @@
     .line 164
     iget-object v0, p0, Lcom/winlator/InputControlsFragment;->currentProfile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_10
 
     .line 165
     new-instance v0, Lcom/winlator/InputControlsFragment$$ExternalSyntheticLambda13;
@@ -811,21 +811,21 @@
 
     invoke-static {p1, v1, v0}, Lcom/winlator/contentdialog/ContentDialog;->confirm(Landroid/content/Context;ILjava/lang/Runnable;)V
 
-    goto :goto_0
+    goto :goto_16
 
     .line 172
-    :cond_0
+    :cond_10
     const v0, 0x7f100133
 
     invoke-static {p1, v0}, Lcom/winlator/core/AppUtils;->showToast(Landroid/content/Context;I)Landroid/widget/Toast;
 
     .line 173
-    :goto_0
+    :goto_16
     return-void
 .end method
 
 .method private synthetic lambda$onCreateView$12(Landroid/widget/Spinner;Landroid/view/MenuItem;)Z
-    .locals 2
+    .registers 5
     .param p1, "sProfile"    # Landroid/widget/Spinner;
     .param p2, "menuItem"    # Landroid/view/MenuItem;
 
@@ -838,32 +838,32 @@
     .local v0, "itemId":I
     const v1, 0x7f0901ee
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_d
 
     .line 182
     invoke-direct {p0, p1}, Lcom/winlator/InputControlsFragment;->openProfileFile(Landroid/widget/Spinner;)V
 
-    goto :goto_0
+    goto :goto_15
 
     .line 184
-    :cond_0
+    :cond_d
     const v1, 0x7f0901dd
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_15
 
     .line 185
     invoke-direct {p0, p1}, Lcom/winlator/InputControlsFragment;->downloadProfileList(Landroid/widget/Spinner;)V
 
     .line 187
-    :cond_1
-    :goto_0
+    :cond_15
+    :goto_15
     const/4 v1, 0x1
 
     return v1
 .end method
 
 .method private synthetic lambda$onCreateView$13(Landroid/content/Context;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 3
+    .registers 7
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "sProfile"    # Landroid/widget/Spinner;
     .param p3, "v"    # Landroid/view/View;
@@ -879,14 +879,14 @@
 
     const/16 v2, 0x1d
 
-    if-lt v1, v2, :cond_0
+    if-lt v1, v2, :cond_f
 
     const/4 v1, 0x1
 
     invoke-static {v0, v1}, Lcom/winlator/ContainerDetailFragment$$ExternalSyntheticApiModelOutline0;->m(Landroid/widget/PopupMenu;Z)V
 
     .line 178
-    :cond_0
+    :cond_f
     const v1, 0x7f0d0007
 
     invoke-virtual {v0, v1}, Landroid/widget/PopupMenu;->inflate(I)V
@@ -906,14 +906,14 @@
 .end method
 
 .method private synthetic lambda$onCreateView$14(Landroid/content/Context;Landroid/view/View;)V
-    .locals 4
+    .registers 7
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "v"    # Landroid/view/View;
 
     .line 193
     iget-object v0, p0, Lcom/winlator/InputControlsFragment;->currentProfile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_3f
 
     .line 194
     iget-object v0, p0, Lcom/winlator/InputControlsFragment;->manager:Lcom/winlator/inputcontrols/InputControlsManager;
@@ -926,7 +926,7 @@
 
     .line 195
     .local v0, "exportedFile":Ljava/io/File;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_3e
 
     .line 196
     invoke-virtual {v0}, Ljava/io/File;->getPath()Ljava/lang/String;
@@ -976,29 +976,29 @@
     .line 199
     .end local v0    # "exportedFile":Ljava/io/File;
     .end local v1    # "path":Ljava/lang/String;
-    :cond_0
-    goto :goto_0
+    :cond_3e
+    goto :goto_45
 
     .line 200
-    :cond_1
+    :cond_3f
     const v0, 0x7f100133
 
     invoke-static {p1, v0}, Lcom/winlator/core/AppUtils;->showToast(Landroid/content/Context;I)Landroid/widget/Toast;
 
     .line 201
-    :goto_0
+    :goto_45
     return-void
 .end method
 
 .method private synthetic lambda$onCreateView$15(Landroid/content/Context;Landroid/view/View;)V
-    .locals 3
+    .registers 6
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "v"    # Landroid/view/View;
 
     .line 204
     iget-object v0, p0, Lcom/winlator/InputControlsFragment;->currentProfile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_18
 
     .line 205
     new-instance v0, Landroid/content/Intent;
@@ -1022,21 +1022,21 @@
 
     .line 208
     .end local v0    # "intent":Landroid/content/Intent;
-    goto :goto_0
+    goto :goto_1e
 
     .line 209
-    :cond_0
+    :cond_18
     const v0, 0x7f100133
 
     invoke-static {p1, v0}, Lcom/winlator/core/AppUtils;->showToast(Landroid/content/Context;I)Landroid/widget/Toast;
 
     .line 210
-    :goto_0
+    :goto_1e
     return-void
 .end method
 
 .method private synthetic lambda$onCreateView$2(Lcom/winlator/widget/SeekBar;Landroid/widget/CheckBox;Landroid/view/View;)V
-    .locals 2
+    .registers 6
     .param p1, "sbCursorSpeed"    # Lcom/winlator/widget/SeekBar;
     .param p2, "cbDisableMouseInput"    # Landroid/widget/CheckBox;
     .param p3, "view"    # Landroid/view/View;
@@ -1046,7 +1046,7 @@
 
     const/high16 v1, 0x42c80000    # 100.0f
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1a
 
     .line 119
     iget-object v0, p0, Lcom/winlator/InputControlsFragment;->currentProfile:Lcom/winlator/inputcontrols/ControlsProfile;
@@ -1068,10 +1068,10 @@
 
     invoke-virtual {p2, v0}, Landroid/widget/CompoundButton;->setChecked(Z)V
 
-    goto :goto_0
+    goto :goto_21
 
     .line 123
-    :cond_0
+    :cond_1a
     invoke-virtual {p1, v1}, Lcom/winlator/widget/SeekBar;->setValue(F)V
 
     .line 124
@@ -1080,7 +1080,7 @@
     invoke-virtual {p2, v0}, Landroid/widget/CompoundButton;->setChecked(Z)V
 
     .line 126
-    :goto_0
+    :goto_21
     invoke-direct {p0, p3}, Lcom/winlator/InputControlsFragment;->loadExternalControllers(Landroid/view/View;)V
 
     .line 127
@@ -1088,7 +1088,7 @@
 .end method
 
 .method private static synthetic lambda$onCreateView$3(Landroid/content/SharedPreferences;Lcom/winlator/widget/SeekBar;F)V
-    .locals 3
+    .registers 6
     .param p0, "preferences"    # Landroid/content/SharedPreferences;
     .param p1, "seekBar"    # Lcom/winlator/widget/SeekBar;
     .param p2, "value"    # F
@@ -1114,7 +1114,7 @@
 .end method
 
 .method private synthetic lambda$onCreateView$4(Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 1
+    .registers 4
     .param p1, "sProfile"    # Landroid/widget/Spinner;
     .param p2, "name"    # Ljava/lang/String;
 
@@ -1140,7 +1140,7 @@
 .end method
 
 .method private synthetic lambda$onCreateView$5(Landroid/content/Context;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 3
+    .registers 7
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "sProfile"    # Landroid/widget/Spinner;
     .param p3, "v"    # Landroid/view/View;
@@ -1160,7 +1160,7 @@
 .end method
 
 .method private synthetic lambda$onCreateView$6(Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 1
+    .registers 4
     .param p1, "sProfile"    # Landroid/widget/Spinner;
     .param p2, "name"    # Ljava/lang/String;
 
@@ -1182,7 +1182,7 @@
 .end method
 
 .method private synthetic lambda$onCreateView$7(Landroid/content/Context;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 3
+    .registers 7
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "sProfile"    # Landroid/widget/Spinner;
     .param p3, "v"    # Landroid/view/View;
@@ -1190,7 +1190,7 @@
     .line 142
     iget-object v0, p0, Lcom/winlator/InputControlsFragment;->currentProfile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_16
 
     .line 143
     iget-object v0, p0, Lcom/winlator/InputControlsFragment;->currentProfile:Lcom/winlator/inputcontrols/ControlsProfile;
@@ -1207,21 +1207,21 @@
 
     invoke-static {p1, v2, v0, v1}, Lcom/winlator/contentdialog/ContentDialog;->prompt(Landroid/content/Context;ILjava/lang/String;Lcom/winlator/core/Callback;)V
 
-    goto :goto_0
+    goto :goto_1c
 
     .line 149
-    :cond_0
+    :cond_16
     const v0, 0x7f100133
 
     invoke-static {p1, v0}, Lcom/winlator/core/AppUtils;->showToast(Landroid/content/Context;I)Landroid/widget/Toast;
 
     .line 150
-    :goto_0
+    :goto_1c
     return-void
 .end method
 
 .method private synthetic lambda$onCreateView$8(Landroid/widget/Spinner;)V
-    .locals 2
+    .registers 4
     .param p1, "sProfile"    # Landroid/widget/Spinner;
 
     .line 155
@@ -1248,7 +1248,7 @@
 .end method
 
 .method private synthetic lambda$onCreateView$9(Landroid/content/Context;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 2
+    .registers 6
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "sProfile"    # Landroid/widget/Spinner;
     .param p3, "v"    # Landroid/view/View;
@@ -1256,7 +1256,7 @@
     .line 153
     iget-object v0, p0, Lcom/winlator/InputControlsFragment;->currentProfile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_10
 
     .line 154
     new-instance v0, Lcom/winlator/InputControlsFragment$$ExternalSyntheticLambda15;
@@ -1267,21 +1267,21 @@
 
     invoke-static {p1, v1, v0}, Lcom/winlator/contentdialog/ContentDialog;->confirm(Landroid/content/Context;ILjava/lang/Runnable;)V
 
-    goto :goto_0
+    goto :goto_16
 
     .line 160
-    :cond_0
+    :cond_10
     const v0, 0x7f100133
 
     invoke-static {p1, v0}, Lcom/winlator/core/AppUtils;->showToast(Landroid/content/Context;I)Landroid/widget/Toast;
 
     .line 161
-    :goto_0
+    :goto_16
     return-void
 .end method
 
 .method private synthetic lambda$openProfileFile$16(Landroid/widget/Spinner;Lcom/winlator/inputcontrols/ControlsProfile;)V
-    .locals 1
+    .registers 4
     .param p1, "sProfile"    # Landroid/widget/Spinner;
     .param p2, "importedProfile"    # Lcom/winlator/inputcontrols/ControlsProfile;
 
@@ -1301,7 +1301,7 @@
 .end method
 
 .method private loadExternalControllers(Landroid/view/View;)V
-    .locals 16
+    .registers 18
     .param p1, "view"    # Landroid/view/View;
 
     .line 300
@@ -1342,7 +1342,7 @@
     .local v5, "connectedControllers":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Lcom/winlator/inputcontrols/ExternalController;>;"
     iget-object v6, v0, Lcom/winlator/InputControlsFragment;->currentProfile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_27
 
     iget-object v6, v0, Lcom/winlator/InputControlsFragment;->currentProfile:Lcom/winlator/inputcontrols/ControlsProfile;
 
@@ -1350,26 +1350,26 @@
 
     move-result-object v6
 
-    goto :goto_0
+    goto :goto_2c
 
-    :cond_0
+    :cond_27
     new-instance v6, Ljava/util/ArrayList;
 
     invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
 
     .line 307
     .local v6, "controllers":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Lcom/winlator/inputcontrols/ExternalController;>;"
-    :goto_0
+    :goto_2c
     invoke-virtual {v5}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v7
 
-    :goto_1
+    :goto_30
     invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v8
 
-    if-eqz v8, :cond_2
+    if-eqz v8, :cond_46
 
     invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1383,17 +1383,17 @@
 
     move-result v9
 
-    if-nez v9, :cond_1
+    if-nez v9, :cond_45
 
     invoke-virtual {v6, v8}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 309
     .end local v8    # "controller":Lcom/winlator/inputcontrols/ExternalController;
-    :cond_1
-    goto :goto_1
+    :cond_45
+    goto :goto_30
 
     .line 311
-    :cond_2
+    :cond_46
     invoke-virtual {v6}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v7
@@ -1402,7 +1402,7 @@
 
     const/4 v9, 0x0
 
-    if-nez v7, :cond_6
+    if-nez v7, :cond_f8
 
     .line 312
     invoke-virtual {v1, v8}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -1432,14 +1432,14 @@
 
     move-result-object v8
 
-    :goto_2
+    :goto_6a
     invoke-interface {v8}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v10
 
     nop
 
-    if-eqz v10, :cond_5
+    if-eqz v10, :cond_f7
 
     invoke-interface {v8}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1519,16 +1519,16 @@
 
     move-result v14
 
-    if-eqz v14, :cond_3
+    if-eqz v14, :cond_c5
 
     const v14, 0x7f0400c1
 
-    goto :goto_3
+    goto :goto_c8
 
-    :cond_3
+    :cond_c5
     const v14, 0x7f0400c7
 
-    :goto_3
+    :goto_c8
     invoke-static {v3, v14}, Lcom/winlator/core/AppUtils;->getThemeColor(Landroid/content/Context;I)I
 
     move-result v14
@@ -1542,7 +1542,7 @@
     invoke-static {v13, v15}, Landroidx/core/widget/ImageViewCompat;->setImageTintList(Landroid/widget/ImageView;Landroid/content/res/ColorStateList;)V
 
     .line 325
-    if-lez v12, :cond_4
+    if-lez v12, :cond_e9
 
     .line 326
     const v15, 0x7f090025
@@ -1566,7 +1566,7 @@
 
     .line 335
     .end local v15    # "removeButton":Landroid/widget/ImageButton;
-    :cond_4
+    :cond_e9
     new-instance v9, Lcom/winlator/InputControlsFragment$$ExternalSyntheticLambda12;
 
     invoke-direct {v9, v0, v10}, Lcom/winlator/InputControlsFragment$$ExternalSyntheticLambda12;-><init>(Lcom/winlator/InputControlsFragment;Lcom/winlator/inputcontrols/ExternalController;)V
@@ -1584,15 +1584,15 @@
     .end local v14    # "tintColor":I
     const/4 v9, 0x0
 
-    goto/16 :goto_2
+    goto/16 :goto_6a
 
     .line 347
     .end local v7    # "bindingsText":Ljava/lang/String;
-    :cond_5
-    goto :goto_4
+    :cond_f7
+    goto :goto_100
 
     .line 348
-    :cond_6
+    :cond_f8
     invoke-virtual {v1, v8}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v7
@@ -1602,12 +1602,12 @@
     invoke-virtual {v7, v8}, Landroid/view/View;->setVisibility(I)V
 
     .line 349
-    :goto_4
+    :goto_100
     return-void
 .end method
 
 .method private loadProfileSpinner(Landroid/widget/Spinner;)V
-    .locals 6
+    .registers 8
     .param p1, "spinner"    # Landroid/widget/Spinner;
 
     .line 274
@@ -1659,12 +1659,12 @@
     const/4 v3, 0x0
 
     .local v3, "i":I
-    :goto_0
+    :goto_2d
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
     move-result v4
 
-    if-ge v3, v4, :cond_1
+    if-ge v3, v4, :cond_49
 
     .line 280
     invoke-virtual {v0, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -1677,12 +1677,12 @@
     .local v4, "profile":Lcom/winlator/inputcontrols/ControlsProfile;
     iget-object v5, p0, Lcom/winlator/InputControlsFragment;->currentProfile:Lcom/winlator/inputcontrols/ControlsProfile;
 
-    if-ne v4, v5, :cond_0
+    if-ne v4, v5, :cond_3f
 
     add-int/lit8 v2, v3, 0x1
 
     .line 282
-    :cond_0
+    :cond_3f
     invoke-virtual {v4}, Lcom/winlator/inputcontrols/ControlsProfile;->getName()Ljava/lang/String;
 
     move-result-object v5
@@ -1693,9 +1693,9 @@
     .end local v4    # "profile":Lcom/winlator/inputcontrols/ControlsProfile;
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_2d
 
-    :cond_1
+    :cond_49
     nop
 
     .line 285
@@ -1729,7 +1729,7 @@
 .end method
 
 .method private openProfileFile(Landroid/widget/Spinner;)V
-    .locals 3
+    .registers 5
     .param p1, "sProfile"    # Landroid/widget/Spinner;
 
     .line 216
@@ -1773,7 +1773,7 @@
 
 # virtual methods
 .method public onActivityResult(IILandroid/content/Intent;)V
-    .locals 4
+    .registers 8
     .param p1, "requestCode"    # I
     .param p2, "resultCode"    # I
     .param p3, "data"    # Landroid/content/Intent;
@@ -1781,14 +1781,14 @@
     .line 77
     const/4 v0, 0x2
 
-    if-ne p1, v0, :cond_1
+    if-ne p1, v0, :cond_38
 
     const/4 v0, -0x1
 
-    if-ne p2, v0, :cond_1
+    if-ne p2, v0, :cond_38
 
     .line 79
-    :try_start_0
+    :try_start_6
     iget-object v0, p0, Lcom/winlator/InputControlsFragment;->manager:Lcom/winlator/inputcontrols/InputControlsManager;
 
     new-instance v1, Lorg/json/JSONObject;
@@ -1815,30 +1815,30 @@
     .local v0, "importedProfile":Lcom/winlator/inputcontrols/ControlsProfile;
     iget-object v1, p0, Lcom/winlator/InputControlsFragment;->importProfileCallback:Lcom/winlator/core/Callback;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_29
 
     iget-object v1, p0, Lcom/winlator/InputControlsFragment;->importProfileCallback:Lcom/winlator/core/Callback;
 
     invoke-interface {v1, v0}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_26
+    .catch Ljava/lang/Exception; {:try_start_6 .. :try_end_26} :catch_27
 
-    goto :goto_0
+    goto :goto_29
 
     .line 82
     .end local v0    # "importedProfile":Lcom/winlator/inputcontrols/ControlsProfile;
-    :catch_0
+    :catch_27
     move-exception v0
 
-    goto :goto_1
+    goto :goto_2a
 
     .line 84
-    :cond_0
-    :goto_0
-    goto :goto_2
+    :cond_29
+    :goto_29
+    goto :goto_35
 
     .line 82
-    :goto_1
+    :goto_2a
     nop
 
     .line 83
@@ -1853,18 +1853,18 @@
 
     .line 85
     .end local v0    # "e":Ljava/lang/Exception;
-    :goto_2
+    :goto_35
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/winlator/InputControlsFragment;->importProfileCallback:Lcom/winlator/core/Callback;
 
     .line 87
-    :cond_1
+    :cond_38
     return-void
 .end method
 
 .method public onCreate(Landroid/os/Bundle;)V
-    .locals 2
+    .registers 4
     .param p1, "savedInstanceState"    # Landroid/os/Bundle;
 
     .line 64
@@ -1891,17 +1891,17 @@
 .end method
 
 .method public onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;
-    .locals 9
+    .registers 13
     .param p1, "inflater"    # Landroid/view/LayoutInflater;
     .param p2, "container"    # Landroid/view/ViewGroup;
     .param p3, "savedInstanceState"    # Landroid/os/Bundle;
 
     .line 92
-    const v0, 0x7f0c0053
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
 
-    const/4 v1, 0x0
+    move-result-object v0
 
-    invoke-virtual {p1, v0, p2, v1}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
+    invoke-static {v0}, Lcom/wuyou/ui/WlInputControlsScreen;->create(Landroid/content/Context;)Landroid/view/View;
 
     move-result-object v0
 
@@ -1921,7 +1921,7 @@
     .local v2, "preferences":Landroid/content/SharedPreferences;
     iget v3, p0, Lcom/winlator/InputControlsFragment;->selectedProfileId:I
 
-    if-lez v3, :cond_0
+    if-lez v3, :cond_1d
 
     iget-object v3, p0, Lcom/winlator/InputControlsFragment;->manager:Lcom/winlator/inputcontrols/InputControlsManager;
 
@@ -1931,12 +1931,12 @@
 
     move-result-object v3
 
-    goto :goto_0
+    goto :goto_1e
 
-    :cond_0
+    :cond_1d
     const/4 v3, 0x0
 
-    :goto_0
+    :goto_1e
     iput-object v3, p0, Lcom/winlator/InputControlsFragment;->currentProfile:Lcom/winlator/inputcontrols/ControlsProfile;
 
     .line 98
@@ -2126,7 +2126,7 @@
 .end method
 
 .method public onStart()V
-    .locals 1
+    .registers 2
 
     .line 269
     invoke-super {p0}, Landroidx/fragment/app/Fragment;->onStart()V
@@ -2134,19 +2134,19 @@
     .line 270
     iget-object v0, p0, Lcom/winlator/InputControlsFragment;->updateLayout:Ljava/lang/Runnable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     iget-object v0, p0, Lcom/winlator/InputControlsFragment;->updateLayout:Ljava/lang/Runnable;
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
     .line 271
-    :cond_0
+    :cond_c
     return-void
 .end method
 
 .method public onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
-    .locals 2
+    .registers 5
     .param p1, "view"    # Landroid/view/View;
     .param p2, "savedInstanceState"    # Landroid/os/Bundle;
 

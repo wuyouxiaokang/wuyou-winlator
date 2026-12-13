@@ -27,7 +27,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/ContainerDetailFragment;Lcom/winlator/widget/ImagePickerView;Lcom/winlator/widget/ColorPickerView;)V
-    .locals 0
+    .registers 4
     .param p1, "this$0"    # Lcom/winlator/ContainerDetailFragment;
 
     .line 309
@@ -45,7 +45,7 @@
 
 # virtual methods
 .method public onItemSelected(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
-    .locals 3
+    .registers 9
     .param p2, "view"    # Landroid/view/View;
     .param p3, "position"    # I
     .param p4, "id"    # J
@@ -76,20 +76,20 @@
 
     const/4 v2, 0x0
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_1d
 
     .line 317
     iget-object v1, p0, Lcom/winlator/ContainerDetailFragment$1;->val$ipvDesktopBackgroundImage:Lcom/winlator/widget/ImagePickerView;
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    goto :goto_0
+    goto :goto_26
 
     .line 319
-    :cond_0
+    :cond_1d
     sget-object v1, Lcom/winlator/core/WineThemeManager$BackgroundType;->COLOR:Lcom/winlator/core/WineThemeManager$BackgroundType;
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_26
 
     .line 320
     iget-object v1, p0, Lcom/winlator/ContainerDetailFragment$1;->val$cpvDesktopBackgroundColor:Lcom/winlator/widget/ColorPickerView;
@@ -97,13 +97,13 @@
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
     .line 322
-    :cond_1
-    :goto_0
+    :cond_26
+    :goto_26
     return-void
 .end method
 
 .method public onNothingSelected(Landroid/widget/AdapterView;)V
-    .locals 0
+    .registers 2
 
     .line 325
     .local p1, "parent":Landroid/widget/AdapterView;, "Landroid/widget/AdapterView<*>;"

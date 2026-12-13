@@ -23,7 +23,7 @@
 
 # direct methods
 .method private constructor <init>(Lcom/google/android/material/chip/ChipGroup;)V
-    .locals 0
+    .registers 2
 
     .line 525
     iput-object p1, p0, Lcom/google/android/material/chip/ChipGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/chip/ChipGroup;
@@ -34,7 +34,7 @@
 .end method
 
 .method synthetic constructor <init>(Lcom/google/android/material/chip/ChipGroup;Lcom/google/android/material/chip/ChipGroup$1;)V
-    .locals 0
+    .registers 3
     .param p1, "x0"    # Lcom/google/android/material/chip/ChipGroup;
     .param p2, "x1"    # Lcom/google/android/material/chip/ChipGroup$1;
 
@@ -47,24 +47,25 @@
 
 # virtual methods
 .method public onCheckedChanged(Landroid/widget/CompoundButton;Z)V
-    .locals 5
+    .registers 8
     .param p1, "buttonView"    # Landroid/widget/CompoundButton;
     .param p2, "isChecked"    # Z
 
     .line 529
     iget-object v0, p0, Lcom/google/android/material/chip/ChipGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/chip/ChipGroup;
 
+    # getter for: Lcom/google/android/material/chip/ChipGroup;->protectFromCheckedChange:Z
     invoke-static {v0}, Lcom/google/android/material/chip/ChipGroup;->access$300(Lcom/google/android/material/chip/ChipGroup;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     .line 530
     return-void
 
     .line 533
-    :cond_0
+    :cond_9
     iget-object v0, p0, Lcom/google/android/material/chip/ChipGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/chip/ChipGroup;
 
     invoke-virtual {v0}, Lcom/google/android/material/chip/ChipGroup;->getCheckedChipIds()Ljava/util/List;
@@ -79,15 +80,16 @@
 
     const/4 v2, 0x0
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_32
 
     iget-object v1, p0, Lcom/google/android/material/chip/ChipGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/chip/ChipGroup;
 
+    # getter for: Lcom/google/android/material/chip/ChipGroup;->selectionRequired:Z
     invoke-static {v1}, Lcom/google/android/material/chip/ChipGroup;->access$400(Lcom/google/android/material/chip/ChipGroup;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_32
 
     .line 535
     iget-object v1, p0, Lcom/google/android/material/chip/ChipGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/chip/ChipGroup;
@@ -98,6 +100,7 @@
 
     const/4 v4, 0x1
 
+    # invokes: Lcom/google/android/material/chip/ChipGroup;->setCheckedStateForView(IZ)V
     invoke-static {v1, v3, v4}, Lcom/google/android/material/chip/ChipGroup;->access$500(Lcom/google/android/material/chip/ChipGroup;IZ)V
 
     .line 536
@@ -107,13 +110,14 @@
 
     move-result v3
 
+    # invokes: Lcom/google/android/material/chip/ChipGroup;->setCheckedId(IZ)V
     invoke-static {v1, v3, v2}, Lcom/google/android/material/chip/ChipGroup;->access$600(Lcom/google/android/material/chip/ChipGroup;IZ)V
 
     .line 537
     return-void
 
     .line 540
-    :cond_1
+    :cond_32
     invoke-virtual {p1}, Landroid/view/View;->getId()I
 
     move-result v1
@@ -122,69 +126,77 @@
     .local v1, "id":I
     const/4 v3, -0x1
 
-    if-eqz p2, :cond_3
+    if-eqz p2, :cond_62
 
     .line 543
     iget-object v4, p0, Lcom/google/android/material/chip/ChipGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/chip/ChipGroup;
 
+    # getter for: Lcom/google/android/material/chip/ChipGroup;->checkedId:I
     invoke-static {v4}, Lcom/google/android/material/chip/ChipGroup;->access$700(Lcom/google/android/material/chip/ChipGroup;)I
 
     move-result v4
 
-    if-eq v4, v3, :cond_2
+    if-eq v4, v3, :cond_5c
 
     iget-object v3, p0, Lcom/google/android/material/chip/ChipGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/chip/ChipGroup;
 
+    # getter for: Lcom/google/android/material/chip/ChipGroup;->checkedId:I
     invoke-static {v3}, Lcom/google/android/material/chip/ChipGroup;->access$700(Lcom/google/android/material/chip/ChipGroup;)I
 
     move-result v3
 
-    if-eq v3, v1, :cond_2
+    if-eq v3, v1, :cond_5c
 
     iget-object v3, p0, Lcom/google/android/material/chip/ChipGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/chip/ChipGroup;
 
+    # getter for: Lcom/google/android/material/chip/ChipGroup;->singleSelection:Z
     invoke-static {v3}, Lcom/google/android/material/chip/ChipGroup;->access$800(Lcom/google/android/material/chip/ChipGroup;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_5c
 
     .line 544
     iget-object v3, p0, Lcom/google/android/material/chip/ChipGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/chip/ChipGroup;
 
     iget-object v4, p0, Lcom/google/android/material/chip/ChipGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/chip/ChipGroup;
 
+    # getter for: Lcom/google/android/material/chip/ChipGroup;->checkedId:I
     invoke-static {v4}, Lcom/google/android/material/chip/ChipGroup;->access$700(Lcom/google/android/material/chip/ChipGroup;)I
 
     move-result v4
 
+    # invokes: Lcom/google/android/material/chip/ChipGroup;->setCheckedStateForView(IZ)V
     invoke-static {v3, v4, v2}, Lcom/google/android/material/chip/ChipGroup;->access$500(Lcom/google/android/material/chip/ChipGroup;IZ)V
 
     .line 546
-    :cond_2
+    :cond_5c
     iget-object v2, p0, Lcom/google/android/material/chip/ChipGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/chip/ChipGroup;
 
+    # invokes: Lcom/google/android/material/chip/ChipGroup;->setCheckedId(I)V
     invoke-static {v2, v1}, Lcom/google/android/material/chip/ChipGroup;->access$900(Lcom/google/android/material/chip/ChipGroup;I)V
 
-    goto :goto_0
+    goto :goto_6f
 
     .line 547
-    :cond_3
+    :cond_62
     iget-object v2, p0, Lcom/google/android/material/chip/ChipGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/chip/ChipGroup;
 
+    # getter for: Lcom/google/android/material/chip/ChipGroup;->checkedId:I
     invoke-static {v2}, Lcom/google/android/material/chip/ChipGroup;->access$700(Lcom/google/android/material/chip/ChipGroup;)I
 
     move-result v2
 
-    if-ne v2, v1, :cond_4
+    if-ne v2, v1, :cond_6f
 
     .line 548
     iget-object v2, p0, Lcom/google/android/material/chip/ChipGroup$CheckedStateTracker;->this$0:Lcom/google/android/material/chip/ChipGroup;
 
+    # invokes: Lcom/google/android/material/chip/ChipGroup;->setCheckedId(I)V
     invoke-static {v2, v3}, Lcom/google/android/material/chip/ChipGroup;->access$900(Lcom/google/android/material/chip/ChipGroup;I)V
 
     .line 550
-    :cond_4
-    :goto_0
+    :cond_6f
+    :goto_6f
     return-void
 .end method

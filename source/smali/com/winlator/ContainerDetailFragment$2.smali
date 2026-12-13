@@ -25,7 +25,7 @@
 
 # direct methods
 .method constructor <init>(Landroid/widget/LinearLayout;Landroid/widget/Spinner;)V
-    .locals 0
+    .registers 3
 
     .line 385
     iput-object p1, p0, Lcom/winlator/ContainerDetailFragment$2;->val$llCustomScreenSize:Landroid/widget/LinearLayout;
@@ -40,7 +40,7 @@
 
 # virtual methods
 .method public onItemSelected(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
-    .locals 2
+    .registers 8
     .param p2, "view"    # Landroid/view/View;
     .param p3, "position"    # I
     .param p4, "id"    # J
@@ -55,16 +55,16 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_c
 
     const/4 v1, 0x0
 
-    goto :goto_0
+    goto :goto_e
 
-    :cond_0
+    :cond_c
     const/16 v1, 0x8
 
-    :goto_0
+    :goto_e
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
     .line 389
@@ -72,7 +72,7 @@
 .end method
 
 .method public onNothingSelected(Landroid/widget/AdapterView;)V
-    .locals 0
+    .registers 2
 
     .line 392
     .local p1, "parent":Landroid/widget/AdapterView;, "Landroid/widget/AdapterView<*>;"

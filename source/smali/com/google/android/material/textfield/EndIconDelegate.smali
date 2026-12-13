@@ -13,7 +13,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/textfield/TextInputLayout;)V
-    .locals 1
+    .registers 3
     .param p1, "textInputLayout"    # Lcom/google/android/material/textfield/TextInputLayout;
 
     .line 36
@@ -46,7 +46,7 @@
 .end method
 
 .method isBoxBackgroundModeSupported(I)Z
-    .locals 1
+    .registers 3
     .param p1, "boxBackgroundMode"    # I
 
     .line 61
@@ -56,7 +56,7 @@
 .end method
 
 .method onSuffixVisibilityChanged(Z)V
-    .locals 0
+    .registers 2
     .param p1, "visible"    # Z
 
     .line 70
@@ -64,7 +64,7 @@
 .end method
 
 .method shouldTintIconOnError()Z
-    .locals 1
+    .registers 2
 
     .line 52
     const/4 v0, 0x0

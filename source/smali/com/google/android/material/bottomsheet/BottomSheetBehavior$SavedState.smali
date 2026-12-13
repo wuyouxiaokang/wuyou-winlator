@@ -40,7 +40,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 1730
     new-instance v0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SavedState$1;
@@ -53,7 +53,7 @@
 .end method
 
 .method public constructor <init>(Landroid/os/Parcel;Ljava/lang/ClassLoader;)V
-    .locals 3
+    .registers 6
     .param p1, "source"    # Landroid/os/Parcel;
     .param p2, "loader"    # Ljava/lang/ClassLoader;
 
@@ -83,16 +83,16 @@
 
     const/4 v2, 0x1
 
-    if-ne v0, v2, :cond_0
+    if-ne v0, v2, :cond_19
 
     move v0, v2
 
-    goto :goto_0
+    goto :goto_1a
 
-    :cond_0
+    :cond_19
     move v0, v1
 
-    :goto_0
+    :goto_1a
     iput-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SavedState;->fitToContents:Z
 
     .line 1693
@@ -100,16 +100,16 @@
 
     move-result v0
 
-    if-ne v0, v2, :cond_1
+    if-ne v0, v2, :cond_24
 
     move v0, v2
 
-    goto :goto_1
+    goto :goto_25
 
-    :cond_1
+    :cond_24
     move v0, v1
 
-    :goto_1
+    :goto_25
     iput-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SavedState;->hideable:Z
 
     .line 1694
@@ -117,11 +117,11 @@
 
     move-result v0
 
-    if-ne v0, v2, :cond_2
+    if-ne v0, v2, :cond_2e
 
     move v1, v2
 
-    :cond_2
+    :cond_2e
     iput-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SavedState;->skipCollapsed:Z
 
     .line 1695
@@ -129,7 +129,7 @@
 .end method
 
 .method public constructor <init>(Landroid/os/Parcelable;Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)V
-    .locals 1
+    .registers 4
     .param p1, "superState"    # Landroid/os/Parcelable;
 
     .line 1698
@@ -142,6 +142,7 @@
     iput v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SavedState;->state:I
 
     .line 1700
+    # getter for: Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->peekHeight:I
     invoke-static {p2}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->access$1100(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)I
 
     move-result v0
@@ -149,6 +150,7 @@
     iput v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SavedState;->peekHeight:I
 
     .line 1701
+    # getter for: Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContents:Z
     invoke-static {p2}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->access$1000(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)Z
 
     move-result v0
@@ -161,6 +163,7 @@
     iput-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SavedState;->hideable:Z
 
     .line 1703
+    # getter for: Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->skipCollapsed:Z
     invoke-static {p2}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->access$1200(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)Z
 
     move-result v0
@@ -174,7 +177,7 @@
 
 # virtual methods
 .method public writeToParcel(Landroid/os/Parcel;I)V
-    .locals 1
+    .registers 4
     .param p1, "out"    # Landroid/os/Parcel;
     .param p2, "flags"    # I
 

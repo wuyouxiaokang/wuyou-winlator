@@ -20,7 +20,7 @@
 
 # direct methods
 .method public synthetic constructor <init>(Landroid/app/Activity;Ljava/io/File;Lcom/winlator/core/PreloaderDialog;Ljava/io/File;Lcom/winlator/core/WineInfo;)V
-    .locals 0
+    .registers 6
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -41,7 +41,7 @@
 
 # virtual methods
 .method public final call(Ljava/lang/Object;)V
-    .locals 6
+    .registers 8
 
     .line 0
     iget-object v0, p0, Lcom/winlator/core/WineInstaller$$ExternalSyntheticLambda0;->f$0:Landroid/app/Activity;

@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static changeGC(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 4
+    .registers 7
     .param p0, "client"    # Lcom/winlator/xserver/XClient;
     .param p1, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p2, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -37,14 +37,14 @@
 
     .line 35
     .local v2, "graphicsContext":Lcom/winlator/xserver/GraphicsContext;
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_25
 
     .line 37
     invoke-virtual {v1}, Lcom/winlator/core/Bitmask;->isEmpty()Z
 
     move-result v3
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_24
 
     iget-object v3, p0, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
 
@@ -53,11 +53,11 @@
     invoke-virtual {v3, v2, v1, p1}, Lcom/winlator/xserver/GraphicsContextManager;->updateGraphicsContext(Lcom/winlator/xserver/GraphicsContext;Lcom/winlator/core/Bitmask;Lcom/winlator/xconnector/XInputStream;)V
 
     .line 38
-    :cond_0
+    :cond_24
     return-void
 
     .line 35
-    :cond_1
+    :cond_25
     new-instance v3, Lcom/winlator/xserver/errors/BadGraphicsContext;
 
     invoke-direct {v3, v0}, Lcom/winlator/xserver/errors/BadGraphicsContext;-><init>(I)V
@@ -66,7 +66,7 @@
 .end method
 
 .method public static createGC(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 6
+    .registers 9
     .param p0, "client"    # Lcom/winlator/xserver/XClient;
     .param p1, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p2, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -98,7 +98,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_48
 
     .line 22
     iget-object v3, p0, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
@@ -111,7 +111,7 @@
 
     .line 23
     .local v3, "drawable":Lcom/winlator/xserver/Drawable;
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_42
 
     .line 24
     iget-object v4, p0, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
@@ -124,7 +124,7 @@
 
     .line 25
     .local v4, "graphicsContext":Lcom/winlator/xserver/GraphicsContext;
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_3c
 
     .line 27
     invoke-virtual {p0, v4}, Lcom/winlator/xserver/XClient;->registerAsOwnerOfResource(Lcom/winlator/xserver/XResource;)V
@@ -134,7 +134,7 @@
 
     move-result v5
 
-    if-nez v5, :cond_0
+    if-nez v5, :cond_3b
 
     iget-object v5, p0, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
 
@@ -143,11 +143,11 @@
     invoke-virtual {v5, v4, v2, p1}, Lcom/winlator/xserver/GraphicsContextManager;->updateGraphicsContext(Lcom/winlator/xserver/GraphicsContext;Lcom/winlator/core/Bitmask;Lcom/winlator/xconnector/XInputStream;)V
 
     .line 29
-    :cond_0
+    :cond_3b
     return-void
 
     .line 25
-    :cond_1
+    :cond_3c
     new-instance v5, Lcom/winlator/xserver/errors/BadIdChoice;
 
     invoke-direct {v5, v0}, Lcom/winlator/xserver/errors/BadIdChoice;-><init>(I)V
@@ -156,7 +156,7 @@
 
     .line 23
     .end local v4    # "graphicsContext":Lcom/winlator/xserver/GraphicsContext;
-    :cond_2
+    :cond_42
     new-instance v4, Lcom/winlator/xserver/errors/BadDrawable;
 
     invoke-direct {v4, v1}, Lcom/winlator/xserver/errors/BadDrawable;-><init>(I)V
@@ -165,7 +165,7 @@
 
     .line 20
     .end local v3    # "drawable":Lcom/winlator/xserver/Drawable;
-    :cond_3
+    :cond_48
     new-instance v3, Lcom/winlator/xserver/errors/BadIdChoice;
 
     invoke-direct {v3, v0}, Lcom/winlator/xserver/errors/BadIdChoice;-><init>(I)V
@@ -174,7 +174,7 @@
 .end method
 
 .method public static freeGC(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 2
+    .registers 5
     .param p0, "client"    # Lcom/winlator/xserver/XClient;
     .param p1, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p2, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;

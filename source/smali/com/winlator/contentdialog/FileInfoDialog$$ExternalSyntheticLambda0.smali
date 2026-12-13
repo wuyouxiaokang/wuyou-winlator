@@ -16,7 +16,7 @@
 
 # direct methods
 .method public synthetic constructor <init>(Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicLong;Landroid/widget/TextView;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -33,7 +33,7 @@
 
 # virtual methods
 .method public final call(Ljava/lang/Object;)V
-    .locals 3
+    .registers 5
 
     .line 0
     iget-object v0, p0, Lcom/winlator/contentdialog/FileInfoDialog$$ExternalSyntheticLambda0;->f$0:Ljava/util/concurrent/atomic/AtomicLong;

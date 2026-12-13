@@ -9,7 +9,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 3
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -20,14 +20,14 @@
 
 # virtual methods
 .method public onPause()V
-    .locals 0
+    .registers 1
 
     .line 10
     return-void
 .end method
 
 .method public onResume()V
-    .locals 0
+    .registers 1
 
     .line 12
     return-void

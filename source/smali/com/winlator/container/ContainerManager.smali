@@ -15,7 +15,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$KfSdHGr3LLJL9zes4KvfXWlriHk(Lcom/winlator/core/Callback;Lcom/winlator/container/Container;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/container/ContainerManager;->lambda$createContainerAsync$0(Lcom/winlator/core/Callback;Lcom/winlator/container/Container;)V
@@ -24,7 +24,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$PhMSxlIKZ2icnyVTGBVGK3fbksU(Lcom/winlator/container/ContainerManager;Lcom/winlator/container/Container;Landroid/os/Handler;Ljava/lang/Runnable;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/container/ContainerManager;->lambda$removeContainerAsync$3(Lcom/winlator/container/Container;Landroid/os/Handler;Ljava/lang/Runnable;)V
@@ -33,7 +33,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$iVaVtWVVoXQqxb9X4ORI2Y4SaBo(Lcom/winlator/container/ContainerManager;Lcom/winlator/container/Container;Landroid/os/Handler;Ljava/lang/Runnable;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/container/ContainerManager;->lambda$duplicateContainerAsync$2(Lcom/winlator/container/Container;Landroid/os/Handler;Ljava/lang/Runnable;)V
@@ -42,7 +42,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$k_hKl_-UMBY2tokeBQn_71eQ2RY(Lcom/winlator/container/ContainerManager;Lorg/json/JSONObject;Landroid/os/Handler;Lcom/winlator/core/Callback;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/container/ContainerManager;->lambda$createContainerAsync$1(Lorg/json/JSONObject;Landroid/os/Handler;Lcom/winlator/core/Callback;)V
@@ -51,7 +51,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$seXEn_Rpdr_8cTmn4oRra6JMgMs(Ljava/io/File;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-static {p0}, Lcom/winlator/container/ContainerManager;->lambda$duplicateContainer$4(Ljava/io/File;)V
@@ -60,7 +60,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$yY81JKzZOsEgEJPoJOLBAFYfbao(Lcom/winlator/container/Shortcut;Lcom/winlator/container/Shortcut;)I
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/container/ContainerManager;->lambda$loadShortcuts$5(Lcom/winlator/container/Shortcut;Lcom/winlator/container/Shortcut;)I
@@ -71,7 +71,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;)V
-    .locals 3
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
 
     .line 28
@@ -119,7 +119,7 @@
 .end method
 
 .method private copyCommonDlls(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Ljava/io/File;)V
-    .locals 7
+    .registers 12
     .param p1, "srcName"    # Ljava/lang/String;
     .param p2, "dstName"    # Ljava/lang/String;
     .param p3, "commonDlls"    # Lorg/json/JSONObject;
@@ -165,12 +165,12 @@
     const/4 v2, 0x0
 
     .local v2, "i":I
-    :goto_0
+    :goto_25
     invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
 
     move-result v3
 
-    if-ge v2, v3, :cond_0
+    if-ge v2, v3, :cond_58
 
     .line 241
     invoke-virtual {v1, v2}, Lorg/json/JSONArray;->getString(I)Ljava/lang/String;
@@ -216,9 +216,9 @@
     .end local v4    # "dstFile":Ljava/io/File;
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_25
 
-    :cond_0
+    :cond_58
     nop
 
     .line 245
@@ -227,7 +227,7 @@
 .end method
 
 .method private createContainer(Lorg/json/JSONObject;)Lcom/winlator/container/Container;
-    .locals 8
+    .registers 10
     .param p1, "data"    # Lorg/json/JSONObject;
 
     .line 100
@@ -235,7 +235,7 @@
 
     const/4 v1, 0x0
 
-    :try_start_0
+    :try_start_3
     iget v2, p0, Lcom/winlator/container/ContainerManager;->maxContainerId:I
 
     const/4 v3, 0x1
@@ -275,12 +275,12 @@
 
     move-result v5
 
-    if-nez v5, :cond_0
+    if-nez v5, :cond_2b
 
     return-object v1
 
     .line 106
-    :cond_0
+    :cond_2b
     new-instance v5, Lcom/winlator/container/Container;
 
     invoke-direct {v5, v2}, Lcom/winlator/container/Container;-><init>(I)V
@@ -297,7 +297,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_1
+    if-eqz v6, :cond_46
 
     invoke-virtual {p1, v0}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
@@ -307,38 +307,38 @@
 
     move-result v6
 
-    if-eqz v6, :cond_2
+    if-eqz v6, :cond_47
 
-    :cond_1
-    goto :goto_0
+    :cond_46
+    goto :goto_4b
 
-    :cond_2
+    :cond_47
     const/4 v6, 0x0
 
-    goto :goto_1
+    goto :goto_4c
 
     .line 123
     .end local v2    # "id":I
     .end local v4    # "containerDir":Ljava/io/File;
     .end local v5    # "container":Lcom/winlator/container/Container;
-    :catch_0
+    :catch_49
     move-exception v0
 
-    goto :goto_2
+    goto :goto_72
 
     .line 110
     .restart local v2    # "id":I
     .restart local v4    # "containerDir":Ljava/io/File;
     .restart local v5    # "container":Lcom/winlator/container/Container;
-    :goto_0
+    :goto_4b
     move v6, v3
 
-    :goto_1
+    :goto_4c
     nop
 
     .line 111
     .local v6, "isMainWineVersion":Z
-    if-nez v6, :cond_3
+    if-nez v6, :cond_56
 
     invoke-virtual {p1, v0}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
@@ -347,7 +347,7 @@
     invoke-virtual {v5, v0}, Lcom/winlator/container/Container;->setWineVersion(Ljava/lang/String;)V
 
     .line 113
-    :cond_3
+    :cond_56
     invoke-virtual {v5}, Lcom/winlator/container/Container;->getWineVersion()Ljava/lang/String;
 
     move-result-object v0
@@ -356,7 +356,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_4
+    if-nez v0, :cond_64
 
     .line 114
     invoke-static {v4}, Lcom/winlator/core/FileUtils;->delete(Ljava/io/File;)Z
@@ -365,7 +365,7 @@
     return-object v1
 
     .line 118
-    :cond_4
+    :cond_64
     invoke-virtual {v5}, Lcom/winlator/container/Container;->saveData()V
 
     .line 119
@@ -379,8 +379,8 @@
     iget-object v0, p0, Lcom/winlator/container/ContainerManager;->containers:Ljava/util/ArrayList;
 
     invoke-virtual {v0, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_71
+    .catch Lorg/json/JSONException; {:try_start_3 .. :try_end_71} :catch_49
 
     .line 121
     return-object v5
@@ -390,7 +390,7 @@
     .end local v4    # "containerDir":Ljava/io/File;
     .end local v5    # "container":Lcom/winlator/container/Container;
     .end local v6    # "isMainWineVersion":Z
-    :goto_2
+    :goto_72
     nop
 
     .line 124
@@ -398,7 +398,7 @@
 .end method
 
 .method private duplicateContainer(Lcom/winlator/container/Container;)V
-    .locals 6
+    .registers 8
     .param p1, "srcContainer"    # Lcom/winlator/container/Container;
 
     .line 128
@@ -434,12 +434,12 @@
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_23
 
     return-void
 
     .line 133
-    :cond_0
+    :cond_23
     invoke-virtual {p1}, Lcom/winlator/container/Container;->getRootDir()Ljava/io/File;
 
     move-result-object v2
@@ -452,7 +452,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_1
+    if-nez v2, :cond_36
 
     .line 134
     invoke-static {v1}, Lcom/winlator/core/FileUtils;->delete(Ljava/io/File;)Z
@@ -461,7 +461,7 @@
     return-void
 
     .line 138
-    :cond_1
+    :cond_36
     new-instance v2, Lcom/winlator/container/Container;
 
     invoke-direct {v2, v0}, Lcom/winlator/container/Container;-><init>(I)V
@@ -637,7 +637,7 @@
 .end method
 
 .method private extractContainerPatternFile(Ljava/lang/String;Ljava/io/File;)Z
-    .locals 5
+    .registers 8
     .param p1, "wineVersion"    # Ljava/lang/String;
     .param p2, "containerDir"    # Ljava/io/File;
 
@@ -646,7 +646,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_32
 
     .line 249
     sget-object v0, Lcom/winlator/core/TarCompressorUtils$Type;->ZSTD:Lcom/winlator/core/TarCompressorUtils$Type;
@@ -661,10 +661,10 @@
 
     .line 251
     .local v0, "result":Z
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_31
 
     .line 253
-    :try_start_0
+    :try_start_12
     new-instance v1, Lorg/json/JSONObject;
 
     iget-object v2, p0, Lcom/winlator/container/ContainerManager;->context:Landroid/content/Context;
@@ -691,15 +691,15 @@
     const-string v3, "syswow64"
 
     invoke-direct {p0, v2, v3, v1, p2}, Lcom/winlator/container/ContainerManager;->copyCommonDlls(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Ljava/io/File;)V
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_2d
+    .catch Lorg/json/JSONException; {:try_start_12 .. :try_end_2d} :catch_2e
 
     .line 259
     .end local v1    # "commonDlls":Lorg/json/JSONObject;
-    goto :goto_0
+    goto :goto_31
 
     .line 257
-    :catch_0
+    :catch_2e
     move-exception v1
 
     .line 258
@@ -710,13 +710,13 @@
 
     .line 262
     .end local v1    # "e":Lorg/json/JSONException;
-    :cond_0
-    :goto_0
+    :cond_31
+    :goto_31
     return v0
 
     .line 265
     .end local v0    # "result":Z
-    :cond_1
+    :cond_32
     iget-object v0, p0, Lcom/winlator/container/ContainerManager;->context:Landroid/content/Context;
 
     invoke-static {v0}, Lcom/winlator/xenvironment/RootFS;->find(Landroid/content/Context;)Lcom/winlator/xenvironment/RootFS;
@@ -775,7 +775,7 @@
 .end method
 
 .method private static synthetic lambda$createContainerAsync$0(Lcom/winlator/core/Callback;Lcom/winlator/container/Container;)V
-    .locals 0
+    .registers 2
     .param p0, "callback"    # Lcom/winlator/core/Callback;
     .param p1, "container"    # Lcom/winlator/container/Container;
 
@@ -786,7 +786,7 @@
 .end method
 
 .method private synthetic lambda$createContainerAsync$1(Lorg/json/JSONObject;Landroid/os/Handler;Lcom/winlator/core/Callback;)V
-    .locals 2
+    .registers 6
     .param p1, "data"    # Lorg/json/JSONObject;
     .param p2, "handler"    # Landroid/os/Handler;
     .param p3, "callback"    # Lcom/winlator/core/Callback;
@@ -809,7 +809,7 @@
 .end method
 
 .method private static synthetic lambda$duplicateContainer$4(Ljava/io/File;)V
-    .locals 1
+    .registers 2
     .param p0, "file"    # Ljava/io/File;
 
     .line 133
@@ -821,7 +821,7 @@
 .end method
 
 .method private synthetic lambda$duplicateContainerAsync$2(Lcom/winlator/container/Container;Landroid/os/Handler;Ljava/lang/Runnable;)V
-    .locals 0
+    .registers 4
     .param p1, "container"    # Lcom/winlator/container/Container;
     .param p2, "handler"    # Landroid/os/Handler;
     .param p3, "callback"    # Ljava/lang/Runnable;
@@ -837,7 +837,7 @@
 .end method
 
 .method private static synthetic lambda$loadShortcuts$5(Lcom/winlator/container/Shortcut;Lcom/winlator/container/Shortcut;)I
-    .locals 3
+    .registers 5
     .param p0, "a"    # Lcom/winlator/container/Shortcut;
     .param p1, "b"    # Lcom/winlator/container/Shortcut;
 
@@ -860,7 +860,7 @@
 
     .line 196
     .local v0, "value":I
-    if-nez v0, :cond_0
+    if-nez v0, :cond_1a
 
     iget-object v1, p0, Lcom/winlator/container/Shortcut;->name:Ljava/lang/String;
 
@@ -871,12 +871,12 @@
     move-result v0
 
     .line 197
-    :cond_0
+    :cond_1a
     return v0
 .end method
 
 .method private synthetic lambda$removeContainerAsync$3(Lcom/winlator/container/Container;Landroid/os/Handler;Ljava/lang/Runnable;)V
-    .locals 0
+    .registers 4
     .param p1, "container"    # Lcom/winlator/container/Container;
     .param p2, "handler"    # Landroid/os/Handler;
     .param p3, "callback"    # Ljava/lang/Runnable;
@@ -892,7 +892,7 @@
 .end method
 
 .method private loadContainers()V
-    .locals 10
+    .registers 11
 
     .line 44
     const-string v0, "xuser-"
@@ -907,7 +907,7 @@
     iput v1, p0, Lcom/winlator/container/ContainerManager;->maxContainerId:I
 
     .line 48
-    :try_start_0
+    :try_start_a
     iget-object v2, p0, Lcom/winlator/container/ContainerManager;->homeDir:Ljava/io/File;
 
     invoke-virtual {v2}, Ljava/io/File;->listFiles()[Ljava/io/File;
@@ -916,13 +916,13 @@
 
     .line 49
     .local v2, "files":[Ljava/io/File;
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_7a
 
     .line 50
     array-length v3, v2
 
-    :goto_0
-    if-ge v1, v3, :cond_1
+    :goto_13
+    if-ge v1, v3, :cond_7a
 
     aget-object v4, v2, v1
 
@@ -932,7 +932,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_77
 
     .line 52
     invoke-virtual {v4}, Ljava/io/File;->getName()Ljava/lang/String;
@@ -943,7 +943,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_77
 
     .line 53
     new-instance v5, Lcom/winlator/container/Container;
@@ -1020,33 +1020,33 @@
     move-result v7
 
     iput v7, p0, Lcom/winlator/container/ContainerManager;->maxContainerId:I
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_74
+    .catch Lorg/json/JSONException; {:try_start_a .. :try_end_74} :catch_75
 
-    goto :goto_1
+    goto :goto_77
 
     .line 64
     .end local v2    # "files":[Ljava/io/File;
     .end local v4    # "file":Ljava/io/File;
     .end local v5    # "container":Lcom/winlator/container/Container;
     .end local v6    # "data":Lorg/json/JSONObject;
-    :catch_0
+    :catch_75
     move-exception v0
 
-    goto :goto_2
+    goto :goto_7a
 
     .line 50
     .restart local v2    # "files":[Ljava/io/File;
-    :cond_0
-    :goto_1
+    :cond_77
+    :goto_77
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_13
 
     .line 64
     .end local v2    # "files":[Ljava/io/File;
-    :cond_1
-    :goto_2
+    :cond_7a
+    :goto_7a
     nop
 
     .line 65
@@ -1054,7 +1054,7 @@
 .end method
 
 .method private removeContainer(Lcom/winlator/container/Container;)V
-    .locals 1
+    .registers 3
     .param p1, "container"    # Lcom/winlator/container/Container;
 
     .line 164
@@ -1066,21 +1066,21 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     iget-object v0, p0, Lcom/winlator/container/ContainerManager;->containers:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
 
     .line 165
-    :cond_0
+    :cond_f
     return-void
 .end method
 
 
 # virtual methods
 .method public activateContainer(Lcom/winlator/container/Container;)V
-    .locals 5
+    .registers 7
     .param p1, "container"    # Lcom/winlator/container/Container;
 
     .line 68
@@ -1147,7 +1147,7 @@
 .end method
 
 .method public createContainerAsync(Lorg/json/JSONObject;Lcom/winlator/core/Callback;)V
-    .locals 3
+    .registers 6
     .param p1, "data"    # Lorg/json/JSONObject;
 
     .line 75
@@ -1173,7 +1173,7 @@
 .end method
 
 .method public duplicateContainerAsync(Lcom/winlator/container/Container;Ljava/lang/Runnable;)V
-    .locals 3
+    .registers 6
     .param p1, "container"    # Lcom/winlator/container/Container;
     .param p2, "callback"    # Ljava/lang/Runnable;
 
@@ -1199,7 +1199,7 @@
 .end method
 
 .method public getContainerById(I)Lcom/winlator/container/Container;
-    .locals 3
+    .registers 5
     .param p1, "id"    # I
 
     .line 232
@@ -1209,12 +1209,12 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_6
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_18
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1225,23 +1225,23 @@
     .local v1, "container":Lcom/winlator/container/Container;
     iget v2, v1, Lcom/winlator/container/Container;->id:I
 
-    if-ne v2, p1, :cond_0
+    if-ne v2, p1, :cond_17
 
     return-object v1
 
     .end local v1    # "container":Lcom/winlator/container/Container;
-    :cond_0
-    goto :goto_0
+    :cond_17
+    goto :goto_6
 
     .line 233
-    :cond_1
+    :cond_18
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method public getContainers()Ljava/util/ArrayList;
-    .locals 1
+    .registers 2
 
     .line 40
     iget-object v0, p0, Lcom/winlator/container/ContainerManager;->containers:Ljava/util/ArrayList;
@@ -1250,7 +1250,7 @@
 .end method
 
 .method public getContext()Landroid/content/Context;
-    .locals 1
+    .registers 2
 
     .line 36
     iget-object v0, p0, Lcom/winlator/container/ContainerManager;->context:Landroid/content/Context;
@@ -1259,7 +1259,7 @@
 .end method
 
 .method public getNextContainerId()I
-    .locals 1
+    .registers 2
 
     .line 228
     iget v0, p0, Lcom/winlator/container/ContainerManager;->maxContainerId:I
@@ -1270,7 +1270,7 @@
 .end method
 
 .method public loadFiles(Lcom/winlator/container/Container;Lcom/winlator/container/FileInfo;)Ljava/util/ArrayList;
-    .locals 9
+    .registers 12
     .param p1, "container"    # Lcom/winlator/container/Container;
     .param p2, "parent"    # Lcom/winlator/container/FileInfo;
 
@@ -1281,17 +1281,17 @@
 
     .line 205
     .local v0, "fileInfos":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Lcom/winlator/container/FileInfo;>;"
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_d
 
     .line 206
     invoke-virtual {p2}, Lcom/winlator/container/FileInfo;->list()Ljava/util/ArrayList;
 
     move-result-object v0
 
-    goto/16 :goto_1
+    goto/16 :goto_9f
 
     .line 209
-    :cond_0
+    :cond_d
     invoke-virtual {p1}, Lcom/winlator/container/Container;->getRootDir()Ljava/io/File;
 
     move-result-object v1
@@ -1335,12 +1335,12 @@
 
     move-result-object v2
 
-    :goto_0
+    :goto_3a
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_66
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1378,10 +1378,10 @@
 
     .line 213
     .end local v3    # "drive":Lcom/winlator/container/Drive;
-    goto :goto_0
+    goto :goto_3a
 
     .line 215
-    :cond_1
+    :cond_66
     invoke-virtual {p1}, Lcom/winlator/container/Container;->getUserDir()Ljava/io/File;
 
     move-result-object v2
@@ -1445,12 +1445,12 @@
     .end local v2    # "userDir":Ljava/io/File;
     .end local v3    # "documentsDir":Ljava/io/File;
     .end local v4    # "favoritesDir":Ljava/io/File;
-    :goto_1
+    :goto_9f
     return-object v0
 .end method
 
 .method public loadShortcuts(Lcom/winlator/container/Shortcut;)Ljava/util/ArrayList;
-    .locals 11
+    .registers 13
     .param p1, "selectedFolder"    # Lcom/winlator/container/Shortcut;
 
     .line 168
@@ -1464,7 +1464,7 @@
 
     const/4 v2, 0x0
 
-    if-eqz p1, :cond_3
+    if-eqz p1, :cond_36
 
     .line 171
     iget-object v3, p1, Lcom/winlator/container/Shortcut;->file:Ljava/io/File;
@@ -1475,15 +1475,15 @@
 
     .line 172
     .local v3, "files":[Ljava/io/File;
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_35
 
     .line 173
     array-length v4, v3
 
-    :goto_0
+    :goto_13
     nop
 
-    if-ge v2, v4, :cond_2
+    if-ge v2, v4, :cond_35
 
     aget-object v5, v3, v2
 
@@ -1497,16 +1497,16 @@
 
     move-result v6
 
-    if-nez v6, :cond_0
+    if-nez v6, :cond_28
 
     invoke-virtual {v5}, Ljava/io/File;->isDirectory()Z
 
     move-result v6
 
-    if-eqz v6, :cond_1
+    if-eqz v6, :cond_32
 
     .line 175
-    :cond_0
+    :cond_28
     new-instance v6, Lcom/winlator/container/Shortcut;
 
     iget-object v7, p1, Lcom/winlator/container/Shortcut;->container:Lcom/winlator/container/Container;
@@ -1517,32 +1517,32 @@
 
     .line 173
     .end local v5    # "file":Ljava/io/File;
-    :cond_1
+    :cond_32
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_13
 
     .line 179
     .end local v3    # "files":[Ljava/io/File;
-    :cond_2
-    goto :goto_3
+    :cond_35
+    goto :goto_7d
 
     .line 181
-    :cond_3
+    :cond_36
     iget-object v3, p0, Lcom/winlator/container/ContainerManager;->containers:Ljava/util/ArrayList;
 
     invoke-virtual {v3}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v3
 
-    :goto_1
+    :goto_3c
     invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v4
 
     nop
 
-    if-eqz v4, :cond_7
+    if-eqz v4, :cond_7d
 
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1570,17 +1570,17 @@
 
     .line 184
     .local v6, "files":[Ljava/io/File;
-    if-eqz v6, :cond_6
+    if-eqz v6, :cond_7c
 
     .line 185
     array-length v7, v6
 
     move v8, v2
 
-    :goto_2
+    :goto_5c
     nop
 
-    if-ge v8, v7, :cond_6
+    if-ge v8, v7, :cond_7c
 
     aget-object v9, v6, v8
 
@@ -1594,16 +1594,16 @@
 
     move-result v10
 
-    if-nez v10, :cond_4
+    if-nez v10, :cond_71
 
     invoke-virtual {v9}, Ljava/io/File;->isDirectory()Z
 
     move-result v10
 
-    if-eqz v10, :cond_5
+    if-eqz v10, :cond_79
 
     .line 187
-    :cond_4
+    :cond_71
     new-instance v10, Lcom/winlator/container/Shortcut;
 
     invoke-direct {v10, v4, v9}, Lcom/winlator/container/Shortcut;-><init>(Lcom/winlator/container/Container;Ljava/io/File;)V
@@ -1612,21 +1612,21 @@
 
     .line 185
     .end local v9    # "file":Ljava/io/File;
-    :cond_5
+    :cond_79
     add-int/lit8 v8, v8, 0x1
 
-    goto :goto_2
+    goto :goto_5c
 
     .line 191
     .end local v4    # "container":Lcom/winlator/container/Container;
     .end local v5    # "desktopDir":Ljava/io/File;
     .end local v6    # "files":[Ljava/io/File;
-    :cond_6
-    goto :goto_1
+    :cond_7c
+    goto :goto_3c
 
     .line 194
-    :cond_7
-    :goto_3
+    :cond_7d
+    :goto_7d
     new-instance v1, Lcom/winlator/container/ContainerManager$$ExternalSyntheticLambda0;
 
     invoke-direct {v1}, Lcom/winlator/container/ContainerManager$$ExternalSyntheticLambda0;-><init>()V
@@ -1638,7 +1638,7 @@
 .end method
 
 .method public removeContainerAsync(Lcom/winlator/container/Container;Ljava/lang/Runnable;)V
-    .locals 3
+    .registers 6
     .param p1, "container"    # Lcom/winlator/container/Container;
     .param p2, "callback"    # Ljava/lang/Runnable;
 

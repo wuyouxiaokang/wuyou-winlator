@@ -27,7 +27,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;Landroid/view/View;I)V
-    .locals 0
+    .registers 4
     .param p1, "this$0"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
     .line 1149
@@ -46,7 +46,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 3
+    .registers 4
 
     .line 1152
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior$2;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior$2;"

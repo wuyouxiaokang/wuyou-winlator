@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static isMeizuDevice()Z
-    .locals 2
+    .registers 2
 
     .line 36
     sget-object v0, Landroid/os/Build;->MANUFACTURER:Ljava/lang/String;

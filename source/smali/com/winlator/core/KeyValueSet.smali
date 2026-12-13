@@ -12,7 +12,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 10
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -27,22 +27,22 @@
 .end method
 
 .method public constructor <init>(Ljava/lang/Object;)V
-    .locals 1
+    .registers 3
     .param p1, "data"    # Ljava/lang/Object;
 
     .line 13
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_7
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_7
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_8
     invoke-direct {p0, v0}, Lcom/winlator/core/KeyValueSet;-><init>(Ljava/lang/String;)V
 
     .line 14
@@ -50,7 +50,7 @@
 .end method
 
 .method public constructor <init>(Ljava/lang/String;)V
-    .locals 2
+    .registers 4
     .param p1, "data"    # Ljava/lang/String;
 
     .line 16
@@ -62,17 +62,17 @@
     iput-object v0, p0, Lcom/winlator/core/KeyValueSet;->data:Ljava/lang/String;
 
     .line 17
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_10
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_10
 
     move-object v0, p1
 
-    :cond_0
+    :cond_10
     iput-object v0, p0, Lcom/winlator/core/KeyValueSet;->data:Ljava/lang/String;
 
     .line 18
@@ -80,7 +80,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/winlator/core/KeyValueSet;)Ljava/lang/String;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/core/KeyValueSet;
 
     .line 7
@@ -90,7 +90,7 @@
 .end method
 
 .method private indexOfKey(Ljava/lang/String;)[I
-    .locals 7
+    .registers 9
     .param p1, "key"    # Ljava/lang/String;
 
     .line 21
@@ -110,7 +110,7 @@
     .local v1, "end":I
     const/4 v3, -0x1
 
-    if-ne v1, v3, :cond_0
+    if-ne v1, v3, :cond_12
 
     iget-object v4, p0, Lcom/winlator/core/KeyValueSet;->data:Ljava/lang/String;
 
@@ -119,9 +119,9 @@
     move-result v1
 
     .line 25
-    :cond_0
-    :goto_0
-    if-ge v0, v1, :cond_3
+    :cond_12
+    :goto_12
+    if-ge v0, v1, :cond_3e
 
     .line 26
     iget-object v4, p0, Lcom/winlator/core/KeyValueSet;->data:Ljava/lang/String;
@@ -146,7 +146,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_1
+    if-eqz v6, :cond_2d
 
     filled-new-array {v0, v1}, [I
 
@@ -155,7 +155,7 @@
     return-object v2
 
     .line 29
-    :cond_1
+    :cond_2d
     add-int/lit8 v0, v1, 0x1
 
     .line 30
@@ -166,7 +166,7 @@
     move-result v1
 
     .line 31
-    if-ne v1, v3, :cond_2
+    if-ne v1, v3, :cond_3d
 
     iget-object v6, p0, Lcom/winlator/core/KeyValueSet;->data:Ljava/lang/String;
 
@@ -177,11 +177,11 @@
     .line 32
     .end local v4    # "index":I
     .end local v5    # "currKey":Ljava/lang/String;
-    :cond_2
-    goto :goto_0
+    :cond_3d
+    goto :goto_12
 
     .line 34
-    :cond_3
+    :cond_3e
     const/4 v2, 0x0
 
     return-object v2
@@ -190,7 +190,7 @@
 
 # virtual methods
 .method public get(Ljava/lang/String;)Ljava/lang/String;
-    .locals 1
+    .registers 3
     .param p1, "key"    # Ljava/lang/String;
 
     .line 38
@@ -204,7 +204,7 @@
 .end method
 
 .method public get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 3
+    .registers 6
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "fallback"    # Ljava/lang/String;
 
@@ -215,22 +215,22 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     return-object p2
 
     .line 43
-    :cond_0
+    :cond_9
     invoke-virtual {p0}, Lcom/winlator/core/KeyValueSet;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
 
-    :goto_0
+    :goto_d
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_27
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -247,7 +247,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_26
 
     const/4 v0, 0x1
 
@@ -256,16 +256,16 @@
     return-object v0
 
     .end local v1    # "keyValue":[Ljava/lang/String;
-    :cond_1
-    goto :goto_0
+    :cond_26
+    goto :goto_d
 
     .line 44
-    :cond_2
+    :cond_27
     return-object p2
 .end method
 
 .method public getBoolean(Ljava/lang/String;)Z
-    .locals 1
+    .registers 3
     .param p1, "key"    # Ljava/lang/String;
 
     .line 88
@@ -279,7 +279,7 @@
 .end method
 
 .method public getBoolean(Ljava/lang/String;Z)Z
-    .locals 2
+    .registers 5
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "fallback"    # Z
 
@@ -294,7 +294,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_27
 
     const-string v1, "1"
 
@@ -302,7 +302,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_22
 
     const-string v1, "t"
 
@@ -310,7 +310,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_22
 
     const-string v1, "true"
 
@@ -318,30 +318,30 @@
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_23
 
-    :cond_0
-    goto :goto_0
+    :cond_22
+    goto :goto_25
 
-    :cond_1
+    :cond_23
     const/4 v1, 0x0
 
-    goto :goto_1
+    goto :goto_28
 
-    :goto_0
+    :goto_25
     const/4 v1, 0x1
 
-    goto :goto_1
+    goto :goto_28
 
-    :cond_2
+    :cond_27
     move v1, p2
 
-    :goto_1
+    :goto_28
     return v1
 .end method
 
 .method public getFloat(Ljava/lang/String;F)F
-    .locals 2
+    .registers 5
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "fallback"    # F
 
@@ -357,34 +357,34 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_11
 
     invoke-static {v0}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
 
     move-result v1
-    :try_end_0
-    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_e
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_e} :catch_f
 
-    goto :goto_0
+    goto :goto_12
 
     .line 56
     .end local v0    # "value":Ljava/lang/String;
-    :catch_0
+    :catch_f
     move-exception v0
 
-    goto :goto_1
+    goto :goto_13
 
     .line 54
     .restart local v0    # "value":Ljava/lang/String;
-    :cond_0
+    :cond_11
     move v1, p2
 
-    :goto_0
+    :goto_12
     return v1
 
     .line 56
     .end local v0    # "value":Ljava/lang/String;
-    :goto_1
+    :goto_13
     nop
 
     .line 57
@@ -393,7 +393,7 @@
 .end method
 
 .method public getHexString(Ljava/lang/String;I)Ljava/lang/String;
-    .locals 4
+    .registers 7
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "fallback"    # I
 
@@ -409,38 +409,38 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_11
 
     invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result v1
-    :try_end_0
-    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_e
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_e} :catch_f
 
-    goto :goto_0
+    goto :goto_12
 
     .line 81
     .end local v0    # "value":Ljava/lang/String;
-    :catch_0
+    :catch_f
     move-exception v0
 
-    goto :goto_1
+    goto :goto_14
 
     .line 79
     .restart local v0    # "value":Ljava/lang/String;
-    :cond_0
+    :cond_11
     move v1, p2
 
-    :goto_0
+    :goto_12
     move v0, v1
 
     .line 83
     .local v0, "result":I
-    goto :goto_2
+    goto :goto_17
 
     .line 81
     .end local v0    # "result":I
-    :goto_1
+    :goto_14
     nop
 
     .line 82
@@ -451,7 +451,7 @@
 
     .line 84
     .local v0, "result":I
-    :goto_2
+    :goto_17
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -484,7 +484,7 @@
 .end method
 
 .method public getInt(Ljava/lang/String;)I
-    .locals 1
+    .registers 3
     .param p1, "key"    # Ljava/lang/String;
 
     .line 62
@@ -498,7 +498,7 @@
 .end method
 
 .method public getInt(Ljava/lang/String;I)I
-    .locals 2
+    .registers 5
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "fallback"    # I
 
@@ -514,34 +514,34 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_11
 
     invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result v1
-    :try_end_0
-    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_e
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_e} :catch_f
 
-    goto :goto_0
+    goto :goto_12
 
     .line 70
     .end local v0    # "value":Ljava/lang/String;
-    :catch_0
+    :catch_f
     move-exception v0
 
-    goto :goto_1
+    goto :goto_13
 
     .line 68
     .restart local v0    # "value":Ljava/lang/String;
-    :cond_0
+    :cond_11
     move v1, p2
 
-    :goto_0
+    :goto_12
     return v1
 
     .line 70
     .end local v0    # "value":Ljava/lang/String;
-    :goto_1
+    :goto_13
     nop
 
     .line 71
@@ -550,7 +550,7 @@
 .end method
 
 .method public isEmpty()Z
-    .locals 1
+    .registers 2
 
     .line 138
     iget-object v0, p0, Lcom/winlator/core/KeyValueSet;->data:Ljava/lang/String;
@@ -563,7 +563,7 @@
 .end method
 
 .method public iterator()Ljava/util/Iterator;
-    .locals 5
+    .registers 6
 
     .line 108
     iget-object v0, p0, Lcom/winlator/core/KeyValueSet;->data:Ljava/lang/String;
@@ -586,20 +586,20 @@
     .local v1, "start":[I
     const/4 v2, -0x1
 
-    if-eq v0, v2, :cond_0
+    if-eq v0, v2, :cond_12
 
     move v2, v0
 
-    goto :goto_0
+    goto :goto_18
 
-    :cond_0
+    :cond_12
     iget-object v2, p0, Lcom/winlator/core/KeyValueSet;->data:Ljava/lang/String;
 
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
     move-result v2
 
-    :goto_0
+    :goto_18
     filled-new-array {v2}, [I
 
     move-result-object v2
@@ -620,7 +620,7 @@
 .end method
 
 .method public put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/KeyValueSet;
-    .locals 6
+    .registers 9
     .param p1, "key"    # Ljava/lang/String;
     .param p2, "value"    # Ljava/lang/Object;
 
@@ -633,7 +633,7 @@
     .local v0, "range":[I
     const-string v1, "="
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_29
 
     .line 99
     iget-object v2, p0, Lcom/winlator/core/KeyValueSet;->data:Ljava/lang/String;
@@ -666,10 +666,10 @@
 
     iput-object v1, p0, Lcom/winlator/core/KeyValueSet;->data:Ljava/lang/String;
 
-    goto :goto_1
+    goto :goto_5e
 
     .line 101
-    :cond_0
+    :cond_29
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -680,7 +680,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_1
+    if-nez v3, :cond_4a
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -698,12 +698,12 @@
 
     move-result-object v3
 
-    goto :goto_0
+    goto :goto_4c
 
-    :cond_1
+    :cond_4a
     const-string v3, ""
 
-    :goto_0
+    :goto_4c
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -719,12 +719,12 @@
     iput-object v1, p0, Lcom/winlator/core/KeyValueSet;->data:Ljava/lang/String;
 
     .line 102
-    :goto_1
+    :goto_5e
     return-object p0
 .end method
 
 .method public toString()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 134
     iget-object v0, p0, Lcom/winlator/core/KeyValueSet;->data:Ljava/lang/String;

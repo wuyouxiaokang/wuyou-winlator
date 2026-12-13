@@ -23,7 +23,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/navigation/NavigationView;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/google/android/material/navigation/NavigationView;
 
     .line 678
@@ -37,13 +37,14 @@
 
 # virtual methods
 .method public onGlobalLayout()V
-    .locals 7
+    .registers 8
 
     .line 681
     iget-object v0, p0, Lcom/google/android/material/navigation/NavigationView$2;->this$0:Lcom/google/android/material/navigation/NavigationView;
 
     iget-object v1, p0, Lcom/google/android/material/navigation/NavigationView$2;->this$0:Lcom/google/android/material/navigation/NavigationView;
 
+    # getter for: Lcom/google/android/material/navigation/NavigationView;->tmpLocation:[I
     invoke-static {v1}, Lcom/google/android/material/navigation/NavigationView;->access$000(Lcom/google/android/material/navigation/NavigationView;)[I
 
     move-result-object v1
@@ -53,6 +54,7 @@
     .line 682
     iget-object v0, p0, Lcom/google/android/material/navigation/NavigationView$2;->this$0:Lcom/google/android/material/navigation/NavigationView;
 
+    # getter for: Lcom/google/android/material/navigation/NavigationView;->tmpLocation:[I
     invoke-static {v0}, Lcom/google/android/material/navigation/NavigationView;->access$000(Lcom/google/android/material/navigation/NavigationView;)[I
 
     move-result-object v0
@@ -63,20 +65,21 @@
 
     const/4 v2, 0x0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_19
 
     move v0, v1
 
-    goto :goto_0
+    goto :goto_1a
 
-    :cond_0
+    :cond_19
     move v0, v2
 
     .line 683
     .local v0, "isBehindStatusBar":Z
-    :goto_0
+    :goto_1a
     iget-object v3, p0, Lcom/google/android/material/navigation/NavigationView$2;->this$0:Lcom/google/android/material/navigation/NavigationView;
 
+    # getter for: Lcom/google/android/material/navigation/NavigationView;->presenter:Lcom/google/android/material/internal/NavigationMenuPresenter;
     invoke-static {v3}, Lcom/google/android/material/navigation/NavigationView;->access$100(Lcom/google/android/material/navigation/NavigationView;)Lcom/google/android/material/internal/NavigationMenuPresenter;
 
     move-result-object v3
@@ -105,7 +108,7 @@
 
     nop
 
-    if-eqz v3, :cond_4
+    if-eqz v3, :cond_6a
 
     .line 688
     nop
@@ -127,18 +130,18 @@
 
     move-result v5
 
-    if-ne v4, v5, :cond_1
+    if-ne v4, v5, :cond_4c
 
     move v4, v1
 
-    goto :goto_1
+    goto :goto_4d
 
-    :cond_1
+    :cond_4c
     move v4, v2
 
     .line 690
     .local v4, "isBehindSystemNav":Z
-    :goto_1
+    :goto_4d
     nop
 
     .line 691
@@ -154,35 +157,35 @@
 
     move-result v5
 
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_5e
 
     move v5, v1
 
-    goto :goto_2
+    goto :goto_5f
 
-    :cond_2
+    :cond_5e
     move v5, v2
 
     .line 693
     .local v5, "hasNonZeroAlpha":Z
-    :goto_2
+    :goto_5f
     iget-object v6, p0, Lcom/google/android/material/navigation/NavigationView$2;->this$0:Lcom/google/android/material/navigation/NavigationView;
 
-    if-eqz v4, :cond_3
+    if-eqz v4, :cond_66
 
-    if-eqz v5, :cond_3
+    if-eqz v5, :cond_66
 
-    goto :goto_3
+    goto :goto_67
 
-    :cond_3
+    :cond_66
     move v1, v2
 
-    :goto_3
+    :goto_67
     invoke-virtual {v6, v1}, Lcom/google/android/material/internal/ScrimInsetsFrameLayout;->setDrawBottomInsetForeground(Z)V
 
     .line 695
     .end local v4    # "isBehindSystemNav":Z
     .end local v5    # "hasNonZeroAlpha":Z
-    :cond_4
+    :cond_6a
     return-void
 .end method

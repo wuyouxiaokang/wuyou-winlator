@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$ufssHzi5Oun4KwBaJdLt9fdvMi8(Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/contentdialog/VKD3DConfigDialog;->lambda$new$0(Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/view/View;)V
@@ -14,7 +14,7 @@
 .end method
 
 .method public constructor <init>(Landroid/view/View;)V
-    .locals 8
+    .registers 10
     .param p1, "anchor"    # Landroid/view/View;
 
     .line 19
@@ -134,7 +134,7 @@
 .end method
 
 .method private static synthetic lambda$new$0(Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 3
+    .registers 6
     .param p0, "sVersion"    # Landroid/widget/Spinner;
     .param p1, "sFeatureLevel"    # Landroid/widget/Spinner;
     .param p2, "anchor"    # Landroid/view/View;
@@ -183,7 +183,7 @@
 .end method
 
 .method public static setEnvVars(Lcom/winlator/core/KeyValueSet;Lcom/winlator/core/EnvVars;)V
-    .locals 3
+    .registers 5
     .param p0, "config"    # Lcom/winlator/core/KeyValueSet;
     .param p1, "envVars"    # Lcom/winlator/core/EnvVars;
 

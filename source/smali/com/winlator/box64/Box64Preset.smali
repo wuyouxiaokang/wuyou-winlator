@@ -11,7 +11,7 @@
 
 # direct methods
 .method public constructor <init>(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 0
+    .registers 3
     .param p1, "id"    # Ljava/lang/String;
     .param p2, "name"    # Ljava/lang/String;
 
@@ -31,7 +31,7 @@
 
 # virtual methods
 .method public isCustom()Z
-    .locals 2
+    .registers 3
 
     .line 21
     iget-object v0, p0, Lcom/winlator/box64/Box64Preset;->id:Ljava/lang/String;
@@ -46,7 +46,7 @@
 .end method
 
 .method public toString()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 27
     iget-object v0, p0, Lcom/winlator/box64/Box64Preset;->name:Ljava/lang/String;

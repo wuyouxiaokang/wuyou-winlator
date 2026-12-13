@@ -61,7 +61,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 255
     new-instance v0, Lcom/google/android/material/badge/BadgeDrawable$SavedState$1;
@@ -74,7 +74,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;)V
-    .locals 2
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
 
     .line 225
@@ -137,7 +137,7 @@
 .end method
 
 .method protected constructor <init>(Landroid/os/Parcel;)V
-    .locals 1
+    .registers 3
     .param p1, "in"    # Landroid/os/Parcel;
 
     .line 239
@@ -242,16 +242,16 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_5a
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_5b
 
-    :cond_0
+    :cond_5a
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_5b
     iput-boolean v0, p0, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->isVisible:Z
 
     .line 253
@@ -259,7 +259,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
     .line 200
@@ -269,7 +269,7 @@
 .end method
 
 .method static synthetic access$1000(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
     .line 200
@@ -279,7 +279,7 @@
 .end method
 
 .method static synthetic access$1002(Lcom/google/android/material/badge/BadgeDrawable$SavedState;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
     .param p1, "x1"    # I
 
@@ -290,7 +290,7 @@
 .end method
 
 .method static synthetic access$102(Lcom/google/android/material/badge/BadgeDrawable$SavedState;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
     .param p1, "x1"    # I
 
@@ -301,7 +301,7 @@
 .end method
 
 .method static synthetic access$1100(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)Ljava/lang/CharSequence;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
     .line 200
@@ -311,7 +311,7 @@
 .end method
 
 .method static synthetic access$1200(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
     .line 200
@@ -321,7 +321,7 @@
 .end method
 
 .method static synthetic access$1300(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
     .line 200
@@ -331,7 +331,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
     .line 200
@@ -341,7 +341,7 @@
 .end method
 
 .method static synthetic access$202(Lcom/google/android/material/badge/BadgeDrawable$SavedState;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
     .param p1, "x1"    # I
 
@@ -352,7 +352,7 @@
 .end method
 
 .method static synthetic access$302(Lcom/google/android/material/badge/BadgeDrawable$SavedState;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
     .param p1, "x1"    # I
 
@@ -363,7 +363,7 @@
 .end method
 
 .method static synthetic access$402(Lcom/google/android/material/badge/BadgeDrawable$SavedState;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
     .param p1, "x1"    # I
 
@@ -374,7 +374,7 @@
 .end method
 
 .method static synthetic access$500(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
     .line 200
@@ -384,7 +384,7 @@
 .end method
 
 .method static synthetic access$502(Lcom/google/android/material/badge/BadgeDrawable$SavedState;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
     .param p1, "x1"    # I
 
@@ -395,7 +395,7 @@
 .end method
 
 .method static synthetic access$600(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
     .line 200
@@ -405,7 +405,7 @@
 .end method
 
 .method static synthetic access$602(Lcom/google/android/material/badge/BadgeDrawable$SavedState;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
     .param p1, "x1"    # I
 
@@ -416,7 +416,7 @@
 .end method
 
 .method static synthetic access$700(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
     .line 200
@@ -426,7 +426,7 @@
 .end method
 
 .method static synthetic access$702(Lcom/google/android/material/badge/BadgeDrawable$SavedState;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
     .param p1, "x1"    # I
 
@@ -437,7 +437,7 @@
 .end method
 
 .method static synthetic access$800(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
     .line 200
@@ -447,7 +447,7 @@
 .end method
 
 .method static synthetic access$900(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
     .line 200
@@ -459,7 +459,7 @@
 
 # virtual methods
 .method public describeContents()I
-    .locals 1
+    .registers 2
 
     .line 272
     const/4 v0, 0x0
@@ -468,7 +468,7 @@
 .end method
 
 .method public writeToParcel(Landroid/os/Parcel;I)V
-    .locals 1
+    .registers 4
     .param p1, "dest"    # Landroid/os/Parcel;
     .param p2, "flags"    # I
 

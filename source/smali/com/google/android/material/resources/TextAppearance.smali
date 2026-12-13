@@ -41,7 +41,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;I)V
-    .locals 5
+    .registers 8
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "id"    # I
 
@@ -234,7 +234,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/google/android/material/resources/TextAppearance;)Landroid/graphics/Typeface;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/resources/TextAppearance;
 
     .line 48
@@ -244,7 +244,7 @@
 .end method
 
 .method static synthetic access$002(Lcom/google/android/material/resources/TextAppearance;Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/resources/TextAppearance;
     .param p1, "x1"    # Landroid/graphics/Typeface;
 
@@ -255,7 +255,7 @@
 .end method
 
 .method static synthetic access$102(Lcom/google/android/material/resources/TextAppearance;Z)Z
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/resources/TextAppearance;
     .param p1, "x1"    # Z
 
@@ -266,16 +266,16 @@
 .end method
 
 .method private createFallbackFont()V
-    .locals 2
+    .registers 3
 
     .line 268
     iget-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->font:Landroid/graphics/Typeface;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_12
 
     iget-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->fontFamily:Ljava/lang/String;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
     .line 269
     iget-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->fontFamily:Ljava/lang/String;
@@ -289,43 +289,43 @@
     iput-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->font:Landroid/graphics/Typeface;
 
     .line 273
-    :cond_0
+    :cond_12
     iget-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->font:Landroid/graphics/Typeface;
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_39
 
     .line 274
     iget v0, p0, Lcom/google/android/material/resources/TextAppearance;->typeface:I
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_3a
 
     .line 285
     sget-object v0, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
 
     iput-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->font:Landroid/graphics/Typeface;
 
-    goto :goto_0
+    goto :goto_2f
 
     .line 282
-    :pswitch_0
+    :pswitch_20
     sget-object v0, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
 
     iput-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->font:Landroid/graphics/Typeface;
 
     .line 283
-    goto :goto_0
+    goto :goto_2f
 
     .line 279
-    :pswitch_1
+    :pswitch_25
     sget-object v0, Landroid/graphics/Typeface;->SERIF:Landroid/graphics/Typeface;
 
     iput-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->font:Landroid/graphics/Typeface;
 
     .line 280
-    goto :goto_0
+    goto :goto_2f
 
     .line 276
-    :pswitch_2
+    :pswitch_2a
     sget-object v0, Landroid/graphics/Typeface;->SANS_SERIF:Landroid/graphics/Typeface;
 
     iput-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->font:Landroid/graphics/Typeface;
@@ -334,7 +334,7 @@
     nop
 
     .line 288
-    :goto_0
+    :goto_2f
     iget-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->font:Landroid/graphics/Typeface;
 
     iget v1, p0, Lcom/google/android/material/resources/TextAppearance;->textStyle:I
@@ -346,19 +346,19 @@
     iput-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->font:Landroid/graphics/Typeface;
 
     .line 290
-    :cond_1
+    :cond_39
     return-void
 
-    :pswitch_data_0
+    :pswitch_data_3a
     .packed-switch 0x1
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_2a
+        :pswitch_25
+        :pswitch_20
     .end packed-switch
 .end method
 
 .method private shouldLoadFontSynchronously(Landroid/content/Context;)Z
-    .locals 2
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
 
     .line 357
@@ -368,16 +368,16 @@
 
     const/4 v1, 0x1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_8
 
     .line 358
     return v1
 
     .line 360
-    :cond_0
+    :cond_8
     iget v0, p0, Lcom/google/android/material/resources/TextAppearance;->fontFamilyResourceId:I
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_13
 
     iget v0, p0, Lcom/google/android/material/resources/TextAppearance;->fontFamilyResourceId:I
 
@@ -386,29 +386,29 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_14
 
-    :cond_1
+    :cond_13
     const/4 v0, 0x0
 
     .line 364
     .local v0, "typeface":Landroid/graphics/Typeface;
-    :goto_0
-    if-eqz v0, :cond_2
+    :goto_14
+    if-eqz v0, :cond_17
 
-    goto :goto_1
+    goto :goto_18
 
-    :cond_2
+    :cond_17
     const/4 v1, 0x0
 
-    :goto_1
+    :goto_18
     return v1
 .end method
 
 
 # virtual methods
 .method public getFallbackFont()Landroid/graphics/Typeface;
-    .locals 1
+    .registers 2
 
     .line 262
     invoke-direct {p0}, Lcom/google/android/material/resources/TextAppearance;->createFallbackFont()V
@@ -420,13 +420,13 @@
 .end method
 
 .method public getFont(Landroid/content/Context;)Landroid/graphics/Typeface;
-    .locals 3
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
 
     .line 131
     iget-boolean v0, p0, Lcom/google/android/material/resources/TextAppearance;->fontResolved:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     .line 132
     iget-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->font:Landroid/graphics/Typeface;
@@ -434,15 +434,15 @@
     return-object v0
 
     .line 136
-    :cond_0
+    :cond_7
     invoke-virtual {p1}, Landroid/content/Context;->isRestricted()Z
 
     move-result v0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_43
 
     .line 138
-    :try_start_0
+    :try_start_d
     iget v0, p0, Lcom/google/android/material/resources/TextAppearance;->fontFamilyResourceId:I
 
     invoke-static {p1, v0}, Landroidx/core/content/res/ResourcesCompat;->getFont(Landroid/content/Context;I)Landroid/graphics/Typeface;
@@ -454,7 +454,7 @@
     .line 139
     iget-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->font:Landroid/graphics/Typeface;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_29
 
     .line 140
     iget-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->font:Landroid/graphics/Typeface;
@@ -466,35 +466,35 @@
     move-result-object v0
 
     iput-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->font:Landroid/graphics/Typeface;
-    :try_end_0
-    .catch Ljava/lang/UnsupportedOperationException; {:try_start_0 .. :try_end_0} :catch_2
-    .catch Landroid/content/res/Resources$NotFoundException; {:try_start_0 .. :try_end_0} :catch_1
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_23
+    .catch Ljava/lang/UnsupportedOperationException; {:try_start_d .. :try_end_23} :catch_28
+    .catch Landroid/content/res/Resources$NotFoundException; {:try_start_d .. :try_end_23} :catch_26
+    .catch Ljava/lang/Exception; {:try_start_d .. :try_end_23} :catch_24
 
-    goto :goto_0
+    goto :goto_29
 
     .line 144
-    :catch_0
+    :catch_24
     move-exception v0
 
-    goto :goto_1
+    goto :goto_2a
 
     .line 142
-    :catch_1
+    :catch_26
     move-exception v0
 
-    goto :goto_0
+    goto :goto_29
 
-    :catch_2
+    :catch_28
     move-exception v0
 
     .line 146
-    :cond_1
-    :goto_0
-    goto :goto_2
+    :cond_29
+    :goto_29
+    goto :goto_43
 
     .line 144
-    :goto_1
+    :goto_2a
     nop
 
     .line 145
@@ -521,8 +521,8 @@
 
     .line 150
     .end local v0    # "e":Ljava/lang/Exception;
-    :cond_2
-    :goto_2
+    :cond_43
+    :goto_43
     invoke-direct {p0}, Lcom/google/android/material/resources/TextAppearance;->createFallbackFont()V
 
     .line 151
@@ -537,7 +537,7 @@
 .end method
 
 .method public getFontAsync(Landroid/content/Context;Landroid/text/TextPaint;Lcom/google/android/material/resources/TextAppearanceFontCallback;)V
-    .locals 1
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "textPaint"    # Landroid/text/TextPaint;
     .param p3, "callback"    # Lcom/google/android/material/resources/TextAppearanceFontCallback;
@@ -561,7 +561,7 @@
 .end method
 
 .method public getFontAsync(Landroid/content/Context;Lcom/google/android/material/resources/TextAppearanceFontCallback;)V
-    .locals 4
+    .registers 7
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "callback"    # Lcom/google/android/material/resources/TextAppearanceFontCallback;
 
@@ -570,33 +570,33 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
     .line 172
     invoke-virtual {p0, p1}, Lcom/google/android/material/resources/TextAppearance;->getFont(Landroid/content/Context;)Landroid/graphics/Typeface;
 
-    goto :goto_0
+    goto :goto_d
 
     .line 175
-    :cond_0
+    :cond_a
     invoke-direct {p0}, Lcom/google/android/material/resources/TextAppearance;->createFallbackFont()V
 
     .line 178
-    :goto_0
+    :goto_d
     iget v0, p0, Lcom/google/android/material/resources/TextAppearance;->fontFamilyResourceId:I
 
     const/4 v1, 0x1
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_14
 
     .line 180
     iput-boolean v1, p0, Lcom/google/android/material/resources/TextAppearance;->fontResolved:Z
 
     .line 183
-    :cond_1
+    :cond_14
     iget-boolean v0, p0, Lcom/google/android/material/resources/TextAppearance;->fontResolved:Z
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_1e
 
     .line 184
     iget-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->font:Landroid/graphics/Typeface;
@@ -607,8 +607,8 @@
     return-void
 
     .line 190
-    :cond_2
-    :try_start_0
+    :cond_1e
+    :try_start_1e
     iget v0, p0, Lcom/google/android/material/resources/TextAppearance;->fontFamilyResourceId:I
 
     new-instance v2, Lcom/google/android/material/resources/TextAppearance$1;
@@ -618,28 +618,28 @@
     const/4 v3, 0x0
 
     invoke-static {p1, v0, v2, v3}, Landroidx/core/content/res/ResourcesCompat;->getFont(Landroid/content/Context;ILandroidx/core/content/res/ResourcesCompat$FontCallback;Landroid/os/Handler;)V
-    :try_end_0
-    .catch Landroid/content/res/Resources$NotFoundException; {:try_start_0 .. :try_end_0} :catch_1
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_29
+    .catch Landroid/content/res/Resources$NotFoundException; {:try_start_1e .. :try_end_29} :catch_2c
+    .catch Ljava/lang/Exception; {:try_start_1e .. :try_end_29} :catch_2a
 
     .line 216
-    :goto_1
-    goto :goto_4
+    :goto_29
+    goto :goto_55
 
     .line 212
-    :catch_0
+    :catch_2a
     move-exception v0
 
-    goto :goto_2
+    goto :goto_2e
 
     .line 208
-    :catch_1
+    :catch_2c
     move-exception v0
 
-    goto :goto_3
+    goto :goto_4e
 
     .line 212
-    :goto_2
+    :goto_2e
     nop
 
     .line 213
@@ -672,11 +672,11 @@
 
     invoke-virtual {p2, v1}, Lcom/google/android/material/resources/TextAppearanceFontCallback;->onFontRetrievalFailed(I)V
 
-    goto :goto_4
+    goto :goto_55
 
     .line 208
     .end local v0    # "e":Ljava/lang/Exception;
-    :goto_3
+    :goto_4e
     nop
 
     .line 210
@@ -687,15 +687,15 @@
     invoke-virtual {p2, v1}, Lcom/google/android/material/resources/TextAppearanceFontCallback;->onFontRetrievalFailed(I)V
 
     .end local v0    # "e":Landroid/content/res/Resources$NotFoundException;
-    goto :goto_1
+    goto :goto_29
 
     .line 217
-    :goto_4
+    :goto_55
     return-void
 .end method
 
 .method public updateDrawState(Landroid/content/Context;Landroid/text/TextPaint;Lcom/google/android/material/resources/TextAppearanceFontCallback;)V
-    .locals 6
+    .registers 10
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "textPaint"    # Landroid/text/TextPaint;
     .param p3, "callback"    # Lcom/google/android/material/resources/TextAppearanceFontCallback;
@@ -706,7 +706,7 @@
     .line 304
     iget-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->textColor:Landroid/content/res/ColorStateList;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_16
 
     iget-object v0, p0, Lcom/google/android/material/resources/TextAppearance;->textColor:Landroid/content/res/ColorStateList;
 
@@ -723,13 +723,13 @@
 
     move-result v0
 
-    goto :goto_0
+    goto :goto_18
 
-    :cond_0
+    :cond_16
     const/high16 v0, -0x1000000
 
     .line 304
-    :goto_0
+    :goto_18
     invoke-virtual {p2, v0}, Landroid/graphics/Paint;->setColor(I)V
 
     .line 308
@@ -741,7 +741,7 @@
 
     iget-object v3, p0, Lcom/google/android/material/resources/TextAppearance;->shadowColor:Landroid/content/res/ColorStateList;
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_34
 
     iget-object v3, p0, Lcom/google/android/material/resources/TextAppearance;->shadowColor:Landroid/content/res/ColorStateList;
 
@@ -758,13 +758,13 @@
 
     move-result v3
 
-    goto :goto_1
+    goto :goto_35
 
-    :cond_1
+    :cond_34
     const/4 v3, 0x0
 
     .line 308
-    :goto_1
+    :goto_35
     invoke-virtual {p2, v0, v1, v2, v3}, Landroid/graphics/Paint;->setShadowLayer(FFFI)V
 
     .line 315
@@ -772,7 +772,7 @@
 .end method
 
 .method public updateMeasureState(Landroid/content/Context;Landroid/text/TextPaint;Lcom/google/android/material/resources/TextAppearanceFontCallback;)V
-    .locals 1
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "textPaint"    # Landroid/text/TextPaint;
     .param p3, "callback"    # Lcom/google/android/material/resources/TextAppearanceFontCallback;
@@ -782,7 +782,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     .line 328
     invoke-virtual {p0, p1}, Lcom/google/android/material/resources/TextAppearance;->getFont(Landroid/content/Context;)Landroid/graphics/Typeface;
@@ -791,19 +791,19 @@
 
     invoke-virtual {p0, p2, v0}, Lcom/google/android/material/resources/TextAppearance;->updateTextPaintMeasureState(Landroid/text/TextPaint;Landroid/graphics/Typeface;)V
 
-    goto :goto_0
+    goto :goto_11
 
     .line 330
-    :cond_0
+    :cond_e
     invoke-virtual {p0, p1, p2, p3}, Lcom/google/android/material/resources/TextAppearance;->getFontAsync(Landroid/content/Context;Landroid/text/TextPaint;Lcom/google/android/material/resources/TextAppearanceFontCallback;)V
 
     .line 332
-    :goto_0
+    :goto_11
     return-void
 .end method
 
 .method public updateTextPaintMeasureState(Landroid/text/TextPaint;Landroid/graphics/Typeface;)V
-    .locals 2
+    .registers 5
     .param p1, "textPaint"    # Landroid/text/TextPaint;
     .param p2, "typeface"    # Landroid/graphics/Typeface;
 
@@ -825,31 +825,31 @@
     .local v0, "fake":I
     and-int/lit8 v1, v0, 0x1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_11
 
     const/4 v1, 0x1
 
-    goto :goto_0
+    goto :goto_12
 
-    :cond_0
+    :cond_11
     const/4 v1, 0x0
 
-    :goto_0
+    :goto_12
     invoke-virtual {p1, v1}, Landroid/graphics/Paint;->setFakeBoldText(Z)V
 
     .line 345
     and-int/lit8 v1, v0, 0x2
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1c
 
     const/high16 v1, -0x41800000    # -0.25f
 
-    goto :goto_1
+    goto :goto_1d
 
-    :cond_1
+    :cond_1c
     const/4 v1, 0x0
 
-    :goto_1
+    :goto_1d
     invoke-virtual {p1, v1}, Landroid/graphics/Paint;->setTextSkewX(F)V
 
     .line 347
@@ -863,7 +863,7 @@
     .line 350
     iget-boolean v1, p0, Lcom/google/android/material/resources/TextAppearance;->hasLetterSpacing:Z
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_2f
 
     .line 351
     iget v1, p0, Lcom/google/android/material/resources/TextAppearance;->letterSpacing:F
@@ -871,6 +871,6 @@
     invoke-virtual {p1, v1}, Landroid/graphics/Paint;->setLetterSpacing(F)V
 
     .line 354
-    :cond_2
+    :cond_2f
     return-void
 .end method

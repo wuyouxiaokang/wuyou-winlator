@@ -5,7 +5,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -13,17 +13,17 @@
 .end method
 
 .method public static show(Landroid/app/Activity;Landroid/view/ViewGroup;)V
-    .locals 8
+    .registers 10
 
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_4
 
-    if-nez p0, :cond_1
+    if-nez p0, :cond_5
 
-    :cond_0
+    :cond_4
     return-void
 
-    :cond_1
-    :try_start_0
+    :cond_5
+    :try_start_5
     const v0, 0x7f0c00c5
 
     const/4 v1, 0x0
@@ -49,16 +49,16 @@
     const-wide/16 v2, 0x7d0
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_23
+    .catchall {:try_start_5 .. :try_end_23} :catchall_24
 
-    goto :goto_0
+    goto :goto_28
 
-    :catchall_0
+    :catchall_24
     move-exception v0
 
     invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
 
-    :goto_0
+    :goto_28
     return-void
 .end method

@@ -36,7 +36,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 159
     new-instance v0, Lcom/google/android/material/timepicker/TimeModel$1;
@@ -49,7 +49,7 @@
 .end method
 
 .method public constructor <init>(IIII)V
-    .locals 2
+    .registers 7
     .param p1, "hour"    # I
     .param p2, "minute"    # I
     .param p3, "selection"    # I
@@ -91,16 +91,16 @@
 
     const/4 v1, 0x1
 
-    if-ne p4, v1, :cond_0
+    if-ne p4, v1, :cond_22
 
     const/16 v1, 0x18
 
-    goto :goto_0
+    goto :goto_24
 
-    :cond_0
+    :cond_22
     const/16 v1, 0xc
 
-    :goto_0
+    :goto_24
     invoke-direct {v0, v1}, Lcom/google/android/material/timepicker/MaxInputValidator;-><init>(I)V
 
     iput-object v0, p0, Lcom/google/android/material/timepicker/TimeModel;->hourInputValidator:Lcom/google/android/material/timepicker/MaxInputValidator;
@@ -110,7 +110,7 @@
 .end method
 
 .method protected constructor <init>(Landroid/os/Parcel;)V
-    .locals 4
+    .registers 6
     .param p1, "in"    # Landroid/os/Parcel;
 
     .line 70
@@ -137,7 +137,7 @@
 .end method
 
 .method public static formatText(Landroid/content/res/Resources;Ljava/lang/CharSequence;)Ljava/lang/String;
-    .locals 1
+    .registers 3
     .param p0, "resources"    # Landroid/content/res/Resources;
     .param p1, "text"    # Ljava/lang/CharSequence;
 
@@ -152,7 +152,7 @@
 .end method
 
 .method public static formatText(Landroid/content/res/Resources;Ljava/lang/CharSequence;Ljava/lang/String;)Ljava/lang/String;
-    .locals 2
+    .registers 5
     .param p0, "resources"    # Landroid/content/res/Resources;
     .param p1, "text"    # Ljava/lang/CharSequence;
     .param p2, "format"    # Ljava/lang/String;
@@ -193,29 +193,29 @@
 .end method
 
 .method private static getPeriod(I)I
-    .locals 1
+    .registers 2
     .param p0, "hourOfDay"    # I
 
     .line 81
     const/16 v0, 0xc
 
-    if-lt p0, v0, :cond_0
+    if-lt p0, v0, :cond_6
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_7
 
-    :cond_0
+    :cond_6
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_7
     return v0
 .end method
 
 
 # virtual methods
 .method public describeContents()I
-    .locals 1
+    .registers 2
 
     .line 147
     const/4 v0, 0x0
@@ -224,30 +224,30 @@
 .end method
 
 .method public equals(Ljava/lang/Object;)Z
-    .locals 5
+    .registers 7
     .param p1, "o"    # Ljava/lang/Object;
 
     .line 130
     const/4 v0, 0x1
 
-    if-ne p0, p1, :cond_0
+    if-ne p0, p1, :cond_4
 
     .line 131
     return v0
 
     .line 134
-    :cond_0
+    :cond_4
     instance-of v1, p1, Lcom/google/android/material/timepicker/TimeModel;
 
     const/4 v2, 0x0
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_a
 
     .line 135
     return v2
 
     .line 138
-    :cond_1
+    :cond_a
     move-object v1, p1
 
     check-cast v1, Lcom/google/android/material/timepicker/TimeModel;
@@ -258,37 +258,37 @@
 
     iget v4, v1, Lcom/google/android/material/timepicker/TimeModel;->hour:I
 
-    if-ne v3, v4, :cond_2
+    if-ne v3, v4, :cond_26
 
     iget v3, p0, Lcom/google/android/material/timepicker/TimeModel;->minute:I
 
     iget v4, v1, Lcom/google/android/material/timepicker/TimeModel;->minute:I
 
-    if-ne v3, v4, :cond_2
+    if-ne v3, v4, :cond_26
 
     iget v3, p0, Lcom/google/android/material/timepicker/TimeModel;->format:I
 
     iget v4, v1, Lcom/google/android/material/timepicker/TimeModel;->format:I
 
-    if-ne v3, v4, :cond_2
+    if-ne v3, v4, :cond_26
 
     iget v3, p0, Lcom/google/android/material/timepicker/TimeModel;->selection:I
 
     iget v4, v1, Lcom/google/android/material/timepicker/TimeModel;->selection:I
 
-    if-ne v3, v4, :cond_2
+    if-ne v3, v4, :cond_26
 
-    goto :goto_0
+    goto :goto_27
 
-    :cond_2
+    :cond_26
     move v0, v2
 
-    :goto_0
+    :goto_27
     return v0
 .end method
 
 .method public hashCode()I
-    .locals 4
+    .registers 5
 
     .line 124
     iget v0, p0, Lcom/google/android/material/timepicker/TimeModel;->format:I
@@ -329,7 +329,7 @@
 .end method
 
 .method public writeToParcel(Landroid/os/Parcel;I)V
-    .locals 1
+    .registers 4
     .param p1, "dest"    # Landroid/os/Parcel;
     .param p2, "flags"    # I
 

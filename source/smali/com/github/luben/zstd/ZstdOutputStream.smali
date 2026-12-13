@@ -9,7 +9,7 @@
 
 # direct methods
 .method public constructor <init>(Ljava/io/OutputStream;I)V
-    .locals 1
+    .registers 4
     .param p1, "outStream"    # Ljava/io/OutputStream;
     .param p2, "level"    # I
 
@@ -28,7 +28,7 @@
 .end method
 
 .method public constructor <init>(Ljava/io/OutputStream;Lcom/github/luben/zstd/BufferPool;)V
-    .locals 1
+    .registers 4
     .param p1, "outStream"    # Ljava/io/OutputStream;
     .param p2, "bufferPool"    # Lcom/github/luben/zstd/BufferPool;
 
@@ -49,7 +49,7 @@
 
 # virtual methods
 .method public close()V
-    .locals 1
+    .registers 2
 
     .line 181
     iget-object v0, p0, Lcom/github/luben/zstd/ZstdOutputStream;->inner:Lcom/github/luben/zstd/ZstdOutputStreamNoFinalizer;
@@ -61,7 +61,7 @@
 .end method
 
 .method protected finalize()V
-    .locals 0
+    .registers 1
 
     .line 94
     invoke-virtual {p0}, Lcom/github/luben/zstd/ZstdOutputStream;->close()V
@@ -71,7 +71,7 @@
 .end method
 
 .method public flush()V
-    .locals 1
+    .registers 2
 
     .line 177
     iget-object v0, p0, Lcom/github/luben/zstd/ZstdOutputStream;->inner:Lcom/github/luben/zstd/ZstdOutputStreamNoFinalizer;
@@ -83,7 +83,7 @@
 .end method
 
 .method public write(I)V
-    .locals 1
+    .registers 3
     .param p1, "i"    # I
 
     .line 170
@@ -96,7 +96,7 @@
 .end method
 
 .method public write([BII)V
-    .locals 1
+    .registers 5
     .param p1, "src"    # [B
     .param p2, "offset"    # I
     .param p3, "len"    # I

@@ -20,7 +20,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/winhandler/MIDIHandler;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/winlator/winhandler/MIDIHandler;
 
     .line 45
@@ -34,7 +34,7 @@
 
 # virtual methods
 .method public onSend([BIIJ)V
-    .locals 6
+    .registers 12
     .param p1, "data"    # [B
     .param p2, "offset"    # I
     .param p3, "count"    # I
@@ -44,8 +44,8 @@
     move v0, p2
 
     .local v0, "i":I
-    :goto_0
-    if-ge v0, p3, :cond_0
+    :goto_1
+    if-ge v0, p3, :cond_18
 
     iget-object v1, p0, Lcom/winlator/winhandler/MIDIHandler$1;->this$0:Lcom/winlator/winhandler/MIDIHandler;
 
@@ -67,10 +67,10 @@
 
     add-int/lit8 v0, v0, 0x3
 
-    goto :goto_0
+    goto :goto_1
 
     .line 49
     .end local v0    # "i":I
-    :cond_0
+    :cond_18
     return-void
 .end method

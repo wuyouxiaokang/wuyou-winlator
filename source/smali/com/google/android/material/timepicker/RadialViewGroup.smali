@@ -13,7 +13,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 3
+    .registers 7
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -72,7 +72,7 @@
 .end method
 
 .method private createBackground()Landroid/graphics/drawable/Drawable;
-    .locals 3
+    .registers 4
 
     .line 80
     new-instance v0, Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -110,7 +110,7 @@
 .end method
 
 .method private static shouldSkipView(Landroid/view/View;)Z
-    .locals 2
+    .registers 3
     .param p0, "child"    # Landroid/view/View;
 
     .line 162
@@ -128,7 +128,7 @@
 .end method
 
 .method private updateLayoutParamsAsync()V
-    .locals 2
+    .registers 3
 
     .line 110
     invoke-virtual {p0}, Landroid/view/View;->getHandler()Landroid/os/Handler;
@@ -137,7 +137,7 @@
 
     .line 111
     .local v0, "handler":Landroid/os/Handler;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_10
 
     .line 112
     iget-object v1, p0, Lcom/google/android/material/timepicker/RadialViewGroup;->updateLayoutParametersRunnable:Ljava/lang/Runnable;
@@ -150,14 +150,14 @@
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
     .line 115
-    :cond_0
+    :cond_10
     return-void
 .end method
 
 
 # virtual methods
 .method public addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
-    .locals 2
+    .registers 6
     .param p1, "child"    # Landroid/view/View;
     .param p2, "index"    # I
     .param p3, "params"    # Landroid/view/ViewGroup$LayoutParams;
@@ -172,7 +172,7 @@
 
     const/4 v1, -0x1
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_11
 
     .line 96
     invoke-static {}, Landroidx/core/view/ViewCompat;->generateViewId()I
@@ -182,7 +182,7 @@
     invoke-virtual {p1, v0}, Landroid/view/View;->setId(I)V
 
     .line 98
-    :cond_0
+    :cond_11
     invoke-direct {p0}, Lcom/google/android/material/timepicker/RadialViewGroup;->updateLayoutParamsAsync()V
 
     .line 99
@@ -190,7 +190,7 @@
 .end method
 
 .method public getRadius()I
-    .locals 1
+    .registers 2
 
     .line 158
     iget v0, p0, Lcom/google/android/material/timepicker/RadialViewGroup;->radius:I
@@ -199,7 +199,7 @@
 .end method
 
 .method protected onFinishInflate()V
-    .locals 0
+    .registers 1
 
     .line 119
     invoke-super {p0}, Landroid/view/View;->onFinishInflate()V
@@ -212,7 +212,7 @@
 .end method
 
 .method public onViewRemoved(Landroid/view/View;)V
-    .locals 0
+    .registers 2
     .param p1, "view"    # Landroid/view/View;
 
     .line 103
@@ -226,7 +226,7 @@
 .end method
 
 .method public setBackgroundColor(I)V
-    .locals 2
+    .registers 4
     .param p1, "color"    # I
 
     .line 89
@@ -243,7 +243,7 @@
 .end method
 
 .method public setRadius(I)V
-    .locals 0
+    .registers 2
     .param p1, "radius"    # I
 
     .line 152
@@ -257,7 +257,7 @@
 .end method
 
 .method protected updateLayoutParams()V
-    .locals 9
+    .registers 10
 
     .line 125
     const/4 v0, 0x1
@@ -273,8 +273,8 @@
     const/4 v2, 0x0
 
     .local v2, "i":I
-    :goto_0
-    if-ge v2, v1, :cond_1
+    :goto_6
+    if-ge v2, v1, :cond_17
 
     .line 128
     invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -287,19 +287,19 @@
 
     move-result v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_14
 
     .line 131
     add-int/lit8 v0, v0, 0x1
 
     .line 127
     .end local v3    # "childAt":Landroid/view/View;
-    :cond_0
+    :cond_14
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_6
 
-    :cond_1
+    :cond_17
     nop
 
     .line 135
@@ -320,8 +320,8 @@
     const/4 v4, 0x0
 
     .local v4, "i":I
-    :goto_1
-    if-ge v4, v1, :cond_4
+    :goto_22
+    if-ge v4, v1, :cond_4d
 
     .line 139
     invoke-virtual {p0, v4}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -338,19 +338,19 @@
 
     nop
 
-    if-eq v6, v7, :cond_3
+    if-eq v6, v7, :cond_4a
 
     invoke-static {v5}, Lcom/google/android/material/timepicker/RadialViewGroup;->shouldSkipView(Landroid/view/View;)Z
 
     move-result v6
 
-    if-eqz v6, :cond_2
+    if-eqz v6, :cond_38
 
     .line 141
-    goto :goto_2
+    goto :goto_4a
 
     .line 144
-    :cond_2
+    :cond_38
     invoke-virtual {v5}, Landroid/view/View;->getId()I
 
     move-result v6
@@ -374,13 +374,13 @@
 
     .line 138
     .end local v5    # "childAt":Landroid/view/View;
-    :cond_3
-    :goto_2
+    :cond_4a
+    :goto_4a
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_1
+    goto :goto_22
 
-    :cond_4
+    :cond_4d
     nop
 
     .line 148

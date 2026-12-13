@@ -15,7 +15,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$3VwgVTL0yLFCe-bQe7WWUy5gboU(Lcom/winlator/box64/Box64EditPresetDialog;Ljava/lang/String;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/box64/Box64EditPresetDialog;->lambda$loadEnvVarsList$1(Ljava/lang/String;Landroid/view/View;)V
@@ -24,7 +24,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$DdIa-5OMEN8hmVKn4aK0ogtUIHI(Lcom/winlator/box64/Box64EditPresetDialog;Landroid/widget/EditText;Landroid/content/Context;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/box64/Box64EditPresetDialog;->lambda$new$0(Landroid/widget/EditText;Landroid/content/Context;)V
@@ -33,7 +33,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Ljava/lang/String;)V
-    .locals 4
+    .registers 7
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "presetId"    # Ljava/lang/String;
 
@@ -46,18 +46,18 @@
     iput-object p1, p0, Lcom/winlator/box64/Box64EditPresetDialog;->context:Landroid/content/Context;
 
     .line 38
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_f
 
     invoke-static {p1, p2}, Lcom/winlator/box64/Box64PresetManager;->getPreset(Landroid/content/Context;Ljava/lang/String;)Lcom/winlator/box64/Box64Preset;
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_10
 
-    :cond_0
+    :cond_f
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_10
     iput-object v0, p0, Lcom/winlator/box64/Box64EditPresetDialog;->preset:Lcom/winlator/box64/Box64Preset;
 
     .line 39
@@ -65,7 +65,7 @@
 
     const/4 v1, 0x1
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_21
 
     iget-object v0, p0, Lcom/winlator/box64/Box64EditPresetDialog;->preset:Lcom/winlator/box64/Box64Preset;
 
@@ -73,16 +73,16 @@
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_21
 
     move v0, v1
 
-    goto :goto_1
+    goto :goto_22
 
-    :cond_1
+    :cond_21
     const/4 v0, 0x0
 
-    :goto_1
+    :goto_22
     iput-boolean v0, p0, Lcom/winlator/box64/Box64EditPresetDialog;->readonly:Z
 
     .line 40
@@ -130,7 +130,7 @@
     .line 46
     iget-object v1, p0, Lcom/winlator/box64/Box64EditPresetDialog;->preset:Lcom/winlator/box64/Box64Preset;
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_58
 
     .line 47
     iget-object v1, p0, Lcom/winlator/box64/Box64EditPresetDialog;->preset:Lcom/winlator/box64/Box64Preset;
@@ -139,10 +139,10 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    goto :goto_2
+    goto :goto_7a
 
     .line 49
-    :cond_2
+    :cond_58
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -172,7 +172,7 @@
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 50
-    :goto_2
+    :goto_7a
     invoke-direct {p0}, Lcom/winlator/box64/Box64EditPresetDialog;->loadEnvVarsList()V
 
     .line 52
@@ -187,7 +187,7 @@
 .end method
 
 .method private getEnvVars()Lcom/winlator/core/EnvVars;
-    .locals 9
+    .registers 10
 
     .line 67
     new-instance v0, Lcom/winlator/core/EnvVars;
@@ -209,12 +209,12 @@
     const/4 v2, 0x0
 
     .local v2, "i":I
-    :goto_0
+    :goto_f
     invoke-virtual {v1}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v3
 
-    if-ge v2, v3, :cond_3
+    if-ge v2, v3, :cond_61
 
     .line 70
     invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -265,36 +265,36 @@
 
     move-result v7
 
-    if-nez v7, :cond_0
+    if-nez v7, :cond_44
 
     const/4 v7, 0x1
 
-    goto :goto_1
+    goto :goto_45
 
-    :cond_0
+    :cond_44
     const/4 v7, 0x0
 
     .line 76
     .local v7, "toggleSwitch":Z
-    :goto_1
-    if-eqz v7, :cond_2
+    :goto_45
+    if-eqz v7, :cond_53
 
     invoke-virtual {v6}, Landroid/widget/CompoundButton;->isChecked()Z
 
     move-result v8
 
-    if-eqz v8, :cond_1
+    if-eqz v8, :cond_50
 
     const-string v8, "1"
 
-    goto :goto_2
+    goto :goto_5b
 
-    :cond_1
+    :cond_50
     const-string v8, "0"
 
-    goto :goto_2
+    goto :goto_5b
 
-    :cond_2
+    :cond_53
     invoke-virtual {v5}, Landroid/widget/AdapterView;->getSelectedItem()Ljava/lang/Object;
 
     move-result-object v8
@@ -305,7 +305,7 @@
 
     .line 77
     .local v8, "value":Ljava/lang/String;
-    :goto_2
+    :goto_5b
     invoke-virtual {v0, v4, v8}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
     .line 69
@@ -317,9 +317,9 @@
     .end local v8    # "value":Ljava/lang/String;
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_3
+    :cond_61
     nop
 
     .line 79
@@ -328,7 +328,7 @@
 .end method
 
 .method private synthetic lambda$loadEnvVarsList$1(Ljava/lang/String;Landroid/view/View;)V
-    .locals 4
+    .registers 7
     .param p1, "name"    # Ljava/lang/String;
     .param p2, "v"    # Landroid/view/View;
 
@@ -380,7 +380,7 @@
 .end method
 
 .method private synthetic lambda$new$0(Landroid/widget/EditText;Landroid/content/Context;)V
-    .locals 3
+    .registers 6
     .param p1, "etName"    # Landroid/widget/EditText;
     .param p2, "context"    # Landroid/content/Context;
 
@@ -403,12 +403,12 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_13
 
     return-void
 
     .line 55
-    :cond_0
+    :cond_13
     const-string v1, "[,\\|]+"
 
     const-string v2, ""
@@ -420,18 +420,18 @@
     .line 56
     iget-object v1, p0, Lcom/winlator/box64/Box64EditPresetDialog;->preset:Lcom/winlator/box64/Box64Preset;
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_24
 
     iget-object v1, p0, Lcom/winlator/box64/Box64EditPresetDialog;->preset:Lcom/winlator/box64/Box64Preset;
 
     iget-object v1, v1, Lcom/winlator/box64/Box64Preset;->id:Ljava/lang/String;
 
-    goto :goto_0
+    goto :goto_25
 
-    :cond_1
+    :cond_24
     const/4 v1, 0x0
 
-    :goto_0
+    :goto_25
     invoke-direct {p0}, Lcom/winlator/box64/Box64EditPresetDialog;->getEnvVars()Lcom/winlator/core/EnvVars;
 
     move-result-object v2
@@ -441,24 +441,24 @@
     .line 57
     iget-object v1, p0, Lcom/winlator/box64/Box64EditPresetDialog;->onConfirmCallback:Ljava/lang/Runnable;
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_35
 
     iget-object v1, p0, Lcom/winlator/box64/Box64EditPresetDialog;->onConfirmCallback:Ljava/lang/Runnable;
 
     invoke-interface {v1}, Ljava/lang/Runnable;->run()V
 
     .line 58
-    :cond_2
+    :cond_35
     return-void
 .end method
 
 .method private loadEnvVarsList()V
-    .locals 15
+    .registers 16
 
     .line 84
     const v0, 0x7f09006d
 
-    :try_start_0
+    :try_start_3
     invoke-virtual {p0, v0}, Landroid/app/Dialog;->findViewById(I)Landroid/view/View;
 
     move-result-object v0
@@ -491,7 +491,7 @@
     .local v2, "data":Lorg/json/JSONArray;
     iget-object v3, p0, Lcom/winlator/box64/Box64EditPresetDialog;->preset:Lcom/winlator/box64/Box64Preset;
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_2e
 
     iget-object v3, p0, Lcom/winlator/box64/Box64EditPresetDialog;->context:Landroid/content/Context;
 
@@ -503,36 +503,36 @@
 
     move-result-object v3
 
-    goto :goto_0
+    goto :goto_2f
 
     .line 122
     .end local v0    # "parent":Landroid/widget/LinearLayout;
     .end local v1    # "inflater":Landroid/view/LayoutInflater;
     .end local v2    # "data":Lorg/json/JSONArray;
-    :catch_0
+    :catch_2b
     move-exception v0
 
-    goto/16 :goto_4
+    goto/16 :goto_dd
 
     .line 87
     .restart local v0    # "parent":Landroid/widget/LinearLayout;
     .restart local v1    # "inflater":Landroid/view/LayoutInflater;
     .restart local v2    # "data":Lorg/json/JSONArray;
-    :cond_0
+    :cond_2e
     const/4 v3, 0x0
 
     .line 89
     .local v3, "envVars":Lcom/winlator/core/EnvVars;
-    :goto_0
+    :goto_2f
     const/4 v4, 0x0
 
     .local v4, "i":I
-    :goto_1
+    :goto_30
     invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
 
     move-result v5
 
-    if-ge v4, v5, :cond_6
+    if-ge v4, v5, :cond_dc
 
     .line 90
     invoke-virtual {v2, v4}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
@@ -615,28 +615,28 @@
 
     .line 104
     .local v11, "values":[Ljava/lang/String;
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_8c
 
     invoke-virtual {v3, v6}, Lcom/winlator/core/EnvVars;->has(Ljava/lang/String;)Z
 
     move-result v12
 
-    if-eqz v12, :cond_1
+    if-eqz v12, :cond_8c
 
     invoke-virtual {v3, v6}, Lcom/winlator/core/EnvVars;->get(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v12
 
-    goto :goto_2
+    goto :goto_92
 
-    :cond_1
+    :cond_8c
     const-string v12, "defaultValue"
 
     invoke-virtual {v5, v12}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v12
 
-    :goto_2
+    :goto_92
     nop
 
     .line 106
@@ -649,7 +649,7 @@
 
     const/4 v14, 0x1
 
-    if-eqz v13, :cond_3
+    if-eqz v13, :cond_ba
 
     .line 107
     invoke-virtual {v10, v8}, Landroid/view/View;->setVisibility(I)V
@@ -657,11 +657,11 @@
     .line 108
     iget-boolean v13, p0, Lcom/winlator/box64/Box64EditPresetDialog;->readonly:Z
 
-    if-nez v13, :cond_2
+    if-nez v13, :cond_a4
 
     move v8, v14
 
-    :cond_2
+    :cond_a4
     invoke-virtual {v10, v8}, Landroid/view/View;->setEnabled(Z)V
 
     .line 109
@@ -676,26 +676,26 @@
     .line 110
     iget-boolean v8, p0, Lcom/winlator/box64/Box64EditPresetDialog;->readonly:Z
 
-    if-eqz v8, :cond_5
+    if-eqz v8, :cond_d5
 
     const/high16 v8, 0x3f000000    # 0.5f
 
     invoke-virtual {v10, v8}, Landroid/view/View;->setAlpha(F)V
 
-    goto :goto_3
+    goto :goto_d5
 
     .line 113
-    :cond_3
+    :cond_ba
     invoke-virtual {v9, v8}, Landroid/view/View;->setVisibility(I)V
 
     .line 114
     iget-boolean v13, p0, Lcom/winlator/box64/Box64EditPresetDialog;->readonly:Z
 
-    if-nez v13, :cond_4
+    if-nez v13, :cond_c2
 
     move v8, v14
 
-    :cond_4
+    :cond_c2
     invoke-virtual {v9, v8}, Landroid/widget/Spinner;->setEnabled(Z)V
 
     .line 115
@@ -713,11 +713,11 @@
     invoke-static {v9, v12}, Lcom/winlator/core/AppUtils;->setSpinnerSelectionFromValue(Landroid/widget/Spinner;Ljava/lang/String;)Z
 
     .line 119
-    :cond_5
-    :goto_3
+    :cond_d5
+    :goto_d5
     invoke-virtual {v0, v7}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_d8
+    .catch Lorg/json/JSONException; {:try_start_3 .. :try_end_d8} :catch_2b
 
     .line 89
     .end local v5    # "item":Lorg/json/JSONObject;
@@ -729,9 +729,9 @@
     .end local v12    # "value":Ljava/lang/String;
     add-int/lit8 v4, v4, 0x1
 
-    goto/16 :goto_1
+    goto/16 :goto_30
 
-    :cond_6
+    :cond_dc
     nop
 
     .line 122
@@ -740,7 +740,7 @@
     .end local v2    # "data":Lorg/json/JSONArray;
     .end local v3    # "envVars":Lcom/winlator/core/EnvVars;
     .end local v4    # "i":I
-    :goto_4
+    :goto_dd
     nop
 
     .line 123
@@ -750,7 +750,7 @@
 
 # virtual methods
 .method public setOnConfirmCallback(Ljava/lang/Runnable;)V
-    .locals 0
+    .registers 2
     .param p1, "onConfirmCallback"    # Ljava/lang/Runnable;
 
     .line 63

@@ -23,7 +23,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/services/ForegroundService;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/winlator/services/ForegroundService;
 
     .line 149
@@ -37,12 +37,13 @@
 
 # virtual methods
 .method public onStart(Landroidx/lifecycle/LifecycleOwner;)V
-    .locals 2
+    .registers 4
     .param p1, "owner"    # Landroidx/lifecycle/LifecycleOwner;
 
     .line 152
     const/4 v0, 0x0
 
+    # setter for: Lcom/winlator/services/ForegroundService;->isAppInBackground:Z
     invoke-static {v0}, Lcom/winlator/services/ForegroundService;->access$002(Z)Z
 
     .line 153
@@ -55,6 +56,7 @@
     .line 154
     iget-object v0, p0, Lcom/winlator/services/ForegroundService$1;->this$0:Lcom/winlator/services/ForegroundService;
 
+    # invokes: Lcom/winlator/services/ForegroundService;->updateForegroundState(Landroid/content/Context;)V
     invoke-static {v0}, Lcom/winlator/services/ForegroundService;->access$100(Landroid/content/Context;)V
 
     .line 155
@@ -62,12 +64,13 @@
 .end method
 
 .method public onStop(Landroidx/lifecycle/LifecycleOwner;)V
-    .locals 2
+    .registers 4
     .param p1, "owner"    # Landroidx/lifecycle/LifecycleOwner;
 
     .line 159
     const/4 v0, 0x1
 
+    # setter for: Lcom/winlator/services/ForegroundService;->isAppInBackground:Z
     invoke-static {v0}, Lcom/winlator/services/ForegroundService;->access$002(Z)Z
 
     .line 160
@@ -80,6 +83,7 @@
     .line 161
     iget-object v0, p0, Lcom/winlator/services/ForegroundService$1;->this$0:Lcom/winlator/services/ForegroundService;
 
+    # invokes: Lcom/winlator/services/ForegroundService;->updateForegroundState(Landroid/content/Context;)V
     invoke-static {v0}, Lcom/winlator/services/ForegroundService;->access$100(Landroid/content/Context;)V
 
     .line 162

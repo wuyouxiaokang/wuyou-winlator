@@ -20,7 +20,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/renderer/effects/CRTEffect;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/winlator/renderer/effects/CRTEffect;
 
     .line 8
@@ -34,7 +34,7 @@
 
 # virtual methods
 .method protected getFragmentShader()Ljava/lang/String;
-    .locals 3
+    .registers 4
 
     .line 11
     const/16 v0, 0x13

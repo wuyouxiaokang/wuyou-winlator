@@ -1,16 +1,3 @@
-# ============================================================================
-# 已修改 (MODIFIED) - 无忧win虚拟机 / Wuyou Winlator Mod
-# 修改者: wuyouxiaokang  <3266636647@qq.com>
-# 修改日期: 2026-11-25
-# 本项目: https://github.com/wuyouxiaokang/wuyou-winlator
-#
-# 本文件源自 Winlator (https://github.com/brunodev85/winlator)
-# 原始版权: Copyright (c) BrunoSX / brunodev85
-# 原始许可证: GNU Lesser General Public License v2.1 (见 LICENSE)
-#
-# 修改内容: 见仓库 CHANGES.md 中对应条目。主要涉及虚拟键盘接入、中文适配、
-#           UI 增强等，均以 LGPL-2.1 同样条款开放。
-# ============================================================================
 .class public Lcom/winlator/xserver/Keyboard;
 .super Ljava/lang/Object;
 .source "Keyboard.java"
@@ -40,7 +27,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$BizGNC5IajwBigS9oCBeZtOuH5M(Lcom/winlator/xserver/Keyboard;Lcom/winlator/xserver/XKeycode;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/xserver/Keyboard;->lambda$onKeyEvent$0(Lcom/winlator/xserver/XKeycode;)V
@@ -49,7 +36,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/xserver/XServer;)V
-    .locals 1
+    .registers 3
     .param p1, "xServer"    # Lcom/winlator/xserver/XServer;
 
     .line 31
@@ -98,7 +85,7 @@
 .end method
 
 .method public static createKeyboard(Lcom/winlator/xserver/XServer;)Lcom/winlator/xserver/Keyboard;
-    .locals 5
+    .registers 6
     .param p0, "xServer"    # Lcom/winlator/xserver/XServer;
 
     .line 252
@@ -1077,7 +1064,7 @@
 .end method
 
 .method private static createKeycodeMap()[Lcom/winlator/xserver/XKeycode;
-    .locals 3
+    .registers 3
 
     .line 146
     const/16 v0, 0x9f
@@ -1797,7 +1784,7 @@
 .end method
 
 .method private getCustomXKeycodeForKeysym(I)Lcom/winlator/xserver/XKeycode;
-    .locals 8
+    .registers 10
     .param p1, "keysym"    # I
 
     .line 131
@@ -1813,8 +1800,8 @@
 
     move v3, v2
 
-    :goto_0
-    if-ge v3, v1, :cond_1
+    :goto_7
+    if-ge v3, v1, :cond_17
 
     aget-object v4, v0, v3
 
@@ -1825,24 +1812,24 @@
 
     move-result v5
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_14
 
     return-object v4
 
     .end local v4    # "xKeycode":Lcom/winlator/xserver/XKeycode;
-    :cond_0
+    :cond_14
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_7
 
     .line 133
-    :cond_1
+    :cond_17
     array-length v1, v0
 
     move v3, v2
 
-    :goto_1
-    if-ge v3, v1, :cond_3
+    :goto_19
+    if-ge v3, v1, :cond_2e
 
     aget-object v4, v0, v3
 
@@ -1862,26 +1849,26 @@
 
     aget v6, v6, v7
 
-    if-nez v6, :cond_2
+    if-nez v6, :cond_2b
 
     return-object v4
 
     .line 133
     .end local v4    # "xKeycode":Lcom/winlator/xserver/XKeycode;
     .end local v5    # "index":I
-    :cond_2
+    :cond_2b
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_1
+    goto :goto_19
 
     .line 137
-    :cond_3
+    :cond_2e
     array-length v1, v0
 
     move v3, v2
 
-    :goto_2
-    if-ge v3, v1, :cond_4
+    :goto_30
+    if-ge v3, v1, :cond_4a
 
     aget-object v4, v0, v3
 
@@ -1915,17 +1902,17 @@
     .end local v5    # "index":I
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_2
+    goto :goto_30
 
     .line 142
-    :cond_4
+    :cond_4a
     sget-object v1, Lcom/winlator/xserver/XKeycode;->KEY_CUSTOM_1:Lcom/winlator/xserver/XKeycode;
 
     return-object v1
 .end method
 
 .method public static getModifierFlag(B)I
-    .locals 1
+    .registers 2
     .param p0, "keycode"    # B
 
     .line 365
@@ -1933,24 +1920,24 @@
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-eq p0, v0, :cond_0
+    if-eq p0, v0, :cond_c
 
     sget-object v0, Lcom/winlator/xserver/XKeycode;->KEY_SHIFT_R:Lcom/winlator/xserver/XKeycode;
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-ne p0, v0, :cond_1
+    if-ne p0, v0, :cond_d
 
-    :cond_0
-    goto :goto_2
+    :cond_c
+    goto :goto_3f
 
     .line 368
-    :cond_1
+    :cond_d
     sget-object v0, Lcom/winlator/xserver/XKeycode;->KEY_CAPS_LOCK:Lcom/winlator/xserver/XKeycode;
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-ne p0, v0, :cond_2
+    if-ne p0, v0, :cond_15
 
     .line 369
     const/4 v0, 0x2
@@ -1958,46 +1945,46 @@
     return v0
 
     .line 371
-    :cond_2
+    :cond_15
     sget-object v0, Lcom/winlator/xserver/XKeycode;->KEY_CTRL_L:Lcom/winlator/xserver/XKeycode;
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-eq p0, v0, :cond_3
+    if-eq p0, v0, :cond_21
 
     sget-object v0, Lcom/winlator/xserver/XKeycode;->KEY_CTRL_R:Lcom/winlator/xserver/XKeycode;
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-ne p0, v0, :cond_4
+    if-ne p0, v0, :cond_22
 
-    :cond_3
-    goto :goto_1
+    :cond_21
+    goto :goto_3d
 
     .line 374
-    :cond_4
+    :cond_22
     sget-object v0, Lcom/winlator/xserver/XKeycode;->KEY_ALT_L:Lcom/winlator/xserver/XKeycode;
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-eq p0, v0, :cond_5
+    if-eq p0, v0, :cond_2e
 
     sget-object v0, Lcom/winlator/xserver/XKeycode;->KEY_ALT_R:Lcom/winlator/xserver/XKeycode;
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-ne p0, v0, :cond_6
+    if-ne p0, v0, :cond_2f
 
-    :cond_5
-    goto :goto_0
+    :cond_2e
+    goto :goto_3a
 
     .line 377
-    :cond_6
+    :cond_2f
     sget-object v0, Lcom/winlator/xserver/XKeycode;->KEY_NUM_LOCK:Lcom/winlator/xserver/XKeycode;
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-ne p0, v0, :cond_7
+    if-ne p0, v0, :cond_38
 
     .line 378
     const/16 v0, 0x10
@@ -2005,32 +1992,32 @@
     return v0
 
     .line 380
-    :cond_7
+    :cond_38
     const/4 v0, 0x0
 
     return v0
 
     .line 375
-    :goto_0
+    :goto_3a
     const/16 v0, 0x8
 
     return v0
 
     .line 372
-    :goto_1
+    :goto_3d
     const/4 v0, 0x4
 
     return v0
 
     .line 366
-    :goto_2
+    :goto_3f
     const/4 v0, 0x1
 
     return v0
 .end method
 
 .method public static isModifier(B)Z
-    .locals 1
+    .registers 2
     .param p0, "keycode"    # B
 
     .line 352
@@ -2038,67 +2025,67 @@
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-eq p0, v0, :cond_0
+    if-eq p0, v0, :cond_30
 
     sget-object v0, Lcom/winlator/xserver/XKeycode;->KEY_SHIFT_R:Lcom/winlator/xserver/XKeycode;
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-eq p0, v0, :cond_0
+    if-eq p0, v0, :cond_30
 
     sget-object v0, Lcom/winlator/xserver/XKeycode;->KEY_CTRL_L:Lcom/winlator/xserver/XKeycode;
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-eq p0, v0, :cond_0
+    if-eq p0, v0, :cond_30
 
     sget-object v0, Lcom/winlator/xserver/XKeycode;->KEY_CTRL_R:Lcom/winlator/xserver/XKeycode;
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-eq p0, v0, :cond_0
+    if-eq p0, v0, :cond_30
 
     sget-object v0, Lcom/winlator/xserver/XKeycode;->KEY_ALT_L:Lcom/winlator/xserver/XKeycode;
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-eq p0, v0, :cond_0
+    if-eq p0, v0, :cond_30
 
     sget-object v0, Lcom/winlator/xserver/XKeycode;->KEY_ALT_R:Lcom/winlator/xserver/XKeycode;
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-eq p0, v0, :cond_0
+    if-eq p0, v0, :cond_30
 
     sget-object v0, Lcom/winlator/xserver/XKeycode;->KEY_CAPS_LOCK:Lcom/winlator/xserver/XKeycode;
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-eq p0, v0, :cond_0
+    if-eq p0, v0, :cond_30
 
     sget-object v0, Lcom/winlator/xserver/XKeycode;->KEY_NUM_LOCK:Lcom/winlator/xserver/XKeycode;
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-ne p0, v0, :cond_1
+    if-ne p0, v0, :cond_31
 
-    :cond_0
-    goto :goto_0
+    :cond_30
+    goto :goto_33
 
-    :cond_1
+    :cond_31
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_34
 
-    :goto_0
+    :goto_33
     const/4 v0, 0x1
 
-    :goto_1
+    :goto_34
     return v0
 .end method
 
 .method public static isModifierSticky(B)Z
-    .locals 1
+    .registers 2
     .param p0, "keycode"    # B
 
     .line 384
@@ -2106,31 +2093,31 @@
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-eq p0, v0, :cond_0
+    if-eq p0, v0, :cond_c
 
     sget-object v0, Lcom/winlator/xserver/XKeycode;->KEY_NUM_LOCK:Lcom/winlator/xserver/XKeycode;
 
     iget-byte v0, v0, Lcom/winlator/xserver/XKeycode;->id:B
 
-    if-ne p0, v0, :cond_1
+    if-ne p0, v0, :cond_d
 
-    :cond_0
-    goto :goto_0
+    :cond_c
+    goto :goto_f
 
-    :cond_1
+    :cond_d
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_10
 
-    :goto_0
+    :goto_f
     const/4 v0, 0x1
 
-    :goto_1
+    :goto_10
     return v0
 .end method
 
 .method private synthetic lambda$onKeyEvent$0(Lcom/winlator/xserver/XKeycode;)V
-    .locals 1
+    .registers 3
     .param p1, "xKeycode"    # Lcom/winlator/xserver/XKeycode;
 
     .line 124
@@ -2142,7 +2129,7 @@
 .end method
 
 .method private triggerOnKeyPress(BI)V
-    .locals 2
+    .registers 5
     .param p1, "keycode"    # B
     .param p2, "keysym"    # I
 
@@ -2156,8 +2143,8 @@
     add-int/lit8 v0, v0, -0x1
 
     .local v0, "i":I
-    :goto_0
-    if-ltz v0, :cond_0
+    :goto_8
+    if-ltz v0, :cond_18
 
     .line 88
     iget-object v1, p0, Lcom/winlator/xserver/Keyboard;->onKeyboardListeners:Ljava/util/ArrayList;
@@ -2173,9 +2160,9 @@
     .line 87
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_18
     nop
 
     .line 90
@@ -2184,7 +2171,7 @@
 .end method
 
 .method private triggerOnKeyRelease(B)V
-    .locals 2
+    .registers 4
     .param p1, "keycode"    # B
 
     .line 93
@@ -2197,8 +2184,8 @@
     add-int/lit8 v0, v0, -0x1
 
     .local v0, "i":I
-    :goto_0
-    if-ltz v0, :cond_0
+    :goto_8
+    if-ltz v0, :cond_18
 
     .line 94
     iget-object v1, p0, Lcom/winlator/xserver/Keyboard;->onKeyboardListeners:Ljava/util/ArrayList;
@@ -2214,9 +2201,9 @@
     .line 93
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_18
     nop
 
     .line 96
@@ -2227,7 +2214,7 @@
 
 # virtual methods
 .method public addOnKeyboardListener(Lcom/winlator/xserver/Keyboard$OnKeyboardListener;)V
-    .locals 1
+    .registers 3
     .param p1, "onKeyboardListener"    # Lcom/winlator/xserver/Keyboard$OnKeyboardListener;
 
     .line 79
@@ -2240,7 +2227,7 @@
 .end method
 
 .method public getModifiersMask()Lcom/winlator/core/Bitmask;
-    .locals 1
+    .registers 2
 
     .line 36
     iget-object v0, p0, Lcom/winlator/xserver/Keyboard;->modifiersMask:Lcom/winlator/core/Bitmask;
@@ -2249,7 +2236,7 @@
 .end method
 
 .method public hasKeysym(BI)Z
-    .locals 5
+    .registers 8
     .param p1, "keycode"    # B
     .param p2, "keysym"    # I
 
@@ -2270,7 +2257,7 @@
 
     const/4 v2, 0x1
 
-    if-eq v1, p2, :cond_0
+    if-eq v1, p2, :cond_16
 
     iget-object v1, p0, Lcom/winlator/xserver/Keyboard;->keysyms:[I
 
@@ -2280,17 +2267,17 @@
 
     aget v1, v1, v4
 
-    if-ne v1, p2, :cond_1
+    if-ne v1, p2, :cond_17
 
-    :cond_0
+    :cond_16
     move v3, v2
 
-    :cond_1
+    :cond_17
     return v3
 .end method
 
 .method public onKeyEvent(Landroid/view/KeyEvent;)Z
-    .locals 8
+    .registers 10
     .param p1, "event"    # Landroid/view/KeyEvent;
 
     .line 99
@@ -2304,12 +2291,12 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     return v1
 
     .line 101
-    :cond_0
+    :cond_c
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I
 
     move-result v0
@@ -2318,18 +2305,18 @@
     .local v0, "action":I
     const/4 v2, 0x1
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_15
 
-    if-ne v0, v2, :cond_2
+    if-ne v0, v2, :cond_16
 
-    :cond_1
-    goto :goto_0
+    :cond_15
+    goto :goto_3d
 
     .line 118
-    :cond_2
+    :cond_16
     const/4 v3, 0x2
 
-    if-ne v0, v3, :cond_c
+    if-ne v0, v3, :cond_92
 
     .line 119
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getCharacters()Ljava/lang/String;
@@ -2338,13 +2325,13 @@
 
     .line 120
     .local v3, "chars":Ljava/lang/String;
-    if-eqz v3, :cond_c
+    if-eqz v3, :cond_92
 
     invoke-virtual {v3}, Ljava/lang/String;->length()I
 
     move-result v4
 
-    if-ne v4, v2, :cond_c
+    if-ne v4, v2, :cond_92
 
     .line 121
     invoke-virtual {v3, v1}, Ljava/lang/String;->charAt(I)C
@@ -2372,84 +2359,84 @@
 
     invoke-static {v5, v6, v7}, Lcom/winlator/core/AppUtils;->runDelayed(Ljava/lang/Runnable;J)V
 
-    goto :goto_4
+    goto :goto_92
 
     .line 103
     .end local v1    # "keysym":I
     .end local v3    # "chars":Ljava/lang/String;
     .end local v4    # "xKeycode":Lcom/winlator/xserver/XKeycode;
-    :goto_0
+    :goto_3d
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I
 
     move-result v3
 
     .line 104
     .local v3, "keyCode":I
-    if-ltz v3, :cond_3
+    if-ltz v3, :cond_48
 
     iget-object v4, p0, Lcom/winlator/xserver/Keyboard;->keycodeMap:[Lcom/winlator/xserver/XKeycode;
 
     array-length v4, v4
 
-    if-lt v3, v4, :cond_4
+    if-lt v3, v4, :cond_49
 
-    :cond_3
-    goto :goto_5
+    :cond_48
+    goto :goto_93
 
     .line 105
-    :cond_4
+    :cond_49
     iget-object v4, p0, Lcom/winlator/xserver/Keyboard;->keycodeMap:[Lcom/winlator/xserver/XKeycode;
 
     aget-object v4, v4, v3
 
     .line 106
     .restart local v4    # "xKeycode":Lcom/winlator/xserver/XKeycode;
-    if-nez v4, :cond_5
+    if-nez v4, :cond_50
 
     return v1
 
     .line 108
-    :cond_5
-    if-nez v0, :cond_a
+    :cond_50
+    if-nez v0, :cond_83
 
     .line 109
     invoke-virtual {p1}, Landroid/view/KeyEvent;->isShiftPressed()Z
 
     move-result v5
 
-    if-nez v5, :cond_6
+    if-nez v5, :cond_68
 
     const/16 v5, 0x4d
 
-    if-eq v3, v5, :cond_6
+    if-eq v3, v5, :cond_68
 
     const/16 v5, 0x11
 
-    if-eq v3, v5, :cond_6
+    if-eq v3, v5, :cond_68
 
     const/16 v5, 0x12
 
-    if-eq v3, v5, :cond_6
+    if-eq v3, v5, :cond_68
 
     const/16 v5, 0x51
 
-    if-ne v3, v5, :cond_7
+    if-ne v3, v5, :cond_69
 
-    :cond_6
-    goto :goto_1
+    :cond_68
+    goto :goto_6b
 
-    :cond_7
+    :cond_69
     move v5, v1
 
-    goto :goto_2
+    goto :goto_6c
 
-    :goto_1
+    :goto_6b
     move v5, v2
 
     .line 110
     .local v5, "shiftPressed":Z
-    :goto_2
-    if-eqz v5, :cond_8
+    :goto_6c
+    if-eqz v5, :cond_75
 
     iget-object v6, p0, Lcom/winlator/xserver/Keyboard;->xServer:Lcom/winlator/xserver/XServer;
 
@@ -2458,27 +2445,27 @@
     invoke-virtual {v6, v7}, Lcom/winlator/xserver/XServer;->injectKeyPress(Lcom/winlator/xserver/XKeycode;)V
 
     .line 111
-    :cond_8
+    :cond_75
     iget-object v6, p0, Lcom/winlator/xserver/Keyboard;->xServer:Lcom/winlator/xserver/XServer;
 
     sget-object v7, Lcom/winlator/xserver/XKeycode;->KEY_ENTER:Lcom/winlator/xserver/XKeycode;
 
-    if-eq v4, v7, :cond_9
+    if-eq v4, v7, :cond_7f
 
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getUnicodeChar()I
 
     move-result v1
 
-    :cond_9
+    :cond_7f
     invoke-virtual {v6, v4, v1}, Lcom/winlator/xserver/XServer;->injectKeyPress(Lcom/winlator/xserver/XKeycode;I)V
 
     .line 112
     .end local v5    # "shiftPressed":Z
-    goto :goto_3
+    goto :goto_91
 
     .line 113
-    :cond_a
-    if-ne v0, v2, :cond_b
+    :cond_83
+    if-ne v0, v2, :cond_91
 
     .line 114
     iget-object v1, p0, Lcom/winlator/xserver/Keyboard;->xServer:Lcom/winlator/xserver/XServer;
@@ -2495,23 +2482,23 @@
     .line 117
     .end local v3    # "keyCode":I
     .end local v4    # "xKeycode":Lcom/winlator/xserver/XKeycode;
-    :cond_b
-    :goto_3
+    :cond_91
+    :goto_91
     nop
 
     .line 127
-    :cond_c
-    :goto_4
+    :cond_92
+    :goto_92
     return v2
 
     .line 104
     .restart local v3    # "keyCode":I
-    :goto_5
+    :goto_93
     return v1
 .end method
 
 .method public setKeyPress(BI)V
-    .locals 2
+    .registers 5
     .param p1, "keycode"    # B
     .param p2, "keysym"    # I
 
@@ -2520,7 +2507,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_3e
 
     .line 52
     iget-object v0, p0, Lcom/winlator/xserver/Keyboard;->pressedKeys:Landroidx/collection/ArraySet;
@@ -2533,7 +2520,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_28
 
     .line 53
     iget-object v0, p0, Lcom/winlator/xserver/Keyboard;->pressedKeys:Landroidx/collection/ArraySet;
@@ -2556,10 +2543,10 @@
     .line 55
     invoke-direct {p0, p1}, Lcom/winlator/xserver/Keyboard;->triggerOnKeyRelease(B)V
 
-    goto :goto_0
+    goto :goto_65
 
     .line 58
-    :cond_0
+    :cond_28
     iget-object v0, p0, Lcom/winlator/xserver/Keyboard;->pressedKeys:Landroidx/collection/ArraySet;
 
     invoke-static {p1}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
@@ -2580,10 +2567,10 @@
     .line 60
     invoke-direct {p0, p1, p2}, Lcom/winlator/xserver/Keyboard;->triggerOnKeyPress(BI)V
 
-    goto :goto_0
+    goto :goto_65
 
     .line 63
-    :cond_1
+    :cond_3e
     iget-object v0, p0, Lcom/winlator/xserver/Keyboard;->pressedKeys:Landroidx/collection/ArraySet;
 
     invoke-static {p1}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
@@ -2594,7 +2581,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_3
+    if-nez v0, :cond_65
 
     .line 64
     iget-object v0, p0, Lcom/winlator/xserver/Keyboard;->pressedKeys:Landroidx/collection/ArraySet;
@@ -2610,7 +2597,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_62
 
     iget-object v0, p0, Lcom/winlator/xserver/Keyboard;->modifiersMask:Lcom/winlator/core/Bitmask;
 
@@ -2621,17 +2608,17 @@
     invoke-virtual {v0, v1}, Lcom/winlator/core/Bitmask;->set(I)V
 
     .line 66
-    :cond_2
+    :cond_62
     invoke-direct {p0, p1, p2}, Lcom/winlator/xserver/Keyboard;->triggerOnKeyPress(BI)V
 
     .line 68
-    :cond_3
-    :goto_0
+    :cond_65
+    :goto_65
     return-void
 .end method
 
 .method public setKeyRelease(B)V
-    .locals 2
+    .registers 4
     .param p1, "keycode"    # B
 
     .line 71
@@ -2639,7 +2626,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_2d
 
     iget-object v0, p0, Lcom/winlator/xserver/Keyboard;->pressedKeys:Landroidx/collection/ArraySet;
 
@@ -2651,7 +2638,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_2d
 
     .line 72
     iget-object v0, p0, Lcom/winlator/xserver/Keyboard;->pressedKeys:Landroidx/collection/ArraySet;
@@ -2667,7 +2654,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_2a
 
     iget-object v0, p0, Lcom/winlator/xserver/Keyboard;->modifiersMask:Lcom/winlator/core/Bitmask;
 
@@ -2678,16 +2665,16 @@
     invoke-virtual {v0, v1}, Lcom/winlator/core/Bitmask;->unset(I)V
 
     .line 74
-    :cond_0
+    :cond_2a
     invoke-direct {p0, p1}, Lcom/winlator/xserver/Keyboard;->triggerOnKeyRelease(B)V
 
     .line 76
-    :cond_1
+    :cond_2d
     return-void
 .end method
 
 .method public setKeysyms(BII)V
-    .locals 3
+    .registers 7
     .param p1, "keycode"    # B
     .param p2, "minKeysym"    # I
     .param p3, "majKeysym"    # I

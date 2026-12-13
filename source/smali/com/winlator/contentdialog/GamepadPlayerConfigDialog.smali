@@ -9,7 +9,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$DJosY23DKLJxDfrD6oHeRhkdF8g(Landroid/widget/RadioGroup;Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-static {p0, p1, p2, p3}, Lcom/winlator/contentdialog/GamepadPlayerConfigDialog;->lambda$new$1(Landroid/widget/RadioGroup;Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/view/View;)V
@@ -18,7 +18,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$ZOO9Gj-CYIJTUWTS4kLR9ZNUdIk(Lcom/winlator/contentdialog/GamepadPlayerConfigDialog;Landroid/widget/Spinner;Ljava/lang/String;Landroid/widget/RadioGroup;I)V
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/winlator/contentdialog/GamepadPlayerConfigDialog;->lambda$new$0(Landroid/widget/Spinner;Ljava/lang/String;Landroid/widget/RadioGroup;I)V
@@ -27,7 +27,7 @@
 .end method
 
 .method public constructor <init>(Landroid/view/View;B)V
-    .locals 8
+    .registers 11
     .param p1, "anchor"    # Landroid/view/View;
     .param p2, "number"    # B
 
@@ -127,16 +127,16 @@
 
     .line 35
     .local v5, "rgMode":Landroid/widget/RadioGroup;
-    if-nez v3, :cond_0
+    if-nez v3, :cond_62
 
     const v6, 0x7f09009a
 
-    goto :goto_0
+    goto :goto_65
 
-    :cond_0
+    :cond_62
     const v6, 0x7f090098
 
-    :goto_0
+    :goto_65
     invoke-virtual {v5, v6}, Landroid/widget/RadioGroup;->check(I)V
 
     .line 36
@@ -180,7 +180,7 @@
 .end method
 
 .method private synthetic lambda$new$0(Landroid/widget/Spinner;Ljava/lang/String;Landroid/widget/RadioGroup;I)V
-    .locals 1
+    .registers 6
     .param p1, "sSource"    # Landroid/widget/Spinner;
     .param p2, "selectedValue"    # Ljava/lang/String;
     .param p3, "radioGroup"    # Landroid/widget/RadioGroup;
@@ -189,16 +189,16 @@
     .line 37
     const v0, 0x7f09009a
 
-    if-ne p4, v0, :cond_0
+    if-ne p4, v0, :cond_7
 
     const/4 v0, 0x0
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_7
     const/4 v0, 0x1
 
-    :goto_0
+    :goto_8
     invoke-direct {p0, v0, p1, p2}, Lcom/winlator/contentdialog/GamepadPlayerConfigDialog;->loadSourceSpinner(BLandroid/widget/Spinner;Ljava/lang/String;)V
 
     .line 38
@@ -206,7 +206,7 @@
 .end method
 
 .method private static synthetic lambda$new$1(Landroid/widget/RadioGroup;Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/view/View;)V
-    .locals 3
+    .registers 7
     .param p0, "rgMode"    # Landroid/widget/RadioGroup;
     .param p1, "sSource"    # Landroid/widget/Spinner;
     .param p2, "cbEnableVibration"    # Landroid/widget/CheckBox;
@@ -225,16 +225,16 @@
 
     const v2, 0x7f09009a
 
-    if-ne v1, v2, :cond_0
+    if-ne v1, v2, :cond_10
 
     const/4 v1, 0x0
 
-    goto :goto_0
+    goto :goto_11
 
-    :cond_0
+    :cond_10
     const/4 v1, 0x1
 
-    :goto_0
+    :goto_11
     invoke-static {v1}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
 
     move-result-object v1
@@ -248,7 +248,7 @@
 
     move-result v1
 
-    if-lez v1, :cond_1
+    if-lez v1, :cond_29
 
     invoke-virtual {p1}, Landroid/widget/AdapterView;->getSelectedItem()Ljava/lang/Object;
 
@@ -258,12 +258,12 @@
 
     move-result-object v1
 
-    goto :goto_1
+    goto :goto_2b
 
-    :cond_1
+    :cond_29
     const-string v1, ""
 
-    :goto_1
+    :goto_2b
     const-string v2, "name"
 
     invoke-virtual {v0, v2, v1}, Lcom/winlator/core/KeyValueSet;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/KeyValueSet;
@@ -273,16 +273,16 @@
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_39
 
     const-string v1, "1"
 
-    goto :goto_2
+    goto :goto_3b
 
-    :cond_2
+    :cond_39
     const-string v1, "0"
 
-    :goto_2
+    :goto_3b
     const-string v2, "vibration"
 
     invoke-virtual {v0, v2, v1}, Lcom/winlator/core/KeyValueSet;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/KeyValueSet;
@@ -299,7 +299,7 @@
 .end method
 
 .method private loadSourceSpinner(BLandroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 6
+    .registers 10
     .param p1, "mode"    # B
     .param p2, "spinner"    # Landroid/widget/Spinner;
     .param p3, "selectedValue"    # Ljava/lang/String;
@@ -326,7 +326,7 @@
     invoke-virtual {v1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 58
-    if-nez p1, :cond_1
+    if-nez p1, :cond_32
 
     .line 59
     invoke-static {}, Lcom/winlator/inputcontrols/ExternalController;->getControllers()Ljava/util/ArrayList;
@@ -339,12 +339,12 @@
 
     move-result-object v3
 
-    :goto_0
+    :goto_1d
     invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_31
 
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -359,19 +359,19 @@
 
     invoke-virtual {v1, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    goto :goto_0
+    goto :goto_1d
 
     .line 61
     .end local v2    # "controllers":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Lcom/winlator/inputcontrols/ExternalController;>;"
     .end local v4    # "controller":Lcom/winlator/inputcontrols/ExternalController;
-    :cond_0
-    goto :goto_2
+    :cond_31
+    goto :goto_66
 
     .line 63
-    :cond_1
+    :cond_32
     iget-object v2, p0, Lcom/winlator/contentdialog/GamepadPlayerConfigDialog;->manager:Lcom/winlator/inputcontrols/InputControlsManager;
 
-    if-nez v2, :cond_2
+    if-nez v2, :cond_3d
 
     new-instance v2, Lcom/winlator/inputcontrols/InputControlsManager;
 
@@ -380,7 +380,7 @@
     iput-object v2, p0, Lcom/winlator/contentdialog/GamepadPlayerConfigDialog;->manager:Lcom/winlator/inputcontrols/InputControlsManager;
 
     .line 64
-    :cond_2
+    :cond_3d
     iget-object v2, p0, Lcom/winlator/contentdialog/GamepadPlayerConfigDialog;->manager:Lcom/winlator/inputcontrols/InputControlsManager;
 
     invoke-virtual {v2}, Lcom/winlator/inputcontrols/InputControlsManager;->getProfiles()Ljava/util/ArrayList;
@@ -393,14 +393,14 @@
 
     move-result-object v3
 
-    :goto_1
+    :goto_47
     invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v4
 
     nop
 
-    if-eqz v4, :cond_4
+    if-eqz v4, :cond_66
 
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -419,7 +419,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_3
+    if-eqz v5, :cond_65
 
     invoke-virtual {v4}, Lcom/winlator/inputcontrols/ControlsProfile;->getName()Ljava/lang/String;
 
@@ -429,29 +429,29 @@
 
     .line 68
     .end local v4    # "profile":Lcom/winlator/inputcontrols/ControlsProfile;
-    :cond_3
-    goto :goto_1
+    :cond_65
+    goto :goto_47
 
     .line 71
     .end local v2    # "profiles":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Lcom/winlator/inputcontrols/ControlsProfile;>;"
-    :cond_4
-    :goto_2
+    :cond_66
+    :goto_66
     invoke-virtual {p3}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
 
-    if-nez v2, :cond_5
+    if-nez v2, :cond_75
 
     invoke-virtual {v1, p3}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-nez v2, :cond_5
+    if-nez v2, :cond_75
 
     invoke-virtual {v1, p3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 72
-    :cond_5
+    :cond_75
     new-instance v2, Landroid/widget/ArrayAdapter;
 
     const v3, 0x1090009

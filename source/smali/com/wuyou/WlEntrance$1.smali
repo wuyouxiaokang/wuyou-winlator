@@ -14,7 +14,7 @@
 
 # direct methods
 .method constructor <init>(Landroid/app/Activity;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     iput-object p1, p0, Lcom/wuyou/WlEntrance$1;->val$activity:Landroid/app/Activity;
 
@@ -28,17 +28,17 @@
 
 # virtual methods
 .method public run()V
-    .locals 5
+    .registers 6
 
     iget-object v0, p0, Lcom/wuyou/WlEntrance$1;->val$view:Landroid/view/View;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_22
 
     invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_22
 
     new-instance v1, Landroid/view/animation/AlphaAnimation;
 
@@ -60,6 +60,6 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->startAnimation(Landroid/view/animation/Animation;)V
 
-    :cond_0
+    :cond_22
     return-void
 .end method

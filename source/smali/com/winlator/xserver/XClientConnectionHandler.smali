@@ -12,7 +12,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/XServer;)V
-    .locals 0
+    .registers 2
     .param p1, "xServer"    # Lcom/winlator/xserver/XServer;
 
     .line 9
@@ -28,7 +28,7 @@
 
 # virtual methods
 .method public handleConnectionShutdown(Lcom/winlator/xconnector/ConnectedClient;)V
-    .locals 1
+    .registers 3
     .param p1, "client"    # Lcom/winlator/xconnector/ConnectedClient;
 
     .line 23
@@ -43,7 +43,7 @@
 .end method
 
 .method public handleNewConnection(Lcom/winlator/xconnector/ConnectedClient;)V
-    .locals 0
+    .registers 2
     .param p1, "client"    # Lcom/winlator/xconnector/ConnectedClient;
 
     .line 19
@@ -51,7 +51,7 @@
 .end method
 
 .method public newConnectedClient(JI)Lcom/winlator/xconnector/ConnectedClient;
-    .locals 2
+    .registers 6
     .param p1, "clientPtr"    # J
     .param p3, "fd"    # I
 

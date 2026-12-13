@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static playTogether(Landroid/animation/AnimatorSet;Ljava/util/List;)V
-    .locals 9
+    .registers 11
     .param p0, "animatorSet"    # Landroid/animation/AnimatorSet;
 
     .line 38
@@ -22,8 +22,8 @@
     move-result v3
 
     .local v3, "count":I
-    :goto_0
-    if-ge v2, v3, :cond_0
+    :goto_7
+    if-ge v2, v3, :cond_1f
 
     .line 40
     invoke-interface {p1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -52,9 +52,9 @@
     .end local v4    # "animator":Landroid/animation/Animator;
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_7
 
-    :cond_0
+    :cond_1f
     nop
 
     .line 43

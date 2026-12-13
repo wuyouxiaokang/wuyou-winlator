@@ -23,7 +23,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 37
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -56,7 +56,7 @@
 
 # virtual methods
 .method public addState([ILandroid/animation/ValueAnimator;)V
-    .locals 2
+    .registers 5
     .param p1, "specs"    # [I
     .param p2, "animator"    # Landroid/animation/ValueAnimator;
 

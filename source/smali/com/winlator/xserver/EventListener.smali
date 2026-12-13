@@ -11,7 +11,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/XClient;Lcom/winlator/core/Bitmask;)V
-    .locals 0
+    .registers 3
     .param p1, "client"    # Lcom/winlator/xserver/XClient;
     .param p2, "eventMask"    # Lcom/winlator/core/Bitmask;
 
@@ -31,7 +31,7 @@
 
 # virtual methods
 .method public isInterestedIn(I)Z
-    .locals 1
+    .registers 3
     .param p1, "eventId"    # I
 
     .line 18
@@ -45,7 +45,7 @@
 .end method
 
 .method public isInterestedIn(Lcom/winlator/core/Bitmask;)Z
-    .locals 1
+    .registers 3
     .param p1, "mask"    # Lcom/winlator/core/Bitmask;
 
     .line 22
@@ -59,7 +59,7 @@
 .end method
 
 .method public sendEvent(Lcom/winlator/xserver/events/Event;)V
-    .locals 2
+    .registers 4
     .param p1, "event"    # Lcom/winlator/xserver/events/Event;
 
     .line 27
@@ -77,14 +77,14 @@
     move-result-object v1
 
     invoke-virtual {p1, v0, v1}, Lcom/winlator/xserver/events/Event;->send(SLcom/winlator/xconnector/XOutputStream;)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_f
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_f} :catch_10
 
     .line 31
-    goto :goto_0
+    goto :goto_14
 
     .line 29
-    :catch_0
+    :catch_10
     move-exception v0
 
     .line 30
@@ -93,6 +93,6 @@
 
     .line 32
     .end local v0    # "e":Ljava/io/IOException;
-    :goto_0
+    :goto_14
     return-void
 .end method

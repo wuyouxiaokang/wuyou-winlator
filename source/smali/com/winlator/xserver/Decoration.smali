@@ -23,7 +23,7 @@
 
 # direct methods
 .method private static synthetic $values()[Lcom/winlator/xserver/Decoration;
-    .locals 7
+    .registers 7
 
     .line 3
     sget-object v0, Lcom/winlator/xserver/Decoration;->ALL:Lcom/winlator/xserver/Decoration;
@@ -48,7 +48,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 3
+    .registers 3
 
     .line 4
     new-instance v0, Lcom/winlator/xserver/Decoration;
@@ -132,7 +132,7 @@
 .end method
 
 .method private constructor <init>(Ljava/lang/String;I)V
-    .locals 0
+    .registers 3
 
     .line 3
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
@@ -141,7 +141,7 @@
 .end method
 
 .method public static valueOf(Ljava/lang/String;)Lcom/winlator/xserver/Decoration;
-    .locals 1
+    .registers 2
     .param p0, "name"    # Ljava/lang/String;
 
     .line 3
@@ -157,7 +157,7 @@
 .end method
 
 .method public static values()[Lcom/winlator/xserver/Decoration;
-    .locals 1
+    .registers 1
 
     .line 3
     sget-object v0, Lcom/winlator/xserver/Decoration;->$VALUES:[Lcom/winlator/xserver/Decoration;
@@ -174,7 +174,7 @@
 
 # virtual methods
 .method public flag()I
-    .locals 2
+    .registers 3
 
     .line 7
     const/4 v0, 0x1

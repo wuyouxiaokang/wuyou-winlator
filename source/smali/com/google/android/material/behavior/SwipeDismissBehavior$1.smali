@@ -24,7 +24,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/behavior/SwipeDismissBehavior;)V
-    .locals 1
+    .registers 3
     .param p1, "this$0"    # Lcom/google/android/material/behavior/SwipeDismissBehavior;
 
     .line 232
@@ -42,7 +42,7 @@
 .end method
 
 .method private shouldDismiss(Landroid/view/View;F)Z
-    .locals 6
+    .registers 9
     .param p1, "child"    # Landroid/view/View;
     .param p2, "xvel"    # F
 
@@ -56,7 +56,7 @@
 
     const/4 v3, 0x1
 
-    if-eqz v1, :cond_8
+    if-eqz v1, :cond_44
 
     .line 294
     nop
@@ -66,93 +66,93 @@
 
     move-result v1
 
-    if-ne v1, v3, :cond_0
+    if-ne v1, v3, :cond_10
 
     move v1, v3
 
-    goto :goto_0
+    goto :goto_11
 
-    :cond_0
+    :cond_10
     move v1, v2
 
     .line 297
     .local v1, "isRtl":Z
-    :goto_0
+    :goto_11
     iget-object v4, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->this$0:Lcom/google/android/material/behavior/SwipeDismissBehavior;
 
     iget v4, v4, Lcom/google/android/material/behavior/SwipeDismissBehavior;->swipeDirection:I
 
     const/4 v5, 0x2
 
-    if-ne v4, v5, :cond_1
+    if-ne v4, v5, :cond_19
 
     .line 299
     return v3
 
     .line 300
-    :cond_1
+    :cond_19
     iget-object v4, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->this$0:Lcom/google/android/material/behavior/SwipeDismissBehavior;
 
     iget v4, v4, Lcom/google/android/material/behavior/SwipeDismissBehavior;->swipeDirection:I
 
-    if-nez v4, :cond_4
+    if-nez v4, :cond_2d
 
     .line 303
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_27
 
     cmpg-float v0, p2, v0
 
-    if-gez v0, :cond_3
+    if-gez v0, :cond_2c
 
-    :goto_1
+    :goto_25
     move v2, v3
 
-    goto :goto_2
+    goto :goto_2c
 
-    :cond_2
+    :cond_27
     cmpl-float v0, p2, v0
 
-    if-lez v0, :cond_3
+    if-lez v0, :cond_2c
 
-    goto :goto_1
+    goto :goto_25
 
-    :cond_3
-    :goto_2
+    :cond_2c
+    :goto_2c
     return v2
 
     .line 304
-    :cond_4
+    :cond_2d
     iget-object v4, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->this$0:Lcom/google/android/material/behavior/SwipeDismissBehavior;
 
     iget v4, v4, Lcom/google/android/material/behavior/SwipeDismissBehavior;->swipeDirection:I
 
-    if-ne v4, v3, :cond_7
+    if-ne v4, v3, :cond_41
 
     .line 307
-    if-eqz v1, :cond_5
+    if-eqz v1, :cond_3b
 
     cmpl-float v0, p2, v0
 
-    if-lez v0, :cond_6
+    if-lez v0, :cond_40
 
-    :goto_3
+    :goto_39
     move v2, v3
 
-    goto :goto_4
+    goto :goto_40
 
-    :cond_5
+    :cond_3b
     cmpg-float v0, p2, v0
 
-    if-gez v0, :cond_6
+    if-gez v0, :cond_40
 
-    goto :goto_3
+    goto :goto_39
 
-    :cond_6
-    :goto_4
+    :cond_40
+    :goto_40
     return v2
 
     .line 304
-    :cond_7
+    :cond_41
     nop
 
     .line 309
@@ -163,7 +163,7 @@
     return v2
 
     .line 310
-    :cond_8
+    :cond_44
     invoke-virtual {p1}, Landroid/view/View;->getLeft()I
 
     move-result v0
@@ -196,18 +196,18 @@
 
     move-result v4
 
-    if-lt v4, v1, :cond_9
+    if-lt v4, v1, :cond_60
 
     move v2, v3
 
-    :cond_9
+    :cond_60
     return v2
 .end method
 
 
 # virtual methods
 .method public clampViewPositionHorizontal(Landroid/view/View;II)I
-    .locals 4
+    .registers 8
     .param p1, "child"    # Landroid/view/View;
     .param p2, "left"    # I
     .param p3, "dx"    # I
@@ -223,26 +223,26 @@
 
     const/4 v1, 0x1
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_a
 
     move v0, v1
 
-    goto :goto_0
+    goto :goto_b
 
-    :cond_0
+    :cond_a
     const/4 v0, 0x0
 
     .line 330
     .local v0, "isRtl":Z
-    :goto_0
+    :goto_b
     iget-object v2, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->this$0:Lcom/google/android/material/behavior/SwipeDismissBehavior;
 
     iget v2, v2, Lcom/google/android/material/behavior/SwipeDismissBehavior;->swipeDirection:I
 
-    if-nez v2, :cond_2
+    if-nez v2, :cond_27
 
     .line 331
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1d
 
     .line 332
     iget v1, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->originalCapturedViewLeft:I
@@ -258,12 +258,12 @@
     iget v2, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->originalCapturedViewLeft:I
 
     .local v2, "max":I
-    goto :goto_1
+    goto :goto_51
 
     .line 335
     .end local v1    # "min":I
     .end local v2    # "max":I
-    :cond_1
+    :cond_1d
     iget v1, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->originalCapturedViewLeft:I
 
     .line 336
@@ -277,20 +277,20 @@
     add-int/2addr v2, v3
 
     .restart local v2    # "max":I
-    goto :goto_1
+    goto :goto_51
 
     .line 338
     .end local v1    # "min":I
     .end local v2    # "max":I
-    :cond_2
+    :cond_27
     iget-object v2, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->this$0:Lcom/google/android/material/behavior/SwipeDismissBehavior;
 
     iget v2, v2, Lcom/google/android/material/behavior/SwipeDismissBehavior;->swipeDirection:I
 
-    if-ne v2, v1, :cond_4
+    if-ne v2, v1, :cond_43
 
     .line 339
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_39
 
     .line 340
     iget v1, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->originalCapturedViewLeft:I
@@ -306,12 +306,12 @@
     add-int/2addr v2, v3
 
     .restart local v2    # "max":I
-    goto :goto_1
+    goto :goto_51
 
     .line 343
     .end local v1    # "min":I
     .end local v2    # "max":I
-    :cond_3
+    :cond_39
     iget v1, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->originalCapturedViewLeft:I
 
     invoke-virtual {p1}, Landroid/view/View;->getWidth()I
@@ -325,12 +325,12 @@
     iget v2, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->originalCapturedViewLeft:I
 
     .restart local v2    # "max":I
-    goto :goto_1
+    goto :goto_51
 
     .line 347
     .end local v1    # "min":I
     .end local v2    # "max":I
-    :cond_4
+    :cond_43
     iget v1, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->originalCapturedViewLeft:I
 
     invoke-virtual {p1}, Landroid/view/View;->getWidth()I
@@ -351,7 +351,7 @@
 
     .line 351
     .restart local v2    # "max":I
-    :goto_1
+    :goto_51
     invoke-static {v1, p2, v2}, Lcom/google/android/material/behavior/SwipeDismissBehavior;->clamp(III)I
 
     move-result v3
@@ -360,7 +360,7 @@
 .end method
 
 .method public clampViewPositionVertical(Landroid/view/View;II)I
-    .locals 1
+    .registers 5
     .param p1, "child"    # Landroid/view/View;
     .param p2, "top"    # I
     .param p3, "dy"    # I
@@ -375,7 +375,7 @@
 .end method
 
 .method public getViewHorizontalDragRange(Landroid/view/View;)I
-    .locals 1
+    .registers 3
     .param p1, "child"    # Landroid/view/View;
 
     .line 320
@@ -388,7 +388,7 @@
 .end method
 
 .method public onViewCaptured(Landroid/view/View;I)V
-    .locals 2
+    .registers 5
     .param p1, "capturedChild"    # Landroid/view/View;
     .param p2, "activePointerId"    # I
 
@@ -410,7 +410,7 @@
 
     .line 253
     .local v0, "parent":Landroid/view/ViewParent;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
     .line 254
     const/4 v1, 0x1
@@ -418,12 +418,12 @@
     invoke-interface {v0, v1}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
 
     .line 256
-    :cond_0
+    :cond_12
     return-void
 .end method
 
 .method public onViewDragStateChanged(I)V
-    .locals 1
+    .registers 3
     .param p1, "state"    # I
 
     .line 260
@@ -437,7 +437,7 @@
 .end method
 
 .method public onViewPositionChanged(Landroid/view/View;IIII)V
-    .locals 6
+    .registers 12
     .param p1, "child"    # Landroid/view/View;
     .param p2, "left"    # I
     .param p3, "top"    # I
@@ -494,30 +494,30 @@
 
     const/high16 v3, 0x3f800000    # 1.0f
 
-    if-gtz v2, :cond_0
+    if-gtz v2, :cond_27
 
     .line 367
     invoke-virtual {p1, v3}, Landroid/view/View;->setAlpha(F)V
 
-    goto :goto_0
+    goto :goto_3f
 
     .line 368
-    :cond_0
+    :cond_27
     int-to-float v2, p2
 
     cmpl-float v2, v2, v1
 
     const/4 v4, 0x0
 
-    if-ltz v2, :cond_1
+    if-ltz v2, :cond_31
 
     .line 369
     invoke-virtual {p1, v4}, Landroid/view/View;->setAlpha(F)V
 
-    goto :goto_0
+    goto :goto_3f
 
     .line 372
-    :cond_1
+    :cond_31
     int-to-float v2, p2
 
     invoke-static {v0, v1, v2}, Lcom/google/android/material/behavior/SwipeDismissBehavior;->fraction(FFF)F
@@ -536,12 +536,12 @@
 
     .line 375
     .end local v2    # "distance":F
-    :goto_0
+    :goto_3f
     return-void
 .end method
 
 .method public onViewReleased(Landroid/view/View;FF)V
-    .locals 5
+    .registers 9
     .param p1, "child"    # Landroid/view/View;
     .param p2, "xvel"    # F
     .param p3, "yvel"    # F
@@ -567,7 +567,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_20
 
     .line 275
     nop
@@ -579,34 +579,34 @@
 
     iget v3, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->originalCapturedViewLeft:I
 
-    if-ge v2, v3, :cond_0
+    if-ge v2, v3, :cond_1b
 
     iget v2, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->originalCapturedViewLeft:I
 
     sub-int/2addr v2, v0
 
-    goto :goto_0
+    goto :goto_1e
 
-    :cond_0
+    :cond_1b
     iget v2, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->originalCapturedViewLeft:I
 
     add-int/2addr v2, v0
 
     .line 279
     .local v2, "targetLeft":I
-    :goto_0
+    :goto_1e
     const/4 v1, 0x1
 
-    goto :goto_1
+    goto :goto_22
 
     .line 282
     .end local v2    # "targetLeft":I
-    :cond_1
+    :cond_20
     iget v2, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->originalCapturedViewLeft:I
 
     .line 285
     .restart local v2    # "targetLeft":I
-    :goto_1
+    :goto_22
     iget-object v3, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->this$0:Lcom/google/android/material/behavior/SwipeDismissBehavior;
 
     iget-object v3, v3, Lcom/google/android/material/behavior/SwipeDismissBehavior;->viewDragHelper:Landroidx/customview/widget/ViewDragHelper;
@@ -619,7 +619,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_3b
 
     .line 286
     new-instance v3, Lcom/google/android/material/behavior/SwipeDismissBehavior$SettleRunnable;
@@ -630,24 +630,24 @@
 
     invoke-static {p1, v3}, Landroidx/core/view/ViewCompat;->postOnAnimation(Landroid/view/View;Ljava/lang/Runnable;)V
 
-    goto :goto_2
+    goto :goto_42
 
     .line 287
-    :cond_2
-    if-eqz v1, :cond_3
+    :cond_3b
+    if-eqz v1, :cond_42
 
     iget-object v3, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->this$0:Lcom/google/android/material/behavior/SwipeDismissBehavior;
 
     invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     .line 290
-    :cond_3
-    :goto_2
+    :cond_42
+    :goto_42
     return-void
 .end method
 
 .method public tryCaptureView(Landroid/view/View;I)Z
-    .locals 2
+    .registers 5
     .param p1, "child"    # Landroid/view/View;
     .param p2, "pointerId"    # I
 
@@ -657,13 +657,13 @@
 
     const/4 v1, -0x1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_9
 
     iget v0, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->activePointerId:I
 
-    if-ne v0, p2, :cond_1
+    if-ne v0, p2, :cond_13
 
-    :cond_0
+    :cond_9
     iget-object v0, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior$1;->this$0:Lcom/google/android/material/behavior/SwipeDismissBehavior;
 
     .line 242
@@ -671,16 +671,16 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_13
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_14
 
-    :cond_1
+    :cond_13
     const/4 v0, 0x0
 
     .line 241
-    :goto_0
+    :goto_14
     return v0
 .end method

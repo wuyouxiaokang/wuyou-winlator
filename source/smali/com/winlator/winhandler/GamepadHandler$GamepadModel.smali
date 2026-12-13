@@ -24,7 +24,7 @@
 
 # direct methods
 .method public constructor <init>(Ljava/lang/String;SS)V
-    .locals 0
+    .registers 4
     .param p1, "name"    # Ljava/lang/String;
     .param p2, "vendorId"    # S
     .param p3, "productId"    # S
@@ -48,7 +48,7 @@
 
 # virtual methods
 .method public identifier()Ljava/lang/String;
-    .locals 3
+    .registers 4
 
     .line 57
     sget-object v0, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
@@ -79,7 +79,7 @@
 .end method
 
 .method public toString()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 63
     iget-object v0, p0, Lcom/winlator/winhandler/GamepadHandler$GamepadModel;->name:Ljava/lang/String;

@@ -43,7 +43,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 149
     new-instance v0, Lcom/google/android/material/datepicker/CalendarConstraints$1;
@@ -56,7 +56,7 @@
 .end method
 
 .method private constructor <init>(Lcom/google/android/material/datepicker/Month;Lcom/google/android/material/datepicker/Month;Lcom/google/android/material/datepicker/CalendarConstraints$DateValidator;Lcom/google/android/material/datepicker/Month;)V
-    .locals 2
+    .registers 7
     .param p1, "start"    # Lcom/google/android/material/datepicker/Month;
     .param p2, "end"    # Lcom/google/android/material/datepicker/Month;
     .param p3, "validator"    # Lcom/google/android/material/datepicker/CalendarConstraints$DateValidator;
@@ -78,19 +78,19 @@
     iput-object p3, p0, Lcom/google/android/material/datepicker/CalendarConstraints;->validator:Lcom/google/android/material/datepicker/CalendarConstraints$DateValidator;
 
     .line 65
-    if-eqz p4, :cond_0
+    if-eqz p4, :cond_13
 
     invoke-virtual {p1, p4}, Lcom/google/android/material/datepicker/Month;->compareTo(Lcom/google/android/material/datepicker/Month;)I
 
     move-result v0
 
-    if-gtz v0, :cond_1
+    if-gtz v0, :cond_14
 
-    :cond_0
-    goto :goto_0
+    :cond_13
+    goto :goto_1c
 
     .line 66
-    :cond_1
+    :cond_14
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "start Month cannot be after current Month"
@@ -100,20 +100,20 @@
     throw v0
 
     .line 68
-    :goto_0
-    if-eqz p4, :cond_2
+    :goto_1c
+    if-eqz p4, :cond_24
 
     invoke-virtual {p4, p2}, Lcom/google/android/material/datepicker/Month;->compareTo(Lcom/google/android/material/datepicker/Month;)I
 
     move-result v0
 
-    if-gtz v0, :cond_3
+    if-gtz v0, :cond_25
 
-    :cond_2
-    goto :goto_1
+    :cond_24
+    goto :goto_2d
 
     .line 69
-    :cond_3
+    :cond_25
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "current Month cannot be after end Month"
@@ -123,7 +123,7 @@
     throw v0
 
     .line 71
-    :goto_1
+    :goto_2d
     invoke-virtual {p1, p2}, Lcom/google/android/material/datepicker/Month;->monthsUntil(Lcom/google/android/material/datepicker/Month;)I
 
     move-result v0
@@ -148,7 +148,7 @@
 .end method
 
 .method synthetic constructor <init>(Lcom/google/android/material/datepicker/Month;Lcom/google/android/material/datepicker/Month;Lcom/google/android/material/datepicker/CalendarConstraints$DateValidator;Lcom/google/android/material/datepicker/Month;Lcom/google/android/material/datepicker/CalendarConstraints$1;)V
-    .locals 0
+    .registers 6
     .param p1, "x0"    # Lcom/google/android/material/datepicker/Month;
     .param p2, "x1"    # Lcom/google/android/material/datepicker/Month;
     .param p3, "x2"    # Lcom/google/android/material/datepicker/CalendarConstraints$DateValidator;
@@ -162,7 +162,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/google/android/material/datepicker/CalendarConstraints;)Lcom/google/android/material/datepicker/Month;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/datepicker/CalendarConstraints;
 
     .line 33
@@ -172,7 +172,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/google/android/material/datepicker/CalendarConstraints;)Lcom/google/android/material/datepicker/Month;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/datepicker/CalendarConstraints;
 
     .line 33
@@ -182,7 +182,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/google/android/material/datepicker/CalendarConstraints;)Lcom/google/android/material/datepicker/Month;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/datepicker/CalendarConstraints;
 
     .line 33
@@ -192,7 +192,7 @@
 .end method
 
 .method static synthetic access$400(Lcom/google/android/material/datepicker/CalendarConstraints;)Lcom/google/android/material/datepicker/CalendarConstraints$DateValidator;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/datepicker/CalendarConstraints;
 
     .line 33
@@ -204,7 +204,7 @@
 
 # virtual methods
 .method public describeContents()I
-    .locals 1
+    .registers 2
 
     .line 170
     const/4 v0, 0x0
@@ -213,30 +213,30 @@
 .end method
 
 .method public equals(Ljava/lang/Object;)Z
-    .locals 5
+    .registers 7
     .param p1, "o"    # Ljava/lang/Object;
 
     .line 127
     const/4 v0, 0x1
 
-    if-ne p0, p1, :cond_0
+    if-ne p0, p1, :cond_4
 
     .line 128
     return v0
 
     .line 130
-    :cond_0
+    :cond_4
     instance-of v1, p1, Lcom/google/android/material/datepicker/CalendarConstraints;
 
     const/4 v2, 0x0
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_a
 
     .line 131
     return v2
 
     .line 133
-    :cond_1
+    :cond_a
     move-object v1, p1
 
     check-cast v1, Lcom/google/android/material/datepicker/CalendarConstraints;
@@ -253,7 +253,7 @@
 
     nop
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_39
 
     iget-object v3, p0, Lcom/google/android/material/datepicker/CalendarConstraints;->end:Lcom/google/android/material/datepicker/Month;
 
@@ -266,7 +266,7 @@
 
     nop
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_39
 
     iget-object v3, p0, Lcom/google/android/material/datepicker/CalendarConstraints;->openAt:Lcom/google/android/material/datepicker/Month;
 
@@ -279,7 +279,7 @@
 
     nop
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_39
 
     iget-object v3, p0, Lcom/google/android/material/datepicker/CalendarConstraints;->validator:Lcom/google/android/material/datepicker/CalendarConstraints$DateValidator;
 
@@ -290,20 +290,20 @@
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_39
 
-    goto :goto_0
+    goto :goto_3a
 
-    :cond_2
+    :cond_39
     move v0, v2
 
     .line 134
-    :goto_0
+    :goto_3a
     return v0
 .end method
 
 .method public getDateValidator()Lcom/google/android/material/datepicker/CalendarConstraints$DateValidator;
-    .locals 1
+    .registers 2
 
     .line 83
     iget-object v0, p0, Lcom/google/android/material/datepicker/CalendarConstraints;->validator:Lcom/google/android/material/datepicker/CalendarConstraints$DateValidator;
@@ -312,7 +312,7 @@
 .end method
 
 .method getEnd()Lcom/google/android/material/datepicker/Month;
-    .locals 1
+    .registers 2
 
     .line 95
     iget-object v0, p0, Lcom/google/android/material/datepicker/CalendarConstraints;->end:Lcom/google/android/material/datepicker/Month;
@@ -321,7 +321,7 @@
 .end method
 
 .method getMonthSpan()I
-    .locals 1
+    .registers 2
 
     .line 114
     iget v0, p0, Lcom/google/android/material/datepicker/CalendarConstraints;->monthSpan:I
@@ -330,7 +330,7 @@
 .end method
 
 .method getOpenAt()Lcom/google/android/material/datepicker/Month;
-    .locals 1
+    .registers 2
 
     .line 101
     iget-object v0, p0, Lcom/google/android/material/datepicker/CalendarConstraints;->openAt:Lcom/google/android/material/datepicker/Month;
@@ -339,7 +339,7 @@
 .end method
 
 .method getStart()Lcom/google/android/material/datepicker/Month;
-    .locals 1
+    .registers 2
 
     .line 89
     iget-object v0, p0, Lcom/google/android/material/datepicker/CalendarConstraints;->start:Lcom/google/android/material/datepicker/Month;
@@ -348,7 +348,7 @@
 .end method
 
 .method getYearSpan()I
-    .locals 1
+    .registers 2
 
     .line 122
     iget v0, p0, Lcom/google/android/material/datepicker/CalendarConstraints;->yearSpan:I
@@ -357,7 +357,7 @@
 .end method
 
 .method public hashCode()I
-    .locals 4
+    .registers 5
 
     .line 142
     iget-object v0, p0, Lcom/google/android/material/datepicker/CalendarConstraints;->start:Lcom/google/android/material/datepicker/Month;
@@ -382,7 +382,7 @@
 .end method
 
 .method public writeToParcel(Landroid/os/Parcel;I)V
-    .locals 2
+    .registers 5
     .param p1, "dest"    # Landroid/os/Parcel;
     .param p2, "flags"    # I
 

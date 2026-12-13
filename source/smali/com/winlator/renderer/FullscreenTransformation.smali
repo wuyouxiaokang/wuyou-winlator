@@ -17,7 +17,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/Window;)V
-    .locals 0
+    .registers 2
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 13
@@ -33,7 +33,7 @@
 
 # virtual methods
 .method public transformPointerCoords(SS)[S
-    .locals 9
+    .registers 12
     .param p1, "x"    # S
     .param p2, "y"    # S
 
@@ -148,7 +148,7 @@
 .end method
 
 .method public update(Lcom/winlator/xserver/ScreenInfo;SS)V
-    .locals 4
+    .registers 8
     .param p1, "screenInfo"    # Lcom/winlator/xserver/ScreenInfo;
     .param p2, "originWidth"    # S
     .param p3, "originHeight"    # S

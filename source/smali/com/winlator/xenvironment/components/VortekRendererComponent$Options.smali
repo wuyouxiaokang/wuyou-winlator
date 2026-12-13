@@ -30,7 +30,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 2
+    .registers 3
 
     .line 39
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -65,24 +65,24 @@
 .end method
 
 .method public static fromKeyValueSet(Landroid/content/Context;Lcom/winlator/core/KeyValueSet;)Lcom/winlator/xenvironment/components/VortekRendererComponent$Options;
-    .locals 7
+    .registers 9
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "config"    # Lcom/winlator/core/KeyValueSet;
 
     .line 48
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_8
 
     invoke-virtual {p1}, Lcom/winlator/core/KeyValueSet;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_9
 
-    :cond_0
-    goto :goto_0
+    :cond_8
+    goto :goto_82
 
     .line 50
-    :cond_1
+    :cond_9
     new-instance v0, Lcom/winlator/xenvironment/components/VortekRendererComponent$Options;
 
     invoke-direct {v0}, Lcom/winlator/xenvironment/components/VortekRendererComponent$Options;-><init>()V
@@ -103,13 +103,13 @@
 
     move-result v3
 
-    if-nez v3, :cond_2
+    if-nez v3, :cond_2a
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-nez v2, :cond_2
+    if-nez v2, :cond_2a
 
     .line 53
     const-string v2, "\\|"
@@ -121,7 +121,7 @@
     iput-object v2, v0, Lcom/winlator/xenvironment/components/VortekRendererComponent$Options;->exposedDeviceExtensions:[Ljava/lang/String;
 
     .line 56
-    :cond_2
+    :cond_2a
     const-string v2, "vkMaxVersion"
 
     sget-object v3, Lcom/winlator/contentdialog/VortekConfigDialog;->DEFAULT_VK_MAX_VERSION:Ljava/lang/String;
@@ -138,7 +138,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_3
+    if-nez v3, :cond_56
 
     .line 58
     const-string v3, "\\."
@@ -175,7 +175,7 @@
 
     .line 62
     .end local v3    # "parts":[Ljava/lang/String;
-    :cond_3
+    :cond_56
     const-string v3, "maxDeviceMemory"
 
     invoke-virtual {p1, v3}, Lcom/winlator/core/KeyValueSet;->getInt(Ljava/lang/String;)I
@@ -235,7 +235,7 @@
     .end local v1    # "exposedDeviceExtensions":Ljava/lang/String;
     .end local v2    # "vkMaxVersion":Ljava/lang/String;
     .end local v3    # "adrenotoolsDriver":Ljava/lang/String;
-    :goto_0
+    :goto_82
     new-instance v0, Lcom/winlator/xenvironment/components/VortekRendererComponent$Options;
 
     invoke-direct {v0}, Lcom/winlator/xenvironment/components/VortekRendererComponent$Options;-><init>()V

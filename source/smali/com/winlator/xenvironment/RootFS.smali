@@ -11,7 +11,7 @@
 
 # direct methods
 .method private constructor <init>(Ljava/io/File;)V
-    .locals 1
+    .registers 3
     .param p1, "rootDir"    # Ljava/io/File;
 
     .line 22
@@ -30,7 +30,7 @@
 .end method
 
 .method public static find(Landroid/content/Context;)Lcom/winlator/xenvironment/RootFS;
-    .locals 4
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
 
     .line 27
@@ -62,12 +62,12 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1f
 
     invoke-virtual {v0, v1}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
 
     .line 30
-    :cond_0
+    :cond_1f
     new-instance v2, Lcom/winlator/xenvironment/RootFS;
 
     invoke-direct {v2, v1}, Lcom/winlator/xenvironment/RootFS;-><init>(Ljava/io/File;)V
@@ -76,7 +76,7 @@
 .end method
 
 .method public static getDosUserCachePath()Ljava/lang/String;
-    .locals 4
+    .registers 4
 
     .line 97
     new-instance v0, Ljava/lang/StringBuilder;
@@ -107,7 +107,7 @@
 .end method
 
 .method public static getDosUserConfigPath()Ljava/lang/String;
-    .locals 4
+    .registers 4
 
     .line 101
     new-instance v0, Ljava/lang/StringBuilder;
@@ -138,7 +138,7 @@
 .end method
 
 .method private getImageInfoDir()Ljava/io/File;
-    .locals 3
+    .registers 4
 
     .line 71
     new-instance v0, Ljava/io/File;
@@ -155,7 +155,7 @@
 
 # virtual methods
 .method public createRFSVersionFile(I)V
-    .locals 2
+    .registers 4
     .param p1, "version"    # I
 
     .line 51
@@ -172,7 +172,7 @@
 
     .line 54
     .local v0, "file":Ljava/io/File;
-    :try_start_0
+    :try_start_b
     invoke-virtual {v0}, Ljava/io/File;->createNewFile()Z
 
     .line 55
@@ -181,14 +181,14 @@
     move-result-object v1
 
     invoke-static {v0, v1}, Lcom/winlator/core/FileUtils;->writeString(Ljava/io/File;Ljava/lang/String;)Z
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_15
+    .catch Ljava/io/IOException; {:try_start_b .. :try_end_15} :catch_16
 
     .line 59
-    goto :goto_0
+    goto :goto_1a
 
     .line 57
-    :catch_0
+    :catch_16
     move-exception v1
 
     .line 58
@@ -197,12 +197,12 @@
 
     .line 60
     .end local v1    # "e":Ljava/io/IOException;
-    :goto_0
+    :goto_1a
     return-void
 .end method
 
 .method public getInstalledWineDir()Ljava/io/File;
-    .locals 3
+    .registers 4
 
     .line 79
     new-instance v0, Ljava/io/File;
@@ -217,7 +217,7 @@
 .end method
 
 .method public getLibDir()Ljava/io/File;
-    .locals 3
+    .registers 4
 
     .line 87
     new-instance v0, Ljava/io/File;
@@ -232,7 +232,7 @@
 .end method
 
 .method public getRFSVersionFile()Ljava/io/File;
-    .locals 3
+    .registers 4
 
     .line 75
     new-instance v0, Ljava/io/File;
@@ -249,7 +249,7 @@
 .end method
 
 .method public getRootDir()Ljava/io/File;
-    .locals 1
+    .registers 2
 
     .line 34
     iget-object v0, p0, Lcom/winlator/xenvironment/RootFS;->rootDir:Ljava/io/File;
@@ -258,7 +258,7 @@
 .end method
 
 .method public getTmpDir()Ljava/io/File;
-    .locals 3
+    .registers 4
 
     .line 83
     new-instance v0, Ljava/io/File;
@@ -273,7 +273,7 @@
 .end method
 
 .method public getVersion()I
-    .locals 3
+    .registers 4
 
     .line 42
     invoke-virtual {p0}, Lcom/winlator/xenvironment/RootFS;->getRFSVersionFile()Ljava/io/File;
@@ -288,7 +288,7 @@
 
     const/4 v2, 0x0
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_19
 
     invoke-static {v0}, Lcom/winlator/core/FileUtils;->readLines(Ljava/io/File;)Ljava/util/ArrayList;
 
@@ -304,12 +304,12 @@
 
     move-result v2
 
-    :cond_0
+    :cond_19
     return v2
 .end method
 
 .method public getWinePath()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 63
     iget-object v0, p0, Lcom/winlator/xenvironment/RootFS;->winePath:Ljava/lang/String;
@@ -318,7 +318,7 @@
 .end method
 
 .method public isValid()Z
-    .locals 1
+    .registers 2
 
     .line 38
     iget-object v0, p0, Lcom/winlator/xenvironment/RootFS;->rootDir:Ljava/io/File;
@@ -327,7 +327,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     invoke-virtual {p0}, Lcom/winlator/xenvironment/RootFS;->getRFSVersionFile()Ljava/io/File;
 
@@ -337,21 +337,21 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_15
 
-    :cond_0
+    :cond_14
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_15
     return v0
 .end method
 
 .method public setWinePath(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "winePath"    # Ljava/lang/String;
 
     .line 67
@@ -372,7 +372,7 @@
 .end method
 
 .method public toString()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 93
     iget-object v0, p0, Lcom/winlator/xenvironment/RootFS;->rootDir:Ljava/io/File;

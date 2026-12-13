@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$ly98t4Mr7vq-SucdG2UhN2RxBLk(Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicLong;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/contentdialog/FileInfoDialog;->lambda$new$0(Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicLong;)V
@@ -14,7 +14,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$wwwmMTfHLpEGqwpmO5slijZH1sw(Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicLong;Landroid/widget/TextView;Ljava/lang/Long;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-static {p0, p1, p2, p3}, Lcom/winlator/contentdialog/FileInfoDialog;->lambda$new$1(Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicLong;Landroid/widget/TextView;Ljava/lang/Long;)V
@@ -23,7 +23,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Lcom/winlator/container/FileInfo;Lcom/winlator/container/Container;)V
-    .locals 18
+    .registers 22
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "file"    # Lcom/winlator/container/FileInfo;
     .param p3, "container"    # Lcom/winlator/container/Container;
@@ -75,22 +75,22 @@
 
     aget v4, v4, v5
 
-    packed-switch v4, :pswitch_data_0
+    packed-switch v4, :pswitch_data_1c8
 
-    goto :goto_0
+    goto :goto_4c
 
     .line 40
-    :pswitch_0
+    :pswitch_34
     const v4, 0x7f1000bb
 
     invoke-virtual {v1, v4}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 
     move-result-object v3
 
-    goto :goto_0
+    goto :goto_4c
 
     .line 37
-    :pswitch_1
+    :pswitch_3c
     const v4, 0x7f10008d
 
     invoke-virtual {v1, v4}, Landroid/content/Context;->getString(I)Ljava/lang/String;
@@ -98,10 +98,10 @@
     move-result-object v3
 
     .line 38
-    goto :goto_0
+    goto :goto_4c
 
     .line 34
-    :pswitch_2
+    :pswitch_44
     const v4, 0x7f1000b7
 
     invoke-virtual {v1, v4}, Landroid/content/Context;->getString(I)Ljava/lang/String;
@@ -112,7 +112,7 @@
     nop
 
     .line 44
-    :goto_0
+    :goto_4c
     new-instance v4, Ljava/util/ArrayList;
 
     invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
@@ -136,7 +136,7 @@
 
     sget-object v6, Lcom/winlator/container/FileInfo$Type;->DIRECTORY:Lcom/winlator/container/FileInfo$Type;
 
-    if-ne v5, v6, :cond_0
+    if-ne v5, v6, :cond_92
 
     .line 48
     const v5, 0x7f10005a
@@ -178,7 +178,7 @@
     invoke-virtual {v4, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 51
-    :cond_0
+    :cond_92
     iget-object v5, v2, Lcom/winlator/container/FileInfo;->type:Lcom/winlator/container/FileInfo$Type;
 
     sget-object v6, Lcom/winlator/container/FileInfo$Type;->FILE:Lcom/winlator/container/FileInfo$Type;
@@ -187,7 +187,7 @@
 
     const v8, 0x7f100172
 
-    if-ne v5, v6, :cond_1
+    if-ne v5, v6, :cond_b1
 
     .line 52
     invoke-virtual {v1, v8}, Landroid/content/Context;->getString(I)Ljava/lang/String;
@@ -208,10 +208,10 @@
 
     invoke-virtual {v4, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    goto :goto_1
+    goto :goto_bc
 
     .line 54
-    :cond_1
+    :cond_b1
     invoke-virtual {v1, v8}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 
     move-result-object v5
@@ -223,12 +223,12 @@
     invoke-virtual {v4, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 56
-    :goto_1
+    :goto_bc
     iget-object v5, v2, Lcom/winlator/container/FileInfo;->type:Lcom/winlator/container/FileInfo$Type;
 
     sget-object v6, Lcom/winlator/container/FileInfo$Type;->DRIVE:Lcom/winlator/container/FileInfo$Type;
 
-    if-eq v5, v6, :cond_2
+    if-eq v5, v6, :cond_dd
 
     .line 57
     const v5, 0x7f1000e1
@@ -255,14 +255,14 @@
 
     invoke-virtual {v4, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    goto :goto_2
+    goto :goto_df
 
     .line 56
-    :cond_2
+    :cond_dd
     move-object/from16 v8, p3
 
     .line 60
-    :goto_2
+    :goto_df
     new-instance v5, Ljava/util/Date;
 
     invoke-virtual/range {p2 .. p2}, Lcom/winlator/container/FileInfo;->toFile()Ljava/io/File;
@@ -351,12 +351,12 @@
 
     move-result-object v12
 
-    :goto_3
+    :goto_12c
     invoke-interface {v12}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v13
 
-    if-eqz v13, :cond_4
+    if-eqz v13, :cond_1c7
 
     invoke-interface {v12}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -462,7 +462,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_1b1
 
     .line 92
     new-instance v1, Ljava/util/concurrent/atomic/AtomicLong;
@@ -495,7 +495,7 @@
 
     invoke-static {v3, v4}, Lcom/winlator/core/FileUtils;->getSizeAsync(Ljava/io/File;Lcom/winlator/core/Callback;)V
 
-    goto :goto_4
+    goto :goto_1b5
 
     .line 91
     .end local v1    # "lastTime":Ljava/util/concurrent/atomic/AtomicLong;
@@ -504,7 +504,7 @@
     .end local v17    # "lines":Ljava/util/ArrayList;, "Ljava/util/ArrayList<[Ljava/lang/String;>;"
     .restart local v3    # "formattedType":Ljava/lang/String;
     .restart local v4    # "lines":Ljava/util/ArrayList;, "Ljava/util/ArrayList<[Ljava/lang/String;>;"
-    :cond_3
+    :cond_1b1
     move-object/from16 v16, v3
 
     move-object/from16 v17, v4
@@ -514,7 +514,7 @@
     .end local v4    # "lines":Ljava/util/ArrayList;, "Ljava/util/ArrayList<[Ljava/lang/String;>;"
     .restart local v16    # "formattedType":Ljava/lang/String;
     .restart local v17    # "lines":Ljava/util/ArrayList;, "Ljava/util/ArrayList<[Ljava/lang/String;>;"
-    :goto_4
+    :goto_1b5
     invoke-virtual {v14, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
     .line 108
@@ -535,26 +535,26 @@
 
     move-object/from16 v4, v17
 
-    goto/16 :goto_3
+    goto/16 :goto_12c
 
     .line 110
     .end local v16    # "formattedType":Ljava/lang/String;
     .end local v17    # "lines":Ljava/util/ArrayList;, "Ljava/util/ArrayList<[Ljava/lang/String;>;"
     .restart local v3    # "formattedType":Ljava/lang/String;
     .restart local v4    # "lines":Ljava/util/ArrayList;, "Ljava/util/ArrayList<[Ljava/lang/String;>;"
-    :cond_4
+    :cond_1c7
     return-void
 
-    :pswitch_data_0
+    :pswitch_data_1c8
     .packed-switch 0x1
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_44
+        :pswitch_3c
+        :pswitch_34
     .end packed-switch
 .end method
 
 .method private static synthetic lambda$new$0(Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicLong;)V
-    .locals 2
+    .registers 4
     .param p0, "tvValue"    # Landroid/widget/TextView;
     .param p1, "totalSize"    # Ljava/util/concurrent/atomic/AtomicLong;
 
@@ -573,7 +573,7 @@
 .end method
 
 .method private static synthetic lambda$new$1(Ljava/util/concurrent/atomic/AtomicLong;Ljava/util/concurrent/atomic/AtomicLong;Landroid/widget/TextView;Ljava/lang/Long;)V
-    .locals 7
+    .registers 11
     .param p0, "totalSize"    # Ljava/util/concurrent/atomic/AtomicLong;
     .param p1, "lastTime"    # Ljava/util/concurrent/atomic/AtomicLong;
     .param p2, "tvValue"    # Landroid/widget/TextView;
@@ -611,14 +611,14 @@
 
     cmp-long v3, v3, v5
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_20
 
     const/16 v3, 0x1e
 
-    if-le v2, v3, :cond_1
+    if-le v2, v3, :cond_2b
 
     .line 100
-    :cond_0
+    :cond_20
     new-instance v3, Lcom/winlator/contentdialog/FileInfoDialog$$ExternalSyntheticLambda1;
 
     invoke-direct {v3, p2, p0}, Lcom/winlator/contentdialog/FileInfoDialog$$ExternalSyntheticLambda1;-><init>(Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicLong;)V
@@ -629,6 +629,6 @@
     invoke-virtual {p1, v0, v1}, Ljava/util/concurrent/atomic/AtomicLong;->set(J)V
 
     .line 103
-    :cond_1
+    :cond_2b
     return-void
 .end method

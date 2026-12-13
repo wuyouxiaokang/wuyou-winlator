@@ -13,7 +13,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$5zRit5YTJVDXzpjhv1UdgZogXGE(Landroid/content/Context;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-static {p0}, Lcom/winlator/contentdialog/ShortcutSettingsDialog;->lambda$createContentView$6(Landroid/content/Context;)V
@@ -22,7 +22,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$EqmOfGTBk-NNPM_4sdLzIbuj3WE(Lcom/winlator/contentdialog/ShortcutSettingsDialog;Landroid/widget/EditText;Lcom/winlator/container/GraphicsDriverPicker;Lcom/winlator/container/DXWrapperPicker;Landroid/view/View;Landroid/widget/Spinner;Landroid/widget/EditText;Landroid/widget/CheckBox;Lcom/winlator/widget/EnvVarsView;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Ljava/lang/String;Landroid/content/Context;)V
-    .locals 0
+    .registers 14
 
     .line 0
     invoke-direct/range {p0 .. p13}, Lcom/winlator/contentdialog/ShortcutSettingsDialog;->lambda$createContentView$7(Landroid/widget/EditText;Lcom/winlator/container/GraphicsDriverPicker;Lcom/winlator/container/DXWrapperPicker;Landroid/view/View;Landroid/widget/Spinner;Landroid/widget/EditText;Landroid/widget/CheckBox;Lcom/winlator/widget/EnvVarsView;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Ljava/lang/String;Landroid/content/Context;)V
@@ -31,7 +31,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$JIT9A2JyXSw29uafRTej4Sf9fMM(Lcom/winlator/contentdialog/ShortcutSettingsDialog;Landroid/content/Context;Landroid/widget/EditText;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/contentdialog/ShortcutSettingsDialog;->lambda$createContentView$3(Landroid/content/Context;Landroid/widget/EditText;Landroid/view/View;)V
@@ -40,7 +40,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$M93oDyUPJV7j3MgacnxjNyRtfhQ(Landroid/view/View;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-static {p0}, Lcom/winlator/contentdialog/ShortcutSettingsDialog;->lambda$createContentView$1(Landroid/view/View;)V
@@ -49,7 +49,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$NsL7tGT-xfVIQE8Rq4iZhsogt7Q(Landroid/widget/EditText;Landroid/view/MenuItem;)Z
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/contentdialog/ShortcutSettingsDialog;->lambda$createContentView$2(Landroid/widget/EditText;Landroid/view/MenuItem;)Z
@@ -60,7 +60,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$PzThZ3vxludwoNagqR-J1RGYG74(Landroid/content/Context;Landroid/view/View;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/contentdialog/ShortcutSettingsDialog;->lambda$createContentView$0(Landroid/content/Context;Landroid/view/View;)V
@@ -69,7 +69,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$UG73UOy-kBaZ1GvsvroK0Ura37o(Landroid/widget/EditText;Landroid/view/MenuItem;)Z
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/contentdialog/ShortcutSettingsDialog;->lambda$createContentView$4(Landroid/widget/EditText;Landroid/view/MenuItem;)Z
@@ -80,7 +80,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$XhEPNS41lLYYA_GrBKR2btcFnuU(Landroid/content/Context;Landroid/widget/EditText;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/contentdialog/ShortcutSettingsDialog;->lambda$createContentView$5(Landroid/content/Context;Landroid/widget/EditText;Landroid/view/View;)V
@@ -89,7 +89,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$nfWoB3AWViFDXfIMLYOIxEE238I(Landroid/content/Context;Lcom/winlator/widget/EnvVarsView;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/contentdialog/ShortcutSettingsDialog;->lambda$createEnvVarsTab$8(Landroid/content/Context;Lcom/winlator/widget/EnvVarsView;Landroid/view/View;)V
@@ -98,7 +98,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/ShortcutsFragment;Lcom/winlator/container/Shortcut;)V
-    .locals 2
+    .registers 5
     .param p1, "fragment"    # Lcom/winlator/ShortcutsFragment;
     .param p2, "shortcut"    # Lcom/winlator/container/Shortcut;
 
@@ -135,7 +135,7 @@
 .end method
 
 .method private createContentView()V
-    .locals 33
+    .registers 34
 
     .line 52
     move-object/from16 v15, p0
@@ -710,7 +710,7 @@
 .end method
 
 .method private createEnvVarsTab()Lcom/winlator/widget/EnvVarsView;
-    .locals 6
+    .registers 7
 
     .line 192
     invoke-virtual {p0}, Lcom/winlator/contentdialog/ContentDialog;->getContentView()Landroid/view/View;
@@ -767,7 +767,7 @@
 .end method
 
 .method private static synthetic lambda$createContentView$0(Landroid/content/Context;Landroid/view/View;)V
-    .locals 1
+    .registers 3
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "v"    # Landroid/view/View;
 
@@ -780,7 +780,7 @@
 .end method
 
 .method private static synthetic lambda$createContentView$1(Landroid/view/View;)V
-    .locals 1
+    .registers 2
     .param p0, "v"    # Landroid/view/View;
 
     .line 80
@@ -794,7 +794,7 @@
 .end method
 
 .method private static synthetic lambda$createContentView$2(Landroid/widget/EditText;Landroid/view/MenuItem;)Z
-    .locals 1
+    .registers 3
     .param p0, "etName"    # Landroid/widget/EditText;
     .param p1, "menuItem"    # Landroid/view/MenuItem;
 
@@ -816,7 +816,7 @@
 .end method
 
 .method private synthetic lambda$createContentView$3(Landroid/content/Context;Landroid/widget/EditText;Landroid/view/View;)V
-    .locals 6
+    .registers 10
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "etName"    # Landroid/widget/EditText;
     .param p3, "v"    # Landroid/view/View;
@@ -838,7 +838,7 @@
 
     .line 102
     .local v1, "linkInfo":Lcom/winlator/win32/MSLink$LinkInfo;
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1d
 
     new-instance v2, Ljava/io/File;
 
@@ -857,20 +857,20 @@
     move-object v0, v2
 
     .line 103
-    :cond_0
-    if-nez v0, :cond_1
+    :cond_1d
+    if-nez v0, :cond_20
 
     return-void
 
     .line 105
-    :cond_1
+    :cond_20
     invoke-static {v0}, Lcom/winlator/win32/PEParser;->getFileVersionInfo(Ljava/io/File;)Lcom/winlator/win32/PEParser$FileVersionInfo;
 
     move-result-object v2
 
     .line 106
     .local v2, "fileVersionInfo":Lcom/winlator/win32/PEParser$FileVersionInfo;
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_58
 
     iget-object v3, v2, Lcom/winlator/win32/PEParser$FileVersionInfo;->FileDescription:Ljava/lang/String;
 
@@ -878,7 +878,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_2
+    if-nez v3, :cond_58
 
     iget-object v3, v2, Lcom/winlator/win32/PEParser$FileVersionInfo;->OriginalFilename:Ljava/lang/String;
 
@@ -887,7 +887,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_2
+    if-nez v3, :cond_58
 
     .line 108
     new-instance v3, Landroid/widget/PopupMenu;
@@ -928,12 +928,12 @@
     .line 118
     .end local v3    # "popupMenu":Landroid/widget/PopupMenu;
     .end local v4    # "menu":Landroid/view/Menu;
-    :cond_2
+    :cond_58
     return-void
 .end method
 
 .method private static synthetic lambda$createContentView$4(Landroid/widget/EditText;Landroid/view/MenuItem;)Z
-    .locals 4
+    .registers 6
     .param p0, "etExecArgs"    # Landroid/widget/EditText;
     .param p1, "menuItem"    # Landroid/view/MenuItem;
 
@@ -962,13 +962,13 @@
 
     move-result v2
 
-    if-nez v2, :cond_1
+    if-nez v2, :cond_35
 
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_31
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -986,23 +986,23 @@
 
     move-result-object v2
 
-    goto :goto_0
+    goto :goto_32
 
-    :cond_0
+    :cond_31
     move-object v2, v0
 
-    :goto_0
+    :goto_32
     invoke-virtual {p0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 127
-    :cond_1
+    :cond_35
     const/4 v2, 0x1
 
     return v2
 .end method
 
 .method private static synthetic lambda$createContentView$5(Landroid/content/Context;Landroid/widget/EditText;Landroid/view/View;)V
-    .locals 2
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "etExecArgs"    # Landroid/widget/EditText;
     .param p2, "v"    # Landroid/view/View;
@@ -1033,7 +1033,7 @@
 .end method
 
 .method private static synthetic lambda$createContentView$6(Landroid/content/Context;)V
-    .locals 0
+    .registers 1
     .param p0, "context"    # Landroid/content/Context;
 
     .line 173
@@ -1043,7 +1043,7 @@
 .end method
 
 .method private synthetic lambda$createContentView$7(Landroid/widget/EditText;Lcom/winlator/container/GraphicsDriverPicker;Lcom/winlator/container/DXWrapperPicker;Landroid/view/View;Landroid/widget/Spinner;Landroid/widget/EditText;Landroid/widget/CheckBox;Lcom/winlator/widget/EnvVarsView;Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/Spinner;Ljava/lang/String;Landroid/content/Context;)V
-    .locals 22
+    .registers 36
     .param p1, "etName"    # Landroid/widget/EditText;
     .param p2, "graphicsDriverPicker"    # Lcom/winlator/container/GraphicsDriverPicker;
     .param p3, "dxwrapperPicker"    # Lcom/winlator/container/DXWrapperPicker;
@@ -1147,16 +1147,16 @@
 
     move-result v12
 
-    if-nez v12, :cond_0
+    if-nez v12, :cond_4a
 
     move-object v12, v10
 
-    goto :goto_0
+    goto :goto_4b
 
-    :cond_0
+    :cond_4a
     const/4 v12, 0x0
 
-    :goto_0
+    :goto_4b
     const-string v14, "execArgs"
 
     invoke-virtual {v11, v14, v12}, Lcom/winlator/container/Shortcut;->putExtra(Ljava/lang/String;Ljava/lang/String;)V
@@ -1176,16 +1176,16 @@
 
     move-result v12
 
-    if-nez v12, :cond_1
+    if-nez v12, :cond_62
 
     move-object v12, v9
 
-    goto :goto_1
+    goto :goto_63
 
-    :cond_1
+    :cond_62
     const/4 v12, 0x0
 
-    :goto_1
+    :goto_63
     const-string v14, "screenSize"
 
     invoke-virtual {v11, v14, v12}, Lcom/winlator/container/Shortcut;->putExtra(Ljava/lang/String;Ljava/lang/String;)V
@@ -1205,16 +1205,16 @@
 
     move-result v12
 
-    if-nez v12, :cond_2
+    if-nez v12, :cond_7a
 
     move-object v12, v3
 
-    goto :goto_2
+    goto :goto_7b
 
-    :cond_2
+    :cond_7a
     const/4 v12, 0x0
 
-    :goto_2
+    :goto_7b
     const-string v14, "graphicsDriver"
 
     invoke-virtual {v11, v14, v12}, Lcom/winlator/container/Shortcut;->putExtra(Ljava/lang/String;Ljava/lang/String;)V
@@ -1234,16 +1234,16 @@
 
     move-result v12
 
-    if-nez v12, :cond_3
+    if-nez v12, :cond_92
 
     move-object v12, v4
 
-    goto :goto_3
+    goto :goto_93
 
-    :cond_3
+    :cond_92
     const/4 v12, 0x0
 
-    :goto_3
+    :goto_93
     const-string v14, "dxwrapper"
 
     invoke-virtual {v11, v14, v12}, Lcom/winlator/container/Shortcut;->putExtra(Ljava/lang/String;Ljava/lang/String;)V
@@ -1263,16 +1263,16 @@
 
     move-result v12
 
-    if-nez v12, :cond_4
+    if-nez v12, :cond_aa
 
     move-object v12, v5
 
-    goto :goto_4
+    goto :goto_ab
 
-    :cond_4
+    :cond_aa
     const/4 v12, 0x0
 
-    :goto_4
+    :goto_ab
     const-string v14, "dxwrapperConfig"
 
     invoke-virtual {v11, v14, v12}, Lcom/winlator/container/Shortcut;->putExtra(Ljava/lang/String;Ljava/lang/String;)V
@@ -1292,16 +1292,16 @@
 
     move-result v12
 
-    if-nez v12, :cond_5
+    if-nez v12, :cond_c2
 
     move-object v12, v6
 
-    goto :goto_5
+    goto :goto_c3
 
-    :cond_5
+    :cond_c2
     const/4 v12, 0x0
 
-    :goto_5
+    :goto_c3
     const-string v14, "graphicsDriverConfig"
 
     invoke-virtual {v11, v14, v12}, Lcom/winlator/container/Shortcut;->putExtra(Ljava/lang/String;Ljava/lang/String;)V
@@ -1321,16 +1321,16 @@
 
     move-result v12
 
-    if-nez v12, :cond_6
+    if-nez v12, :cond_da
 
     move-object v12, v8
 
-    goto :goto_6
+    goto :goto_db
 
-    :cond_6
+    :cond_da
     const/4 v12, 0x0
 
-    :goto_6
+    :goto_db
     const-string v14, "audioDriver"
 
     invoke-virtual {v11, v14, v12}, Lcom/winlator/container/Shortcut;->putExtra(Ljava/lang/String;Ljava/lang/String;)V
@@ -1350,16 +1350,16 @@
 
     move-result v12
 
-    if-nez v12, :cond_7
+    if-nez v12, :cond_f2
 
     move-object v12, v7
 
-    goto :goto_7
+    goto :goto_f3
 
-    :cond_7
+    :cond_f2
     const/4 v12, 0x0
 
-    :goto_7
+    :goto_f3
     const-string v14, "audioDriverConfig"
 
     invoke-virtual {v11, v14, v12}, Lcom/winlator/container/Shortcut;->putExtra(Ljava/lang/String;Ljava/lang/String;)V
@@ -1371,16 +1371,16 @@
 
     move-result v12
 
-    if-eqz v12, :cond_8
+    if-eqz v12, :cond_103
 
     const-string v12, "1"
 
-    goto :goto_8
+    goto :goto_104
 
-    :cond_8
+    :cond_103
     const/4 v12, 0x0
 
-    :goto_8
+    :goto_104
     const-string v14, "forceFullscreen"
 
     invoke-virtual {v11, v14, v12}, Lcom/winlator/container/Shortcut;->putExtra(Ljava/lang/String;Ljava/lang/String;)V
@@ -1410,16 +1410,16 @@
 
     move-result v14
 
-    if-nez v14, :cond_9
+    if-nez v14, :cond_123
 
     move-object v14, v11
 
-    goto :goto_9
+    goto :goto_124
 
-    :cond_9
+    :cond_123
     const/4 v14, 0x0
 
-    :goto_9
+    :goto_124
     const-string v15, "wincomponents"
 
     invoke-virtual {v12, v15, v14}, Lcom/winlator/container/Shortcut;->putExtra(Ljava/lang/String;Ljava/lang/String;)V
@@ -1437,16 +1437,16 @@
 
     move-result v15
 
-    if-nez v15, :cond_a
+    if-nez v15, :cond_137
 
     move-object v15, v12
 
-    goto :goto_a
+    goto :goto_138
 
-    :cond_a
+    :cond_137
     const/4 v15, 0x0
 
-    :goto_a
+    :goto_138
     const-string v13, "envVars"
 
     invoke-virtual {v14, v13, v15}, Lcom/winlator/container/Shortcut;->putExtra(Ljava/lang/String;Ljava/lang/String;)V
@@ -1472,16 +1472,16 @@
 
     move-result v15
 
-    if-nez v15, :cond_b
+    if-nez v15, :cond_153
 
     move-object v15, v13
 
-    goto :goto_b
+    goto :goto_154
 
-    :cond_b
+    :cond_153
     const/4 v15, 0x0
 
-    :goto_b
+    :goto_154
     move-object/from16 v17, v4
 
     .end local v4    # "dxwrapper":Ljava/lang/String;
@@ -1507,7 +1507,7 @@
 
     const/16 v18, 0x0
 
-    if-lez v15, :cond_c
+    if-lez v15, :cond_178
 
     invoke-virtual/range {p10 .. p10}, Landroid/widget/AdapterView;->getSelectedItemPosition()I
 
@@ -1523,17 +1523,17 @@
 
     iget v15, v15, Lcom/winlator/inputcontrols/ControlsProfile;->id:I
 
-    goto :goto_c
+    goto :goto_17a
 
-    :cond_c
+    :cond_178
     move/from16 v15, v18
 
     .line 164
     .local v15, "controlsProfile":I
-    :goto_c
+    :goto_17a
     iget-object v14, v0, Lcom/winlator/contentdialog/ShortcutSettingsDialog;->shortcut:Lcom/winlator/container/Shortcut;
 
-    if-lez v15, :cond_d
+    if-lez v15, :cond_189
 
     invoke-static {v15}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
@@ -1545,16 +1545,16 @@
 
     move-object/from16 v4, v21
 
-    goto :goto_d
+    goto :goto_18c
 
-    :cond_d
+    :cond_189
     move-object/from16 v19, v4
 
     const/4 v4, 0x0
 
     .end local v4    # "profiles":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Lcom/winlator/inputcontrols/ControlsProfile;>;"
     .local v19, "profiles":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Lcom/winlator/inputcontrols/ControlsProfile;>;"
-    :goto_d
+    :goto_18c
     move-object/from16 v20, v5
 
     .end local v5    # "dxwrapperConfig":Ljava/lang/String;
@@ -1574,7 +1574,7 @@
 
     const/4 v14, 0x1
 
-    if-eq v4, v14, :cond_e
+    if-eq v4, v14, :cond_1a3
 
     invoke-static {v4}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
@@ -1582,12 +1582,12 @@
 
     move-object/from16 v14, v16
 
-    goto :goto_e
+    goto :goto_1a4
 
-    :cond_e
+    :cond_1a3
     const/4 v14, 0x0
 
-    :goto_e
+    :goto_1a4
     move/from16 v16, v4
 
     .end local v4    # "dinputMapperType":I
@@ -1610,25 +1610,25 @@
 
     move-result v4
 
-    if-nez v4, :cond_f
+    if-nez v4, :cond_1c3
 
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v4
 
-    if-nez v4, :cond_f
+    if-nez v4, :cond_1c3
 
     invoke-direct {v0, v2}, Lcom/winlator/contentdialog/ShortcutSettingsDialog;->renameShortcut(Ljava/lang/String;)V
 
     .line 172
-    :cond_f
+    :cond_1c3
     const-string v4, "vortek"
 
     invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_10
+    if-eqz v4, :cond_1d5
 
     move-object/from16 v4, p12
 
@@ -1636,24 +1636,24 @@
 
     move-result v5
 
-    if-eqz v5, :cond_11
+    if-eqz v5, :cond_1d7
 
     const/4 v14, 0x1
 
-    goto :goto_f
+    goto :goto_1d9
 
-    :cond_10
+    :cond_1d5
     move-object/from16 v4, p12
 
-    :cond_11
+    :cond_1d7
     move/from16 v14, v18
 
-    :goto_f
+    :goto_1d9
     move v5, v14
 
     .line 173
     .local v5, "requireRestart":Z
-    if-eqz v5, :cond_12
+    if-eqz v5, :cond_1e7
 
     new-instance v14, Lcom/winlator/contentdialog/ShortcutSettingsDialog$$ExternalSyntheticLambda6;
 
@@ -1664,12 +1664,12 @@
     invoke-static {v1, v0, v14}, Lcom/winlator/contentdialog/ContentDialog;->confirm(Landroid/content/Context;ILjava/lang/Runnable;)V
 
     .line 174
-    :cond_12
+    :cond_1e7
     return-void
 .end method
 
 .method private static synthetic lambda$createEnvVarsTab$8(Landroid/content/Context;Lcom/winlator/widget/EnvVarsView;Landroid/view/View;)V
-    .locals 1
+    .registers 4
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "envVarsView"    # Lcom/winlator/widget/EnvVarsView;
     .param p2, "v"    # Landroid/view/View;
@@ -1685,7 +1685,7 @@
 .end method
 
 .method private loadControlsProfileSpinner(Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 8
+    .registers 11
     .param p1, "spinner"    # Landroid/widget/Spinner;
     .param p2, "selectedValue"    # Ljava/lang/String;
 
@@ -1736,12 +1736,12 @@
     const/4 v5, 0x0
 
     .local v5, "i":I
-    :goto_0
+    :goto_22
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
     move-result v6
 
-    if-ge v5, v6, :cond_1
+    if-ge v5, v6, :cond_3e
 
     .line 209
     invoke-virtual {v1, v5}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -1754,12 +1754,12 @@
     .local v6, "profile":Lcom/winlator/inputcontrols/ControlsProfile;
     iget v7, v6, Lcom/winlator/inputcontrols/ControlsProfile;->id:I
 
-    if-ne v7, v4, :cond_0
+    if-ne v7, v4, :cond_34
 
     add-int/lit8 v3, v5, 0x1
 
     .line 211
-    :cond_0
+    :cond_34
     invoke-virtual {v6}, Lcom/winlator/inputcontrols/ControlsProfile;->getName()Ljava/lang/String;
 
     move-result-object v7
@@ -1770,9 +1770,9 @@
     .end local v6    # "profile":Lcom/winlator/inputcontrols/ControlsProfile;
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_0
+    goto :goto_22
 
-    :cond_1
+    :cond_3e
     nop
 
     .line 214
@@ -1795,7 +1795,7 @@
 .end method
 
 .method private renameShortcut(Ljava/lang/String;)V
-    .locals 6
+    .registers 8
     .param p1, "newName"    # Ljava/lang/String;
 
     .line 178
@@ -1838,7 +1838,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_2f
 
     iget-object v2, p0, Lcom/winlator/contentdialog/ShortcutSettingsDialog;->shortcut:Lcom/winlator/container/Shortcut;
 
@@ -1847,7 +1847,7 @@
     invoke-virtual {v2, v1}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
 
     .line 183
-    :cond_0
+    :cond_2f
     new-instance v2, Ljava/io/File;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1876,7 +1876,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_6d
 
     .line 185
     new-instance v3, Ljava/io/File;
@@ -1902,12 +1902,12 @@
 
     move-result v3
 
-    if-nez v3, :cond_1
+    if-nez v3, :cond_6d
 
     invoke-virtual {v2, v1}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
 
     .line 188
-    :cond_1
+    :cond_6d
     iget-object v3, p0, Lcom/winlator/contentdialog/ShortcutSettingsDialog;->fragment:Lcom/winlator/ShortcutsFragment;
 
     invoke-virtual {v3}, Lcom/winlator/ShortcutsFragment;->refreshContent()V

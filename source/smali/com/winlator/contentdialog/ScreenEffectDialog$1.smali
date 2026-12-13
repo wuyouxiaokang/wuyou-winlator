@@ -23,7 +23,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/contentdialog/ScreenEffectDialog;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/winlator/contentdialog/ScreenEffectDialog;
 
     .line 63
@@ -37,17 +37,18 @@
 
 # virtual methods
 .method public onItemSelected(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
-    .locals 2
+    .registers 8
     .param p2, "view"    # Landroid/view/View;
     .param p3, "position"    # I
     .param p4, "id"    # J
 
     .line 66
     .local p1, "parent":Landroid/widget/AdapterView;, "Landroid/widget/AdapterView<*>;"
-    if-lez p3, :cond_0
+    if-lez p3, :cond_11
 
     iget-object v0, p0, Lcom/winlator/contentdialog/ScreenEffectDialog$1;->this$0:Lcom/winlator/contentdialog/ScreenEffectDialog;
 
+    # getter for: Lcom/winlator/contentdialog/ScreenEffectDialog;->sProfile:Landroid/widget/Spinner;
     invoke-static {v0}, Lcom/winlator/contentdialog/ScreenEffectDialog;->access$000(Lcom/winlator/contentdialog/ScreenEffectDialog;)Landroid/widget/Spinner;
 
     move-result-object v0
@@ -60,27 +61,28 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_12
 
-    :cond_0
+    :cond_11
     const/4 v0, 0x0
 
     .line 67
     .local v0, "selectedProfile":Ljava/lang/String;
-    :goto_0
-    if-eqz v0, :cond_1
+    :goto_12
+    if-eqz v0, :cond_19
 
     iget-object v1, p0, Lcom/winlator/contentdialog/ScreenEffectDialog$1;->this$0:Lcom/winlator/contentdialog/ScreenEffectDialog;
 
+    # invokes: Lcom/winlator/contentdialog/ScreenEffectDialog;->loadProfile(Ljava/lang/String;)V
     invoke-static {v1, v0}, Lcom/winlator/contentdialog/ScreenEffectDialog;->access$100(Lcom/winlator/contentdialog/ScreenEffectDialog;Ljava/lang/String;)V
 
     .line 68
-    :cond_1
+    :cond_19
     return-void
 .end method
 
 .method public onNothingSelected(Landroid/widget/AdapterView;)V
-    .locals 0
+    .registers 2
 
     .line 71
     .local p1, "parent":Landroid/widget/AdapterView;, "Landroid/widget/AdapterView<*>;"

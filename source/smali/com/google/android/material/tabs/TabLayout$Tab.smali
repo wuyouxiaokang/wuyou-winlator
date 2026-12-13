@@ -38,7 +38,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 2
+    .registers 3
 
     .line 1980
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -61,7 +61,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/google/android/material/tabs/TabLayout$Tab;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/tabs/TabLayout$Tab;
 
     .line 1953
@@ -71,7 +71,7 @@
 .end method
 
 .method static synthetic access$1100(Lcom/google/android/material/tabs/TabLayout$Tab;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/tabs/TabLayout$Tab;
 
     .line 1953
@@ -81,7 +81,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/google/android/material/tabs/TabLayout$Tab;)Ljava/lang/CharSequence;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/tabs/TabLayout$Tab;
 
     .line 1953
@@ -91,7 +91,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/google/android/material/tabs/TabLayout$Tab;)Ljava/lang/CharSequence;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/tabs/TabLayout$Tab;
 
     .line 1953
@@ -103,7 +103,7 @@
 
 # virtual methods
 .method public getCustomView()Landroid/view/View;
-    .locals 1
+    .registers 2
 
     .line 2031
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->customView:Landroid/view/View;
@@ -112,7 +112,7 @@
 .end method
 
 .method public getIcon()Landroid/graphics/drawable/Drawable;
-    .locals 1
+    .registers 2
 
     .line 2077
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->icon:Landroid/graphics/drawable/Drawable;
@@ -121,7 +121,7 @@
 .end method
 
 .method public getPosition()I
-    .locals 1
+    .registers 2
 
     .line 2087
     iget v0, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->position:I
@@ -130,7 +130,7 @@
 .end method
 
 .method public getTabLabelVisibility()I
-    .locals 1
+    .registers 2
 
     .line 2241
     iget v0, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->labelVisibilityMode:I
@@ -139,7 +139,7 @@
 .end method
 
 .method public getText()Ljava/lang/CharSequence;
-    .locals 1
+    .registers 2
 
     .line 2101
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->text:Ljava/lang/CharSequence;
@@ -148,12 +148,12 @@
 .end method
 
 .method public isSelected()Z
-    .locals 2
+    .registers 3
 
     .line 2254
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->parent:Lcom/google/android/material/tabs/TabLayout;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_12
 
     .line 2257
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->parent:Lcom/google/android/material/tabs/TabLayout;
@@ -164,20 +164,20 @@
 
     iget v1, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->position:I
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_10
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_11
 
-    :cond_0
+    :cond_10
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_11
     return v0
 
     .line 2255
-    :cond_1
+    :cond_12
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Tab not attached to a TabLayout"
@@ -188,7 +188,7 @@
 .end method
 
 .method reset()V
-    .locals 2
+    .registers 3
 
     .line 2314
     const/4 v0, 0x0
@@ -226,12 +226,12 @@
 .end method
 
 .method public select()V
-    .locals 2
+    .registers 3
 
     .line 2246
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->parent:Lcom/google/android/material/tabs/TabLayout;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
     .line 2249
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->parent:Lcom/google/android/material/tabs/TabLayout;
@@ -242,7 +242,7 @@
     return-void
 
     .line 2247
-    :cond_0
+    :cond_a
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Tab not attached to a TabLayout"
@@ -253,7 +253,7 @@
 .end method
 
 .method public setContentDescription(Ljava/lang/CharSequence;)Lcom/google/android/material/tabs/TabLayout$Tab;
-    .locals 0
+    .registers 2
     .param p1, "contentDesc"    # Ljava/lang/CharSequence;
 
     .line 2288
@@ -267,7 +267,7 @@
 .end method
 
 .method public setCustomView(I)Lcom/google/android/material/tabs/TabLayout$Tab;
-    .locals 3
+    .registers 5
     .param p1, "resId"    # I
 
     .line 2066
@@ -299,7 +299,7 @@
 .end method
 
 .method public setCustomView(Landroid/view/View;)Lcom/google/android/material/tabs/TabLayout$Tab;
-    .locals 0
+    .registers 2
     .param p1, "view"    # Landroid/view/View;
 
     .line 2047
@@ -313,7 +313,7 @@
 .end method
 
 .method public setIcon(Landroid/graphics/drawable/Drawable;)Lcom/google/android/material/tabs/TabLayout$Tab;
-    .locals 3
+    .registers 5
     .param p1, "icon"    # Landroid/graphics/drawable/Drawable;
 
     .line 2112
@@ -326,7 +326,7 @@
 
     const/4 v1, 0x1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_10
 
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->parent:Lcom/google/android/material/tabs/TabLayout;
 
@@ -334,16 +334,16 @@
 
     const/4 v2, 0x2
 
-    if-ne v0, v2, :cond_1
+    if-ne v0, v2, :cond_15
 
     .line 2114
-    :cond_0
+    :cond_10
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->parent:Lcom/google/android/material/tabs/TabLayout;
 
     invoke-virtual {v0, v1}, Lcom/google/android/material/tabs/TabLayout;->updateTabViews(Z)V
 
     .line 2116
-    :cond_1
+    :cond_15
     invoke-virtual {p0}, Lcom/google/android/material/tabs/TabLayout$Tab;->updateView()V
 
     .line 2117
@@ -351,22 +351,24 @@
 
     nop
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_37
 
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->view:Lcom/google/android/material/tabs/TabLayout$TabView;
 
     .line 2118
+    # invokes: Lcom/google/android/material/tabs/TabLayout$TabView;->hasBadgeDrawable()Z
     invoke-static {v0}, Lcom/google/android/material/tabs/TabLayout$TabView;->access$500(Lcom/google/android/material/tabs/TabLayout$TabView;)Z
 
     move-result v0
 
     nop
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_37
 
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->view:Lcom/google/android/material/tabs/TabLayout$TabView;
 
     .line 2119
+    # getter for: Lcom/google/android/material/tabs/TabLayout$TabView;->badgeDrawable:Lcom/google/android/material/badge/BadgeDrawable;
     invoke-static {v0}, Lcom/google/android/material/tabs/TabLayout$TabView;->access$600(Lcom/google/android/material/tabs/TabLayout$TabView;)Lcom/google/android/material/badge/BadgeDrawable;
 
     move-result-object v0
@@ -375,7 +377,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_37
 
     .line 2121
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->view:Lcom/google/android/material/tabs/TabLayout$TabView;
@@ -383,12 +385,12 @@
     invoke-virtual {v0}, Landroid/view/View;->invalidate()V
 
     .line 2123
-    :cond_2
+    :cond_37
     return-object p0
 .end method
 
 .method setPosition(I)V
-    .locals 0
+    .registers 2
     .param p1, "position"    # I
 
     .line 2091
@@ -399,7 +401,7 @@
 .end method
 
 .method public setText(Ljava/lang/CharSequence;)Lcom/google/android/material/tabs/TabLayout$Tab;
-    .locals 1
+    .registers 3
     .param p1, "text"    # Ljava/lang/CharSequence;
 
     .line 2149
@@ -409,13 +411,13 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_13
 
     invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_13
 
     .line 2152
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->view:Lcom/google/android/material/tabs/TabLayout$TabView;
@@ -423,7 +425,7 @@
     invoke-virtual {v0, p1}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
 
     .line 2155
-    :cond_0
+    :cond_13
     iput-object p1, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->text:Ljava/lang/CharSequence;
 
     .line 2156
@@ -434,12 +436,12 @@
 .end method
 
 .method updateView()V
-    .locals 1
+    .registers 2
 
     .line 2308
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->view:Lcom/google/android/material/tabs/TabLayout$TabView;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     .line 2309
     iget-object v0, p0, Lcom/google/android/material/tabs/TabLayout$Tab;->view:Lcom/google/android/material/tabs/TabLayout$TabView;
@@ -447,6 +449,6 @@
     invoke-virtual {v0}, Lcom/google/android/material/tabs/TabLayout$TabView;->update()V
 
     .line 2311
-    :cond_0
+    :cond_9
     return-void
 .end method

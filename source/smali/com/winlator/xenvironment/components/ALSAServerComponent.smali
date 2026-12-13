@@ -13,7 +13,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xconnector/UnixSocketConfig;Lcom/winlator/alsaserver/ALSAClient$Options;)V
-    .locals 0
+    .registers 3
     .param p1, "socketConfig"    # Lcom/winlator/xconnector/UnixSocketConfig;
     .param p2, "options"    # Lcom/winlator/alsaserver/ALSAClient$Options;
 
@@ -33,17 +33,17 @@
 
 # virtual methods
 .method public start()V
-    .locals 4
+    .registers 5
 
     .line 22
     iget-object v0, p0, Lcom/winlator/xenvironment/components/ALSAServerComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_5
 
     return-void
 
     .line 23
-    :cond_0
+    :cond_5
     iget-object v0, p0, Lcom/winlator/xenvironment/EnvironmentComponent;->environment:Lcom/winlator/xenvironment/XEnvironment;
 
     invoke-virtual {v0}, Lcom/winlator/xenvironment/XEnvironment;->getContext()Landroid/content/Context;
@@ -88,12 +88,12 @@
 .end method
 
 .method public stop()V
-    .locals 1
+    .registers 2
 
     .line 31
     iget-object v0, p0, Lcom/winlator/xenvironment/components/ALSAServerComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     .line 32
     iget-object v0, p0, Lcom/winlator/xenvironment/components/ALSAServerComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
@@ -106,6 +106,6 @@
     iput-object v0, p0, Lcom/winlator/xenvironment/components/ALSAServerComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
 
     .line 35
-    :cond_0
+    :cond_c
     return-void
 .end method

@@ -20,7 +20,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/google/android/material/textfield/TextInputLayout;)V
-    .locals 0
+    .registers 2
     .param p1, "layout"    # Lcom/google/android/material/textfield/TextInputLayout;
 
     .line 4353
@@ -36,7 +36,7 @@
 
 # virtual methods
 .method public onInitializeAccessibilityNodeInfo(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;)V
-    .locals 18
+    .registers 21
     .param p1, "host"    # Landroid/view/View;
     .param p2, "info"    # Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;
 
@@ -56,20 +56,20 @@
 
     .line 4362
     .local v2, "editText":Landroid/widget/EditText;
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_14
 
     invoke-virtual {v2}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
     move-result-object v3
 
-    goto :goto_0
+    goto :goto_15
 
-    :cond_0
+    :cond_14
     const/4 v3, 0x0
 
     .line 4363
     .local v3, "inputText":Ljava/lang/CharSequence;
-    :goto_0
+    :goto_15
     iget-object v4, v0, Lcom/google/android/material/textfield/TextInputLayout$AccessibilityDelegate;->layout:Lcom/google/android/material/textfield/TextInputLayout;
 
     invoke-virtual {v4}, Lcom/google/android/material/textfield/TextInputLayout;->getHint()Ljava/lang/CharSequence;
@@ -146,60 +146,60 @@
 
     .line 4372
     .local v13, "showingError":Z
-    if-nez v13, :cond_1
+    if-nez v13, :cond_52
 
     invoke-static {v8}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v15
 
-    if-nez v15, :cond_2
+    if-nez v15, :cond_53
 
-    :cond_1
-    goto :goto_1
+    :cond_52
+    goto :goto_55
 
-    :cond_2
+    :cond_53
     const/4 v15, 0x0
 
-    goto :goto_2
+    goto :goto_56
 
-    :goto_1
+    :goto_55
     move v15, v10
 
     .line 4374
     .local v15, "contentInvalid":Z
-    :goto_2
-    if-eqz v11, :cond_3
+    :goto_56
+    if-eqz v11, :cond_5d
 
     invoke-interface {v4}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
 
     move-result-object v16
 
-    goto :goto_3
+    goto :goto_5f
 
-    :cond_3
+    :cond_5d
     const-string v16, ""
 
-    :goto_3
+    :goto_5f
     move-object/from16 v17, v16
 
     .line 4376
     .local v17, "hint":Ljava/lang/String;
-    if-eqz v9, :cond_4
+    if-eqz v9, :cond_69
 
     .line 4377
     invoke-virtual {v1, v3}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setText(Ljava/lang/CharSequence;)V
 
     move-object/from16 v10, v17
 
-    goto :goto_4
+    goto :goto_97
 
     .line 4378
-    :cond_4
+    :cond_69
     invoke-static/range {v17 .. v17}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v16
 
-    if-nez v16, :cond_5
+    if-nez v16, :cond_90
 
     .line 4379
     move-object/from16 v10, v17
@@ -209,9 +209,9 @@
     invoke-virtual {v1, v10}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setText(Ljava/lang/CharSequence;)V
 
     .line 4380
-    if-eqz v12, :cond_6
+    if-eqz v12, :cond_97
 
-    if-eqz v6, :cond_6
+    if-eqz v6, :cond_97
 
     .line 4381
     new-instance v14, Ljava/lang/StringBuilder;
@@ -232,29 +232,29 @@
 
     invoke-virtual {v1, v0}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setText(Ljava/lang/CharSequence;)V
 
-    goto :goto_4
+    goto :goto_97
 
     .line 4383
     .end local v10    # "hint":Ljava/lang/String;
     .restart local v17    # "hint":Ljava/lang/String;
-    :cond_5
+    :cond_90
     move-object/from16 v10, v17
 
     .end local v17    # "hint":Ljava/lang/String;
     .restart local v10    # "hint":Ljava/lang/String;
-    if-eqz v6, :cond_6
+    if-eqz v6, :cond_97
 
     .line 4384
     invoke-virtual {v1, v6}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setText(Ljava/lang/CharSequence;)V
 
     .line 4387
-    :cond_6
-    :goto_4
+    :cond_97
+    :goto_97
     invoke-static {v10}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_8
+    if-nez v0, :cond_a9
 
     .line 4388
     nop
@@ -263,59 +263,59 @@
     invoke-virtual {v1, v10}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setHintText(Ljava/lang/CharSequence;)V
 
     .line 4396
-    if-nez v9, :cond_7
+    if-nez v9, :cond_a5
 
     const/4 v0, 0x1
 
-    goto :goto_5
+    goto :goto_a6
 
-    :cond_7
+    :cond_a5
     const/4 v0, 0x0
 
-    :goto_5
+    :goto_a6
     invoke-virtual {v1, v0}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setShowingHintText(Z)V
 
     .line 4400
-    :cond_8
-    if-eqz v3, :cond_9
+    :cond_a9
+    if-eqz v3, :cond_b3
 
     .line 4401
     invoke-interface {v3}, Ljava/lang/CharSequence;->length()I
 
     move-result v0
 
-    if-ne v0, v7, :cond_9
+    if-ne v0, v7, :cond_b3
 
     move v0, v7
 
-    goto :goto_6
+    goto :goto_b4
 
-    :cond_9
+    :cond_b3
     const/4 v0, -0x1
 
     .line 4400
-    :goto_6
+    :goto_b4
     invoke-virtual {v1, v0}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setMaxTextLength(I)V
 
     .line 4403
-    if-eqz v15, :cond_b
+    if-eqz v15, :cond_c1
 
     .line 4404
-    if-eqz v13, :cond_a
+    if-eqz v13, :cond_bd
 
     move-object v0, v5
 
-    goto :goto_7
+    goto :goto_be
 
-    :cond_a
+    :cond_bd
     move-object v0, v8
 
-    :goto_7
+    :goto_be
     invoke-virtual {v1, v0}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setError(Ljava/lang/CharSequence;)V
 
     .line 4407
-    :cond_b
-    if-eqz v2, :cond_c
+    :cond_c1
+    if-eqz v2, :cond_c8
 
     .line 4408
     sget v0, Lcom/google/android/material/R$id;->textinput_helper_text:I
@@ -323,6 +323,6 @@
     invoke-virtual {v2, v0}, Landroid/view/View;->setLabelFor(I)V
 
     .line 4410
-    :cond_c
+    :cond_c8
     return-void
 .end method

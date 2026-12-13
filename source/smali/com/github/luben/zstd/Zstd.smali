@@ -5,7 +5,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 0
+    .registers 0
 
     .line 13
     invoke-static {}, Lcom/github/luben/zstd/util/Native;->load()V
@@ -15,7 +15,7 @@
 .end method
 
 .method static final extractArray(Ljava/nio/ByteBuffer;)[B
-    .locals 2
+    .registers 3
     .param p0, "buffer"    # Ljava/nio/ByteBuffer;
 
     .line 1300
@@ -23,13 +23,13 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_11
 
     invoke-virtual {p0}, Ljava/nio/ByteBuffer;->arrayOffset()I
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_11
 
     .line 1303
     invoke-virtual {p0}, Ljava/nio/ByteBuffer;->array()[B
@@ -39,7 +39,7 @@
     return-object v0
 
     .line 1301
-    :cond_0
+    :cond_11
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "provided ByteBuffer lacks array or has non-zero arrayOffset"

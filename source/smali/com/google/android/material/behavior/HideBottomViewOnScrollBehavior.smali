@@ -26,7 +26,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 2
+    .registers 3
 
     .line 52
     .local p0, "this":Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;, "Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior<TV;>;"
@@ -50,7 +50,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 2
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -76,7 +76,7 @@
 .end method
 
 .method static synthetic access$002(Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;Landroid/view/ViewPropertyAnimator;)Landroid/view/ViewPropertyAnimator;
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;
     .param p1, "x1"    # Landroid/view/ViewPropertyAnimator;
 
@@ -87,7 +87,7 @@
 .end method
 
 .method private animateChildTo(Landroid/view/View;IJLandroid/animation/TimeInterpolator;)V
-    .locals 2
+    .registers 8
     .param p2, "targetY"    # I
     .param p3, "duration"    # J
     .param p5, "interpolator"    # Landroid/animation/TimeInterpolator;
@@ -137,7 +137,7 @@
 
 # virtual methods
 .method public onLayoutChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)Z
-    .locals 3
+    .registers 7
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "layoutDirection"    # I
 
@@ -174,7 +174,7 @@
 .end method
 
 .method public onNestedScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;IIIII[I)V
-    .locals 0
+    .registers 10
     .param p1, "coordinatorLayout"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "target"    # Landroid/view/View;
     .param p4, "dxConsumed"    # I
@@ -187,28 +187,28 @@
     .line 103
     .local p0, "this":Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;, "Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior<TV;>;"
     .local p2, "child":Landroid/view/View;, "TV;"
-    if-lez p5, :cond_0
+    if-lez p5, :cond_6
 
     .line 104
     invoke-virtual {p0, p2}, Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;->slideDown(Landroid/view/View;)V
 
-    goto :goto_0
+    goto :goto_b
 
     .line 105
-    :cond_0
-    if-gez p5, :cond_1
+    :cond_6
+    if-gez p5, :cond_b
 
     .line 106
     invoke-virtual {p0, p2}, Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;->slideUp(Landroid/view/View;)V
 
     .line 108
-    :cond_1
-    :goto_0
+    :cond_b
+    :goto_b
     return-void
 .end method
 
 .method public onStartNestedScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;Landroid/view/View;II)Z
-    .locals 1
+    .registers 8
     .param p1, "coordinatorLayout"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "directTargetChild"    # Landroid/view/View;
     .param p4, "target"    # Landroid/view/View;
@@ -220,21 +220,21 @@
     .local p2, "child":Landroid/view/View;, "TV;"
     const/4 v0, 0x2
 
-    if-ne p5, v0, :cond_0
+    if-ne p5, v0, :cond_5
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_6
 
-    :cond_0
+    :cond_5
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_6
     return v0
 .end method
 
 .method public slideDown(Landroid/view/View;)V
-    .locals 8
+    .registers 10
 
     .line 133
     .local p0, "this":Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;, "Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior<TV;>;"
@@ -243,16 +243,16 @@
 
     const/4 v1, 0x1
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_6
 
     .line 134
     return-void
 
     .line 137
-    :cond_0
+    :cond_6
     iget-object v0, p0, Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;->currentAnimator:Landroid/view/ViewPropertyAnimator;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_12
 
     .line 138
     iget-object v0, p0, Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;->currentAnimator:Landroid/view/ViewPropertyAnimator;
@@ -263,7 +263,7 @@
     invoke-virtual {p1}, Landroid/view/View;->clearAnimation()V
 
     .line 141
-    :cond_1
+    :cond_12
     iput v1, p0, Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;->currentState:I
 
     .line 142
@@ -288,7 +288,7 @@
 .end method
 
 .method public slideUp(Landroid/view/View;)V
-    .locals 8
+    .registers 10
 
     .line 115
     .local p0, "this":Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;, "Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior<TV;>;"
@@ -297,16 +297,16 @@
 
     const/4 v1, 0x2
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_6
 
     .line 116
     return-void
 
     .line 119
-    :cond_0
+    :cond_6
     iget-object v0, p0, Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;->currentAnimator:Landroid/view/ViewPropertyAnimator;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_12
 
     .line 120
     iget-object v0, p0, Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;->currentAnimator:Landroid/view/ViewPropertyAnimator;
@@ -317,7 +317,7 @@
     invoke-virtual {p1}, Landroid/view/View;->clearAnimation()V
 
     .line 123
-    :cond_1
+    :cond_12
     iput v1, p0, Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;->currentState:I
 
     .line 124

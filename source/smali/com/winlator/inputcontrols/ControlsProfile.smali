@@ -37,7 +37,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;I)V
-    .locals 2
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "id"    # I
 
@@ -97,7 +97,7 @@
 .end method
 
 .method public static getProfileFile(Landroid/content/Context;I)Ljava/io/File;
-    .locals 4
+    .registers 6
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "id"    # I
 
@@ -134,7 +134,7 @@
 
 # virtual methods
 .method public addController(Ljava/lang/String;)Lcom/winlator/inputcontrols/ExternalController;
-    .locals 3
+    .registers 5
     .param p1, "id"    # Ljava/lang/String;
 
     .line 92
@@ -144,7 +144,7 @@
 
     .line 93
     .local v0, "controller":Lcom/winlator/inputcontrols/ExternalController;
-    if-nez v0, :cond_0
+    if-nez v0, :cond_10
 
     iget-object v1, p0, Lcom/winlator/inputcontrols/ControlsProfile;->controllers:Ljava/util/ArrayList;
 
@@ -157,7 +157,7 @@
     invoke-virtual {v1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 94
-    :cond_0
+    :cond_10
     const/4 v1, 0x1
 
     iput-boolean v1, p0, Lcom/winlator/inputcontrols/ControlsProfile;->controllersLoaded:Z
@@ -167,7 +167,7 @@
 .end method
 
 .method public addElement(Lcom/winlator/inputcontrols/ControlElement;)V
-    .locals 1
+    .registers 3
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
 
     .line 171
@@ -185,7 +185,7 @@
 .end method
 
 .method public compareTo(Lcom/winlator/inputcontrols/ControlsProfile;)I
-    .locals 2
+    .registers 4
     .param p1, "o"    # Lcom/winlator/inputcontrols/ControlsProfile;
 
     .line 123
@@ -201,7 +201,7 @@
 .end method
 
 .method public bridge synthetic compareTo(Ljava/lang/Object;)I
-    .locals 0
+    .registers 2
 
     .line 20
     check-cast p1, Lcom/winlator/inputcontrols/ControlsProfile;
@@ -214,30 +214,30 @@
 .end method
 
 .method public getController(I)Lcom/winlator/inputcontrols/ExternalController;
-    .locals 3
+    .registers 5
     .param p1, "deviceId"    # I
 
     .line 110
     iget-boolean v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->controllersLoaded:Z
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_7
 
     invoke-virtual {p0}, Lcom/winlator/inputcontrols/ControlsProfile;->loadControllers()Ljava/util/ArrayList;
 
     .line 111
-    :cond_0
+    :cond_7
     iget-object v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->controllers:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
 
-    :goto_0
+    :goto_d
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_21
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -250,46 +250,46 @@
 
     move-result v2
 
-    if-ne v2, p1, :cond_1
+    if-ne v2, p1, :cond_20
 
     return-object v1
 
     .end local v1    # "controller":Lcom/winlator/inputcontrols/ExternalController;
-    :cond_1
-    goto :goto_0
+    :cond_20
+    goto :goto_d
 
     .line 112
-    :cond_2
+    :cond_21
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method public getController(Ljava/lang/String;)Lcom/winlator/inputcontrols/ExternalController;
-    .locals 3
+    .registers 5
     .param p1, "id"    # Ljava/lang/String;
 
     .line 104
     iget-boolean v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->controllersLoaded:Z
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_7
 
     invoke-virtual {p0}, Lcom/winlator/inputcontrols/ControlsProfile;->loadControllers()Ljava/util/ArrayList;
 
     .line 105
-    :cond_0
+    :cond_7
     iget-object v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->controllers:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
 
-    :goto_0
+    :goto_d
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_25
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -306,23 +306,23 @@
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_24
 
     return-object v1
 
     .end local v1    # "controller":Lcom/winlator/inputcontrols/ExternalController;
-    :cond_1
-    goto :goto_0
+    :cond_24
+    goto :goto_d
 
     .line 106
-    :cond_2
+    :cond_25
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method public getCursorSpeed()F
-    .locals 1
+    .registers 2
 
     .line 60
     iget v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->cursorSpeed:F
@@ -331,7 +331,7 @@
 .end method
 
 .method public getElements()Ljava/util/List;
-    .locals 1
+    .registers 2
 
     .line 181
     iget-object v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->immutableElements:Ljava/util/List;
@@ -340,12 +340,12 @@
 .end method
 
 .method public getGamepadState()Lcom/winlator/inputcontrols/GamepadState;
-    .locals 1
+    .registers 2
 
     .line 81
     iget-object v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->gamepadState:Lcom/winlator/inputcontrols/GamepadState;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_b
 
     new-instance v0, Lcom/winlator/inputcontrols/GamepadState;
 
@@ -354,19 +354,19 @@
     iput-object v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->gamepadState:Lcom/winlator/inputcontrols/GamepadState;
 
     .line 82
-    :cond_0
+    :cond_b
     iget-object v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->gamepadState:Lcom/winlator/inputcontrols/GamepadState;
 
     return-object v0
 .end method
 
 .method public getGamepadVibration()Lcom/winlator/inputcontrols/GamepadVibration;
-    .locals 2
+    .registers 3
 
     .line 87
     iget-object v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->gamepadVibration:Lcom/winlator/inputcontrols/GamepadVibration;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_d
 
     new-instance v0, Lcom/winlator/inputcontrols/GamepadVibration;
 
@@ -377,14 +377,14 @@
     iput-object v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->gamepadVibration:Lcom/winlator/inputcontrols/GamepadVibration;
 
     .line 88
-    :cond_0
+    :cond_d
     iget-object v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->gamepadVibration:Lcom/winlator/inputcontrols/GamepadVibration;
 
     return-object v0
 .end method
 
 .method public getName()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 42
     iget-object v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->name:Ljava/lang/String;
@@ -393,7 +393,7 @@
 .end method
 
 .method public getProductId()S
-    .locals 1
+    .registers 2
 
     .line 52
     const/4 v0, 0x1
@@ -402,7 +402,7 @@
 .end method
 
 .method public getVendorId()S
-    .locals 1
+    .registers 2
 
     .line 47
     const/4 v0, 0x1
@@ -411,7 +411,7 @@
 .end method
 
 .method public isDisableMouseInput()Z
-    .locals 1
+    .registers 2
 
     .line 68
     iget-boolean v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->disableMouseInput:Z
@@ -420,7 +420,7 @@
 .end method
 
 .method public isElementsLoaded()Z
-    .locals 1
+    .registers 2
 
     .line 127
     iget-boolean v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->elementsLoaded:Z
@@ -429,7 +429,7 @@
 .end method
 
 .method public isTemplate()Z
-    .locals 2
+    .registers 3
 
     .line 185
     iget-object v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->name:Ljava/lang/String;
@@ -450,7 +450,7 @@
 .end method
 
 .method public isVirtualGamepad()Z
-    .locals 1
+    .registers 2
 
     .line 76
     iget-boolean v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->virtualGamepad:Z
@@ -459,7 +459,7 @@
 .end method
 
 .method public loadControllers()Ljava/util/ArrayList;
-    .locals 12
+    .registers 13
 
     .line 189
     const-string v0, "controllers"
@@ -488,15 +488,15 @@
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_1b
 
     iget-object v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->controllers:Ljava/util/ArrayList;
 
     return-object v0
 
     .line 196
-    :cond_0
-    :try_start_0
+    :cond_1b
+    :try_start_1b
     new-instance v2, Lorg/json/JSONObject;
 
     invoke-static {v1}, Lcom/winlator/core/FileUtils;->readString(Ljava/io/File;)Ljava/lang/String;
@@ -511,7 +511,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_1
+    if-nez v3, :cond_2f
 
     iget-object v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->controllers:Ljava/util/ArrayList;
 
@@ -519,14 +519,14 @@
 
     .line 218
     .end local v2    # "profileJSONObject":Lorg/json/JSONObject;
-    :catch_0
+    :catch_2d
     move-exception v0
 
-    goto :goto_2
+    goto :goto_96
 
     .line 198
     .restart local v2    # "profileJSONObject":Lorg/json/JSONObject;
-    :cond_1
+    :cond_2f
     invoke-virtual {v2, v0}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object v0
@@ -536,12 +536,12 @@
     const/4 v3, 0x0
 
     .local v3, "i":I
-    :goto_0
+    :goto_34
     invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
 
     move-result v4
 
-    if-ge v3, v4, :cond_3
+    if-ge v3, v4, :cond_91
 
     .line 200
     invoke-virtual {v0, v3}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
@@ -587,12 +587,12 @@
     const/4 v8, 0x0
 
     .local v8, "j":I
-    :goto_1
+    :goto_5c
     invoke-virtual {v7}, Lorg/json/JSONArray;->length()I
 
     move-result v9
 
-    if-ge v8, v9, :cond_2
+    if-ge v8, v9, :cond_87
 
     .line 208
     invoke-virtual {v7, v8}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
@@ -636,9 +636,9 @@
     .end local v10    # "controllerBinding":Lcom/winlator/inputcontrols/ExternalControllerBinding;
     add-int/lit8 v8, v8, 0x1
 
-    goto :goto_1
+    goto :goto_5c
 
-    :cond_2
+    :cond_87
     nop
 
     .line 214
@@ -656,9 +656,9 @@
     .end local v7    # "controllerBindingsJSONArray":Lorg/json/JSONArray;
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_34
 
-    :cond_3
+    :cond_91
     nop
 
     .line 216
@@ -666,16 +666,16 @@
     const/4 v3, 0x1
 
     iput-boolean v3, p0, Lcom/winlator/inputcontrols/ControlsProfile;->controllersLoaded:Z
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_95
+    .catch Lorg/json/JSONException; {:try_start_1b .. :try_end_95} :catch_2d
 
     .line 220
     .end local v0    # "controllersJSONArray":Lorg/json/JSONArray;
     .end local v2    # "profileJSONObject":Lorg/json/JSONObject;
-    goto :goto_3
+    goto :goto_9a
 
     .line 218
-    :goto_2
+    :goto_96
     nop
 
     .line 219
@@ -684,14 +684,14 @@
 
     .line 221
     .end local v0    # "e":Lorg/json/JSONException;
-    :goto_3
+    :goto_9a
     iget-object v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->controllers:Ljava/util/ArrayList;
 
     return-object v0
 .end method
 
 .method public loadElements(Lcom/winlator/widget/InputControlsView;)V
-    .locals 17
+    .registers 19
     .param p1, "inputControlsView"    # Lcom/winlator/widget/InputControlsView;
 
     .line 225
@@ -732,13 +732,13 @@
 
     move-result v6
 
-    if-nez v6, :cond_0
+    if-nez v6, :cond_23
 
     return-void
 
     .line 233
-    :cond_0
-    :try_start_0
+    :cond_23
+    :try_start_23
     new-instance v6, Lorg/json/JSONObject;
 
     invoke-static {v5}, Lcom/winlator/core/FileUtils;->readString(Ljava/io/File;)Ljava/lang/String;
@@ -760,14 +760,14 @@
     const/4 v8, 0x0
 
     .local v8, "i":I
-    :goto_0
+    :goto_33
     invoke-virtual {v7}, Lorg/json/JSONArray;->length()I
 
     move-result v9
 
     const/4 v10, 0x1
 
-    if-ge v8, v9, :cond_a
+    if-ge v8, v9, :cond_126
 
     .line 236
     invoke-virtual {v7, v8}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
@@ -780,7 +780,7 @@
 
     .line 239
     .local v11, "element":Lcom/winlator/inputcontrols/ControlElement;
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_e2
 
     .line 240
     new-instance v12, Lcom/winlator/inputcontrols/ControlElement;
@@ -896,7 +896,7 @@
 
     move-result v12
 
-    if-eqz v12, :cond_1
+    if-eqz v12, :cond_bb
 
     invoke-virtual {v9, v4}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
@@ -908,7 +908,7 @@
 
     invoke-virtual {v11, v12}, Lcom/winlator/inputcontrols/ControlElement;->setRange(Lcom/winlator/inputcontrols/ControlElement$Range;)V
 
-    goto :goto_1
+    goto :goto_bb
 
     .line 268
     .end local v6    # "profileJSONObject":Lorg/json/JSONObject;
@@ -916,10 +916,10 @@
     .end local v8    # "i":I
     .end local v9    # "elementJSONObject":Lorg/json/JSONObject;
     .end local v11    # "element":Lcom/winlator/inputcontrols/ControlElement;
-    :catch_0
+    :catch_b8
     move-exception v0
 
-    goto/16 :goto_3
+    goto/16 :goto_12b
 
     .line 250
     .restart local v6    # "profileJSONObject":Lorg/json/JSONObject;
@@ -927,13 +927,13 @@
     .restart local v8    # "i":I
     .restart local v9    # "elementJSONObject":Lorg/json/JSONObject;
     .restart local v11    # "element":Lcom/winlator/inputcontrols/ControlElement;
-    :cond_1
-    :goto_1
+    :cond_bb
+    :goto_bb
     invoke-virtual {v9, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
 
     move-result v12
 
-    if-eqz v12, :cond_2
+    if-eqz v12, :cond_c9
 
     invoke-virtual {v9, v3}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
 
@@ -944,24 +944,24 @@
     invoke-virtual {v11, v12}, Lcom/winlator/inputcontrols/ControlElement;->setOrientation(B)V
 
     .line 251
-    :cond_2
+    :cond_c9
     const-string v12, "mouseMoveMode"
 
     invoke-virtual {v9, v12}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
 
     move-result v12
 
-    if-eqz v12, :cond_3
+    if-eqz v12, :cond_d4
 
     invoke-virtual {v11, v10}, Lcom/winlator/inputcontrols/ControlElement;->setMouseMoveMode(Z)V
 
     .line 252
-    :cond_3
+    :cond_d4
     invoke-virtual {v9, v0}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
 
     move-result v12
 
-    if-eqz v12, :cond_4
+    if-eqz v12, :cond_e2
 
     invoke-virtual {v9, v0}, Lorg/json/JSONObject;->getDouble(Ljava/lang/String;)D
 
@@ -972,7 +972,7 @@
     invoke-virtual {v11, v12}, Lcom/winlator/inputcontrols/ControlElement;->setOpacity(F)V
 
     .line 255
-    :cond_4
+    :cond_e2
     const/4 v12, 0x1
 
     .line 256
@@ -988,12 +988,12 @@
     const/4 v14, 0x0
 
     .local v14, "j":I
-    :goto_2
+    :goto_ea
     invoke-virtual {v13}, Lorg/json/JSONArray;->length()I
 
     move-result v15
 
-    if-ge v14, v15, :cond_7
+    if-ge v14, v15, :cond_111
 
     .line 258
     invoke-virtual {v13, v14}, Lorg/json/JSONArray;->getString(I)Ljava/lang/String;
@@ -1006,7 +1006,7 @@
 
     .line 259
     .local v15, "binding":Lcom/winlator/inputcontrols/Binding;
-    if-eqz v11, :cond_5
+    if-eqz v11, :cond_105
 
     invoke-virtual {v13, v14}, Lorg/json/JSONArray;->getString(I)Ljava/lang/String;
 
@@ -1019,12 +1019,12 @@
     invoke-virtual {v11, v14, v10}, Lcom/winlator/inputcontrols/ControlElement;->setBindingAt(ILcom/winlator/inputcontrols/Binding;)V
 
     .line 260
-    :cond_5
+    :cond_105
     invoke-virtual {v15}, Lcom/winlator/inputcontrols/Binding;->isGamepad()Z
 
     move-result v10
 
-    if-nez v10, :cond_6
+    if-nez v10, :cond_10d
 
     const/4 v10, 0x0
 
@@ -1032,31 +1032,31 @@
 
     .line 257
     .end local v15    # "binding":Lcom/winlator/inputcontrols/Binding;
-    :cond_6
+    :cond_10d
     add-int/lit8 v14, v14, 0x1
 
     const/4 v10, 0x1
 
-    goto :goto_2
+    goto :goto_ea
 
-    :cond_7
+    :cond_111
     nop
 
     .line 263
     .end local v14    # "j":I
     iget-boolean v10, v1, Lcom/winlator/inputcontrols/ControlsProfile;->virtualGamepad:Z
 
-    if-nez v10, :cond_8
+    if-nez v10, :cond_11b
 
-    if-eqz v12, :cond_8
+    if-eqz v12, :cond_11b
 
     const/4 v10, 0x1
 
     iput-boolean v10, v1, Lcom/winlator/inputcontrols/ControlsProfile;->virtualGamepad:Z
 
     .line 264
-    :cond_8
-    if-eqz v11, :cond_9
+    :cond_11b
+    if-eqz v11, :cond_122
 
     iget-object v10, v1, Lcom/winlator/inputcontrols/ControlsProfile;->elements:Ljava/util/ArrayList;
 
@@ -1067,12 +1067,12 @@
     .end local v11    # "element":Lcom/winlator/inputcontrols/ControlElement;
     .end local v12    # "hasGamepadBinding":Z
     .end local v13    # "bindingsJSONArray":Lorg/json/JSONArray;
-    :cond_9
+    :cond_122
     add-int/lit8 v8, v8, 0x1
 
-    goto/16 :goto_0
+    goto/16 :goto_33
 
-    :cond_a
+    :cond_126
     nop
 
     .line 266
@@ -1080,16 +1080,16 @@
     const/4 v0, 0x1
 
     iput-boolean v0, v1, Lcom/winlator/inputcontrols/ControlsProfile;->elementsLoaded:Z
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_12a
+    .catch Lorg/json/JSONException; {:try_start_23 .. :try_end_12a} :catch_b8
 
     .line 270
     .end local v6    # "profileJSONObject":Lorg/json/JSONObject;
     .end local v7    # "elementsJSONArray":Lorg/json/JSONArray;
-    goto :goto_4
+    goto :goto_12f
 
     .line 268
-    :goto_3
+    :goto_12b
     nop
 
     .line 269
@@ -1098,23 +1098,23 @@
 
     .line 271
     .end local v0    # "e":Lorg/json/JSONException;
-    :goto_4
+    :goto_12f
     return-void
 .end method
 
 .method public removeController(Lcom/winlator/inputcontrols/ExternalController;)V
-    .locals 1
+    .registers 3
     .param p1, "controller"    # Lcom/winlator/inputcontrols/ExternalController;
 
     .line 99
     iget-boolean v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->controllersLoaded:Z
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_7
 
     invoke-virtual {p0}, Lcom/winlator/inputcontrols/ControlsProfile;->loadControllers()Ljava/util/ArrayList;
 
     .line 100
-    :cond_0
+    :cond_7
     iget-object v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->controllers:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
@@ -1124,7 +1124,7 @@
 .end method
 
 .method public removeElement(Lcom/winlator/inputcontrols/ControlElement;)V
-    .locals 1
+    .registers 3
     .param p1, "element"    # Lcom/winlator/inputcontrols/ControlElement;
 
     .line 176
@@ -1142,7 +1142,7 @@
 .end method
 
 .method public save()V
-    .locals 8
+    .registers 9
 
     .line 131
     iget-object v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->context:Landroid/content/Context;
@@ -1155,7 +1155,7 @@
 
     .line 134
     .local v0, "file":Ljava/io/File;
-    :try_start_0
+    :try_start_8
     new-instance v1, Lorg/json/JSONObject;
 
     invoke-direct {v1}, Lorg/json/JSONObject;-><init>()V
@@ -1189,7 +1189,7 @@
     .line 138
     iget-boolean v2, p0, Lcom/winlator/inputcontrols/ControlsProfile;->disableMouseInput:Z
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_35
 
     const-string v2, "disableMouseInput"
 
@@ -1197,19 +1197,19 @@
 
     invoke-virtual {v1, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
-    goto :goto_0
+    goto :goto_35
 
     .line 163
     .end local v1    # "data":Lorg/json/JSONObject;
-    :catch_0
+    :catch_32
     move-exception v1
 
-    goto/16 :goto_5
+    goto/16 :goto_c6
 
     .line 140
     .restart local v1    # "data":Lorg/json/JSONObject;
-    :cond_0
-    :goto_0
+    :cond_35
+    :goto_35
     new-instance v2, Lorg/json/JSONArray;
 
     invoke-direct {v2}, Lorg/json/JSONArray;-><init>()V
@@ -1217,19 +1217,19 @@
     .line 141
     .local v2, "elementsJSONArray":Lorg/json/JSONArray;
     iget-boolean v3, p0, Lcom/winlator/inputcontrols/ControlsProfile;->elementsLoaded:Z
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_3c
+    .catch Lorg/json/JSONException; {:try_start_8 .. :try_end_3c} :catch_32
 
     const-string v4, "elements"
 
-    if-nez v3, :cond_1
+    if-nez v3, :cond_55
 
-    :try_start_1
+    :try_start_40
     invoke-virtual {v0}, Ljava/io/File;->isFile()Z
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_55
 
     .line 142
     new-instance v3, Lorg/json/JSONObject;
@@ -1250,22 +1250,22 @@
 
     .line 144
     .end local v3    # "profileJSONObject":Lorg/json/JSONObject;
-    goto :goto_2
+    goto :goto_6f
 
     .line 145
-    :cond_1
+    :cond_55
     iget-object v3, p0, Lcom/winlator/inputcontrols/ControlsProfile;->elements:Ljava/util/ArrayList;
 
     invoke-virtual {v3}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v3
 
-    :goto_1
+    :goto_5b
     invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v5
 
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_6f
 
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1280,12 +1280,12 @@
 
     invoke-virtual {v2, v6}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    goto :goto_1
+    goto :goto_5b
 
     .line 146
     .end local v5    # "element":Lcom/winlator/inputcontrols/ControlElement;
-    :cond_2
-    :goto_2
+    :cond_6f
+    :goto_6f
     invoke-virtual {v1, v4, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     .line 148
@@ -1296,19 +1296,19 @@
     .line 149
     .local v3, "controllersJSONArray":Lorg/json/JSONArray;
     iget-boolean v4, p0, Lcom/winlator/inputcontrols/ControlsProfile;->controllersLoaded:Z
-    :try_end_1
-    .catch Lorg/json/JSONException; {:try_start_1 .. :try_end_1} :catch_0
+    :try_end_79
+    .catch Lorg/json/JSONException; {:try_start_40 .. :try_end_79} :catch_32
 
     const-string v5, "controllers"
 
-    if-nez v4, :cond_4
+    if-nez v4, :cond_99
 
-    :try_start_2
+    :try_start_7d
     invoke-virtual {v0}, Ljava/io/File;->isFile()Z
 
     move-result v4
 
-    if-eqz v4, :cond_4
+    if-eqz v4, :cond_99
 
     .line 150
     new-instance v4, Lorg/json/JSONObject;
@@ -1327,7 +1327,7 @@
 
     nop
 
-    if-eqz v6, :cond_3
+    if-eqz v6, :cond_98
 
     invoke-virtual {v4, v5}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
@@ -1337,23 +1337,23 @@
 
     .line 152
     .end local v4    # "profileJSONObject":Lorg/json/JSONObject;
-    :cond_3
-    goto :goto_4
+    :cond_98
+    goto :goto_b5
 
     .line 154
-    :cond_4
+    :cond_99
     iget-object v4, p0, Lcom/winlator/inputcontrols/ControlsProfile;->controllers:Ljava/util/ArrayList;
 
     invoke-virtual {v4}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v4
 
-    :goto_3
+    :goto_9f
     invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v6
 
-    if-eqz v6, :cond_6
+    if-eqz v6, :cond_b5
 
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1369,36 +1369,36 @@
 
     .line 156
     .local v7, "controllerJSONObject":Lorg/json/JSONObject;
-    if-eqz v7, :cond_5
+    if-eqz v7, :cond_b4
 
     invoke-virtual {v3, v7}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
     .line 157
     .end local v6    # "controller":Lcom/winlator/inputcontrols/ExternalController;
     .end local v7    # "controllerJSONObject":Lorg/json/JSONObject;
-    :cond_5
-    goto :goto_3
+    :cond_b4
+    goto :goto_9f
 
     .line 159
-    :cond_6
-    :goto_4
+    :cond_b5
+    :goto_b5
     invoke-virtual {v3}, Lorg/json/JSONArray;->length()I
 
     move-result v4
 
-    if-lez v4, :cond_7
+    if-lez v4, :cond_be
 
     invoke-virtual {v1, v5, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     .line 161
-    :cond_7
+    :cond_be
     invoke-virtual {v1}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
 
     move-result-object v4
 
     invoke-static {v0, v4}, Lcom/winlator/core/FileUtils;->writeString(Ljava/io/File;Ljava/lang/String;)Z
-    :try_end_2
-    .catch Lorg/json/JSONException; {:try_start_2 .. :try_end_2} :catch_0
+    :try_end_c5
+    .catch Lorg/json/JSONException; {:try_start_7d .. :try_end_c5} :catch_32
 
     .line 163
     nop
@@ -1407,12 +1407,12 @@
     .end local v1    # "data":Lorg/json/JSONObject;
     .end local v2    # "elementsJSONArray":Lorg/json/JSONArray;
     .end local v3    # "controllersJSONArray":Lorg/json/JSONArray;
-    :goto_5
+    :goto_c6
     return-void
 .end method
 
 .method public setCursorSpeed(F)V
-    .locals 0
+    .registers 2
     .param p1, "cursorSpeed"    # F
 
     .line 64
@@ -1423,7 +1423,7 @@
 .end method
 
 .method public setDisableMouseInput(Z)V
-    .locals 0
+    .registers 2
     .param p1, "disableMouseInput"    # Z
 
     .line 72
@@ -1434,7 +1434,7 @@
 .end method
 
 .method public setName(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "name"    # Ljava/lang/String;
 
     .line 56
@@ -1445,7 +1445,7 @@
 .end method
 
 .method public toString()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 118
     iget-object v0, p0, Lcom/winlator/inputcontrols/ControlsProfile;->name:Ljava/lang/String;

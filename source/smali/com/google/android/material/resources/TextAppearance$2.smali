@@ -24,7 +24,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/resources/TextAppearance;Landroid/text/TextPaint;Lcom/google/android/material/resources/TextAppearanceFontCallback;)V
-    .locals 0
+    .registers 4
     .param p1, "this$0"    # Lcom/google/android/material/resources/TextAppearance;
 
     .line 238
@@ -42,7 +42,7 @@
 
 # virtual methods
 .method public onFontRetrievalFailed(I)V
-    .locals 1
+    .registers 3
     .param p1, "i"    # I
 
     .line 248
@@ -55,7 +55,7 @@
 .end method
 
 .method public onFontRetrieved(Landroid/graphics/Typeface;Z)V
-    .locals 2
+    .registers 5
     .param p1, "typeface"    # Landroid/graphics/Typeface;
     .param p2, "fontResolvedSynchronously"    # Z
 

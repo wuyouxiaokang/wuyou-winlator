@@ -5,7 +5,7 @@
 
 # direct methods
 .method static synthetic access$000(Lcom/winlator/xserver/XServer;)V
-    .locals 0
+    .registers 1
     .param p0, "x0"    # Lcom/winlator/xserver/XServer;
 
     .line 10
@@ -15,7 +15,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/winlator/xserver/XServer;Lcom/winlator/xserver/Window;)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/xserver/XServer;
     .param p1, "x1"    # Lcom/winlator/xserver/Window;
 
@@ -26,7 +26,7 @@
 .end method
 
 .method public static attachTo(Lcom/winlator/xserver/XServer;)V
-    .locals 2
+    .registers 3
     .param p0, "xServer"    # Lcom/winlator/xserver/XServer;
 
     .line 12
@@ -55,7 +55,7 @@
 .end method
 
 .method private static setFocusedWindow(Lcom/winlator/xserver/XServer;Lcom/winlator/xserver/Window;)V
-    .locals 8
+    .registers 10
     .param p0, "xServer"    # Lcom/winlator/xserver/XServer;
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
@@ -70,7 +70,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_6
+    if-eqz v1, :cond_78
 
     .line 45
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->getParent()Lcom/winlator/xserver/Window;
@@ -83,30 +83,30 @@
 
     const/4 v3, 0x0
 
-    if-ne v1, v2, :cond_0
+    if-ne v1, v2, :cond_17
 
     const/4 v1, 0x1
 
-    goto :goto_0
+    goto :goto_18
 
-    :cond_0
+    :cond_17
     move v1, v3
 
     .line 46
     .local v1, "parentIsRoot":Z
-    :goto_0
+    :goto_18
     iget-object v2, p0, Lcom/winlator/xserver/XServer;->windowManager:Lcom/winlator/xserver/WindowManager;
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1f
 
     sget-object v4, Lcom/winlator/xserver/WindowManager$FocusRevertTo;->POINTER_ROOT:Lcom/winlator/xserver/WindowManager$FocusRevertTo;
 
-    goto :goto_1
+    goto :goto_21
 
-    :cond_1
+    :cond_1f
     sget-object v4, Lcom/winlator/xserver/WindowManager$FocusRevertTo;->PARENT:Lcom/winlator/xserver/WindowManager$FocusRevertTo;
 
-    :goto_1
+    :goto_21
     invoke-virtual {v2, p1, v4}, Lcom/winlator/xserver/WindowManager;->setFocus(Lcom/winlator/xserver/Window;Lcom/winlator/xserver/WindowManager$FocusRevertTo;)V
 
     .line 48
@@ -114,7 +114,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_60
 
     .line 49
     iget-object v2, p0, Lcom/winlator/xserver/XServer;->windowManager:Lcom/winlator/xserver/WindowManager;
@@ -131,19 +131,19 @@
 
     move-result v3
 
-    if-nez v3, :cond_2
+    if-nez v3, :cond_54
 
     .line 51
     invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v3
 
-    :goto_2
+    :goto_3c
     invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v4
 
-    if-eqz v4, :cond_3
+    if-eqz v4, :cond_5f
 
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -163,10 +163,10 @@
     invoke-virtual {v0, v5, v6, v7}, Lcom/winlator/winhandler/WinHandler;->bringToFront(Ljava/lang/String;J)V
 
     .end local v4    # "dialogWindow":Lcom/winlator/xserver/Window;
-    goto :goto_2
+    goto :goto_3c
 
     .line 53
-    :cond_2
+    :cond_54
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->getClassName()Ljava/lang/String;
 
     move-result-object v3
@@ -179,24 +179,24 @@
 
     .line 54
     .end local v2    # "dialogWindows":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Lcom/winlator/xserver/Window;>;"
-    :cond_3
-    goto :goto_3
+    :cond_5f
+    goto :goto_77
 
     .line 56
-    :cond_4
+    :cond_60
     invoke-virtual {p1, v3}, Lcom/winlator/xserver/Window;->getChildAt(I)Lcom/winlator/xserver/Window;
 
     move-result-object v2
 
     .line 57
     .local v2, "child":Lcom/winlator/xserver/Window;
-    if-eqz v2, :cond_5
+    if-eqz v2, :cond_77
 
     invoke-virtual {v2}, Lcom/winlator/xserver/Window;->isSurface()Z
 
     move-result v3
 
-    if-eqz v3, :cond_5
+    if-eqz v3, :cond_77
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->getClassName()Ljava/lang/String;
 
@@ -211,17 +211,17 @@
     .line 59
     .end local v1    # "parentIsRoot":Z
     .end local v2    # "child":Lcom/winlator/xserver/Window;
-    :cond_5
-    :goto_3
-    goto :goto_4
+    :cond_77
+    :goto_77
+    goto :goto_89
 
     .line 60
-    :cond_6
+    :cond_78
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->isDialogBox()Z
 
     move-result v1
 
-    if-eqz v1, :cond_7
+    if-eqz v1, :cond_89
 
     .line 61
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->getClassName()Ljava/lang/String;
@@ -235,13 +235,13 @@
     invoke-virtual {v0, v1, v2, v3}, Lcom/winlator/winhandler/WinHandler;->bringToFront(Ljava/lang/String;J)V
 
     .line 63
-    :cond_7
-    :goto_4
+    :cond_89
+    :goto_89
     return-void
 .end method
 
 .method private static setupXResources(Lcom/winlator/xserver/XServer;)V
-    .locals 10
+    .registers 11
     .param p0, "xServer"    # Lcom/winlator/xserver/XServer;
 
     .line 66
@@ -286,12 +286,12 @@
 
     move-result-object v2
 
-    :goto_0
+    :goto_27
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_5f
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -345,10 +345,10 @@
 
     .line 80
     .end local v3    # "entry":Ljava/util/Map$Entry;, "Ljava/util/Map$Entry<Ljava/lang/String;Ljava/lang/String;>;"
-    goto :goto_0
+    goto :goto_27
 
     .line 82
-    :cond_0
+    :cond_5f
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v2
@@ -382,7 +382,7 @@
 .end method
 
 .method private static updateFocusedWindow(Lcom/winlator/xserver/XServer;)V
-    .locals 6
+    .registers 7
     .param p0, "xServer"    # Lcom/winlator/xserver/XServer;
 
     .line 30
@@ -400,7 +400,7 @@
 
     .line 31
     .local v0, "lock":Lcom/winlator/xserver/XLock;
-    :try_start_0
+    :try_start_c
     iget-object v1, p0, Lcom/winlator/xserver/XServer;->windowManager:Lcom/winlator/xserver/WindowManager;
 
     invoke-virtual {v1}, Lcom/winlator/xserver/WindowManager;->getFocusedWindow()Lcom/winlator/xserver/Window;
@@ -429,13 +429,13 @@
 
     .line 33
     .local v2, "child":Lcom/winlator/xserver/Window;
-    if-nez v2, :cond_0
+    if-nez v2, :cond_3a
 
     iget-object v3, p0, Lcom/winlator/xserver/XServer;->windowManager:Lcom/winlator/xserver/WindowManager;
 
     iget-object v3, v3, Lcom/winlator/xserver/WindowManager;->rootWindow:Lcom/winlator/xserver/Window;
 
-    if-eq v1, v3, :cond_0
+    if-eq v1, v3, :cond_3a
 
     .line 34
     iget-object v3, p0, Lcom/winlator/xserver/XServer;->windowManager:Lcom/winlator/xserver/WindowManager;
@@ -448,61 +448,61 @@
 
     invoke-virtual {v3, v4, v5}, Lcom/winlator/xserver/WindowManager;->setFocus(Lcom/winlator/xserver/Window;Lcom/winlator/xserver/WindowManager$FocusRevertTo;)V
 
-    goto :goto_0
+    goto :goto_41
 
     .line 30
     .end local v1    # "focusedWindow":Lcom/winlator/xserver/Window;
     .end local v2    # "child":Lcom/winlator/xserver/Window;
-    :catchall_0
+    :catchall_38
     move-exception v1
 
-    goto :goto_1
+    goto :goto_47
 
     .line 36
     .restart local v1    # "focusedWindow":Lcom/winlator/xserver/Window;
     .restart local v2    # "child":Lcom/winlator/xserver/Window;
-    :cond_0
-    if-eqz v2, :cond_1
+    :cond_3a
+    if-eqz v2, :cond_41
 
-    if-eq v2, v1, :cond_1
+    if-eq v2, v1, :cond_41
 
     .line 37
     invoke-static {p0, v2}, Lcom/winlator/xserver/DesktopHelper;->setFocusedWindow(Lcom/winlator/xserver/XServer;Lcom/winlator/xserver/Window;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_41
+    .catchall {:try_start_c .. :try_end_41} :catchall_38
 
     .line 39
     .end local v1    # "focusedWindow":Lcom/winlator/xserver/Window;
     .end local v2    # "child":Lcom/winlator/xserver/Window;
-    :cond_1
-    :goto_0
-    if-eqz v0, :cond_2
+    :cond_41
+    :goto_41
+    if-eqz v0, :cond_46
 
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
 
     .line 40
     .end local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :cond_2
+    :cond_46
     return-void
 
     .line 30
     .restart local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :goto_1
-    if-eqz v0, :cond_3
+    :goto_47
+    if-eqz v0, :cond_51
 
-    :try_start_1
+    :try_start_49
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_4c
+    .catchall {:try_start_49 .. :try_end_4c} :catchall_4d
 
-    goto :goto_2
+    goto :goto_51
 
-    :catchall_1
+    :catchall_4d
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_3
-    :goto_2
+    :cond_51
+    :goto_51
     throw v1
 .end method

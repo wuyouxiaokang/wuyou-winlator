@@ -130,7 +130,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 244
     sget v0, Lcom/google/android/material/R$style;->Widget_Design_BottomSheet_Modal:I
@@ -141,7 +141,7 @@
 .end method
 
 .method public constructor <init>()V
-    .locals 3
+    .registers 4
 
     .line 296
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
@@ -210,7 +210,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 8
+    .registers 11
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -318,7 +318,7 @@
 
     .line 307
     .local v6, "hasBackgroundTint":Z
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_5b
 
     .line 308
     sget v7, Lcom/google/android/material/R$styleable;->BottomSheetBehavior_Layout_backgroundTint:I
@@ -334,14 +334,14 @@
 
     .line 312
     .end local v7    # "bottomSheetColor":Landroid/content/res/ColorStateList;
-    goto :goto_0
+    goto :goto_5e
 
     .line 313
-    :cond_0
+    :cond_5b
     invoke-direct {p0, p1, p2, v6}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->createMaterialShapeDrawable(Landroid/content/Context;Landroid/util/AttributeSet;Z)V
 
     .line 315
-    :goto_0
+    :goto_5e
     invoke-direct {p0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->createShapeValueAnimator()V
 
     .line 317
@@ -363,7 +363,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_7b
 
     .line 322
     sget v4, Lcom/google/android/material/R$styleable;->BottomSheetBehavior_Layout_android_maxWidth:I
@@ -377,7 +377,7 @@
     invoke-virtual {p0, v4}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->setMaxWidth(I)V
 
     .line 327
-    :cond_1
+    :cond_7b
     sget v4, Lcom/google/android/material/R$styleable;->BottomSheetBehavior_Layout_behavior_peekHeight:I
 
     invoke-virtual {v5, v4}, Landroid/content/res/TypedArray;->peekValue(I)Landroid/util/TypedValue;
@@ -386,21 +386,21 @@
 
     .line 328
     .local v4, "value":Landroid/util/TypedValue;
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_8d
 
     iget v7, v4, Landroid/util/TypedValue;->data:I
 
-    if-ne v7, v2, :cond_2
+    if-ne v7, v2, :cond_8d
 
     .line 329
     iget v2, v4, Landroid/util/TypedValue;->data:I
 
     invoke-virtual {p0, v2}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->setPeekHeight(I)V
 
-    goto :goto_1
+    goto :goto_96
 
     .line 331
-    :cond_2
+    :cond_8d
     sget v7, Lcom/google/android/material/R$styleable;->BottomSheetBehavior_Layout_behavior_peekHeight:I
 
     .line 332
@@ -412,7 +412,7 @@
     invoke-virtual {p0, v2}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->setPeekHeight(I)V
 
     .line 335
-    :goto_1
+    :goto_96
     sget v2, Lcom/google/android/material/R$styleable;->BottomSheetBehavior_Layout_behavior_hideable:I
 
     invoke-virtual {v5, v2, v0}, Landroid/content/res/TypedArray;->getBoolean(IZ)Z
@@ -493,23 +493,23 @@
     .line 348
     .end local v4    # "value":Landroid/util/TypedValue;
     .local v2, "value":Landroid/util/TypedValue;
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_e9
 
     iget v3, v2, Landroid/util/TypedValue;->type:I
 
     const/16 v4, 0x10
 
-    if-ne v3, v4, :cond_3
+    if-ne v3, v4, :cond_e9
 
     .line 349
     iget v3, v2, Landroid/util/TypedValue;->data:I
 
     invoke-virtual {p0, v3}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->setExpandedOffset(I)V
 
-    goto :goto_2
+    goto :goto_f2
 
     .line 351
-    :cond_3
+    :cond_e9
     sget v3, Lcom/google/android/material/R$styleable;->BottomSheetBehavior_Layout_behavior_expandedOffset:I
 
     .line 352
@@ -521,7 +521,7 @@
     invoke-virtual {p0, v3}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->setExpandedOffset(I)V
 
     .line 357
-    :goto_2
+    :goto_f2
     sget v3, Lcom/google/android/material/R$styleable;->BottomSheetBehavior_Layout_paddingBottomSystemWindowInsets:I
 
     .line 358
@@ -584,7 +584,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)Lcom/google/android/material/shape/MaterialShapeDrawable;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
     .line 83
@@ -594,7 +594,7 @@
 .end method
 
 .method static synthetic access$1000(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
     .line 83
@@ -604,7 +604,7 @@
 .end method
 
 .method static synthetic access$102(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
     .param p1, "x1"    # I
 
@@ -615,7 +615,7 @@
 .end method
 
 .method static synthetic access$1100(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
     .line 83
@@ -625,7 +625,7 @@
 .end method
 
 .method static synthetic access$1200(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
     .line 83
@@ -635,7 +635,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
     .line 83
@@ -645,7 +645,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
     .line 83
@@ -655,7 +655,7 @@
 .end method
 
 .method static synthetic access$302(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
     .param p1, "x1"    # I
 
@@ -666,7 +666,7 @@
 .end method
 
 .method static synthetic access$400(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
     .line 83
@@ -676,7 +676,7 @@
 .end method
 
 .method static synthetic access$500(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
     .line 83
@@ -686,7 +686,7 @@
 .end method
 
 .method static synthetic access$602(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
     .param p1, "x1"    # I
 
@@ -697,7 +697,7 @@
 .end method
 
 .method static synthetic access$700(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;Z)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
     .param p1, "x1"    # Z
 
@@ -708,7 +708,7 @@
 .end method
 
 .method static synthetic access$900(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
     .line 83
@@ -718,7 +718,7 @@
 .end method
 
 .method private addAccessibilityActionForState(Landroid/view/View;II)I
-    .locals 2
+    .registers 6
     .param p2, "stringResId"    # I
     .param p3, "state"    # I
 
@@ -750,7 +750,7 @@
 .end method
 
 .method private calculateCollapsedOffset()V
-    .locals 3
+    .registers 4
 
     .line 1235
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
@@ -762,7 +762,7 @@
     .local v0, "peek":I
     iget-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContents:Z
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_14
 
     .line 1238
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->parentHeight:I
@@ -777,10 +777,10 @@
 
     iput v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->collapsedOffset:I
 
-    goto :goto_0
+    goto :goto_19
 
     .line 1240
-    :cond_0
+    :cond_14
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->parentHeight:I
 
     sub-int/2addr v1, v0
@@ -788,12 +788,12 @@
     iput v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->collapsedOffset:I
 
     .line 1242
-    :goto_0
+    :goto_19
     return-void
 .end method
 
 .method private calculateHalfExpandedOffset()V
-    .locals 3
+    .registers 4
 
     .line 1245
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
@@ -818,13 +818,13 @@
 .end method
 
 .method private calculatePeekHeight()I
-    .locals 3
+    .registers 4
 
     .line 1222
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
     iget-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->peekHeightAuto:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1d
 
     .line 1223
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->peekHeightMin:I
@@ -859,18 +859,18 @@
 
     .line 1228
     .end local v0    # "desiredHeight":I
-    :cond_0
+    :cond_1d
     iget-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->gestureInsetBottomIgnored:Z
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_35
 
     iget-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->paddingBottomSystemWindowInsets:Z
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_35
 
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->gestureInsetBottom:I
 
-    if-lez v0, :cond_1
+    if-lez v0, :cond_35
 
     .line 1229
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->peekHeight:I
@@ -888,7 +888,7 @@
     return v0
 
     .line 1231
-    :cond_1
+    :cond_35
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->peekHeight:I
 
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->insetBottom:I
@@ -899,7 +899,7 @@
 .end method
 
 .method private createAccessibilityViewCommandForState(I)Landroidx/core/view/accessibility/AccessibilityViewCommand;
-    .locals 1
+    .registers 3
     .param p1, "state"    # I
 
     .line 1907
@@ -912,7 +912,7 @@
 .end method
 
 .method private createMaterialShapeDrawable(Landroid/content/Context;Landroid/util/AttributeSet;Z)V
-    .locals 1
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "hasBackgroundTint"    # Z
@@ -928,7 +928,7 @@
 .end method
 
 .method private createMaterialShapeDrawable(Landroid/content/Context;Landroid/util/AttributeSet;ZLandroid/content/res/ColorStateList;)V
-    .locals 4
+    .registers 9
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "hasBackgroundTint"    # Z
@@ -938,7 +938,7 @@
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
     iget-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->shapeThemingEnabled:Z
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_41
 
     .line 1318
     sget v0, Lcom/google/android/material/R$attr;->bottomSheetStyle:I
@@ -972,19 +972,19 @@
     invoke-virtual {v0, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->initializeElevationOverlay(Landroid/content/Context;)V
 
     .line 1325
-    if-eqz p3, :cond_0
+    if-eqz p3, :cond_2a
 
-    if-eqz p4, :cond_0
+    if-eqz p4, :cond_2a
 
     .line 1326
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->materialShapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
 
     invoke-virtual {v0, p4}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setFillColor(Landroid/content/res/ColorStateList;)V
 
-    goto :goto_0
+    goto :goto_41
 
     .line 1329
-    :cond_0
+    :cond_2a
     new-instance v0, Landroid/util/TypedValue;
 
     invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
@@ -1010,13 +1010,13 @@
 
     .line 1334
     .end local v0    # "defaultColor":Landroid/util/TypedValue;
-    :cond_1
-    :goto_0
+    :cond_41
+    :goto_41
     return-void
 .end method
 
 .method private createShapeValueAnimator()V
-    .locals 3
+    .registers 4
 
     .line 1341
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
@@ -1024,7 +1024,7 @@
 
     new-array v0, v0, [F
 
-    fill-array-data v0, :array_0
+    fill-array-data v0, :array_1e
 
     invoke-static {v0}, Landroid/animation/ValueAnimator;->ofFloat([F)Landroid/animation/ValueAnimator;
 
@@ -1051,7 +1051,7 @@
     .line 1353
     return-void
 
-    :array_0
+    :array_1e
     .array-data 4
         0x0
         0x3f800000    # 1.0f
@@ -1059,13 +1059,13 @@
 .end method
 
 .method private getYVelocity()F
-    .locals 3
+    .registers 4
 
     .line 1414
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->velocityTracker:Landroid/view/VelocityTracker;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_6
 
     .line 1415
     const/4 v0, 0x0
@@ -1073,7 +1073,7 @@
     return v0
 
     .line 1417
-    :cond_0
+    :cond_6
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->velocityTracker:Landroid/view/VelocityTracker;
 
     const/16 v1, 0x3e8
@@ -1095,7 +1095,7 @@
 .end method
 
 .method private replaceAccessibilityActionForState(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;I)V
-    .locals 2
+    .registers 6
     .param p2, "action"    # Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
     .param p3, "state"    # I
 
@@ -1119,7 +1119,7 @@
 .end method
 
 .method private reset()V
-    .locals 1
+    .registers 2
 
     .line 1249
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
@@ -1130,7 +1130,7 @@
     .line 1250
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->velocityTracker:Landroid/view/VelocityTracker;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     .line 1251
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->velocityTracker:Landroid/view/VelocityTracker;
@@ -1143,30 +1143,30 @@
     iput-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->velocityTracker:Landroid/view/VelocityTracker;
 
     .line 1254
-    :cond_0
+    :cond_f
     return-void
 .end method
 
 .method private restoreOptionalState(Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SavedState;)V
-    .locals 3
+    .registers 5
     .param p1, "ss"    # Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SavedState;
 
     .line 1257
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->saveFlags:I
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_5
 
     .line 1258
     return-void
 
     .line 1260
-    :cond_0
+    :cond_5
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->saveFlags:I
 
     const/4 v1, -0x1
 
-    if-eq v0, v1, :cond_1
+    if-eq v0, v1, :cond_10
 
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->saveFlags:I
 
@@ -1174,19 +1174,19 @@
 
     and-int/2addr v0, v2
 
-    if-ne v0, v2, :cond_2
+    if-ne v0, v2, :cond_14
 
     .line 1261
-    :cond_1
+    :cond_10
     iget v0, p1, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SavedState;->peekHeight:I
 
     iput v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->peekHeight:I
 
     .line 1263
-    :cond_2
+    :cond_14
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->saveFlags:I
 
-    if-eq v0, v1, :cond_3
+    if-eq v0, v1, :cond_1e
 
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->saveFlags:I
 
@@ -1194,19 +1194,19 @@
 
     and-int/2addr v0, v2
 
-    if-ne v0, v2, :cond_4
+    if-ne v0, v2, :cond_22
 
     .line 1265
-    :cond_3
+    :cond_1e
     iget-boolean v0, p1, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SavedState;->fitToContents:Z
 
     iput-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContents:Z
 
     .line 1267
-    :cond_4
+    :cond_22
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->saveFlags:I
 
-    if-eq v0, v1, :cond_5
+    if-eq v0, v1, :cond_2c
 
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->saveFlags:I
 
@@ -1214,19 +1214,19 @@
 
     and-int/2addr v0, v2
 
-    if-ne v0, v2, :cond_6
+    if-ne v0, v2, :cond_30
 
     .line 1268
-    :cond_5
+    :cond_2c
     iget-boolean v0, p1, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SavedState;->hideable:Z
 
     iput-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->hideable:Z
 
     .line 1270
-    :cond_6
+    :cond_30
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->saveFlags:I
 
-    if-eq v0, v1, :cond_7
+    if-eq v0, v1, :cond_3b
 
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->saveFlags:I
 
@@ -1234,21 +1234,21 @@
 
     and-int/2addr v0, v1
 
-    if-ne v0, v1, :cond_8
+    if-ne v0, v1, :cond_3f
 
     .line 1272
-    :cond_7
+    :cond_3b
     iget-boolean v0, p1, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SavedState;->skipCollapsed:Z
 
     iput-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->skipCollapsed:Z
 
     .line 1274
-    :cond_8
+    :cond_3f
     return-void
 .end method
 
 .method private setWindowInsetsListener(Landroid/view/View;)V
-    .locals 2
+    .registers 4
     .param p1, "child"    # Landroid/view/View;
 
     .line 1358
@@ -1257,50 +1257,50 @@
 
     const/16 v1, 0x1d
 
-    if-lt v0, v1, :cond_0
+    if-lt v0, v1, :cond_12
 
     .line 1359
     invoke-virtual {p0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->isGestureInsetBottomIgnored()Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_12
 
     iget-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->peekHeightAuto:Z
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_12
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_13
 
-    :cond_0
+    :cond_12
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_13
     nop
 
     .line 1362
     .local v0, "shouldHandleGestureInsets":Z
     iget-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->paddingBottomSystemWindowInsets:Z
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_23
 
     iget-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->paddingLeftSystemWindowInsets:Z
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_23
 
     iget-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->paddingRightSystemWindowInsets:Z
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_23
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_23
 
     .line 1366
     return-void
 
     .line 1368
-    :cond_1
+    :cond_23
     new-instance v1, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$4;
 
     invoke-direct {v1, p0, v0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$4;-><init>(Lcom/google/android/material/bottomsheet/BottomSheetBehavior;Z)V
@@ -1312,7 +1312,7 @@
 .end method
 
 .method private settleToStatePendingLayout(I)V
-    .locals 4
+    .registers 6
     .param p1, "state"    # I
 
     .line 1140
@@ -1327,32 +1327,32 @@
 
     .line 1141
     .local v0, "child":Landroid/view/View;, "TV;"
-    if-nez v0, :cond_0
+    if-nez v0, :cond_b
 
     .line 1142
     return-void
 
     .line 1145
-    :cond_0
+    :cond_b
     invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v1
 
     .line 1146
     .local v1, "parent":Landroid/view/ViewParent;
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_27
 
     invoke-interface {v1}, Landroid/view/ViewParent;->isLayoutRequested()Z
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_27
 
     invoke-static {v0}, Landroidx/core/view/ViewCompat;->isAttachedToWindow(Landroid/view/View;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_27
 
     .line 1147
     move v2, p1
@@ -1367,31 +1367,31 @@
 
     .line 1155
     .end local v2    # "finalState":I
-    goto :goto_0
+    goto :goto_2a
 
     .line 1156
-    :cond_1
+    :cond_27
     invoke-virtual {p0, v0, p1}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->settleToState(Landroid/view/View;I)V
 
     .line 1158
-    :goto_0
+    :goto_2a
     return-void
 .end method
 
 .method private updateAccessibilityActions()V
-    .locals 5
+    .registers 6
 
     .line 1841
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewRef:Ljava/lang/ref/WeakReference;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_5
 
     .line 1842
     return-void
 
     .line 1844
-    :cond_0
+    :cond_5
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewRef:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -1402,13 +1402,13 @@
 
     .line 1845
     .local v0, "child":Landroid/view/View;, "TV;"
-    if-nez v0, :cond_1
+    if-nez v0, :cond_10
 
     .line 1846
     return-void
 
     .line 1848
-    :cond_1
+    :cond_10
     const/high16 v1, 0x80000
 
     invoke-static {v0, v1}, Landroidx/core/view/ViewCompat;->removeAccessibilityAction(Landroid/view/View;I)V
@@ -1428,7 +1428,7 @@
 
     const/4 v2, -0x1
 
-    if-eq v1, v2, :cond_2
+    if-eq v1, v2, :cond_29
 
     .line 1853
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->expandHalfwayActionId:I
@@ -1436,16 +1436,16 @@
     invoke-static {v0, v1}, Landroidx/core/view/ViewCompat;->removeAccessibilityAction(Landroid/view/View;I)V
 
     .line 1855
-    :cond_2
+    :cond_29
     iget-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContents:Z
 
     const/4 v2, 0x6
 
-    if-nez v1, :cond_3
+    if-nez v1, :cond_3a
 
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
-    if-eq v1, v2, :cond_3
+    if-eq v1, v2, :cond_3a
 
     .line 1856
     sget v1, Lcom/google/android/material/R$string;->bottomsheet_action_expand_halfway:I
@@ -1458,16 +1458,16 @@
     iput v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->expandHalfwayActionId:I
 
     .line 1861
-    :cond_3
+    :cond_3a
     iget-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->hideable:Z
 
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_48
 
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
     const/4 v3, 0x5
 
-    if-eq v1, v3, :cond_4
+    if-eq v1, v3, :cond_48
 
     .line 1862
     sget-object v1, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;->ACTION_DISMISS:Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
@@ -1475,20 +1475,20 @@
     invoke-direct {p0, v0, v1, v3}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->replaceAccessibilityActionForState(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;I)V
 
     .line 1866
-    :cond_4
+    :cond_48
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
     const/4 v3, 0x3
 
     const/4 v4, 0x4
 
-    packed-switch v1, :pswitch_data_0
+    packed-switch v1, :pswitch_data_74
 
-    :pswitch_0
-    goto :goto_0
+    :pswitch_4f
+    goto :goto_73
 
     .line 1876
-    :pswitch_1
+    :pswitch_50
     sget-object v1, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;->ACTION_COLLAPSE:Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
 
     invoke-direct {p0, v0, v1, v4}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->replaceAccessibilityActionForState(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;I)V
@@ -1499,17 +1499,17 @@
     invoke-direct {p0, v0, v1, v3}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->replaceAccessibilityActionForState(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;I)V
 
     .line 1880
-    goto :goto_0
+    goto :goto_73
 
     .line 1884
-    :pswitch_2
+    :pswitch_5b
     iget-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContents:Z
 
-    if-eqz v1, :cond_5
+    if-eqz v1, :cond_60
 
     move v2, v3
 
-    :cond_5
+    :cond_60
     move v1, v2
 
     .line 1885
@@ -1519,18 +1519,18 @@
     invoke-direct {p0, v0, v2, v1}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->replaceAccessibilityActionForState(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;I)V
 
     .line 1887
-    goto :goto_0
+    goto :goto_73
 
     .line 1869
     .end local v1    # "nextState":I
-    :pswitch_3
+    :pswitch_67
     iget-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContents:Z
 
-    if-eqz v1, :cond_6
+    if-eqz v1, :cond_6c
 
     move v2, v4
 
-    :cond_6
+    :cond_6c
     move v1, v2
 
     .line 1870
@@ -1544,20 +1544,20 @@
 
     .line 1891
     .end local v1    # "nextState":I
-    :goto_0
+    :goto_73
     return-void
 
-    :pswitch_data_0
+    :pswitch_data_74
     .packed-switch 0x3
-        :pswitch_3
-        :pswitch_2
-        :pswitch_0
-        :pswitch_1
+        :pswitch_67
+        :pswitch_5b
+        :pswitch_4f
+        :pswitch_50
     .end packed-switch
 .end method
 
 .method private updateDrawableForTargetState(I)V
-    .locals 7
+    .registers 9
     .param p1, "state"    # I
 
     .line 1200
@@ -1568,30 +1568,30 @@
 
     const/4 v2, 0x2
 
-    if-ne p1, v2, :cond_0
+    if-ne p1, v2, :cond_6
 
     .line 1202
     return-void
 
     .line 1205
-    :cond_0
+    :cond_6
     const/4 v3, 0x3
 
-    if-ne p1, v3, :cond_1
+    if-ne p1, v3, :cond_b
 
     move v3, v1
 
-    goto :goto_0
+    goto :goto_c
 
-    :cond_1
+    :cond_b
     move v3, v0
 
     .line 1206
     .local v3, "expand":Z
-    :goto_0
+    :goto_c
     iget-boolean v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->isShapeExpanded:Z
 
-    if-eq v4, v3, :cond_4
+    if-eq v4, v3, :cond_40
 
     .line 1207
     iput-boolean v3, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->isShapeExpanded:Z
@@ -1599,11 +1599,11 @@
     .line 1208
     iget-object v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->materialShapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
 
-    if-eqz v4, :cond_4
+    if-eqz v4, :cond_40
 
     iget-object v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->interpolatorAnimator:Landroid/animation/ValueAnimator;
 
-    if-eqz v4, :cond_4
+    if-eqz v4, :cond_40
 
     .line 1209
     iget-object v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->interpolatorAnimator:Landroid/animation/ValueAnimator;
@@ -1612,31 +1612,31 @@
 
     move-result v4
 
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_28
 
     .line 1210
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->interpolatorAnimator:Landroid/animation/ValueAnimator;
 
     invoke-virtual {v0}, Landroid/animation/ValueAnimator;->reverse()V
 
-    goto :goto_2
+    goto :goto_40
 
     .line 1212
-    :cond_2
+    :cond_28
     const/high16 v4, 0x3f800000    # 1.0f
 
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_2e
 
     const/4 v5, 0x0
 
-    goto :goto_1
+    goto :goto_2f
 
-    :cond_3
+    :cond_2e
     move v5, v4
 
     .line 1213
     .local v5, "to":F
-    :goto_1
+    :goto_2f
     sub-float/2addr v4, v5
 
     .line 1214
@@ -1659,26 +1659,26 @@
     .line 1219
     .end local v4    # "from":F
     .end local v5    # "to":F
-    :cond_4
-    :goto_2
+    :cond_40
+    :goto_40
     return-void
 .end method
 
 .method private updateImportantForAccessibility(Z)V
-    .locals 7
+    .registers 9
     .param p1, "expanded"    # Z
 
     .line 1786
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewRef:Ljava/lang/ref/WeakReference;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_5
 
     .line 1787
     return-void
 
     .line 1790
-    :cond_0
+    :cond_5
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewRef:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -1695,13 +1695,13 @@
     .local v0, "viewParent":Landroid/view/ViewParent;
     instance-of v1, v0, Landroidx/coordinatorlayout/widget/CoordinatorLayout;
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_16
 
     .line 1792
     return-void
 
     .line 1795
-    :cond_1
+    :cond_16
     move-object v1, v0
 
     check-cast v1, Landroidx/coordinatorlayout/widget/CoordinatorLayout;
@@ -1714,12 +1714,12 @@
 
     .line 1797
     .local v2, "childCount":I
-    if-eqz p1, :cond_3
+    if-eqz p1, :cond_2c
 
     .line 1798
     iget-object v3, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->importantForAccessibilityMap:Ljava/util/Map;
 
-    if-nez v3, :cond_2
+    if-nez v3, :cond_2b
 
     .line 1799
     new-instance v3, Ljava/util/HashMap;
@@ -1728,20 +1728,20 @@
 
     iput-object v3, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->importantForAccessibilityMap:Ljava/util/Map;
 
-    goto :goto_0
+    goto :goto_2c
 
     .line 1802
-    :cond_2
+    :cond_2b
     return-void
 
     .line 1806
-    :cond_3
-    :goto_0
+    :cond_2c
+    :goto_2c
     const/4 v3, 0x0
 
     .local v3, "i":I
-    :goto_1
-    if-ge v3, v2, :cond_7
+    :goto_2d
+    if-ge v3, v2, :cond_77
 
     .line 1807
     invoke-virtual {v1, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -1756,14 +1756,14 @@
 
     move-result-object v5
 
-    if-ne v4, v5, :cond_4
+    if-ne v4, v5, :cond_3c
 
     .line 1809
-    goto :goto_2
+    goto :goto_74
 
     .line 1812
-    :cond_4
-    if-eqz p1, :cond_5
+    :cond_3c
+    if-eqz p1, :cond_55
 
     .line 1814
     nop
@@ -1784,24 +1784,24 @@
     .line 1817
     iget-boolean v5, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->updateImportantForAccessibilityOnSiblings:Z
 
-    if-eqz v5, :cond_6
+    if-eqz v5, :cond_74
 
     .line 1818
     const/4 v5, 0x4
 
     invoke-static {v4, v5}, Landroidx/core/view/ViewCompat;->setImportantForAccessibility(Landroid/view/View;I)V
 
-    goto :goto_2
+    goto :goto_74
 
     .line 1822
-    :cond_5
+    :cond_55
     iget-boolean v5, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->updateImportantForAccessibilityOnSiblings:Z
 
-    if-eqz v5, :cond_6
+    if-eqz v5, :cond_74
 
     iget-object v5, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->importantForAccessibilityMap:Ljava/util/Map;
 
-    if-eqz v5, :cond_6
+    if-eqz v5, :cond_74
 
     iget-object v5, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->importantForAccessibilityMap:Ljava/util/Map;
 
@@ -1810,7 +1810,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_6
+    if-eqz v5, :cond_74
 
     .line 1826
     iget-object v5, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->importantForAccessibilityMap:Ljava/util/Map;
@@ -1829,31 +1829,31 @@
 
     .line 1806
     .end local v4    # "child":Landroid/view/View;
-    :cond_6
-    :goto_2
+    :cond_74
+    :goto_74
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_1
+    goto :goto_2d
 
-    :cond_7
+    :cond_77
     nop
 
     .line 1831
     .end local v3    # "i":I
-    if-nez p1, :cond_8
+    if-nez p1, :cond_7e
 
     .line 1832
     const/4 v3, 0x0
 
     iput-object v3, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->importantForAccessibilityMap:Ljava/util/Map;
 
-    goto :goto_3
+    goto :goto_8f
 
     .line 1833
-    :cond_8
+    :cond_7e
     iget-boolean v3, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->updateImportantForAccessibilityOnSiblings:Z
 
-    if-eqz v3, :cond_9
+    if-eqz v3, :cond_8f
 
     .line 1836
     iget-object v3, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewRef:Ljava/lang/ref/WeakReference;
@@ -1869,20 +1869,20 @@
     invoke-virtual {v3, v4}, Landroid/view/View;->sendAccessibilityEvent(I)V
 
     .line 1838
-    :cond_9
-    :goto_3
+    :cond_8f
+    :goto_8f
     return-void
 .end method
 
 .method private updatePeekHeight(Z)V
-    .locals 2
+    .registers 4
     .param p1, "animate"    # Z
 
     .line 874
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewRef:Ljava/lang/ref/WeakReference;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_21
 
     .line 875
     invoke-direct {p0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->calculateCollapsedOffset()V
@@ -1892,7 +1892,7 @@
 
     const/4 v1, 0x4
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_21
 
     .line 877
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewRef:Ljava/lang/ref/WeakReference;
@@ -1905,33 +1905,33 @@
 
     .line 878
     .local v0, "view":Landroid/view/View;, "TV;"
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_21
 
     .line 879
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_1e
 
     .line 880
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
     invoke-direct {p0, v1}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->settleToStatePendingLayout(I)V
 
-    goto :goto_0
+    goto :goto_21
 
     .line 882
-    :cond_0
+    :cond_1e
     invoke-virtual {v0}, Landroid/view/View;->requestLayout()V
 
     .line 887
     .end local v0    # "view":Landroid/view/View;, "TV;"
-    :cond_1
-    :goto_0
+    :cond_21
+    :goto_21
     return-void
 .end method
 
 
 # virtual methods
 .method dispatchOnSlide(I)V
-    .locals 4
+    .registers 6
     .param p1, "top"    # I
 
     .line 1620
@@ -1946,7 +1946,7 @@
 
     .line 1621
     .local v0, "bottomSheet":Landroid/view/View;
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_52
 
     iget-object v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->callbacks:Ljava/util/ArrayList;
 
@@ -1954,14 +1954,14 @@
 
     move-result v1
 
-    if-nez v1, :cond_3
+    if-nez v1, :cond_52
 
     .line 1622
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->collapsedOffset:I
 
     nop
 
-    if-gt p1, v1, :cond_1
+    if-gt p1, v1, :cond_2e
 
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->collapsedOffset:I
 
@@ -1970,11 +1970,11 @@
 
     move-result v2
 
-    if-ne v1, v2, :cond_0
+    if-ne v1, v2, :cond_20
 
-    goto :goto_0
+    goto :goto_2e
 
-    :cond_0
+    :cond_20
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->collapsedOffset:I
 
     sub-int/2addr v1, p1
@@ -1994,11 +1994,11 @@
 
     div-float/2addr v1, v2
 
-    goto :goto_1
+    goto :goto_39
 
     .line 1623
-    :cond_1
-    :goto_0
+    :cond_2e
+    :goto_2e
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->collapsedOffset:I
 
     sub-int/2addr v1, p1
@@ -2016,7 +2016,7 @@
     div-float/2addr v1, v2
 
     .line 1625
-    :goto_1
+    :goto_39
     nop
 
     .line 1626
@@ -2030,9 +2030,9 @@
 
     move-result v3
 
-    if-lt v2, v3, :cond_2
+    if-lt v2, v3, :cond_44
 
-    goto :goto_2
+    goto :goto_52
 
     .line 1627
     .end local v0    # "bottomSheet":Landroid/view/View;
@@ -2040,7 +2040,7 @@
     .end local v2    # "i":I
     .end local p0    # "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
     .end local p1    # "top":I
-    :cond_2
+    :cond_44
     iget-object p1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->callbacks:Ljava/util/ArrayList;
 
     invoke-virtual {p1, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -2059,13 +2059,13 @@
     .line 1630
     .restart local v0    # "bottomSheet":Landroid/view/View;
     .restart local p1    # "top":I
-    :cond_3
-    :goto_2
+    :cond_52
+    :goto_52
     return-void
 .end method
 
 .method findScrollingChild(Landroid/view/View;)Landroid/view/View;
-    .locals 4
+    .registers 6
     .param p1, "view"    # Landroid/view/View;
 
     .line 1292
@@ -2074,16 +2074,16 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     .line 1293
     return-object p1
 
     .line 1295
-    :cond_0
+    :cond_7
     instance-of v0, p1, Landroid/view/ViewGroup;
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_24
 
     .line 1296
     move-object v0, p1
@@ -2100,8 +2100,8 @@
     move-result v2
 
     .local v2, "count":I
-    :goto_0
-    if-ge v1, v2, :cond_2
+    :goto_13
+    if-ge v1, v2, :cond_24
 
     .line 1298
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -2114,71 +2114,71 @@
 
     .line 1299
     .local v3, "scrollingChild":Landroid/view/View;
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_20
 
     .line 1300
     return-object v3
 
     .line 1299
-    :cond_1
+    :cond_20
     nop
 
     .line 1297
     .end local v3    # "scrollingChild":Landroid/view/View;
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_13
 
     .line 1304
     .end local v0    # "group":Landroid/view/ViewGroup;
     .end local v1    # "i":I
     .end local v2    # "count":I
-    :cond_2
+    :cond_24
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method public getExpandedOffset()I
-    .locals 2
+    .registers 3
 
     .line 960
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
     iget-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContents:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContentsOffset:I
 
-    goto :goto_1
+    goto :goto_15
 
-    :cond_0
+    :cond_7
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->expandedOffset:I
 
     iget-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->paddingTopSystemWindowInsets:Z
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_f
 
     const/4 v1, 0x0
 
-    goto :goto_0
+    goto :goto_11
 
-    :cond_1
+    :cond_f
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->insetTop:I
 
     .line 962
-    :goto_0
+    :goto_11
     invoke-static {v0, v1}, Ljava/lang/Math;->max(II)I
 
     move-result v0
 
     .line 960
-    :goto_1
+    :goto_15
     return v0
 .end method
 
 .method public isGestureInsetBottomIgnored()Z
-    .locals 1
+    .registers 2
 
     .line 1136
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
@@ -2188,7 +2188,7 @@
 .end method
 
 .method public onAttachedToLayoutParams(Landroidx/coordinatorlayout/widget/CoordinatorLayout$LayoutParams;)V
-    .locals 1
+    .registers 3
     .param p1, "layoutParams"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout$LayoutParams;
 
     .line 396
@@ -2208,7 +2208,7 @@
 .end method
 
 .method public onDetachedFromLayoutParams()V
-    .locals 1
+    .registers 2
 
     .line 405
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
@@ -2227,7 +2227,7 @@
 .end method
 
 .method public onInterceptTouchEvent(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 9
+    .registers 13
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "event"    # Landroid/view/MotionEvent;
 
@@ -2242,33 +2242,33 @@
 
     const/4 v2, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     iget-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->draggable:Z
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_e
 
-    :cond_0
-    goto/16 :goto_4
+    :cond_c
+    goto/16 :goto_d6
 
     .line 505
-    :cond_1
+    :cond_e
     invoke-virtual {p3}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
     .line 507
     .local v0, "action":I
-    if-nez v0, :cond_2
+    if-nez v0, :cond_17
 
     .line 508
     invoke-direct {p0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->reset()V
 
     .line 510
-    :cond_2
+    :cond_17
     iget-object v3, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->velocityTracker:Landroid/view/VelocityTracker;
 
-    if-nez v3, :cond_3
+    if-nez v3, :cond_21
 
     .line 511
     invoke-static {}, Landroid/view/VelocityTracker;->obtain()Landroid/view/VelocityTracker;
@@ -2278,7 +2278,7 @@
     iput-object v3, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->velocityTracker:Landroid/view/VelocityTracker;
 
     .line 513
-    :cond_3
+    :cond_21
     iget-object v3, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->velocityTracker:Landroid/view/VelocityTracker;
 
     invoke-virtual {v3, p3}, Landroid/view/VelocityTracker;->addMovement(Landroid/view/MotionEvent;)V
@@ -2290,13 +2290,13 @@
 
     const/4 v5, -0x1
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_da
 
-    :pswitch_0
-    goto :goto_2
+    :pswitch_2c
+    goto :goto_7f
 
     .line 517
-    :pswitch_1
+    :pswitch_2d
     iput-boolean v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->touchingScrollingChild:Z
 
     .line 518
@@ -2305,7 +2305,7 @@
     .line 520
     iget-boolean v5, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->ignoreEvents:Z
 
-    if-eqz v5, :cond_7
+    if-eqz v5, :cond_7f
 
     .line 521
     iput-boolean v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->ignoreEvents:Z
@@ -2314,7 +2314,7 @@
     return v2
 
     .line 526
-    :pswitch_2
+    :pswitch_38
     invoke-virtual {p3}, Landroid/view/MotionEvent;->getX()F
 
     move-result v6
@@ -2334,12 +2334,12 @@
     .line 530
     iget v7, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
-    if-eq v7, v4, :cond_5
+    if-eq v7, v4, :cond_6c
 
     .line 531
     iget-object v7, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->nestedScrollingChildRef:Ljava/lang/ref/WeakReference;
 
-    if-eqz v7, :cond_4
+    if-eqz v7, :cond_55
 
     iget-object v7, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->nestedScrollingChildRef:Ljava/lang/ref/WeakReference;
 
@@ -2349,15 +2349,15 @@
 
     check-cast v7, Landroid/view/View;
 
-    goto :goto_0
+    goto :goto_56
 
-    :cond_4
+    :cond_55
     move-object v7, v3
 
     .line 532
     .local v7, "scroll":Landroid/view/View;
-    :goto_0
-    if-eqz v7, :cond_5
+    :goto_56
+    if-eqz v7, :cond_6c
 
     iget v8, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->initialY:I
 
@@ -2365,7 +2365,7 @@
 
     move-result v8
 
-    if-eqz v8, :cond_5
+    if-eqz v8, :cond_6c
 
     .line 533
     invoke-virtual {p3}, Landroid/view/MotionEvent;->getActionIndex()I
@@ -2383,12 +2383,12 @@
 
     .line 537
     .end local v7    # "scroll":Landroid/view/View;
-    :cond_5
+    :cond_6c
     iget v7, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->activePointerId:I
 
     nop
 
-    if-ne v7, v5, :cond_6
+    if-ne v7, v5, :cond_7b
 
     iget v5, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->initialY:I
 
@@ -2397,16 +2397,16 @@
 
     move-result v5
 
-    if-nez v5, :cond_6
+    if-nez v5, :cond_7b
 
     move v5, v1
 
-    goto :goto_1
+    goto :goto_7c
 
-    :cond_6
+    :cond_7b
     move v5, v2
 
-    :goto_1
+    :goto_7c
     iput-boolean v5, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->ignoreEvents:Z
 
     .line 540
@@ -2414,15 +2414,15 @@
 
     .line 543
     .end local v6    # "initialX":I
-    :cond_7
-    :goto_2
+    :cond_7f
+    :goto_7f
     iget-boolean v5, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->ignoreEvents:Z
 
-    if-nez v5, :cond_8
+    if-nez v5, :cond_90
 
     iget-object v5, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewDragHelper:Landroidx/customview/widget/ViewDragHelper;
 
-    if-eqz v5, :cond_8
+    if-eqz v5, :cond_90
 
     iget-object v5, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewDragHelper:Landroidx/customview/widget/ViewDragHelper;
 
@@ -2431,16 +2431,16 @@
 
     move-result v5
 
-    if-eqz v5, :cond_8
+    if-eqz v5, :cond_90
 
     .line 546
     return v1
 
     .line 551
-    :cond_8
+    :cond_90
     iget-object v5, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->nestedScrollingChildRef:Ljava/lang/ref/WeakReference;
 
-    if-eqz v5, :cond_9
+    if-eqz v5, :cond_9c
 
     iget-object v3, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->nestedScrollingChildRef:Ljava/lang/ref/WeakReference;
 
@@ -2452,18 +2452,18 @@
 
     .line 552
     .local v3, "scroll":Landroid/view/View;
-    :cond_9
-    if-ne v0, v4, :cond_a
+    :cond_9c
+    if-ne v0, v4, :cond_d4
 
-    if-eqz v3, :cond_a
+    if-eqz v3, :cond_d4
 
     iget-boolean v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->ignoreEvents:Z
 
-    if-nez v4, :cond_a
+    if-nez v4, :cond_d4
 
     iget v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
-    if-eq v4, v1, :cond_a
+    if-eq v4, v1, :cond_d4
 
     .line 556
     invoke-virtual {p3}, Landroid/view/MotionEvent;->getX()F
@@ -2482,11 +2482,11 @@
 
     move-result v4
 
-    if-nez v4, :cond_a
+    if-nez v4, :cond_d4
 
     iget-object v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewDragHelper:Landroidx/customview/widget/ViewDragHelper;
 
-    if-eqz v4, :cond_a
+    if-eqz v4, :cond_d4
 
     iget v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->initialY:I
 
@@ -2513,21 +2513,21 @@
 
     cmpl-float v4, v4, v5
 
-    if-lez v4, :cond_a
+    if-lez v4, :cond_d4
 
-    goto :goto_3
+    goto :goto_d5
 
-    :cond_a
+    :cond_d4
     move v1, v2
 
     .line 552
-    :goto_3
+    :goto_d5
     return v1
 
     .line 502
     .end local v0    # "action":I
     .end local v3    # "scroll":Landroid/view/View;
-    :goto_4
+    :goto_d6
     iput-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->ignoreEvents:Z
 
     .line 503
@@ -2535,17 +2535,17 @@
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_da
     .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-        :pswitch_1
+        :pswitch_38
+        :pswitch_2d
+        :pswitch_2c
+        :pswitch_2d
     .end packed-switch
 .end method
 
 .method public onLayoutChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)Z
-    .locals 6
+    .registers 10
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "layoutDirection"    # I
 
@@ -2558,26 +2558,26 @@
 
     const/4 v1, 0x1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_10
 
     invoke-static {p2}, Landroidx/core/view/ViewCompat;->getFitsSystemWindows(Landroid/view/View;)Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_10
 
     .line 415
     invoke-virtual {p2, v1}, Landroid/view/View;->setFitsSystemWindows(Z)V
 
     .line 418
-    :cond_0
+    :cond_10
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewRef:Ljava/lang/ref/WeakReference;
 
     const/4 v2, 0x0
 
     const/4 v3, 0x3
 
-    if-nez v0, :cond_7
+    if-nez v0, :cond_91
 
     .line 420
     nop
@@ -2608,11 +2608,11 @@
     .line 426
     iget-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->shapeThemingEnabled:Z
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_3a
 
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->materialShapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_3a
 
     .line 427
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->materialShapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -2620,10 +2620,10 @@
     invoke-static {p2, v0}, Landroidx/core/view/ViewCompat;->setBackground(Landroid/view/View;Landroid/graphics/drawable/Drawable;)V
 
     .line 430
-    :cond_1
+    :cond_3a
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->materialShapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
 
-    if-eqz v0, :cond_5
+    if-eqz v0, :cond_68
 
     .line 432
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->materialShapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -2634,35 +2634,35 @@
 
     cmpl-float v4, v4, v5
 
-    if-nez v4, :cond_2
+    if-nez v4, :cond_4d
 
     .line 433
     invoke-static {p2}, Landroidx/core/view/ViewCompat;->getElevation(Landroid/view/View;)F
 
     move-result v4
 
-    goto :goto_0
+    goto :goto_4f
 
-    :cond_2
+    :cond_4d
     iget v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->elevation:F
 
     .line 432
-    :goto_0
+    :goto_4f
     invoke-virtual {v0, v4}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setElevation(F)V
 
     .line 435
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
-    if-ne v0, v3, :cond_3
+    if-ne v0, v3, :cond_58
 
     move v0, v1
 
-    goto :goto_1
+    goto :goto_59
 
-    :cond_3
+    :cond_58
     move v0, v2
 
-    :goto_1
+    :goto_59
     iput-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->isShapeExpanded:Z
 
     .line 436
@@ -2670,20 +2670,20 @@
 
     iget-boolean v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->isShapeExpanded:Z
 
-    if-eqz v4, :cond_4
+    if-eqz v4, :cond_63
 
     const/4 v4, 0x0
 
-    goto :goto_2
+    goto :goto_65
 
-    :cond_4
+    :cond_63
     const/high16 v4, 0x3f800000    # 1.0f
 
-    :goto_2
+    :goto_65
     invoke-virtual {v0, v4}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setInterpolation(F)V
 
     .line 438
-    :cond_5
+    :cond_68
     invoke-direct {p0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->updateAccessibilityActions()V
 
     .line 439
@@ -2691,13 +2691,13 @@
 
     move-result v0
 
-    if-nez v0, :cond_6
+    if-nez v0, :cond_74
 
     .line 441
     invoke-static {p2, v1}, Landroidx/core/view/ViewCompat;->setImportantForAccessibility(Landroid/view/View;I)V
 
     .line 445
-    :cond_6
+    :cond_74
     invoke-virtual {p2}, Landroid/view/View;->getMeasuredWidth()I
 
     move-result v0
@@ -2706,13 +2706,13 @@
     .local v0, "width":I
     iget v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->maxWidth:I
 
-    if-le v0, v4, :cond_7
+    if-le v0, v4, :cond_91
 
     iget v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->maxWidth:I
 
     const/4 v5, -0x1
 
-    if-eq v4, v5, :cond_7
+    if-eq v4, v5, :cond_91
 
     .line 447
     invoke-virtual {p2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -2735,10 +2735,10 @@
     .line 457
     .end local v0    # "width":I
     .end local v4    # "lp":Landroid/view/ViewGroup$LayoutParams;
-    :cond_7
+    :cond_91
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewDragHelper:Landroidx/customview/widget/ViewDragHelper;
 
-    if-nez v0, :cond_8
+    if-nez v0, :cond_9d
 
     .line 458
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->dragCallback:Landroidx/customview/widget/ViewDragHelper$Callback;
@@ -2750,7 +2750,7 @@
     iput-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewDragHelper:Landroidx/customview/widget/ViewDragHelper;
 
     .line 461
-    :cond_8
+    :cond_9d
     invoke-virtual {p2}, Landroid/view/View;->getTop()I
 
     move-result v0
@@ -2789,22 +2789,22 @@
 
     iget v5, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->insetTop:I
 
-    if-ge v4, v5, :cond_a
+    if-ge v4, v5, :cond_cf
 
     .line 469
     iget-boolean v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->paddingTopSystemWindowInsets:Z
 
-    if-eqz v4, :cond_9
+    if-eqz v4, :cond_c8
 
     .line 472
     iget v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->parentHeight:I
 
     iput v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->childHeight:I
 
-    goto :goto_3
+    goto :goto_cf
 
     .line 475
-    :cond_9
+    :cond_c8
     iget v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->parentHeight:I
 
     iget v5, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->insetTop:I
@@ -2814,8 +2814,8 @@
     iput v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->childHeight:I
 
     .line 478
-    :cond_a
-    :goto_3
+    :cond_cf
+    :goto_cf
     iget v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->parentHeight:I
 
     iget v5, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->childHeight:I
@@ -2837,7 +2837,7 @@
     .line 482
     iget v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
-    if-ne v2, v3, :cond_b
+    if-ne v2, v3, :cond_ec
 
     .line 483
     invoke-virtual {p0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->getExpandedOffset()I
@@ -2846,71 +2846,71 @@
 
     invoke-static {p2, v2}, Landroidx/core/view/ViewCompat;->offsetTopAndBottom(Landroid/view/View;I)V
 
-    goto :goto_4
+    goto :goto_123
 
     .line 484
-    :cond_b
+    :cond_ec
     iget v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
     const/4 v3, 0x6
 
-    if-ne v2, v3, :cond_c
+    if-ne v2, v3, :cond_f7
 
     .line 485
     iget v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->halfExpandedOffset:I
 
     invoke-static {p2, v2}, Landroidx/core/view/ViewCompat;->offsetTopAndBottom(Landroid/view/View;I)V
 
-    goto :goto_4
+    goto :goto_123
 
     .line 486
-    :cond_c
+    :cond_f7
     iget-boolean v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->hideable:Z
 
-    if-eqz v2, :cond_d
+    if-eqz v2, :cond_106
 
     iget v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
     const/4 v3, 0x5
 
-    if-ne v2, v3, :cond_d
+    if-ne v2, v3, :cond_106
 
     .line 487
     iget v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->parentHeight:I
 
     invoke-static {p2, v2}, Landroidx/core/view/ViewCompat;->offsetTopAndBottom(Landroid/view/View;I)V
 
-    goto :goto_4
+    goto :goto_123
 
     .line 488
-    :cond_d
+    :cond_106
     iget v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
     const/4 v3, 0x4
 
-    if-ne v2, v3, :cond_e
+    if-ne v2, v3, :cond_111
 
     .line 489
     iget v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->collapsedOffset:I
 
     invoke-static {p2, v2}, Landroidx/core/view/ViewCompat;->offsetTopAndBottom(Landroid/view/View;I)V
 
-    goto :goto_4
+    goto :goto_123
 
     .line 490
-    :cond_e
+    :cond_111
     iget v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
-    if-eq v2, v1, :cond_f
+    if-eq v2, v1, :cond_11a
 
     iget v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
     const/4 v3, 0x2
 
-    if-ne v2, v3, :cond_10
+    if-ne v2, v3, :cond_123
 
     .line 491
-    :cond_f
+    :cond_11a
     invoke-virtual {p2}, Landroid/view/View;->getTop()I
 
     move-result v2
@@ -2920,8 +2920,8 @@
     invoke-static {p2, v2}, Landroidx/core/view/ViewCompat;->offsetTopAndBottom(Landroid/view/View;I)V
 
     .line 494
-    :cond_10
-    :goto_4
+    :cond_123
+    :goto_123
     new-instance v2, Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p0, p2}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->findScrollingChild(Landroid/view/View;)Landroid/view/View;
@@ -2937,7 +2937,7 @@
 .end method
 
 .method public onNestedPreFling(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;FF)Z
-    .locals 3
+    .registers 9
     .param p1, "coordinatorLayout"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "target"    # Landroid/view/View;
     .param p4, "velocityX"    # F
@@ -2950,7 +2950,7 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_1d
 
     .line 767
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->nestedScrollingChildRef:Ljava/lang/ref/WeakReference;
@@ -2961,40 +2961,40 @@
 
     nop
 
-    if-ne p3, v0, :cond_1
+    if-ne p3, v0, :cond_1b
 
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
     const/4 v2, 0x3
 
-    if-ne v0, v2, :cond_0
+    if-ne v0, v2, :cond_19
 
     .line 769
     invoke-super/range {p0 .. p5}, Landroidx/coordinatorlayout/widget/CoordinatorLayout$Behavior;->onNestedPreFling(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;FF)Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1b
 
-    :cond_0
+    :cond_19
     const/4 v1, 0x1
 
-    goto :goto_0
+    goto :goto_1c
 
-    :cond_1
+    :cond_1b
     nop
 
     .line 767
-    :goto_0
+    :goto_1c
     return v1
 
     .line 771
-    :cond_2
+    :cond_1d
     return v1
 .end method
 
 .method public onNestedPreScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;II[II)V
-    .locals 5
+    .registers 13
     .param p1, "coordinatorLayout"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "target"    # Landroid/view/View;
     .param p4, "dx"    # I
@@ -3007,16 +3007,16 @@
     .local p2, "child":Landroid/view/View;, "TV;"
     const/4 v0, 0x1
 
-    if-ne p7, v0, :cond_0
+    if-ne p7, v0, :cond_4
 
     .line 616
     return-void
 
     .line 618
-    :cond_0
+    :cond_4
     iget-object v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->nestedScrollingChildRef:Ljava/lang/ref/WeakReference;
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_11
 
     iget-object v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->nestedScrollingChildRef:Ljava/lang/ref/WeakReference;
 
@@ -3026,21 +3026,21 @@
 
     check-cast v1, Landroid/view/View;
 
-    goto :goto_0
+    goto :goto_12
 
-    :cond_1
+    :cond_11
     const/4 v1, 0x0
 
     .line 619
     .local v1, "scrollingChild":Landroid/view/View;
-    :goto_0
-    if-eq p3, v1, :cond_2
+    :goto_12
+    if-eq p3, v1, :cond_15
 
     .line 620
     return-void
 
     .line 622
-    :cond_2
+    :cond_15
     invoke-virtual {p2}, Landroid/view/View;->getTop()I
 
     move-result v2
@@ -3051,14 +3051,14 @@
 
     .line 624
     .local v3, "newTop":I
-    if-lez p5, :cond_5
+    if-lez p5, :cond_45
 
     .line 625
     invoke-virtual {p0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->getExpandedOffset()I
 
     move-result v4
 
-    if-ge v3, v4, :cond_3
+    if-ge v3, v4, :cond_36
 
     .line 626
     invoke-virtual {p0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->getExpandedOffset()I
@@ -3081,19 +3081,19 @@
 
     invoke-virtual {p0, v4}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->setStateInternal(I)V
 
-    goto :goto_2
+    goto :goto_76
 
     .line 630
-    :cond_3
+    :cond_36
     iget-boolean v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->draggable:Z
 
-    if-nez v4, :cond_4
+    if-nez v4, :cond_3b
 
     .line 632
     return-void
 
     .line 635
-    :cond_4
+    :cond_3b
     aput p5, p6, v0
 
     .line 636
@@ -3104,11 +3104,11 @@
     .line 637
     invoke-virtual {p0, v0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->setStateInternal(I)V
 
-    goto :goto_2
+    goto :goto_76
 
     .line 639
-    :cond_5
-    if-gez p5, :cond_9
+    :cond_45
+    if-gez p5, :cond_76
 
     .line 640
     const/4 v4, -0x1
@@ -3117,22 +3117,22 @@
 
     move-result v4
 
-    if-nez v4, :cond_9
+    if-nez v4, :cond_76
 
     .line 641
     iget v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->collapsedOffset:I
 
-    if-le v3, v4, :cond_6
+    if-le v3, v4, :cond_56
 
     iget-boolean v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->hideable:Z
 
-    if-eqz v4, :cond_7
+    if-eqz v4, :cond_57
 
-    :cond_6
-    goto :goto_1
+    :cond_56
+    goto :goto_68
 
     .line 651
-    :cond_7
+    :cond_57
     iget v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->collapsedOffset:I
 
     sub-int v4, v2, v4
@@ -3151,19 +3151,19 @@
 
     invoke-virtual {p0, v4}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->setStateInternal(I)V
 
-    goto :goto_2
+    goto :goto_76
 
     .line 642
-    :goto_1
+    :goto_68
     iget-boolean v4, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->draggable:Z
 
-    if-nez v4, :cond_8
+    if-nez v4, :cond_6d
 
     .line 644
     return-void
 
     .line 647
-    :cond_8
+    :cond_6d
     aput p5, p6, v0
 
     .line 648
@@ -3175,8 +3175,8 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->setStateInternal(I)V
 
     .line 657
-    :cond_9
-    :goto_2
+    :cond_76
+    :goto_76
     invoke-virtual {p2}, Landroid/view/View;->getTop()I
 
     move-result v4
@@ -3194,7 +3194,7 @@
 .end method
 
 .method public onNestedScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;IIIII[I)V
-    .locals 0
+    .registers 10
     .param p1, "coordinatorLayout"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "target"    # Landroid/view/View;
     .param p4, "dxConsumed"    # I
@@ -3211,7 +3211,7 @@
 .end method
 
 .method public onRestoreInstanceState(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/os/Parcelable;)V
-    .locals 3
+    .registers 7
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "state"    # Landroid/os/Parcelable;
 
@@ -3238,38 +3238,38 @@
 
     const/4 v2, 0x1
 
-    if-eq v1, v2, :cond_0
+    if-eq v1, v2, :cond_17
 
     iget v1, v0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SavedState;->state:I
 
     const/4 v2, 0x2
 
-    if-ne v1, v2, :cond_1
+    if-ne v1, v2, :cond_18
 
-    :cond_0
-    goto :goto_0
+    :cond_17
+    goto :goto_1d
 
     .line 390
-    :cond_1
+    :cond_18
     iget v1, v0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SavedState;->state:I
 
     iput v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
-    goto :goto_1
+    goto :goto_20
 
     .line 388
-    :goto_0
+    :goto_1d
     const/4 v1, 0x4
 
     iput v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
     .line 392
-    :goto_1
+    :goto_20
     return-void
 .end method
 
 .method public onSaveInstanceState(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;)Landroid/os/Parcelable;
-    .locals 2
+    .registers 5
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
 
     .line 376
@@ -3287,7 +3287,7 @@
 .end method
 
 .method public onStartNestedScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;Landroid/view/View;II)Z
-    .locals 2
+    .registers 9
     .param p1, "coordinatorLayout"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "directTargetChild"    # Landroid/view/View;
     .param p4, "target"    # Landroid/view/View;
@@ -3307,16 +3307,16 @@
     .line 602
     and-int/lit8 v1, p5, 0x2
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_a
 
     const/4 v0, 0x1
 
-    :cond_0
+    :cond_a
     return v0
 .end method
 
 .method public onStopNestedScroll(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;I)V
-    .locals 3
+    .registers 8
     .param p1, "coordinatorLayout"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "target"    # Landroid/view/View;
     .param p4, "type"    # I
@@ -3332,7 +3332,7 @@
 
     move-result v1
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_f
 
     .line 669
     const/4 v0, 0x3
@@ -3343,12 +3343,12 @@
     return-void
 
     .line 672
-    :cond_0
+    :cond_f
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->nestedScrollingChildRef:Ljava/lang/ref/WeakReference;
 
     nop
 
-    if-eqz v0, :cond_f
+    if-eqz v0, :cond_ed
 
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->nestedScrollingChildRef:Ljava/lang/ref/WeakReference;
 
@@ -3357,25 +3357,25 @@
 
     move-result-object v0
 
-    if-ne p3, v0, :cond_1
+    if-ne p3, v0, :cond_20
 
     iget-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->nestedScrolled:Z
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_22
 
-    :cond_1
-    goto/16 :goto_3
+    :cond_20
+    goto/16 :goto_ed
 
     .line 679
-    :cond_2
+    :cond_22
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->lastNestedScrollDy:I
 
-    if-lez v0, :cond_5
+    if-lez v0, :cond_46
 
     .line 680
     iget-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContents:Z
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_2f
 
     .line 681
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContentsOffset:I
@@ -3385,12 +3385,12 @@
     const/4 v1, 0x3
 
     .local v1, "targetState":I
-    goto/16 :goto_2
+    goto/16 :goto_e6
 
     .line 684
     .end local v0    # "top":I
     .end local v1    # "targetState":I
-    :cond_3
+    :cond_2f
     invoke-virtual {p2}, Landroid/view/View;->getTop()I
 
     move-result v0
@@ -3399,7 +3399,7 @@
     .local v0, "currentTop":I
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->halfExpandedOffset:I
 
-    if-le v0, v1, :cond_4
+    if-le v0, v1, :cond_3d
 
     .line 686
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->halfExpandedOffset:I
@@ -3413,12 +3413,12 @@
     move v1, v2
 
     .local v2, "targetState":I
-    goto :goto_0
+    goto :goto_44
 
     .line 689
     .end local v1    # "top":I
     .end local v2    # "targetState":I
-    :cond_4
+    :cond_3d
     invoke-virtual {p0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->getExpandedOffset()I
 
     move-result v1
@@ -3434,16 +3434,16 @@
     .line 692
     .local v0, "top":I
     .local v1, "targetState":I
-    :goto_0
-    goto/16 :goto_2
+    :goto_44
+    goto/16 :goto_e6
 
     .line 693
     .end local v0    # "top":I
     .end local v1    # "targetState":I
-    :cond_5
+    :cond_46
     iget-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->hideable:Z
 
-    if-eqz v0, :cond_6
+    if-eqz v0, :cond_59
 
     invoke-direct {p0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->getYVelocity()F
 
@@ -3453,7 +3453,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_6
+    if-eqz v0, :cond_59
 
     .line 694
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->parentHeight:I
@@ -3463,15 +3463,15 @@
     const/4 v1, 0x5
 
     .restart local v1    # "targetState":I
-    goto/16 :goto_2
+    goto/16 :goto_e6
 
     .line 696
     .end local v0    # "top":I
     .end local v1    # "targetState":I
-    :cond_6
+    :cond_59
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->lastNestedScrollDy:I
 
-    if-nez v0, :cond_c
+    if-nez v0, :cond_bd
 
     .line 697
     invoke-virtual {p2}, Landroid/view/View;->getTop()I
@@ -3482,7 +3482,7 @@
     .local v0, "currentTop":I
     iget-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContents:Z
 
-    if-eqz v1, :cond_8
+    if-eqz v1, :cond_83
 
     .line 699
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContentsOffset:I
@@ -3501,7 +3501,7 @@
 
     move-result v2
 
-    if-ge v1, v2, :cond_7
+    if-ge v1, v2, :cond_7d
 
     .line 700
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContentsOffset:I
@@ -3515,12 +3515,12 @@
     move v1, v2
 
     .restart local v2    # "targetState":I
-    goto :goto_1
+    goto :goto_bc
 
     .line 703
     .end local v1    # "top":I
     .end local v2    # "targetState":I
-    :cond_7
+    :cond_7d
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->collapsedOffset:I
 
     .line 704
@@ -3532,15 +3532,15 @@
     move v1, v2
 
     .restart local v2    # "targetState":I
-    goto :goto_1
+    goto :goto_bc
 
     .line 707
     .end local v1    # "top":I
     .end local v2    # "targetState":I
-    :cond_8
+    :cond_83
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->halfExpandedOffset:I
 
-    if-ge v0, v1, :cond_a
+    if-ge v0, v1, :cond_9f
 
     .line 708
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->collapsedOffset:I
@@ -3551,7 +3551,7 @@
 
     move-result v1
 
-    if-ge v0, v1, :cond_9
+    if-ge v0, v1, :cond_99
 
     .line 709
     invoke-virtual {p0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->getExpandedOffset()I
@@ -3567,12 +3567,12 @@
     move v1, v2
 
     .restart local v2    # "targetState":I
-    goto :goto_1
+    goto :goto_bc
 
     .line 712
     .end local v1    # "top":I
     .end local v2    # "targetState":I
-    :cond_9
+    :cond_99
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->halfExpandedOffset:I
 
     .line 713
@@ -3584,12 +3584,12 @@
     move v1, v2
 
     .restart local v2    # "targetState":I
-    goto :goto_1
+    goto :goto_bc
 
     .line 716
     .end local v1    # "top":I
     .end local v2    # "targetState":I
-    :cond_a
+    :cond_9f
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->halfExpandedOffset:I
 
     sub-int v1, v0, v1
@@ -3606,7 +3606,7 @@
 
     move-result v2
 
-    if-ge v1, v2, :cond_b
+    if-ge v1, v2, :cond_b7
 
     .line 717
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->halfExpandedOffset:I
@@ -3620,12 +3620,12 @@
     move v1, v2
 
     .restart local v2    # "targetState":I
-    goto :goto_1
+    goto :goto_bc
 
     .line 720
     .end local v1    # "top":I
     .end local v2    # "targetState":I
-    :cond_b
+    :cond_b7
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->collapsedOffset:I
 
     .line 721
@@ -3639,16 +3639,16 @@
     .line 725
     .local v0, "top":I
     .local v1, "targetState":I
-    :goto_1
-    goto :goto_2
+    :goto_bc
+    goto :goto_e6
 
     .line 726
     .end local v0    # "top":I
     .end local v1    # "targetState":I
-    :cond_c
+    :cond_bd
     iget-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContents:Z
 
-    if-eqz v0, :cond_d
+    if-eqz v0, :cond_c5
 
     .line 727
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->collapsedOffset:I
@@ -3658,12 +3658,12 @@
     const/4 v1, 0x4
 
     .restart local v1    # "targetState":I
-    goto :goto_2
+    goto :goto_e6
 
     .line 731
     .end local v0    # "top":I
     .end local v1    # "targetState":I
-    :cond_d
+    :cond_c5
     invoke-virtual {p2}, Landroid/view/View;->getTop()I
 
     move-result v0
@@ -3686,7 +3686,7 @@
 
     move-result v2
 
-    if-ge v1, v2, :cond_e
+    if-ge v1, v2, :cond_e1
 
     .line 733
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->halfExpandedOffset:I
@@ -3700,12 +3700,12 @@
     move v1, v2
 
     .restart local v2    # "targetState":I
-    goto :goto_2
+    goto :goto_e6
 
     .line 736
     .end local v1    # "top":I
     .end local v2    # "targetState":I
-    :cond_e
+    :cond_e1
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->collapsedOffset:I
 
     .line 737
@@ -3719,7 +3719,7 @@
     .line 741
     .local v0, "top":I
     .local v1, "targetState":I
-    :goto_2
+    :goto_e6
     const/4 v2, 0x0
 
     invoke-virtual {p0, p2, v1, v0, v2}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->startSettlingAnimation(Landroid/view/View;IIZ)V
@@ -3733,13 +3733,13 @@
     .line 675
     .end local v0    # "top":I
     .end local v1    # "targetState":I
-    :cond_f
-    :goto_3
+    :cond_ed
+    :goto_ed
     return-void
 .end method
 
 .method public onTouchEvent(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 4
+    .registers 8
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "event"    # Landroid/view/MotionEvent;
 
@@ -3750,7 +3750,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_8
 
     .line 565
     const/4 v0, 0x0
@@ -3758,7 +3758,7 @@
     return v0
 
     .line 567
-    :cond_0
+    :cond_8
     invoke-virtual {p3}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
@@ -3769,18 +3769,18 @@
 
     const/4 v2, 0x1
 
-    if-ne v1, v2, :cond_1
+    if-ne v1, v2, :cond_14
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_14
 
     .line 569
     return v2
 
     .line 571
-    :cond_1
+    :cond_14
     iget-object v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewDragHelper:Landroidx/customview/widget/ViewDragHelper;
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_1d
 
     .line 572
     iget-object v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewDragHelper:Landroidx/customview/widget/ViewDragHelper;
@@ -3788,17 +3788,17 @@
     invoke-virtual {v1, p3}, Landroidx/customview/widget/ViewDragHelper;->processTouchEvent(Landroid/view/MotionEvent;)V
 
     .line 575
-    :cond_2
-    if-nez v0, :cond_3
+    :cond_1d
+    if-nez v0, :cond_22
 
     .line 576
     invoke-direct {p0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->reset()V
 
     .line 578
-    :cond_3
+    :cond_22
     iget-object v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->velocityTracker:Landroid/view/VelocityTracker;
 
-    if-nez v1, :cond_4
+    if-nez v1, :cond_2c
 
     .line 579
     invoke-static {}, Landroid/view/VelocityTracker;->obtain()Landroid/view/VelocityTracker;
@@ -3808,7 +3808,7 @@
     iput-object v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->velocityTracker:Landroid/view/VelocityTracker;
 
     .line 581
-    :cond_4
+    :cond_2c
     iget-object v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->velocityTracker:Landroid/view/VelocityTracker;
 
     invoke-virtual {v1, p3}, Landroid/view/VelocityTracker;->addMovement(Landroid/view/MotionEvent;)V
@@ -3816,15 +3816,15 @@
     .line 584
     iget-object v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewDragHelper:Landroidx/customview/widget/ViewDragHelper;
 
-    if-eqz v1, :cond_5
+    if-eqz v1, :cond_60
 
     const/4 v1, 0x2
 
-    if-ne v0, v1, :cond_5
+    if-ne v0, v1, :cond_60
 
     iget-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->ignoreEvents:Z
 
-    if-nez v1, :cond_5
+    if-nez v1, :cond_60
 
     .line 585
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->initialY:I
@@ -3851,7 +3851,7 @@
 
     cmpl-float v1, v1, v3
 
-    if-lez v1, :cond_5
+    if-lez v1, :cond_60
 
     .line 586
     iget-object v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewDragHelper:Landroidx/customview/widget/ViewDragHelper;
@@ -3867,7 +3867,7 @@
     invoke-virtual {v1, p2, v3}, Landroidx/customview/widget/ViewDragHelper;->captureChildView(Landroid/view/View;I)V
 
     .line 589
-    :cond_5
+    :cond_60
     iget-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->ignoreEvents:Z
 
     xor-int/2addr v1, v2
@@ -3876,7 +3876,7 @@
 .end method
 
 .method public setDraggable(Z)V
-    .locals 0
+    .registers 2
     .param p1, "draggable"    # Z
 
     .line 1024
@@ -3888,12 +3888,12 @@
 .end method
 
 .method public setExpandedOffset(I)V
-    .locals 2
+    .registers 4
     .param p1, "offset"    # I
 
     .line 946
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
-    if-ltz p1, :cond_0
+    if-ltz p1, :cond_5
 
     .line 949
     iput p1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->expandedOffset:I
@@ -3902,7 +3902,7 @@
     return-void
 
     .line 947
-    :cond_0
+    :cond_5
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "offset must be greater than or equal to 0"
@@ -3913,50 +3913,50 @@
 .end method
 
 .method public setFitToContents(Z)V
-    .locals 2
+    .registers 4
     .param p1, "fitToContents"    # Z
 
     .line 792
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
     iget-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContents:Z
 
-    if-ne v0, p1, :cond_0
+    if-ne v0, p1, :cond_5
 
     .line 793
     return-void
 
     .line 795
-    :cond_0
+    :cond_5
     iput-boolean p1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContents:Z
 
     .line 799
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewRef:Ljava/lang/ref/WeakReference;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_e
 
     .line 800
     invoke-direct {p0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->calculateCollapsedOffset()V
 
     .line 803
-    :cond_1
+    :cond_e
     iget-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContents:Z
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_19
 
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
     const/4 v1, 0x6
 
-    if-ne v0, v1, :cond_2
+    if-ne v0, v1, :cond_19
 
     const/4 v0, 0x3
 
-    goto :goto_0
+    goto :goto_1b
 
-    :cond_2
+    :cond_19
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
-    :goto_0
+    :goto_1b
     invoke-virtual {p0, v0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->setStateInternal(I)V
 
     .line 805
@@ -3967,7 +3967,7 @@
 .end method
 
 .method public setGestureInsetBottomIgnored(Z)V
-    .locals 0
+    .registers 2
     .param p1, "gestureInsetBottomIgnored"    # Z
 
     .line 1129
@@ -3979,7 +3979,7 @@
 .end method
 
 .method public setHalfExpandedRatio(F)V
-    .locals 2
+    .registers 4
     .param p1, "ratio"    # F
 
     .line 913
@@ -3988,13 +3988,13 @@
 
     cmpg-float v0, p1, v0
 
-    if-lez v0, :cond_1
+    if-lez v0, :cond_15
 
     const/high16 v0, 0x3f800000    # 1.0f
 
     cmpl-float v0, p1, v0
 
-    if-gez v0, :cond_1
+    if-gez v0, :cond_15
 
     .line 916
     iput p1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->halfExpandedRatio:F
@@ -4002,17 +4002,17 @@
     .line 919
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewRef:Ljava/lang/ref/WeakReference;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 920
     invoke-direct {p0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->calculateHalfExpandedOffset()V
 
     .line 922
-    :cond_0
+    :cond_14
     return-void
 
     .line 914
-    :cond_1
+    :cond_15
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "ratio must be a float value between 0 and 1"
@@ -4023,26 +4023,26 @@
 .end method
 
 .method public setHideable(Z)V
-    .locals 2
+    .registers 4
     .param p1, "hideable"    # Z
 
     .line 972
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
     iget-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->hideable:Z
 
-    if-eq v0, p1, :cond_1
+    if-eq v0, p1, :cond_14
 
     .line 973
     iput-boolean p1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->hideable:Z
 
     .line 974
-    if-nez p1, :cond_0
+    if-nez p1, :cond_11
 
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
     const/4 v1, 0x5
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_11
 
     .line 976
     const/4 v0, 0x4
@@ -4050,16 +4050,16 @@
     invoke-virtual {p0, v0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->setState(I)V
 
     .line 978
-    :cond_0
+    :cond_11
     invoke-direct {p0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->updateAccessibilityActions()V
 
     .line 980
-    :cond_1
+    :cond_14
     return-void
 .end method
 
 .method public setMaxWidth(I)V
-    .locals 0
+    .registers 2
     .param p1, "maxWidth"    # I
 
     .line 818
@@ -4071,7 +4071,7 @@
 .end method
 
 .method public setPeekHeight(I)V
-    .locals 1
+    .registers 3
     .param p1, "peekHeight"    # I
 
     .line 841
@@ -4085,7 +4085,7 @@
 .end method
 
 .method public final setPeekHeight(IZ)V
-    .locals 2
+    .registers 5
     .param p1, "peekHeight"    # I
     .param p2, "animate"    # Z
 
@@ -4097,12 +4097,12 @@
     .local v0, "layout":Z
     const/4 v1, -0x1
 
-    if-ne p1, v1, :cond_0
+    if-ne p1, v1, :cond_d
 
     .line 857
     iget-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->peekHeightAuto:Z
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_1f
 
     .line 858
     const/4 v1, 0x1
@@ -4112,20 +4112,20 @@
     .line 859
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_1f
 
     .line 861
-    :cond_0
+    :cond_d
     iget-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->peekHeightAuto:Z
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_15
 
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->peekHeight:I
 
-    if-eq v1, p1, :cond_2
+    if-eq v1, p1, :cond_1f
 
     .line 862
-    :cond_1
+    :cond_15
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->peekHeightAuto:Z
@@ -4141,20 +4141,20 @@
     const/4 v0, 0x1
 
     .line 868
-    :cond_2
-    :goto_0
-    if-eqz v0, :cond_3
+    :cond_1f
+    :goto_1f
+    if-eqz v0, :cond_24
 
     .line 869
     invoke-direct {p0, p2}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->updatePeekHeight(Z)V
 
     .line 871
-    :cond_3
+    :cond_24
     return-void
 .end method
 
 .method public setSaveFlags(I)V
-    .locals 0
+    .registers 2
     .param p1, "flags"    # I
 
     .line 1040
@@ -4166,7 +4166,7 @@
 .end method
 
 .method public setSkipCollapsed(Z)V
-    .locals 0
+    .registers 2
     .param p1, "skipCollapsed"    # Z
 
     .line 1001
@@ -4178,55 +4178,55 @@
 .end method
 
 .method public setState(I)V
-    .locals 1
+    .registers 3
     .param p1, "state"    # I
 
     .line 1103
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
-    if-ne p1, v0, :cond_0
+    if-ne p1, v0, :cond_5
 
     .line 1104
     return-void
 
     .line 1106
-    :cond_0
+    :cond_5
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewRef:Ljava/lang/ref/WeakReference;
 
-    if-nez v0, :cond_3
+    if-nez v0, :cond_1c
 
     .line 1108
     const/4 v0, 0x4
 
-    if-eq p1, v0, :cond_1
+    if-eq p1, v0, :cond_19
 
     const/4 v0, 0x3
 
-    if-eq p1, v0, :cond_1
+    if-eq p1, v0, :cond_19
 
     const/4 v0, 0x6
 
-    if-eq p1, v0, :cond_1
+    if-eq p1, v0, :cond_19
 
     iget-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->hideable:Z
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_1b
 
     const/4 v0, 0x5
 
-    if-ne p1, v0, :cond_2
+    if-ne p1, v0, :cond_1b
 
     .line 1112
-    :cond_1
+    :cond_19
     iput p1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
     .line 1114
-    :cond_2
+    :cond_1b
     return-void
 
     .line 1116
-    :cond_3
+    :cond_1c
     invoke-direct {p0, p1}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->settleToStatePendingLayout(I)V
 
     .line 1117
@@ -4234,32 +4234,32 @@
 .end method
 
 .method setStateInternal(I)V
-    .locals 3
+    .registers 5
     .param p1, "state"    # I
 
     .line 1172
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
-    if-ne v0, p1, :cond_0
+    if-ne v0, p1, :cond_5
 
     .line 1173
     return-void
 
     .line 1175
-    :cond_0
+    :cond_5
     iput p1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->state:I
 
     .line 1177
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewRef:Ljava/lang/ref/WeakReference;
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_c
 
     .line 1178
     return-void
 
     .line 1181
-    :cond_1
+    :cond_c
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewRef:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -4270,47 +4270,47 @@
 
     .line 1182
     .local v0, "bottomSheet":Landroid/view/View;
-    if-nez v0, :cond_2
+    if-nez v0, :cond_17
 
     .line 1183
     return-void
 
     .line 1186
-    :cond_2
+    :cond_17
     const/4 v1, 0x3
 
-    if-ne p1, v1, :cond_3
+    if-ne p1, v1, :cond_1f
 
     .line 1187
     const/4 v1, 0x1
 
     invoke-direct {p0, v1}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->updateImportantForAccessibility(Z)V
 
-    goto :goto_0
+    goto :goto_2c
 
     .line 1188
-    :cond_3
+    :cond_1f
     const/4 v1, 0x6
 
-    if-eq p1, v1, :cond_4
+    if-eq p1, v1, :cond_28
 
     const/4 v1, 0x5
 
-    if-eq p1, v1, :cond_4
+    if-eq p1, v1, :cond_28
 
     const/4 v1, 0x4
 
-    if-ne p1, v1, :cond_5
+    if-ne p1, v1, :cond_2c
 
     .line 1189
-    :cond_4
+    :cond_28
     const/4 v1, 0x0
 
     invoke-direct {p0, v1}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->updateImportantForAccessibility(Z)V
 
     .line 1192
-    :cond_5
-    :goto_0
+    :cond_2c
+    :goto_2c
     invoke-direct {p0, p1}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->updateDrawableForTargetState(I)V
 
     .line 1193
@@ -4323,7 +4323,7 @@
 
     move-result v2
 
-    if-lt v1, v2, :cond_6
+    if-lt v1, v2, :cond_3c
 
     .line 1196
     .end local v1    # "i":I
@@ -4336,7 +4336,7 @@
     .end local v0    # "bottomSheet":Landroid/view/View;
     .end local p0    # "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
     .end local p1    # "state":I
-    :cond_6
+    :cond_3c
     iget-object v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->callbacks:Ljava/util/ArrayList;
 
     invoke-virtual {v2, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -4354,7 +4354,7 @@
 .end method
 
 .method settleToState(Landroid/view/View;I)V
-    .locals 3
+    .registers 6
     .param p1, "child"    # Landroid/view/View;
     .param p2, "state"    # I
 
@@ -4362,20 +4362,20 @@
     .local p0, "this":Lcom/google/android/material/bottomsheet/BottomSheetBehavior;, "Lcom/google/android/material/bottomsheet/BottomSheetBehavior<TV;>;"
     const/4 v0, 0x4
 
-    if-ne p2, v0, :cond_0
+    if-ne p2, v0, :cond_6
 
     .line 1424
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->collapsedOffset:I
 
     .local v0, "top":I
-    goto :goto_0
+    goto :goto_28
 
     .line 1425
     .end local v0    # "top":I
-    :cond_0
+    :cond_6
     const/4 v0, 0x6
 
-    if-ne p2, v0, :cond_1
+    if-ne p2, v0, :cond_17
 
     .line 1426
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->halfExpandedOffset:I
@@ -4384,11 +4384,11 @@
     .restart local v0    # "top":I
     iget-boolean v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContents:Z
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_28
 
     iget v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContentsOffset:I
 
-    if-gt v0, v1, :cond_3
+    if-gt v0, v1, :cond_28
 
     .line 1429
     const/4 p2, 0x3
@@ -4396,14 +4396,14 @@
     .line 1430
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->fitToContentsOffset:I
 
-    goto :goto_0
+    goto :goto_28
 
     .line 1432
     .end local v0    # "top":I
-    :cond_1
+    :cond_17
     const/4 v0, 0x3
 
-    if-ne p2, v0, :cond_2
+    if-ne p2, v0, :cond_1f
 
     .line 1433
     invoke-virtual {p0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->getExpandedOffset()I
@@ -4411,26 +4411,26 @@
     move-result v0
 
     .restart local v0    # "top":I
-    goto :goto_0
+    goto :goto_28
 
     .line 1434
     .end local v0    # "top":I
-    :cond_2
+    :cond_1f
     iget-boolean v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->hideable:Z
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_2d
 
     const/4 v0, 0x5
 
-    if-ne p2, v0, :cond_4
+    if-ne p2, v0, :cond_2d
 
     .line 1435
     iget v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->parentHeight:I
 
     .line 1439
     .restart local v0    # "top":I
-    :cond_3
-    :goto_0
+    :cond_28
+    :goto_28
     const/4 v1, 0x0
 
     invoke-virtual {p0, p1, p2, v0, v1}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->startSettlingAnimation(Landroid/view/View;IIZ)V
@@ -4440,7 +4440,7 @@
 
     .line 1437
     .end local v0    # "top":I
-    :cond_4
+    :cond_2d
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -4463,7 +4463,7 @@
 .end method
 
 .method shouldHide(Landroid/view/View;F)Z
-    .locals 6
+    .registers 9
     .param p1, "child"    # Landroid/view/View;
     .param p2, "yvel"    # F
 
@@ -4473,13 +4473,13 @@
 
     const/4 v1, 0x1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_6
 
     .line 1278
     return v1
 
     .line 1280
-    :cond_0
+    :cond_6
     invoke-virtual {p1}, Landroid/view/View;->getTop()I
 
     move-result v0
@@ -4488,13 +4488,13 @@
 
     const/4 v3, 0x0
 
-    if-ge v0, v2, :cond_1
+    if-ge v0, v2, :cond_10
 
     .line 1282
     return v3
 
     .line 1284
-    :cond_1
+    :cond_10
     invoke-direct {p0}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->calculatePeekHeight()I
 
     move-result v0
@@ -4533,19 +4533,19 @@
 
     cmpl-float v4, v4, v5
 
-    if-lez v4, :cond_2
+    if-lez v4, :cond_30
 
-    goto :goto_0
+    goto :goto_31
 
-    :cond_2
+    :cond_30
     move v1, v3
 
-    :goto_0
+    :goto_31
     return v1
 .end method
 
 .method startSettlingAnimation(Landroid/view/View;IIZ)V
-    .locals 3
+    .registers 8
     .param p1, "child"    # Landroid/view/View;
     .param p2, "state"    # I
     .param p3, "top"    # I
@@ -4559,9 +4559,9 @@
 
     nop
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_23
 
-    if-eqz p4, :cond_0
+    if-eqz p4, :cond_15
 
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewDragHelper:Landroidx/customview/widget/ViewDragHelper;
 
@@ -4574,11 +4574,11 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_23
 
-    goto :goto_0
+    goto :goto_21
 
-    :cond_0
+    :cond_15
     iget-object v0, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->viewDragHelper:Landroidx/customview/widget/ViewDragHelper;
 
     .line 1447
@@ -4590,22 +4590,22 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_23
 
-    :goto_0
+    :goto_21
     move v0, v1
 
-    goto :goto_1
+    goto :goto_24
 
-    :cond_1
+    :cond_23
     const/4 v0, 0x0
 
-    :goto_1
+    :goto_24
     nop
 
     .line 1448
     .local v0, "startedSettling":Z
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_55
 
     .line 1449
     const/4 v2, 0x2
@@ -4618,7 +4618,7 @@
     .line 1452
     iget-object v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->settleRunnable:Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;
 
-    if-nez v2, :cond_2
+    if-nez v2, :cond_39
 
     .line 1454
     new-instance v2, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;
@@ -4628,14 +4628,15 @@
     iput-object v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->settleRunnable:Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;
 
     .line 1457
-    :cond_2
+    :cond_39
     iget-object v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->settleRunnable:Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;
 
+    # getter for: Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;->isPosted:Z
     invoke-static {v2}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;->access$800(Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;)Z
 
     move-result v2
 
-    if-nez v2, :cond_3
+    if-nez v2, :cond_50
 
     .line 1458
     iget-object v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->settleRunnable:Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;
@@ -4650,23 +4651,24 @@
     .line 1460
     iget-object v2, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->settleRunnable:Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;
 
+    # setter for: Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;->isPosted:Z
     invoke-static {v2, v1}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;->access$802(Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;Z)Z
 
-    goto :goto_2
+    goto :goto_58
 
     .line 1463
-    :cond_3
+    :cond_50
     iget-object v1, p0, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->settleRunnable:Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;
 
     iput p2, v1, Lcom/google/android/material/bottomsheet/BottomSheetBehavior$SettleRunnable;->targetState:I
 
-    goto :goto_2
+    goto :goto_58
 
     .line 1466
-    :cond_4
+    :cond_55
     invoke-virtual {p0, p2}, Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->setStateInternal(I)V
 
     .line 1468
-    :goto_2
+    :goto_58
     return-void
 .end method

@@ -25,7 +25,7 @@
 
 # direct methods
 .method constructor <init>([ILjava/lang/String;)V
-    .locals 0
+    .registers 3
 
     .line 268
     iput-object p1, p0, Lcom/winlator/container/Container$1;->val$index:[I
@@ -40,7 +40,7 @@
 
 # virtual methods
 .method public hasNext()Z
-    .locals 3
+    .registers 4
 
     .line 271
     iget-object v0, p0, Lcom/winlator/container/Container$1;->val$index:[I
@@ -51,16 +51,16 @@
 
     const/4 v2, -0x1
 
-    if-eq v0, v2, :cond_0
+    if-eq v0, v2, :cond_9
 
     const/4 v1, 0x1
 
-    :cond_0
+    :cond_9
     return v1
 .end method
 
 .method public next()Lcom/winlator/container/Drive;
-    .locals 6
+    .registers 7
 
     .line 276
     iget-object v0, p0, Lcom/winlator/container/Container$1;->val$drives:Ljava/lang/String;
@@ -109,20 +109,20 @@
 
     const/4 v5, -0x1
 
-    if-eq v1, v5, :cond_0
+    if-eq v1, v5, :cond_2d
 
     add-int/lit8 v5, v1, -0x1
 
-    goto :goto_0
+    goto :goto_33
 
-    :cond_0
+    :cond_2d
     iget-object v5, p0, Lcom/winlator/container/Container$1;->val$drives:Ljava/lang/String;
 
     invoke-virtual {v5}, Ljava/lang/String;->length()I
 
     move-result v5
 
-    :goto_0
+    :goto_33
     invoke-virtual {v3, v4, v5}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object v3
@@ -142,7 +142,7 @@
 .end method
 
 .method public bridge synthetic next()Ljava/lang/Object;
-    .locals 1
+    .registers 2
 
     .line 268
     invoke-virtual {p0}, Lcom/winlator/container/Container$1;->next()Lcom/winlator/container/Drive;

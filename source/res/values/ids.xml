@@ -547,4 +547,6 @@
     <item type="id" name="wl_boot_version" />
     <item type="id" name="wl_boot_ring" />
     <item type="id" name="CBWlSnapToTouch" />
+    <item type="id" name="CBWlDirectMapping" />
+    <item type="id" name="CBWlImeSuggestions" />
 </resources>

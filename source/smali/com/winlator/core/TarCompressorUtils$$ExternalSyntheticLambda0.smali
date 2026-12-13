@@ -12,7 +12,7 @@
 
 # direct methods
 .method public synthetic constructor <init>(Ljava/util/concurrent/atomic/AtomicLong;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -25,7 +25,7 @@
 
 # virtual methods
 .method public final onExtractFile(Ljava/io/File;J)Ljava/io/File;
-    .locals 1
+    .registers 5
 
     .line 0
     iget-object v0, p0, Lcom/winlator/core/TarCompressorUtils$$ExternalSyntheticLambda0;->f$0:Ljava/util/concurrent/atomic/AtomicLong;

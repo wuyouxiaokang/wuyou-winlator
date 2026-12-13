@@ -23,7 +23,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/google/android/material/textfield/PasswordToggleEndIconDelegate;
 
     .line 60
@@ -37,7 +37,7 @@
 
 # virtual methods
 .method public onEndIconChanged(Lcom/google/android/material/textfield/TextInputLayout;I)V
-    .locals 2
+    .registers 5
     .param p1, "textInputLayout"    # Lcom/google/android/material/textfield/TextInputLayout;
     .param p2, "previousIcon"    # I
 
@@ -48,11 +48,11 @@
 
     .line 64
     .local v0, "editText":Landroid/widget/EditText;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_18
 
     const/4 v1, 0x1
 
-    if-ne p2, v1, :cond_0
+    if-ne p2, v1, :cond_18
 
     .line 67
     invoke-static {}, Landroid/text/method/PasswordTransformationMethod;->getInstance()Landroid/text/method/PasswordTransformationMethod;
@@ -69,6 +69,6 @@
     invoke-virtual {v0, v1}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
     .line 77
-    :cond_0
+    :cond_18
     return-void
 .end method

@@ -56,7 +56,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 165
     sget v0, Lcom/google/android/material/R$style;->Widget_MaterialComponents_Badge:I
@@ -72,7 +72,7 @@
 .end method
 
 .method private constructor <init>(Landroid/content/Context;)V
-    .locals 3
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
 
     .line 425
@@ -176,7 +176,7 @@
 .end method
 
 .method private calculateCenterAndBounds(Landroid/content/Context;Landroid/graphics/Rect;Landroid/view/View;)V
-    .locals 5
+    .registers 9
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "anchorRect"    # Landroid/graphics/Rect;
     .param p3, "anchorView"    # Landroid/view/View;
@@ -184,12 +184,14 @@
     .line 929
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # getter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->verticalOffset:I
     invoke-static {v0}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$700(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
 
     move-result v0
 
     iget-object v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # getter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->additionalVerticalOffset:I
     invoke-static {v1}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$900(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
 
     move-result v1
@@ -200,14 +202,15 @@
     .local v0, "totalVerticalOffset":I
     iget-object v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # getter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->badgeGravity:I
     invoke-static {v1}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$500(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
 
     move-result v1
 
-    packed-switch v1, :pswitch_data_0
+    packed-switch v1, :pswitch_data_c6
 
     .line 938
-    :pswitch_0
+    :pswitch_16
     iget v1, p2, Landroid/graphics/Rect;->top:I
 
     add-int/2addr v1, v0
@@ -216,10 +219,10 @@
 
     iput v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->badgeCenterY:F
 
-    goto :goto_0
+    goto :goto_24
 
     .line 933
-    :pswitch_1
+    :pswitch_1d
     iget v1, p2, Landroid/graphics/Rect;->bottom:I
 
     sub-int/2addr v1, v0
@@ -232,30 +235,30 @@
     nop
 
     .line 942
-    :goto_0
+    :goto_24
     invoke-virtual {p0}, Lcom/google/android/material/badge/BadgeDrawable;->getNumber()I
 
     move-result v1
 
     const/16 v2, 0x9
 
-    if-gt v1, v2, :cond_1
+    if-gt v1, v2, :cond_42
 
     .line 943
     invoke-virtual {p0}, Lcom/google/android/material/badge/BadgeDrawable;->hasNumber()Z
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_35
 
     iget v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->badgeRadius:F
 
-    goto :goto_1
+    goto :goto_37
 
-    :cond_0
+    :cond_35
     iget v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->badgeWithTextRadius:F
 
-    :goto_1
+    :goto_37
     iput v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->cornerRadius:F
 
     .line 944
@@ -268,10 +271,10 @@
 
     iput v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->halfBadgeWidth:F
 
-    goto :goto_2
+    goto :goto_5c
 
     .line 947
-    :cond_1
+    :cond_42
     iget v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->badgeWithTextRadius:F
 
     iput v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->cornerRadius:F
@@ -306,7 +309,7 @@
 
     .line 953
     .end local v1    # "badgeText":Ljava/lang/String;
-    :goto_2
+    :goto_5c
     nop
 
     .line 955
@@ -319,17 +322,17 @@
 
     move-result v2
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_6a
 
     sget v2, Lcom/google/android/material/R$dimen;->mtrl_badge_text_horizontal_edge_offset:I
 
-    goto :goto_3
+    goto :goto_6c
 
-    :cond_2
+    :cond_6a
     sget v2, Lcom/google/android/material/R$dimen;->mtrl_badge_horizontal_edge_offset:I
 
     .line 956
-    :goto_3
+    :goto_6c
     invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
 
     move-result v1
@@ -338,12 +341,14 @@
     .local v1, "inset":I
     iget-object v2, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # getter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->horizontalOffset:I
     invoke-static {v2}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$600(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
 
     move-result v2
 
     iget-object v3, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # getter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->additionalHorizontalOffset:I
     invoke-static {v3}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$800(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
 
     move-result v3
@@ -354,11 +359,12 @@
     .local v2, "totalHorizontalOffset":I
     iget-object v3, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # getter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->badgeGravity:I
     invoke-static {v3}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$500(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
 
     move-result v3
 
-    sparse-switch v3, :sswitch_data_0
+    sparse-switch v3, :sswitch_data_d0
 
     .line 975
     nop
@@ -368,7 +374,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_3
+    if-nez v3, :cond_98
 
     iget v3, p2, Landroid/graphics/Rect;->right:I
 
@@ -386,9 +392,9 @@
 
     sub-float/2addr v3, v4
 
-    goto :goto_4
+    goto :goto_a2
 
-    :cond_3
+    :cond_98
     iget v3, p2, Landroid/graphics/Rect;->left:I
 
     int-to-float v3, v3
@@ -405,13 +411,13 @@
 
     add-float/2addr v3, v4
 
-    :goto_4
+    :goto_a2
     iput v3, p0, Lcom/google/android/material/badge/BadgeDrawable;->badgeCenterX:F
 
-    goto :goto_6
+    goto :goto_c4
 
     .line 967
-    :sswitch_0
+    :sswitch_a5
     nop
 
     .line 968
@@ -419,7 +425,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_4
+    if-nez v3, :cond_b7
 
     iget v3, p2, Landroid/graphics/Rect;->left:I
 
@@ -437,9 +443,9 @@
 
     add-float/2addr v3, v4
 
-    goto :goto_5
+    goto :goto_c1
 
-    :cond_4
+    :cond_b7
     iget v3, p2, Landroid/graphics/Rect;->right:I
 
     int-to-float v3, v3
@@ -456,34 +462,34 @@
 
     sub-float/2addr v3, v4
 
-    :goto_5
+    :goto_c1
     iput v3, p0, Lcom/google/android/material/badge/BadgeDrawable;->badgeCenterX:F
 
     .line 971
     nop
 
     .line 981
-    :goto_6
+    :goto_c4
     return-void
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_c6
     .packed-switch 0x800053
-        :pswitch_1
-        :pswitch_0
-        :pswitch_1
+        :pswitch_1d
+        :pswitch_16
+        :pswitch_1d
     .end packed-switch
 
-    :sswitch_data_0
+    :sswitch_data_d0
     .sparse-switch
-        0x800033 -> :sswitch_0
-        0x800053 -> :sswitch_0
+        0x800033 -> :sswitch_a5
+        0x800053 -> :sswitch_a5
     .end sparse-switch
 .end method
 
 .method public static create(Landroid/content/Context;)Lcom/google/android/material/badge/BadgeDrawable;
-    .locals 3
+    .registers 4
     .param p0, "context"    # Landroid/content/Context;
 
     .line 310
@@ -501,7 +507,7 @@
 .end method
 
 .method private static createFromAttributes(Landroid/content/Context;Landroid/util/AttributeSet;II)Lcom/google/android/material/badge/BadgeDrawable;
-    .locals 1
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "attrs"    # Landroid/util/AttributeSet;
     .param p2, "defStyleAttr"    # I
@@ -521,7 +527,7 @@
 .end method
 
 .method private drawText(Landroid/graphics/Canvas;)V
-    .locals 5
+    .registers 7
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 984
@@ -582,7 +588,7 @@
 .end method
 
 .method private getBadgeText()Ljava/lang/String;
-    .locals 4
+    .registers 5
 
     .line 997
     invoke-virtual {p0}, Lcom/google/android/material/badge/BadgeDrawable;->getNumber()I
@@ -591,7 +597,7 @@
 
     iget v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->maxBadgeNumber:I
 
-    if-gt v0, v1, :cond_0
+    if-gt v0, v1, :cond_16
 
     .line 998
     invoke-static {}, Ljava/text/NumberFormat;->getInstance()Ljava/text/NumberFormat;
@@ -611,7 +617,7 @@
     return-object v0
 
     .line 1000
-    :cond_0
+    :cond_16
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->contextRef:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -622,7 +628,7 @@
 
     .line 1001
     .local v0, "context":Landroid/content/Context;
-    if-nez v0, :cond_1
+    if-nez v0, :cond_23
 
     .line 1002
     const-string v1, ""
@@ -630,7 +636,7 @@
     return-object v1
 
     .line 1005
-    :cond_1
+    :cond_23
     sget v1, Lcom/google/android/material/R$string;->mtrl_exceed_max_badge_number_suffix:I
 
     iget v2, p0, Lcom/google/android/material/badge/BadgeDrawable;->maxBadgeNumber:I
@@ -655,7 +661,7 @@
 .end method
 
 .method private loadDefaultStateFromAttributes(Landroid/content/Context;Landroid/util/AttributeSet;II)V
-    .locals 7
+    .registers 12
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -702,7 +708,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_28
 
     .line 401
     sget v1, Lcom/google/android/material/R$styleable;->Badge_number:I
@@ -714,7 +720,7 @@
     invoke-virtual {p0, v1}, Lcom/google/android/material/badge/BadgeDrawable;->setNumber(I)V
 
     .line 404
-    :cond_0
+    :cond_28
     sget v1, Lcom/google/android/material/R$styleable;->Badge_backgroundColor:I
 
     invoke-static {p1, v0, v1}, Lcom/google/android/material/badge/BadgeDrawable;->readColorFromAttributes(Landroid/content/Context;Landroid/content/res/TypedArray;I)I
@@ -730,7 +736,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_42
 
     .line 409
     sget v1, Lcom/google/android/material/R$styleable;->Badge_badgeTextColor:I
@@ -742,7 +748,7 @@
     invoke-virtual {p0, v1}, Lcom/google/android/material/badge/BadgeDrawable;->setBadgeTextColor(I)V
 
     .line 412
-    :cond_1
+    :cond_42
     sget v1, Lcom/google/android/material/R$styleable;->Badge_badgeGravity:I
 
     const v2, 0x800035
@@ -779,7 +785,7 @@
 .end method
 
 .method private static readColorFromAttributes(Landroid/content/Context;Landroid/content/res/TypedArray;I)I
-    .locals 1
+    .registers 4
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "a"    # Landroid/content/res/TypedArray;
     .param p2, "index"    # I
@@ -797,7 +803,7 @@
 .end method
 
 .method private setTextAppearance(Lcom/google/android/material/resources/TextAppearance;)V
-    .locals 2
+    .registers 4
     .param p1, "textAppearance"    # Lcom/google/android/material/resources/TextAppearance;
 
     .line 885
@@ -807,13 +813,13 @@
 
     move-result-object v0
 
-    if-ne v0, p1, :cond_0
+    if-ne v0, p1, :cond_9
 
     .line 886
     return-void
 
     .line 888
-    :cond_0
+    :cond_9
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->contextRef:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -824,13 +830,13 @@
 
     .line 889
     .local v0, "context":Landroid/content/Context;
-    if-nez v0, :cond_1
+    if-nez v0, :cond_14
 
     .line 890
     return-void
 
     .line 892
-    :cond_1
+    :cond_14
     iget-object v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->textDrawableHelper:Lcom/google/android/material/internal/TextDrawableHelper;
 
     invoke-virtual {v1, p1, v0}, Lcom/google/android/material/internal/TextDrawableHelper;->setTextAppearance(Lcom/google/android/material/resources/TextAppearance;Landroid/content/Context;)V
@@ -843,7 +849,7 @@
 .end method
 
 .method private setTextAppearanceResource(I)V
-    .locals 2
+    .registers 4
     .param p1, "id"    # I
 
     .line 877
@@ -857,13 +863,13 @@
 
     .line 878
     .local v0, "context":Landroid/content/Context;
-    if-nez v0, :cond_0
+    if-nez v0, :cond_b
 
     .line 879
     return-void
 
     .line 881
-    :cond_0
+    :cond_b
     new-instance v1, Lcom/google/android/material/resources/TextAppearance;
 
     invoke-direct {v1, v0, p1}, Lcom/google/android/material/resources/TextAppearance;-><init>(Landroid/content/Context;I)V
@@ -875,7 +881,7 @@
 .end method
 
 .method private tryWrapAnchorInCompatParent(Landroid/view/View;)V
-    .locals 5
+    .registers 7
     .param p1, "anchorView"    # Landroid/view/View;
 
     .line 519
@@ -887,7 +893,7 @@
 
     .line 520
     .local v0, "anchorViewParent":Landroid/view/ViewGroup;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_10
 
     invoke-virtual {v0}, Landroid/view/View;->getId()I
 
@@ -895,14 +901,14 @@
 
     sget v2, Lcom/google/android/material/R$id;->mtrl_anchor_parent:I
 
-    if-eq v1, v2, :cond_1
+    if-eq v1, v2, :cond_1e
 
-    :cond_0
+    :cond_10
     iget-object v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->customBadgeParentRef:Ljava/lang/ref/WeakReference;
 
     nop
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_1f
 
     iget-object v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->customBadgeParentRef:Ljava/lang/ref/WeakReference;
 
@@ -913,14 +919,14 @@
 
     nop
 
-    if-ne v1, v0, :cond_2
+    if-ne v1, v0, :cond_1f
 
     .line 522
-    :cond_1
+    :cond_1e
     return-void
 
     .line 525
-    :cond_2
+    :cond_1f
     invoke-static {p1}, Lcom/google/android/material/badge/BadgeDrawable;->updateAnchorParentToNotClip(Landroid/view/View;)V
 
     .line 528
@@ -1010,7 +1016,7 @@
 .end method
 
 .method private static updateAnchorParentToNotClip(Landroid/view/View;)V
-    .locals 2
+    .registers 3
     .param p0, "anchorView"    # Landroid/view/View;
 
     .line 557
@@ -1034,7 +1040,7 @@
 .end method
 
 .method private updateCenterAndBounds()V
-    .locals 10
+    .registers 11
 
     .line 897
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->contextRef:Ljava/lang/ref/WeakReference;
@@ -1051,7 +1057,7 @@
 
     const/4 v2, 0x0
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_16
 
     iget-object v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->anchorViewRef:Ljava/lang/ref/WeakReference;
 
@@ -1061,23 +1067,23 @@
 
     check-cast v1, Landroid/view/View;
 
-    goto :goto_0
+    goto :goto_17
 
-    :cond_0
+    :cond_16
     move-object v1, v2
 
     .line 899
     .local v1, "anchorView":Landroid/view/View;
-    :goto_0
-    if-eqz v0, :cond_1
+    :goto_17
+    if-eqz v0, :cond_1b
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_1c
 
-    :cond_1
-    goto :goto_2
+    :cond_1b
+    goto :goto_74
 
     .line 902
-    :cond_2
+    :cond_1c
     new-instance v3, Landroid/graphics/Rect;
 
     invoke-direct {v3}, Landroid/graphics/Rect;-><init>()V
@@ -1100,7 +1106,7 @@
     .line 909
     iget-object v5, p0, Lcom/google/android/material/badge/BadgeDrawable;->customBadgeParentRef:Ljava/lang/ref/WeakReference;
 
-    if-eqz v5, :cond_3
+    if-eqz v5, :cond_3a
 
     iget-object v2, p0, Lcom/google/android/material/badge/BadgeDrawable;->customBadgeParentRef:Ljava/lang/ref/WeakReference;
 
@@ -1112,16 +1118,16 @@
 
     .line 910
     .local v2, "customBadgeParent":Landroid/view/ViewGroup;
-    :cond_3
-    if-nez v2, :cond_4
+    :cond_3a
+    if-nez v2, :cond_40
 
     sget-boolean v5, Lcom/google/android/material/badge/BadgeUtils;->USE_COMPAT_PARENT:Z
 
-    if-eqz v5, :cond_6
+    if-eqz v5, :cond_4d
 
     .line 912
-    :cond_4
-    if-nez v2, :cond_5
+    :cond_40
+    if-nez v2, :cond_49
 
     .line 913
     invoke-virtual {v1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
@@ -1130,19 +1136,19 @@
 
     check-cast v5, Landroid/view/ViewGroup;
 
-    goto :goto_1
+    goto :goto_4a
 
-    :cond_5
+    :cond_49
     move-object v5, v2
 
     .line 914
     .local v5, "viewGroup":Landroid/view/ViewGroup;
-    :goto_1
+    :goto_4a
     invoke-virtual {v5, v1, v4}, Landroid/view/ViewGroup;->offsetDescendantRectToMyCoords(Landroid/view/View;Landroid/graphics/Rect;)V
 
     .line 917
     .end local v5    # "viewGroup":Landroid/view/ViewGroup;
-    :cond_6
+    :cond_4d
     invoke-direct {p0, v0, v4, v1}, Lcom/google/android/material/badge/BadgeDrawable;->calculateCenterAndBounds(Landroid/content/Context;Landroid/graphics/Rect;Landroid/view/View;)V
 
     .line 919
@@ -1172,7 +1178,7 @@
 
     move-result v5
 
-    if-nez v5, :cond_7
+    if-nez v5, :cond_73
 
     .line 923
     iget-object v5, p0, Lcom/google/android/material/badge/BadgeDrawable;->shapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -1182,19 +1188,19 @@
     invoke-virtual {v5, v6}, Landroid/graphics/drawable/Drawable;->setBounds(Landroid/graphics/Rect;)V
 
     .line 925
-    :cond_7
+    :cond_73
     return-void
 
     .line 900
     .end local v2    # "customBadgeParent":Landroid/view/ViewGroup;
     .end local v3    # "tmpRect":Landroid/graphics/Rect;
     .end local v4    # "anchorRect":Landroid/graphics/Rect;
-    :goto_2
+    :goto_74
     return-void
 .end method
 
 .method private updateMaxBadgeNumber()V
-    .locals 4
+    .registers 5
 
     .line 1013
     invoke-virtual {p0}, Lcom/google/android/material/badge/BadgeDrawable;->getMaxCharacterCount()I
@@ -1226,7 +1232,7 @@
 
 # virtual methods
 .method public draw(Landroid/graphics/Canvas;)V
-    .locals 2
+    .registers 4
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 745
@@ -1240,25 +1246,25 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_16
 
     invoke-virtual {p0}, Lcom/google/android/material/badge/BadgeDrawable;->getAlpha()I
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_16
 
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->isVisible()Z
 
     move-result v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_17
 
-    :cond_0
-    goto :goto_0
+    :cond_16
+    goto :goto_26
 
     .line 749
-    :cond_1
+    :cond_17
     iget-object v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->shapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
 
     invoke-virtual {v1, p1}, Lcom/google/android/material/shape/MaterialShapeDrawable;->draw(Landroid/graphics/Canvas;)V
@@ -1268,26 +1274,27 @@
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_25
 
     .line 751
     invoke-direct {p0, p1}, Lcom/google/android/material/badge/BadgeDrawable;->drawText(Landroid/graphics/Canvas;)V
 
     .line 753
-    :cond_2
+    :cond_25
     return-void
 
     .line 747
-    :goto_0
+    :goto_26
     return-void
 .end method
 
 .method public getAlpha()I
-    .locals 1
+    .registers 2
 
     .line 716
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # getter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->alpha:I
     invoke-static {v0}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$1000(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
 
     move-result v0
@@ -1296,7 +1303,7 @@
 .end method
 
 .method public getContentDescription()Ljava/lang/CharSequence;
-    .locals 5
+    .registers 6
 
     .line 786
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->isVisible()Z
@@ -1305,27 +1312,28 @@
 
     const/4 v1, 0x0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_8
 
     .line 787
     return-object v1
 
     .line 789
-    :cond_0
+    :cond_8
     invoke-virtual {p0}, Lcom/google/android/material/badge/BadgeDrawable;->hasNumber()Z
 
     move-result v0
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_5f
 
     .line 790
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # getter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->contentDescriptionQuantityStrings:I
     invoke-static {v0}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$1200(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
 
     move-result v0
 
-    if-lez v0, :cond_3
+    if-lez v0, :cond_5e
 
     .line 791
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->contextRef:Ljava/lang/ref/WeakReference;
@@ -1338,20 +1346,20 @@
 
     .line 792
     .local v0, "context":Landroid/content/Context;
-    if-nez v0, :cond_1
+    if-nez v0, :cond_21
 
     .line 793
     return-object v1
 
     .line 795
-    :cond_1
+    :cond_21
     invoke-virtual {p0}, Lcom/google/android/material/badge/BadgeDrawable;->getNumber()I
 
     move-result v1
 
     iget v2, p0, Lcom/google/android/material/badge/BadgeDrawable;->maxBadgeNumber:I
 
-    if-gt v1, v2, :cond_2
+    if-gt v1, v2, :cond_49
 
     .line 796
     nop
@@ -1364,6 +1372,7 @@
     iget-object v2, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
     .line 799
+    # getter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->contentDescriptionQuantityStrings:I
     invoke-static {v2}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$1200(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
 
     move-result v2
@@ -1393,10 +1402,11 @@
     return-object v1
 
     .line 801
-    :cond_2
+    :cond_49
     iget-object v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
     .line 802
+    # getter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->contentDescriptionExceedsMaxBadgeNumberRes:I
     invoke-static {v1}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$1300(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
 
     move-result v1
@@ -1420,13 +1430,14 @@
 
     .line 805
     .end local v0    # "context":Landroid/content/Context;
-    :cond_3
+    :cond_5e
     return-object v1
 
     .line 808
-    :cond_4
+    :cond_5f
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # getter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->contentDescriptionNumberless:Ljava/lang/CharSequence;
     invoke-static {v0}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$1100(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)Ljava/lang/CharSequence;
 
     move-result-object v0
@@ -1435,12 +1446,12 @@
 .end method
 
 .method public getCustomBadgeParent()Landroid/widget/FrameLayout;
-    .locals 1
+    .registers 2
 
     .line 511
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->customBadgeParentRef:Ljava/lang/ref/WeakReference;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_d
 
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->customBadgeParentRef:Ljava/lang/ref/WeakReference;
 
@@ -1450,17 +1461,17 @@
 
     check-cast v0, Landroid/widget/FrameLayout;
 
-    goto :goto_0
+    goto :goto_e
 
-    :cond_0
+    :cond_d
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_e
     return-object v0
 .end method
 
 .method public getIntrinsicHeight()I
-    .locals 1
+    .registers 2
 
     .line 734
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->badgeBounds:Landroid/graphics/Rect;
@@ -1473,7 +1484,7 @@
 .end method
 
 .method public getIntrinsicWidth()I
-    .locals 1
+    .registers 2
 
     .line 740
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->badgeBounds:Landroid/graphics/Rect;
@@ -1486,11 +1497,12 @@
 .end method
 
 .method public getMaxCharacterCount()I
-    .locals 1
+    .registers 2
 
     .line 665
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # getter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->maxCharacterCount:I
     invoke-static {v0}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$100(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
 
     move-result v0
@@ -1499,14 +1511,14 @@
 .end method
 
 .method public getNumber()I
-    .locals 1
+    .registers 2
 
     .line 628
     invoke-virtual {p0}, Lcom/google/android/material/badge/BadgeDrawable;->hasNumber()Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_8
 
     .line 629
     const/4 v0, 0x0
@@ -1514,9 +1526,10 @@
     return v0
 
     .line 631
-    :cond_0
+    :cond_8
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # getter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->number:I
     invoke-static {v0}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$200(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
 
     move-result v0
@@ -1525,7 +1538,7 @@
 .end method
 
 .method public getOpacity()I
-    .locals 1
+    .registers 2
 
     .line 728
     const/4 v0, -0x3
@@ -1534,32 +1547,33 @@
 .end method
 
 .method public hasNumber()Z
-    .locals 2
+    .registers 3
 
     .line 615
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # getter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->number:I
     invoke-static {v0}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$200(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
 
     move-result v0
 
     const/4 v1, -0x1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_b
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_c
 
-    :cond_0
+    :cond_b
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_c
     return v0
 .end method
 
 .method public isStateful()Z
-    .locals 1
+    .registers 2
 
     .line 706
     const/4 v0, 0x0
@@ -1568,7 +1582,7 @@
 .end method
 
 .method public onStateChange([I)Z
-    .locals 1
+    .registers 3
     .param p1, "state"    # [I
 
     .line 768
@@ -1580,7 +1594,7 @@
 .end method
 
 .method public onTextSizeChange()V
-    .locals 0
+    .registers 1
 
     .line 763
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->invalidateSelf()V
@@ -1590,12 +1604,13 @@
 .end method
 
 .method public setAlpha(I)V
-    .locals 1
+    .registers 3
     .param p1, "alpha"    # I
 
     .line 721
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # setter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->alpha:I
     invoke-static {v0, p1}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$1002(Lcom/google/android/material/badge/BadgeDrawable$SavedState;I)I
 
     .line 722
@@ -1615,12 +1630,13 @@
 .end method
 
 .method public setBackgroundColor(I)V
-    .locals 2
+    .registers 4
     .param p1, "backgroundColor"    # I
 
     .line 580
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # setter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->backgroundColor:I
     invoke-static {v0, p1}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$302(Lcom/google/android/material/badge/BadgeDrawable$SavedState;I)I
 
     .line 581
@@ -1636,7 +1652,7 @@
 
     move-result-object v1
 
-    if-eq v1, v0, :cond_0
+    if-eq v1, v0, :cond_19
 
     .line 583
     iget-object v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->shapeDrawable:Lcom/google/android/material/shape/MaterialShapeDrawable;
@@ -1647,32 +1663,34 @@
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->invalidateSelf()V
 
     .line 586
-    :cond_0
+    :cond_19
     return-void
 .end method
 
 .method public setBadgeGravity(I)V
-    .locals 2
+    .registers 4
     .param p1, "gravity"    # I
 
     .line 695
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # getter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->badgeGravity:I
     invoke-static {v0}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$500(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
 
     move-result v0
 
-    if-eq v0, p1, :cond_1
+    if-eq v0, p1, :cond_32
 
     .line 696
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # setter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->badgeGravity:I
     invoke-static {v0, p1}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$502(Lcom/google/android/material/badge/BadgeDrawable$SavedState;I)I
 
     .line 697
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->anchorViewRef:Ljava/lang/ref/WeakReference;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_32
 
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->anchorViewRef:Ljava/lang/ref/WeakReference;
 
@@ -1680,7 +1698,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_32
 
     .line 698
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->anchorViewRef:Ljava/lang/ref/WeakReference;
@@ -1694,7 +1712,7 @@
 
     iget-object v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->customBadgeParentRef:Ljava/lang/ref/WeakReference;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_2e
 
     iget-object v1, p0, Lcom/google/android/material/badge/BadgeDrawable;->customBadgeParentRef:Ljava/lang/ref/WeakReference;
 
@@ -1704,27 +1722,28 @@
 
     check-cast v1, Landroid/widget/FrameLayout;
 
-    goto :goto_0
+    goto :goto_2f
 
-    :cond_0
+    :cond_2e
     const/4 v1, 0x0
 
     .line 698
-    :goto_0
+    :goto_2f
     invoke-virtual {p0, v0, v1}, Lcom/google/android/material/badge/BadgeDrawable;->updateBadgeCoordinates(Landroid/view/View;Landroid/widget/FrameLayout;)V
 
     .line 702
-    :cond_1
+    :cond_32
     return-void
 .end method
 
 .method public setBadgeTextColor(I)V
-    .locals 1
+    .registers 3
     .param p1, "badgeTextColor"    # I
 
     .line 606
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # setter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->badgeTextColor:I
     invoke-static {v0, p1}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$402(Lcom/google/android/material/badge/BadgeDrawable$SavedState;I)I
 
     .line 607
@@ -1738,7 +1757,7 @@
 
     move-result v0
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_1d
 
     .line 608
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->textDrawableHelper:Lcom/google/android/material/internal/TextDrawableHelper;
@@ -1753,12 +1772,12 @@
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->invalidateSelf()V
 
     .line 611
-    :cond_0
+    :cond_1d
     return-void
 .end method
 
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
-    .locals 0
+    .registers 2
     .param p1, "colorFilter"    # Landroid/graphics/ColorFilter;
 
     .line 712
@@ -1766,12 +1785,13 @@
 .end method
 
 .method public setHorizontalOffset(I)V
-    .locals 1
+    .registers 3
     .param p1, "px"    # I
 
     .line 818
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # setter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->horizontalOffset:I
     invoke-static {v0, p1}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$602(Lcom/google/android/material/badge/BadgeDrawable$SavedState;I)I
 
     .line 819
@@ -1782,21 +1802,23 @@
 .end method
 
 .method public setMaxCharacterCount(I)V
-    .locals 2
+    .registers 4
     .param p1, "maxCharacterCount"    # I
 
     .line 675
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # getter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->maxCharacterCount:I
     invoke-static {v0}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$100(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
 
     move-result v0
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_1c
 
     .line 676
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # setter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->maxCharacterCount:I
     invoke-static {v0, p1}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$102(Lcom/google/android/material/badge/BadgeDrawable$SavedState;I)I
 
     .line 677
@@ -1816,12 +1838,12 @@
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->invalidateSelf()V
 
     .line 682
-    :cond_0
+    :cond_1c
     return-void
 .end method
 
 .method public setNumber(I)V
-    .locals 2
+    .registers 4
     .param p1, "number"    # I
 
     .line 643
@@ -1834,15 +1856,17 @@
     .line 644
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # getter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->number:I
     invoke-static {v0}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$200(Lcom/google/android/material/badge/BadgeDrawable$SavedState;)I
 
     move-result v0
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_1e
 
     .line 645
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # setter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->number:I
     invoke-static {v0, p1}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$202(Lcom/google/android/material/badge/BadgeDrawable$SavedState;I)I
 
     .line 646
@@ -1859,17 +1883,18 @@
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->invalidateSelf()V
 
     .line 650
-    :cond_0
+    :cond_1e
     return-void
 .end method
 
 .method public setVerticalOffset(I)V
-    .locals 1
+    .registers 3
     .param p1, "px"    # I
 
     .line 850
     iget-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->savedState:Lcom/google/android/material/badge/BadgeDrawable$SavedState;
 
+    # setter for: Lcom/google/android/material/badge/BadgeDrawable$SavedState;->verticalOffset:I
     invoke-static {v0, p1}, Lcom/google/android/material/badge/BadgeDrawable$SavedState;->access$702(Lcom/google/android/material/badge/BadgeDrawable$SavedState;I)I
 
     .line 851
@@ -1880,7 +1905,7 @@
 .end method
 
 .method public updateBadgeCoordinates(Landroid/view/View;Landroid/widget/FrameLayout;)V
-    .locals 1
+    .registers 4
     .param p1, "anchorView"    # Landroid/view/View;
     .param p2, "customBadgeParent"    # Landroid/widget/FrameLayout;
 
@@ -1894,17 +1919,17 @@
     .line 496
     sget-boolean v0, Lcom/google/android/material/badge/BadgeUtils;->USE_COMPAT_PARENT:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_11
 
-    if-nez p2, :cond_0
+    if-nez p2, :cond_11
 
     .line 497
     invoke-direct {p0, p1}, Lcom/google/android/material/badge/BadgeDrawable;->tryWrapAnchorInCompatParent(Landroid/view/View;)V
 
-    goto :goto_0
+    goto :goto_18
 
     .line 499
-    :cond_0
+    :cond_11
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -1912,16 +1937,16 @@
     iput-object v0, p0, Lcom/google/android/material/badge/BadgeDrawable;->customBadgeParentRef:Ljava/lang/ref/WeakReference;
 
     .line 501
-    :goto_0
+    :goto_18
     sget-boolean v0, Lcom/google/android/material/badge/BadgeUtils;->USE_COMPAT_PARENT:Z
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_1f
 
     .line 502
     invoke-static {p1}, Lcom/google/android/material/badge/BadgeDrawable;->updateAnchorParentToNotClip(Landroid/view/View;)V
 
     .line 504
-    :cond_1
+    :cond_1f
     invoke-direct {p0}, Lcom/google/android/material/badge/BadgeDrawable;->updateCenterAndBounds()V
 
     .line 505

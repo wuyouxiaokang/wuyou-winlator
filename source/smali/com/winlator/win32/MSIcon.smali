@@ -13,7 +13,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$Ads-1kpHO4uC50u7OV3c6jCkEmI(Lcom/winlator/win32/MSIcon$IconDirEntry;Lcom/winlator/win32/MSIcon$IconDirEntry;)I
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/win32/MSIcon;->lambda$decodeFile$0(Lcom/winlator/win32/MSIcon$IconDirEntry;Lcom/winlator/win32/MSIcon$IconDirEntry;)I
@@ -24,7 +24,7 @@
 .end method
 
 .method public static decodeByteArray([BII)Landroid/graphics/Bitmap;
-    .locals 7
+    .registers 10
     .param p0, "bytes"    # [B
     .param p1, "offset"    # I
     .param p2, "length"    # I
@@ -49,7 +49,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_18
 
     .line 32
     invoke-static {p0, p1, p2}, Landroid/graphics/BitmapFactory;->decodeByteArray([BII)Landroid/graphics/Bitmap;
@@ -59,7 +59,7 @@
     return-object v1
 
     .line 35
-    :cond_0
+    :cond_18
     invoke-virtual {v0}, Ljava/nio/ByteBuffer;->getInt()I
 
     move-result v1
@@ -103,7 +103,7 @@
 .end method
 
 .method public static decodeFile(Ljava/io/File;)Landroid/graphics/Bitmap;
-    .locals 10
+    .registers 11
     .param p0, "icoFile"    # Ljava/io/File;
 
     .line 47
@@ -113,24 +113,24 @@
 
     const/4 v1, 0x0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_8
 
     return-object v1
 
     .line 48
-    :cond_0
+    :cond_8
     invoke-static {p0}, Lcom/winlator/core/FileUtils;->read(Ljava/io/File;)[B
 
     move-result-object v0
 
     .line 49
     .local v0, "bytes":[B
-    if-nez v0, :cond_1
+    if-nez v0, :cond_f
 
     return-object v1
 
     .line 51
-    :cond_1
+    :cond_f
     invoke-static {v0}, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
 
     move-result-object v2
@@ -161,23 +161,23 @@
 
     .line 57
     .local v5, "numberOfImages":S
-    if-nez v3, :cond_2
+    if-nez v3, :cond_30
 
     const/4 v6, 0x1
 
-    if-ne v4, v6, :cond_2
+    if-ne v4, v6, :cond_30
 
-    if-lez v5, :cond_2
+    if-lez v5, :cond_30
 
     const/16 v6, 0x20
 
-    if-lt v5, v6, :cond_3
+    if-lt v5, v6, :cond_31
 
-    :cond_2
-    goto :goto_1
+    :cond_30
+    goto :goto_a6
 
     .line 59
-    :cond_3
+    :cond_31
     new-instance v6, Ljava/util/ArrayList;
 
     invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
@@ -187,8 +187,8 @@
     const/4 v7, 0x0
 
     .local v7, "i":B
-    :goto_0
-    if-ge v7, v5, :cond_4
+    :goto_37
+    if-ge v7, v5, :cond_85
 
     .line 62
     new-instance v8, Lcom/winlator/win32/MSIcon$IconDirEntry;
@@ -205,6 +205,7 @@
 
     move-result v9
 
+    # setter for: Lcom/winlator/win32/MSIcon$IconDirEntry;->width:I
     invoke-static {v8, v9}, Lcom/winlator/win32/MSIcon$IconDirEntry;->access$102(Lcom/winlator/win32/MSIcon$IconDirEntry;I)I
 
     .line 64
@@ -216,6 +217,7 @@
 
     move-result v9
 
+    # setter for: Lcom/winlator/win32/MSIcon$IconDirEntry;->height:I
     invoke-static {v8, v9}, Lcom/winlator/win32/MSIcon$IconDirEntry;->access$202(Lcom/winlator/win32/MSIcon$IconDirEntry;I)I
 
     .line 65
@@ -223,6 +225,7 @@
 
     move-result v9
 
+    # setter for: Lcom/winlator/win32/MSIcon$IconDirEntry;->numberOfColors:B
     invoke-static {v8, v9}, Lcom/winlator/win32/MSIcon$IconDirEntry;->access$302(Lcom/winlator/win32/MSIcon$IconDirEntry;B)B
 
     .line 66
@@ -230,6 +233,7 @@
 
     move-result v9
 
+    # setter for: Lcom/winlator/win32/MSIcon$IconDirEntry;->reserved:B
     invoke-static {v8, v9}, Lcom/winlator/win32/MSIcon$IconDirEntry;->access$402(Lcom/winlator/win32/MSIcon$IconDirEntry;B)B
 
     .line 67
@@ -237,6 +241,7 @@
 
     move-result v9
 
+    # setter for: Lcom/winlator/win32/MSIcon$IconDirEntry;->colorPlanes:S
     invoke-static {v8, v9}, Lcom/winlator/win32/MSIcon$IconDirEntry;->access$502(Lcom/winlator/win32/MSIcon$IconDirEntry;S)S
 
     .line 68
@@ -244,6 +249,7 @@
 
     move-result v9
 
+    # setter for: Lcom/winlator/win32/MSIcon$IconDirEntry;->bitCount:S
     invoke-static {v8, v9}, Lcom/winlator/win32/MSIcon$IconDirEntry;->access$602(Lcom/winlator/win32/MSIcon$IconDirEntry;S)S
 
     .line 69
@@ -251,6 +257,7 @@
 
     move-result v9
 
+    # setter for: Lcom/winlator/win32/MSIcon$IconDirEntry;->imageSize:I
     invoke-static {v8, v9}, Lcom/winlator/win32/MSIcon$IconDirEntry;->access$702(Lcom/winlator/win32/MSIcon$IconDirEntry;I)I
 
     .line 70
@@ -258,6 +265,7 @@
 
     move-result v9
 
+    # setter for: Lcom/winlator/win32/MSIcon$IconDirEntry;->imageOffset:I
     invoke-static {v8, v9}, Lcom/winlator/win32/MSIcon$IconDirEntry;->access$802(Lcom/winlator/win32/MSIcon$IconDirEntry;I)I
 
     .line 71
@@ -269,9 +277,9 @@
 
     int-to-byte v7, v8
 
-    goto :goto_0
+    goto :goto_37
 
-    :cond_4
+    :cond_85
     nop
 
     .line 74
@@ -297,10 +305,12 @@
 
     move-result-object v7
 
+    # getter for: Lcom/winlator/win32/MSIcon$IconDirEntry;->imageOffset:I
     invoke-static {v1}, Lcom/winlator/win32/MSIcon$IconDirEntry;->access$800(Lcom/winlator/win32/MSIcon$IconDirEntry;)I
 
     move-result v8
 
+    # getter for: Lcom/winlator/win32/MSIcon$IconDirEntry;->imageSize:I
     invoke-static {v1}, Lcom/winlator/win32/MSIcon$IconDirEntry;->access$700(Lcom/winlator/win32/MSIcon$IconDirEntry;)I
 
     move-result v9
@@ -314,20 +324,22 @@
     .line 57
     .end local v1    # "firstEntry":Lcom/winlator/win32/MSIcon$IconDirEntry;
     .end local v6    # "entries":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Lcom/winlator/win32/MSIcon$IconDirEntry;>;"
-    :goto_1
+    :goto_a6
     return-object v1
 .end method
 
 .method private static synthetic lambda$decodeFile$0(Lcom/winlator/win32/MSIcon$IconDirEntry;Lcom/winlator/win32/MSIcon$IconDirEntry;)I
-    .locals 3
+    .registers 5
     .param p0, "a"    # Lcom/winlator/win32/MSIcon$IconDirEntry;
     .param p1, "b"    # Lcom/winlator/win32/MSIcon$IconDirEntry;
 
     .line 75
+    # getter for: Lcom/winlator/win32/MSIcon$IconDirEntry;->bitCount:S
     invoke-static {p1}, Lcom/winlator/win32/MSIcon$IconDirEntry;->access$600(Lcom/winlator/win32/MSIcon$IconDirEntry;)S
 
     move-result v0
 
+    # getter for: Lcom/winlator/win32/MSIcon$IconDirEntry;->bitCount:S
     invoke-static {p0}, Lcom/winlator/win32/MSIcon$IconDirEntry;->access$600(Lcom/winlator/win32/MSIcon$IconDirEntry;)S
 
     move-result v1
@@ -338,16 +350,18 @@
 
     .line 76
     .local v0, "value":I
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     return v0
 
     .line 77
-    :cond_0
+    :cond_f
+    # getter for: Lcom/winlator/win32/MSIcon$IconDirEntry;->width:I
     invoke-static {p1}, Lcom/winlator/win32/MSIcon$IconDirEntry;->access$100(Lcom/winlator/win32/MSIcon$IconDirEntry;)I
 
     move-result v1
 
+    # getter for: Lcom/winlator/win32/MSIcon$IconDirEntry;->width:I
     invoke-static {p0}, Lcom/winlator/win32/MSIcon$IconDirEntry;->access$100(Lcom/winlator/win32/MSIcon$IconDirEntry;)I
 
     move-result v2

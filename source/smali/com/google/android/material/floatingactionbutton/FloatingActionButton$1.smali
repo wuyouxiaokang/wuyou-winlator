@@ -23,7 +23,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/floatingactionbutton/FloatingActionButton;Lcom/google/android/material/floatingactionbutton/FloatingActionButton$OnVisibilityChangedListener;)V
-    .locals 0
+    .registers 3
     .param p1, "this$0"    # Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
 
     .line 721
@@ -37,7 +37,7 @@
 
 # virtual methods
 .method public onHidden()V
-    .locals 2
+    .registers 3
 
     .line 729
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton$1;->this$0:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
@@ -51,7 +51,7 @@
 .end method
 
 .method public onShown()V
-    .locals 2
+    .registers 3
 
     .line 724
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton$1;->this$0:Lcom/google/android/material/floatingactionbutton/FloatingActionButton;

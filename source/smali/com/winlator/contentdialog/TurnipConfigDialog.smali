@@ -9,7 +9,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$_JZpncWEd0jgto1M2AsPu90007k(Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-static {p0, p1, p2, p3, p4}, Lcom/winlator/contentdialog/TurnipConfigDialog;->lambda$new$0(Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/widget/Spinner;Landroid/view/View;)V
@@ -18,7 +18,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 18
     sget-object v0, Lcom/winlator/core/GPUHelper$VkPresentMode;->MAILBOX:Lcom/winlator/core/GPUHelper$VkPresentMode;
@@ -29,7 +29,7 @@
 .end method
 
 .method public constructor <init>(Landroid/view/View;)V
-    .locals 14
+    .registers 16
     .param p1, "anchor"    # Landroid/view/View;
 
     .line 21
@@ -217,7 +217,7 @@
 .end method
 
 .method private static isForceGMEM(Landroid/content/Context;)Z
-    .locals 2
+    .registers 3
     .param p0, "context"    # Landroid/content/Context;
 
     .line 55
@@ -229,33 +229,33 @@
     .local v0, "modelId":S
     const/16 v1, 0x2c6
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_10
 
     const/16 v1, 0x2d0
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_10
 
     const/16 v1, 0x2dc
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_11
 
-    :cond_0
-    goto :goto_0
+    :cond_10
+    goto :goto_13
 
-    :cond_1
+    :cond_11
     const/4 v1, 0x0
 
-    goto :goto_1
+    goto :goto_14
 
-    :goto_0
+    :goto_13
     const/4 v1, 0x1
 
-    :goto_1
+    :goto_14
     return v1
 .end method
 
 .method private static isForceSYSMEM(Landroid/content/Context;)Z
-    .locals 2
+    .registers 3
     .param p0, "context"    # Landroid/content/Context;
 
     .line 50
@@ -267,33 +267,33 @@
     .local v0, "modelId":S
     const/16 v1, 0x2bc
 
-    if-lt v0, v1, :cond_0
+    if-lt v0, v1, :cond_16
 
     const/16 v1, 0x2c6
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_16
 
     const/16 v1, 0x2d0
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_16
 
     const/16 v1, 0x2dc
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_16
 
     const/4 v1, 0x1
 
-    goto :goto_0
+    goto :goto_17
 
-    :cond_0
+    :cond_16
     const/4 v1, 0x0
 
-    :goto_0
+    :goto_17
     return v1
 .end method
 
 .method private static synthetic lambda$new$0(Landroid/widget/Spinner;Landroid/widget/Spinner;Landroid/widget/CheckBox;Landroid/widget/Spinner;Landroid/view/View;)V
-    .locals 3
+    .registers 8
     .param p0, "sVersion"    # Landroid/widget/Spinner;
     .param p1, "sMaxDeviceMemory"    # Landroid/widget/Spinner;
     .param p2, "cbDirectRendering"    # Landroid/widget/CheckBox;
@@ -337,16 +337,16 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_28
 
     const-string v1, "1"
 
-    goto :goto_0
+    goto :goto_2a
 
-    :cond_0
+    :cond_28
     const-string v1, "0"
 
-    :goto_0
+    :goto_2a
     const-string v2, "directRendering"
 
     invoke-virtual {v0, v2, v1}, Lcom/winlator/core/KeyValueSet;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/KeyValueSet;
@@ -376,7 +376,7 @@
 .end method
 
 .method public static setEnvVars(Landroid/content/Context;Lcom/winlator/core/KeyValueSet;Lcom/winlator/core/EnvVars;)V
-    .locals 10
+    .registers 13
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "config"    # Lcom/winlator/core/KeyValueSet;
     .param p2, "envVars"    # Lcom/winlator/core/EnvVars;
@@ -396,14 +396,14 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_13
 
     const-string v1, "TU_OVERRIDE_HEAP_SIZE"
 
     invoke-virtual {p2, v1, v0}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
     .line 62
-    :cond_0
+    :cond_13
     const-string v1, "directRendering"
 
     const/4 v2, 0x1
@@ -412,7 +412,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_23
 
     const-string v1, "MESA_VK_WSI_NATIVE_MEM_IMPORTED"
 
@@ -421,7 +421,7 @@
     invoke-virtual {p2, v1, v2}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
     .line 64
-    :cond_1
+    :cond_23
     sget-object v1, Lcom/winlator/contentdialog/TurnipConfigDialog;->DEFAULT_PRESENT_MODE:Lcom/winlator/core/GPUHelper$VkPresentMode;
 
     invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
@@ -469,7 +469,7 @@
 
     const-string v7, ","
 
-    if-eqz v5, :cond_3
+    if-eqz v5, :cond_80
 
     const-string v5, "sysmem"
 
@@ -477,7 +477,7 @@
 
     move-result v8
 
-    if-nez v8, :cond_3
+    if-nez v8, :cond_80
 
     .line 70
     new-instance v8, Ljava/lang/StringBuilder;
@@ -488,7 +488,7 @@
 
     move-result v9
 
-    if-nez v9, :cond_2
+    if-nez v9, :cond_71
 
     new-instance v9, Ljava/lang/StringBuilder;
 
@@ -502,12 +502,12 @@
 
     move-result-object v9
 
-    goto :goto_0
+    goto :goto_72
 
-    :cond_2
+    :cond_71
     move-object v9, v6
 
-    :goto_0
+    :goto_72
     invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v8, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -518,15 +518,15 @@
 
     invoke-virtual {p2, v3, v5}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
-    goto :goto_2
+    goto :goto_b7
 
     .line 72
-    :cond_3
+    :cond_80
     invoke-static {p0}, Lcom/winlator/contentdialog/TurnipConfigDialog;->isForceGMEM(Landroid/content/Context;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_5
+    if-eqz v5, :cond_b7
 
     const-string v5, "gmem"
 
@@ -534,7 +534,7 @@
 
     move-result v8
 
-    if-nez v8, :cond_5
+    if-nez v8, :cond_b7
 
     .line 73
     new-instance v8, Ljava/lang/StringBuilder;
@@ -545,7 +545,7 @@
 
     move-result v9
 
-    if-nez v9, :cond_4
+    if-nez v9, :cond_a9
 
     new-instance v9, Ljava/lang/StringBuilder;
 
@@ -559,12 +559,12 @@
 
     move-result-object v9
 
-    goto :goto_1
+    goto :goto_aa
 
-    :cond_4
+    :cond_a9
     move-object v9, v6
 
-    :goto_1
+    :goto_aa
     invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v8, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -576,8 +576,8 @@
     invoke-virtual {p2, v3, v5}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
     .line 75
-    :cond_5
-    :goto_2
+    :cond_b7
+    :goto_b7
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -586,7 +586,7 @@
 
     move-result v8
 
-    if-nez v8, :cond_6
+    if-nez v8, :cond_d1
 
     new-instance v6, Ljava/lang/StringBuilder;
 
@@ -600,7 +600,7 @@
 
     move-result-object v6
 
-    :cond_6
+    :cond_d1
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     const-string v6, "deck_emu"

@@ -25,7 +25,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$IuQPPQ9FWagSdXpVnSUSew4L86I(Landroid/widget/EditText;)Ljava/lang/String;
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-static {p0}, Lcom/winlator/widget/EnvVarsView;->lambda$add$2(Landroid/widget/EditText;)Ljava/lang/String;
@@ -36,7 +36,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$MwST9bQQs4G6qy6Lfo_KbE4l2LI(Landroid/widget/ToggleButton;[Ljava/lang/String;)Ljava/lang/String;
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/widget/EnvVarsView;->lambda$add$0(Landroid/widget/ToggleButton;[Ljava/lang/String;)Ljava/lang/String;
@@ -47,7 +47,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$mdw8iUmjNVZXm3QnZLIvgyRmMEY(Landroid/widget/Spinner;)Ljava/lang/String;
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-static {p0}, Lcom/winlator/widget/EnvVarsView;->lambda$add$1(Landroid/widget/Spinner;)Ljava/lang/String;
@@ -58,7 +58,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$q4BU5EaUXQLJO1JScBqSzeE8ED4(Lcom/winlator/widget/EnvVarsView;Landroid/view/View;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/widget/EnvVarsView;->lambda$add$3(Landroid/view/View;Landroid/view/View;)V
@@ -67,7 +67,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 38
+    .registers 38
 
     .line 29
     const-string v4, "cached"
@@ -304,7 +304,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -318,7 +318,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 1
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -333,7 +333,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
-    .locals 5
+    .registers 10
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -432,7 +432,7 @@
 .end method
 
 .method private findKnownEnvVar(Ljava/lang/String;)[Ljava/lang/String;
-    .locals 6
+    .registers 8
     .param p1, "name"    # Ljava/lang/String;
 
     .line 84
@@ -444,8 +444,8 @@
 
     move v3, v2
 
-    :goto_0
-    if-ge v3, v1, :cond_1
+    :goto_5
+    if-ge v3, v1, :cond_15
 
     aget-object v4, v0, v3
 
@@ -456,25 +456,25 @@
 
     move-result v5
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_12
 
     return-object v4
 
     .end local v4    # "values":[Ljava/lang/String;
-    :cond_0
+    :cond_12
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_5
 
     .line 85
-    :cond_1
+    :cond_15
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method private static synthetic lambda$add$0(Landroid/widget/ToggleButton;[Ljava/lang/String;)Ljava/lang/String;
-    .locals 1
+    .registers 3
     .param p0, "toggleButton"    # Landroid/widget/ToggleButton;
     .param p1, "knownEnvVar"    # [Ljava/lang/String;
 
@@ -483,25 +483,25 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
     const/4 v0, 0x3
 
     aget-object v0, p1, v0
 
-    goto :goto_0
+    goto :goto_d
 
-    :cond_0
+    :cond_a
     const/4 v0, 0x2
 
     aget-object v0, p1, v0
 
-    :goto_0
+    :goto_d
     return-object v0
 .end method
 
 .method private static synthetic lambda$add$1(Landroid/widget/Spinner;)Ljava/lang/String;
-    .locals 1
+    .registers 2
     .param p0, "spinner"    # Landroid/widget/Spinner;
 
     .line 132
@@ -517,7 +517,7 @@
 .end method
 
 .method private static synthetic lambda$add$2(Landroid/widget/EditText;)Ljava/lang/String;
-    .locals 1
+    .registers 2
     .param p0, "editText"    # Landroid/widget/EditText;
 
     .line 148
@@ -533,7 +533,7 @@
 .end method
 
 .method private synthetic lambda$add$3(Landroid/view/View;Landroid/view/View;)V
-    .locals 2
+    .registers 5
     .param p1, "itemView"    # Landroid/view/View;
     .param p2, "v"    # Landroid/view/View;
 
@@ -549,7 +549,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_13
 
     iget-object v0, p0, Lcom/winlator/widget/EnvVarsView;->emptyTextView:Landroid/widget/TextView;
 
@@ -558,14 +558,14 @@
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
     .line 156
-    :cond_0
+    :cond_13
     return-void
 .end method
 
 
 # virtual methods
 .method public add(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 10
+    .registers 13
     .param p1, "name"    # Ljava/lang/String;
     .param p2, "value"    # Ljava/lang/String;
 
@@ -611,18 +611,18 @@
 
     const/4 v5, 0x1
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_28
 
     aget-object v6, v2, v5
 
-    goto :goto_0
+    goto :goto_29
 
-    :cond_0
+    :cond_28
     move-object v6, v3
 
     .line 119
     .local v6, "type":Ljava/lang/String;
-    :goto_0
+    :goto_29
     invoke-virtual {v6}, Ljava/lang/String;->hashCode()I
 
     move-result v7
@@ -631,77 +631,77 @@
 
     const/4 v9, 0x2
 
-    sparse-switch v7, :sswitch_data_0
+    sparse-switch v7, :sswitch_data_11a
 
-    :cond_1
-    goto :goto_1
+    :cond_33
+    goto :goto_62
 
-    :sswitch_0
+    :sswitch_34
     const-string v3, "SELECT_MULTIPLE"
 
     invoke-virtual {v6, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_33
 
     move v3, v9
 
-    goto :goto_2
+    goto :goto_63
 
-    :sswitch_1
+    :sswitch_3e
     invoke-virtual {v6, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_33
 
     const/4 v3, 0x3
 
-    goto :goto_2
+    goto :goto_63
 
-    :sswitch_2
+    :sswitch_46
     const-string v3, "SELECT"
 
     invoke-virtual {v6, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_33
 
     move v3, v5
 
-    goto :goto_2
+    goto :goto_63
 
-    :sswitch_3
+    :sswitch_50
     const-string v3, "CHECKBOX"
 
     invoke-virtual {v6, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_33
 
     move v3, v4
 
-    goto :goto_2
+    goto :goto_63
 
-    :sswitch_4
+    :sswitch_5a
     invoke-virtual {v6, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_33
 
     const/4 v3, 0x4
 
-    goto :goto_2
+    goto :goto_63
 
-    :goto_1
+    :goto_62
     const/4 v3, -0x1
 
-    :goto_2
-    packed-switch v3, :pswitch_data_0
+    :goto_63
+    packed-switch v3, :pswitch_data_130
 
     .line 144
     const v3, 0x7f09005b
@@ -724,23 +724,23 @@
 
     move-result v4
 
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_7e
 
     invoke-virtual {v3, v9}, Landroid/widget/TextView;->setInputType(I)V
 
     .line 148
-    :cond_2
+    :cond_7e
     new-instance v4, Lcom/winlator/widget/EnvVarsView$$ExternalSyntheticLambda3;
 
     invoke-direct {v4, v3}, Lcom/winlator/widget/EnvVarsView$$ExternalSyntheticLambda3;-><init>(Landroid/widget/EditText;)V
 
     .local v4, "getValueCallback":Lcom/winlator/widget/EnvVarsView$GetValueCallback;
-    goto/16 :goto_3
+    goto/16 :goto_fa
 
     .line 135
     .end local v3    # "editText":Landroid/widget/EditText;
     .end local v4    # "getValueCallback":Lcom/winlator/widget/EnvVarsView$GetValueCallback;
-    :pswitch_0
+    :pswitch_85
     const v3, 0x7f090093
 
     invoke-virtual {v1, v3}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -782,12 +782,12 @@
 
     .line 140
     .restart local v4    # "getValueCallback":Lcom/winlator/widget/EnvVarsView$GetValueCallback;
-    goto :goto_3
+    goto :goto_fa
 
     .line 127
     .end local v3    # "comboBox":Lcom/winlator/widget/MultiSelectionComboBox;
     .end local v4    # "getValueCallback":Lcom/winlator/widget/EnvVarsView$GetValueCallback;
-    :pswitch_1
+    :pswitch_ad
     array-length v3, v2
 
     invoke-static {v2, v9, v3}, Ljava/util/Arrays;->copyOfRange([Ljava/lang/Object;II)[Ljava/lang/Object;
@@ -829,13 +829,13 @@
 
     .line 133
     .restart local v4    # "getValueCallback":Lcom/winlator/widget/EnvVarsView$GetValueCallback;
-    goto :goto_3
+    goto :goto_fa
 
     .line 121
     .end local v3    # "items":[Ljava/lang/String;
     .end local v4    # "getValueCallback":Lcom/winlator/widget/EnvVarsView$GetValueCallback;
     .end local v5    # "spinner":Landroid/widget/Spinner;
-    :pswitch_2
+    :pswitch_d4
     const v3, 0x7f0900fa
 
     invoke-virtual {v1, v3}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -855,7 +855,7 @@
 
     move-result v7
 
-    if-nez v7, :cond_3
+    if-nez v7, :cond_f0
 
     const-string v7, "true"
 
@@ -863,12 +863,12 @@
 
     move-result v7
 
-    if-eqz v7, :cond_4
+    if-eqz v7, :cond_f1
 
-    :cond_3
+    :cond_f0
     move v4, v5
 
-    :cond_4
+    :cond_f1
     invoke-virtual {v3, v4}, Landroid/widget/ToggleButton;->setChecked(Z)V
 
     .line 124
@@ -882,7 +882,7 @@
 
     .line 152
     .end local v3    # "toggleButton":Landroid/widget/ToggleButton;
-    :goto_3
+    :goto_fa
     invoke-virtual {v1, v4}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
     .line 153
@@ -915,39 +915,39 @@
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_11a
     .sparse-switch
-        -0x761430b7 -> :sswitch_4
-        -0x75bef43d -> :sswitch_3
-        -0x6e6dd704 -> :sswitch_2
-        0x273d2d -> :sswitch_1
-        0x5fa9f9f3 -> :sswitch_0
+        -0x761430b7 -> :sswitch_5a
+        -0x75bef43d -> :sswitch_50
+        -0x6e6dd704 -> :sswitch_46
+        0x273d2d -> :sswitch_3e
+        0x5fa9f9f3 -> :sswitch_34
     .end sparse-switch
 
-    :pswitch_data_0
+    :pswitch_data_130
     .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_d4
+        :pswitch_ad
+        :pswitch_85
     .end packed-switch
 .end method
 
 .method public containsName(Ljava/lang/String;)Z
-    .locals 4
+    .registers 6
     .param p1, "name"    # Ljava/lang/String;
 
     .line 101
     const/4 v0, 0x0
 
     .local v0, "i":I
-    :goto_0
+    :goto_1
     iget-object v1, p0, Lcom/winlator/widget/EnvVarsView;->container:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v1
 
-    if-ge v0, v1, :cond_1
+    if-ge v0, v1, :cond_2b
 
     .line 102
     iget-object v1, p0, Lcom/winlator/widget/EnvVarsView;->container:Landroid/widget/LinearLayout;
@@ -980,7 +980,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_28
 
     const/4 v3, 0x1
 
@@ -989,12 +989,12 @@
     .line 101
     .end local v1    # "child":Landroid/view/View;
     .end local v2    # "text":Ljava/lang/String;
-    :cond_0
+    :cond_28
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_1
 
-    :cond_1
+    :cond_2b
     nop
 
     .line 106
@@ -1005,7 +1005,7 @@
 .end method
 
 .method public getEnvVars()Ljava/lang/String;
-    .locals 8
+    .registers 9
 
     .line 89
     new-instance v0, Lcom/winlator/core/EnvVars;
@@ -1017,14 +1017,14 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_6
     iget-object v2, p0, Lcom/winlator/widget/EnvVarsView;->container:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_47
 
     .line 91
     iget-object v2, p0, Lcom/winlator/widget/EnvVarsView;->container:Landroid/widget/LinearLayout;
@@ -1083,7 +1083,7 @@
 
     move-result v6
 
-    if-nez v6, :cond_0
+    if-nez v6, :cond_44
 
     invoke-virtual {v0, v4, v5}, Lcom/winlator/core/EnvVars;->put(Ljava/lang/String;Ljava/lang/Object;)Lcom/winlator/core/EnvVars;
 
@@ -1092,12 +1092,12 @@
     .end local v3    # "getValueCallback":Lcom/winlator/widget/EnvVarsView$GetValueCallback;
     .end local v4    # "name":Ljava/lang/String;
     .end local v5    # "value":Ljava/lang/String;
-    :cond_0
+    :cond_44
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_6
 
-    :cond_1
+    :cond_47
     nop
 
     .line 97
@@ -1110,7 +1110,7 @@
 .end method
 
 .method public setEnvVars(Lcom/winlator/core/EnvVars;)V
-    .locals 3
+    .registers 5
     .param p1, "envVars"    # Lcom/winlator/core/EnvVars;
 
     .line 162
@@ -1123,12 +1123,12 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_9
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1d
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1144,9 +1144,9 @@
     invoke-virtual {p0, v1, v2}, Lcom/winlator/widget/EnvVarsView;->add(Ljava/lang/String;Ljava/lang/String;)V
 
     .end local v1    # "name":Ljava/lang/String;
-    goto :goto_0
+    goto :goto_9
 
     .line 164
-    :cond_0
+    :cond_1d
     return-void
 .end method

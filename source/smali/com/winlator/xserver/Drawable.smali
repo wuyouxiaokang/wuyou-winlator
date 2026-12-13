@@ -27,7 +27,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 28
     const-string v0, "winlator"
@@ -39,7 +39,7 @@
 .end method
 
 .method public constructor <init>(IIILcom/winlator/xserver/Visual;)V
-    .locals 2
+    .registers 7
     .param p1, "id"    # I
     .param p2, "width"    # I
     .param p3, "height"    # I
@@ -120,7 +120,7 @@
 .end method
 
 .method public static fromBitmap(Landroid/graphics/Bitmap;)Lcom/winlator/xserver/Drawable;
-    .locals 5
+    .registers 6
     .param p0, "bitmap"    # Landroid/graphics/Bitmap;
 
     .line 40
@@ -154,14 +154,14 @@
 .end method
 
 .method private getStride()S
-    .locals 1
+    .registers 2
 
     .line 72
     iget-object v0, p0, Lcom/winlator/xserver/Drawable;->texture:Lcom/winlator/renderer/Texture;
 
     instance-of v0, v0, Lcom/winlator/renderer/GPUImage;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     iget-object v0, p0, Lcom/winlator/xserver/Drawable;->texture:Lcom/winlator/renderer/Texture;
 
@@ -171,19 +171,19 @@
 
     move-result v0
 
-    goto :goto_0
+    goto :goto_11
 
-    :cond_0
+    :cond_f
     iget-short v0, p0, Lcom/winlator/xserver/Drawable;->width:S
 
-    :goto_0
+    :goto_11
     return v0
 .end method
 
 
 # virtual methods
 .method public copyArea(SSSSSSLcom/winlator/xserver/Drawable;)V
-    .locals 9
+    .registers 17
     .param p1, "srcX"    # S
     .param p2, "srcY"    # S
     .param p3, "dstX"    # S
@@ -218,7 +218,7 @@
 .end method
 
 .method public copyArea(SSSSSSLcom/winlator/xserver/Drawable;Lcom/winlator/xserver/GraphicsContext$Function;)V
-    .locals 18
+    .registers 27
     .param p1, "srcX"    # S
     .param p2, "srcY"    # S
     .param p3, "dstX"    # S
@@ -235,20 +235,20 @@
 
     iget-object v2, v0, Lcom/winlator/xserver/Drawable;->data:Ljava/nio/ByteBuffer;
 
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_91
 
     iget-object v2, v1, Lcom/winlator/xserver/Drawable;->data:Ljava/nio/ByteBuffer;
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_12
 
     move/from16 v4, p3
 
     move/from16 v5, p4
 
-    goto/16 :goto_3
+    goto/16 :goto_95
 
     .line 135
-    :cond_0
+    :cond_12
     iget-short v2, v0, Lcom/winlator/xserver/Drawable;->width:S
 
     add-int/lit8 v2, v2, -0x1
@@ -285,7 +285,7 @@
 
     iget-short v5, v0, Lcom/winlator/xserver/Drawable;->width:S
 
-    if-le v4, v5, :cond_1
+    if-le v4, v5, :cond_35
 
     iget-short v4, v0, Lcom/winlator/xserver/Drawable;->width:S
 
@@ -297,22 +297,22 @@
 
     .end local p5    # "width":S
     .local v4, "width":S
-    goto :goto_0
+    goto :goto_37
 
     .end local v4    # "width":S
     .restart local p5    # "width":S
-    :cond_1
+    :cond_35
     move/from16 v15, p5
 
     .line 138
     .end local p5    # "width":S
     .local v15, "width":S
-    :goto_0
+    :goto_37
     add-int v4, v3, p6
 
     iget-short v5, v0, Lcom/winlator/xserver/Drawable;->height:S
 
-    if-le v4, v5, :cond_2
+    if-le v4, v5, :cond_44
 
     iget-short v4, v0, Lcom/winlator/xserver/Drawable;->height:S
 
@@ -324,22 +324,22 @@
 
     .end local p6    # "height":S
     .local v4, "height":S
-    goto :goto_1
+    goto :goto_46
 
     .end local v4    # "height":S
     .restart local p6    # "height":S
-    :cond_2
+    :cond_44
     move/from16 v16, p6
 
     .line 140
     .end local p6    # "height":S
     .local v16, "height":S
-    :goto_1
+    :goto_46
     sget-object v4, Lcom/winlator/xserver/GraphicsContext$Function;->COPY:Lcom/winlator/xserver/GraphicsContext$Function;
 
     move-object/from16 v14, p8
 
-    if-ne v14, v4, :cond_3
+    if-ne v14, v4, :cond_65
 
     .line 141
     invoke-direct/range {p7 .. p7}, Lcom/winlator/xserver/Drawable;->getStride()S
@@ -368,10 +368,10 @@
 
     invoke-static/range {v4 .. v13}, Lcom/winlator/xserver/Drawable;->copyArea(SSSSSSSSLjava/nio/ByteBuffer;Ljava/nio/ByteBuffer;)V
 
-    goto :goto_2
+    goto :goto_83
 
     .line 143
-    :cond_3
+    :cond_65
     invoke-direct/range {p7 .. p7}, Lcom/winlator/xserver/Drawable;->getStride()S
 
     move-result v10
@@ -405,7 +405,7 @@
     invoke-static/range {v4 .. v14}, Lcom/winlator/xserver/Drawable;->copyAreaOp(SSSSSSSSLjava/nio/ByteBuffer;Ljava/nio/ByteBuffer;I)V
 
     .line 145
-    :goto_2
+    :goto_83
     iget-object v4, v0, Lcom/winlator/xserver/Drawable;->data:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v4}, Ljava/nio/ByteBuffer;->rewind()Ljava/nio/Buffer;
@@ -430,17 +430,17 @@
     .restart local p4    # "dstY":S
     .restart local p5    # "width":S
     .restart local p6    # "height":S
-    :cond_4
+    :cond_91
     move/from16 v4, p3
 
     move/from16 v5, p4
 
-    :goto_3
+    :goto_95
     return-void
 .end method
 
 .method public drawAlphaMaskedBitmap(BBBBBBLcom/winlator/xserver/Drawable;Lcom/winlator/xserver/Drawable;)V
-    .locals 13
+    .registers 22
     .param p1, "foreRed"    # B
     .param p2, "foreGreen"    # B
     .param p3, "foreBlue"    # B
@@ -459,21 +459,21 @@
 
     iget-object v3, v0, Lcom/winlator/xserver/Drawable;->data:Ljava/nio/ByteBuffer;
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_11
 
     iget-object v3, v1, Lcom/winlator/xserver/Drawable;->data:Ljava/nio/ByteBuffer;
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_11
 
     iget-object v3, v2, Lcom/winlator/xserver/Drawable;->data:Ljava/nio/ByteBuffer;
 
-    if-nez v3, :cond_1
+    if-nez v3, :cond_12
 
-    :cond_0
-    goto :goto_0
+    :cond_11
+    goto :goto_2e
 
     .line 188
-    :cond_1
+    :cond_12
     iget-object v10, v1, Lcom/winlator/xserver/Drawable;->data:Ljava/nio/ByteBuffer;
 
     iget-object v11, v2, Lcom/winlator/xserver/Drawable;->data:Ljava/nio/ByteBuffer;
@@ -506,12 +506,12 @@
     return-void
 
     .line 187
-    :goto_0
+    :goto_2e
     return-void
 .end method
 
 .method public drawImage(SSSSSSBLjava/nio/ByteBuffer;SS)V
-    .locals 18
+    .registers 29
     .param p1, "srcX"    # S
     .param p2, "srcY"    # S
     .param p3, "dstX"    # S
@@ -534,15 +534,15 @@
 
     iget-object v4, v0, Lcom/winlator/xserver/Drawable;->data:Ljava/nio/ByteBuffer;
 
-    if-nez v4, :cond_0
+    if-nez v4, :cond_d
 
     return-void
 
     .line 94
-    :cond_0
+    :cond_d
     const/4 v4, 0x1
 
-    if-ne v3, v4, :cond_1
+    if-ne v3, v4, :cond_18
 
     .line 95
     iget-object v4, v0, Lcom/winlator/xserver/Drawable;->data:Ljava/nio/ByteBuffer;
@@ -551,34 +551,34 @@
 
     invoke-static {v1, v2, v15, v4}, Lcom/winlator/xserver/Drawable;->drawBitmap(SSLjava/nio/ByteBuffer;Ljava/nio/ByteBuffer;)V
 
-    goto :goto_0
+    goto :goto_23
 
     .line 97
-    :cond_1
+    :cond_18
     move-object/from16 v15, p8
 
     const/16 v5, 0x18
 
-    if-eq v3, v5, :cond_2
+    if-eq v3, v5, :cond_22
 
     const/16 v5, 0x20
 
-    if-ne v3, v5, :cond_3
+    if-ne v3, v5, :cond_23
 
-    :cond_2
-    goto :goto_1
+    :cond_22
+    goto :goto_28
 
     .line 106
-    :cond_3
-    :goto_0
+    :cond_23
+    :goto_23
     move/from16 v17, p3
 
     move/from16 v4, p4
 
-    goto :goto_2
+    goto :goto_6c
 
     .line 98
-    :goto_1
+    :goto_28
     iget-short v5, v0, Lcom/winlator/xserver/Drawable;->width:S
 
     sub-int/2addr v5, v4
@@ -615,7 +615,7 @@
 
     iget-short v6, v0, Lcom/winlator/xserver/Drawable;->width:S
 
-    if-le v5, v6, :cond_4
+    if-le v5, v6, :cond_47
 
     iget-short v5, v0, Lcom/winlator/xserver/Drawable;->width:S
 
@@ -626,12 +626,12 @@
     .line 101
     .end local p5    # "width":S
     .local v1, "width":S
-    :cond_4
+    :cond_47
     add-int v5, v4, v2
 
     iget-short v6, v0, Lcom/winlator/xserver/Drawable;->height:S
 
-    if-le v5, v6, :cond_5
+    if-le v5, v6, :cond_51
 
     iget-short v5, v0, Lcom/winlator/xserver/Drawable;->height:S
 
@@ -642,7 +642,7 @@
     .line 103
     .end local p6    # "height":S
     .local v2, "height":S
-    :cond_5
+    :cond_51
     invoke-direct/range {p0 .. p0}, Lcom/winlator/xserver/Drawable;->getStride()S
 
     move-result v12
@@ -676,7 +676,7 @@
     invoke-static/range {v5 .. v14}, Lcom/winlator/xserver/Drawable;->copyArea(SSSSSSSSLjava/nio/ByteBuffer;Ljava/nio/ByteBuffer;)V
 
     .line 106
-    :goto_2
+    :goto_6c
     iget-object v5, v0, Lcom/winlator/xserver/Drawable;->data:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v5}, Ljava/nio/ByteBuffer;->rewind()Ljava/nio/Buffer;
@@ -692,7 +692,7 @@
 .end method
 
 .method public drawLine(IIIIII)V
-    .locals 8
+    .registers 15
     .param p1, "x0"    # I
     .param p2, "y0"    # I
     .param p3, "x1"    # I
@@ -703,12 +703,12 @@
     .line 174
     iget-object v0, p0, Lcom/winlator/xserver/Drawable;->data:Ljava/nio/ByteBuffer;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_5
 
     return-void
 
     .line 175
-    :cond_0
+    :cond_5
     iget-short v0, p0, Lcom/winlator/xserver/Drawable;->width:S
 
     sub-int/2addr v0, p6
@@ -780,7 +780,7 @@
 .end method
 
 .method public varargs drawLines(II[S)V
-    .locals 9
+    .registers 13
     .param p1, "color"    # I
     .param p2, "lineWidth"    # I
     .param p3, "points"    # [S
@@ -789,10 +789,10 @@
     const/4 v0, 0x2
 
     .local v0, "i":I
-    :goto_0
+    :goto_1
     array-length v1, p3
 
-    if-ge v0, v1, :cond_0
+    if-ge v0, v1, :cond_1d
 
     .line 169
     add-int/lit8 v1, v0, -0x2
@@ -822,9 +822,9 @@
     .line 168
     add-int/lit8 v0, v0, 0x2
 
-    goto :goto_0
+    goto :goto_1
 
-    :cond_0
+    :cond_1d
     nop
 
     .line 171
@@ -833,7 +833,7 @@
 .end method
 
 .method public fillColor(I)V
-    .locals 6
+    .registers 8
     .param p1, "color"    # I
 
     .line 152
@@ -856,7 +856,7 @@
 .end method
 
 .method public fillRect(IIIII)V
-    .locals 7
+    .registers 13
     .param p1, "x"    # I
     .param p2, "y"    # I
     .param p3, "width"    # I
@@ -866,12 +866,12 @@
     .line 156
     iget-object v0, p0, Lcom/winlator/xserver/Drawable;->data:Ljava/nio/ByteBuffer;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_5
 
     return-void
 
     .line 157
-    :cond_0
+    :cond_5
     iget-short v0, p0, Lcom/winlator/xserver/Drawable;->width:S
 
     add-int/lit8 v0, v0, -0x1
@@ -900,7 +900,7 @@
 
     iget-short v1, p0, Lcom/winlator/xserver/Drawable;->width:S
 
-    if-le v0, v1, :cond_1
+    if-le v0, v1, :cond_22
 
     iget-short v0, p0, Lcom/winlator/xserver/Drawable;->width:S
 
@@ -909,12 +909,12 @@
     int-to-short p3, v0
 
     .line 160
-    :cond_1
+    :cond_22
     add-int v0, p2, p4
 
     iget-short v1, p0, Lcom/winlator/xserver/Drawable;->height:S
 
-    if-le v0, v1, :cond_2
+    if-le v0, v1, :cond_2c
 
     iget-short v0, p0, Lcom/winlator/xserver/Drawable;->height:S
 
@@ -923,7 +923,7 @@
     int-to-short p4, v0
 
     .line 162
-    :cond_2
+    :cond_2c
     int-to-short v0, p1
 
     int-to-short v1, p2
@@ -955,19 +955,19 @@
 .end method
 
 .method public forceUpdate()V
-    .locals 2
+    .registers 3
 
     .line 195
     iget-boolean v0, p0, Lcom/winlator/xserver/Drawable;->offscreenStorage:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_8
 
     iget-boolean v0, p0, Lcom/winlator/xserver/Drawable;->useSharedData:Z
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_17
 
     .line 196
-    :cond_0
+    :cond_8
     iget-object v0, p0, Lcom/winlator/xserver/Drawable;->texture:Lcom/winlator/renderer/Texture;
 
     const/4 v1, 0x1
@@ -977,19 +977,19 @@
     .line 197
     iget-object v0, p0, Lcom/winlator/xserver/Drawable;->onDrawListener:Ljava/lang/Runnable;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_17
 
     iget-object v0, p0, Lcom/winlator/xserver/Drawable;->onDrawListener:Ljava/lang/Runnable;
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
     .line 199
-    :cond_1
+    :cond_17
     return-void
 .end method
 
 .method public getData()Ljava/nio/ByteBuffer;
-    .locals 1
+    .registers 2
 
     .line 64
     iget-object v0, p0, Lcom/winlator/xserver/Drawable;->data:Ljava/nio/ByteBuffer;
@@ -998,7 +998,7 @@
 .end method
 
 .method public getImage(SSSS)Ljava/nio/ByteBuffer;
-    .locals 16
+    .registers 21
     .param p1, "x"    # S
     .param p2, "y"    # S
     .param p3, "width"    # S
@@ -1025,12 +1025,12 @@
     .local v1, "dstData":Ljava/nio/ByteBuffer;
     iget-object v2, v0, Lcom/winlator/xserver/Drawable;->data:Ljava/nio/ByteBuffer;
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_15
 
     return-object v1
 
     .line 116
-    :cond_0
+    :cond_15
     iget-short v2, v0, Lcom/winlator/xserver/Drawable;->width:S
 
     add-int/lit8 v2, v2, -0x1
@@ -1067,7 +1067,7 @@
 
     iget-short v4, v0, Lcom/winlator/xserver/Drawable;->width:S
 
-    if-le v3, v4, :cond_1
+    if-le v3, v4, :cond_38
 
     iget-short v3, v0, Lcom/winlator/xserver/Drawable;->width:S
 
@@ -1079,22 +1079,22 @@
 
     .end local p3    # "width":S
     .local v3, "width":S
-    goto :goto_0
+    goto :goto_3a
 
     .end local v3    # "width":S
     .restart local p3    # "width":S
-    :cond_1
+    :cond_38
     move/from16 v14, p3
 
     .line 119
     .end local p3    # "width":S
     .local v14, "width":S
-    :goto_0
+    :goto_3a
     add-int v3, v13, p4
 
     iget-short v4, v0, Lcom/winlator/xserver/Drawable;->height:S
 
-    if-le v3, v4, :cond_2
+    if-le v3, v4, :cond_46
 
     iget-short v3, v0, Lcom/winlator/xserver/Drawable;->height:S
 
@@ -1106,17 +1106,17 @@
 
     .end local p4    # "height":S
     .local v3, "height":S
-    goto :goto_1
+    goto :goto_48
 
     .end local v3    # "height":S
     .restart local p4    # "height":S
-    :cond_2
+    :cond_46
     move/from16 v15, p4
 
     .line 121
     .end local p4    # "height":S
     .local v15, "height":S
-    :goto_1
+    :goto_48
     invoke-direct/range {p0 .. p0}, Lcom/winlator/xserver/Drawable;->getStride()S
 
     move-result v9
@@ -1154,7 +1154,7 @@
 .end method
 
 .method public getOnDestroyListener()Lcom/winlator/core/Callback;
-    .locals 1
+    .registers 2
 
     .line 84
     iget-object v0, p0, Lcom/winlator/xserver/Drawable;->onDestroyListener:Lcom/winlator/core/Callback;
@@ -1163,7 +1163,7 @@
 .end method
 
 .method public getOnDrawListener()Ljava/lang/Runnable;
-    .locals 1
+    .registers 2
 
     .line 76
     iget-object v0, p0, Lcom/winlator/xserver/Drawable;->onDrawListener:Ljava/lang/Runnable;
@@ -1172,7 +1172,7 @@
 .end method
 
 .method public getTexture()Lcom/winlator/renderer/Texture;
-    .locals 1
+    .registers 2
 
     .line 54
     iget-object v0, p0, Lcom/winlator/xserver/Drawable;->texture:Lcom/winlator/renderer/Texture;
@@ -1181,7 +1181,7 @@
 .end method
 
 .method public isOffscreenStorage()Z
-    .locals 1
+    .registers 2
 
     .line 46
     iget-boolean v0, p0, Lcom/winlator/xserver/Drawable;->offscreenStorage:Z
@@ -1190,7 +1190,7 @@
 .end method
 
 .method public isUseSharedData()Z
-    .locals 1
+    .registers 2
 
     .line 202
     iget-boolean v0, p0, Lcom/winlator/xserver/Drawable;->useSharedData:Z
@@ -1199,7 +1199,7 @@
 .end method
 
 .method public setData(Ljava/nio/ByteBuffer;)V
-    .locals 0
+    .registers 2
     .param p1, "data"    # Ljava/nio/ByteBuffer;
 
     .line 68
@@ -1210,7 +1210,7 @@
 .end method
 
 .method public setOffscreenStorage(Z)V
-    .locals 0
+    .registers 2
     .param p1, "offscreenStorage"    # Z
 
     .line 50
@@ -1221,7 +1221,7 @@
 .end method
 
 .method public setOnDestroyListener(Lcom/winlator/core/Callback;)V
-    .locals 0
+    .registers 2
 
     .line 88
     .local p1, "onDestroyListener":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Lcom/winlator/xserver/Drawable;>;"
@@ -1232,7 +1232,7 @@
 .end method
 
 .method public setOnDrawListener(Ljava/lang/Runnable;)V
-    .locals 0
+    .registers 2
     .param p1, "onDrawListener"    # Ljava/lang/Runnable;
 
     .line 80
@@ -1243,13 +1243,13 @@
 .end method
 
 .method public setTexture(Lcom/winlator/renderer/Texture;)V
-    .locals 1
+    .registers 3
     .param p1, "texture"    # Lcom/winlator/renderer/Texture;
 
     .line 58
     instance-of v0, p1, Lcom/winlator/renderer/GPUImage;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_d
 
     move-object v0, p1
 
@@ -1262,7 +1262,7 @@
     iput-object v0, p0, Lcom/winlator/xserver/Drawable;->data:Ljava/nio/ByteBuffer;
 
     .line 59
-    :cond_0
+    :cond_d
     iput-object p1, p0, Lcom/winlator/xserver/Drawable;->texture:Lcom/winlator/renderer/Texture;
 
     .line 60
@@ -1270,7 +1270,7 @@
 .end method
 
 .method public setUseSharedData(Z)V
-    .locals 0
+    .registers 2
     .param p1, "useSharedData"    # Z
 
     .line 206

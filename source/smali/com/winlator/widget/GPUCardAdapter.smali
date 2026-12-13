@@ -13,7 +13,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;I)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "resource"    # I
 
@@ -27,7 +27,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;II)V
-    .locals 1
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "resource"    # I
     .param p3, "defaultItemTextId"    # I
@@ -44,7 +44,7 @@
 .end method
 
 .method private static loadData(Landroid/content/Context;I)Ljava/util/List;
-    .locals 8
+    .registers 10
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "defaultItemTextId"    # I
 
@@ -68,7 +68,7 @@
 
     .line 50
     .local v1, "items":Ljava/util/List;, "Ljava/util/List<Lcom/winlator/widget/GPUCardAdapter$GPUCard;>;"
-    if-lez p1, :cond_0
+    if-lez p1, :cond_22
 
     new-instance v2, Lcom/winlator/widget/GPUCardAdapter$GPUCard;
 
@@ -82,30 +82,30 @@
 
     invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    goto :goto_0
+    goto :goto_22
 
     .line 59
     .end local v0    # "gpuCards":Lorg/json/JSONArray;
     .end local v1    # "items":Ljava/util/List;, "Ljava/util/List<Lcom/winlator/widget/GPUCardAdapter$GPUCard;>;"
-    :catch_0
+    :catch_20
     move-exception v0
 
-    goto :goto_2
+    goto :goto_4d
 
     .line 52
     .restart local v0    # "gpuCards":Lorg/json/JSONArray;
     .restart local v1    # "items":Ljava/util/List;, "Ljava/util/List<Lcom/winlator/widget/GPUCardAdapter$GPUCard;>;"
-    :cond_0
-    :goto_0
+    :cond_22
+    :goto_22
     const/4 v2, 0x0
 
     .local v2, "i":I
-    :goto_1
+    :goto_23
     invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
 
     move-result v3
 
-    if-ge v2, v3, :cond_1
+    if-ge v2, v3, :cond_4b
 
     .line 53
     invoke-virtual {v0, v2}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
@@ -137,8 +137,8 @@
     invoke-direct {v4, v5, v6, v7}, Lcom/winlator/widget/GPUCardAdapter$GPUCard;-><init>(Ljava/lang/String;II)V
 
     invoke-interface {v1, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_47
+    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_47} :catch_20
 
     .line 52
     nop
@@ -146,9 +146,9 @@
     .end local v3    # "item":Lorg/json/JSONObject;
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_1
+    goto :goto_23
 
-    :cond_1
+    :cond_4b
     nop
 
     .line 57
@@ -158,7 +158,7 @@
     .line 59
     .end local v0    # "gpuCards":Lorg/json/JSONArray;
     .end local v1    # "items":Ljava/util/List;, "Ljava/util/List<Lcom/winlator/widget/GPUCardAdapter$GPUCard;>;"
-    :goto_2
+    :goto_4d
     nop
 
     .line 60
@@ -173,19 +173,19 @@
 
 # virtual methods
 .method public getPositionByDeviceId(I)I
-    .locals 3
+    .registers 5
     .param p1, "deviceId"    # I
 
     .line 65
     const/4 v0, 0x0
 
     .local v0, "i":I
-    :goto_0
+    :goto_1
     invoke-interface {p0}, Landroid/widget/Adapter;->getCount()I
 
     move-result v1
 
-    if-ge v0, v1, :cond_1
+    if-ge v0, v1, :cond_15
 
     .line 66
     invoke-interface {p0, v0}, Landroid/widget/Adapter;->getItem(I)Ljava/lang/Object;
@@ -198,18 +198,18 @@
     .local v1, "gpuCard":Lcom/winlator/widget/GPUCardAdapter$GPUCard;
     iget v2, v1, Lcom/winlator/widget/GPUCardAdapter$GPUCard;->deviceId:I
 
-    if-ne v2, p1, :cond_0
+    if-ne v2, p1, :cond_12
 
     return v0
 
     .line 65
     .end local v1    # "gpuCard":Lcom/winlator/widget/GPUCardAdapter$GPUCard;
-    :cond_0
+    :cond_12
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_0
+    goto :goto_1
 
-    :cond_1
+    :cond_15
     nop
 
     .line 70

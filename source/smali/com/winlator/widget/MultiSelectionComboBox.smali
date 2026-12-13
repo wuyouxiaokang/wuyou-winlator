@@ -15,7 +15,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$l_PQ6kXm-mdeQ0P6O2UZS8A3wQY(Lcom/winlator/widget/MultiSelectionComboBox;Landroid/widget/ArrayAdapter;Landroid/widget/AdapterView;Landroid/view/View;IJ)V
-    .locals 0
+    .registers 7
 
     .line 0
     invoke-direct/range {p0 .. p6}, Lcom/winlator/widget/MultiSelectionComboBox;->lambda$performClick$0(Landroid/widget/ArrayAdapter;Landroid/widget/AdapterView;Landroid/view/View;IJ)V
@@ -24,7 +24,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -38,7 +38,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 1
+    .registers 5
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -63,7 +63,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/winlator/widget/MultiSelectionComboBox;)[Ljava/lang/String;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/widget/MultiSelectionComboBox;
 
     .line 22
@@ -73,7 +73,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/winlator/widget/MultiSelectionComboBox;)Landroid/util/ArraySet;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/widget/MultiSelectionComboBox;
 
     .line 22
@@ -83,7 +83,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/winlator/widget/MultiSelectionComboBox;)V
-    .locals 0
+    .registers 1
     .param p0, "x0"    # Lcom/winlator/widget/MultiSelectionComboBox;
 
     .line 22
@@ -93,7 +93,7 @@
 .end method
 
 .method private synthetic lambda$performClick$0(Landroid/widget/ArrayAdapter;Landroid/widget/AdapterView;Landroid/view/View;IJ)V
-    .locals 2
+    .registers 9
     .param p1, "adapter"    # Landroid/widget/ArrayAdapter;
     .param p2, "parent"    # Landroid/widget/AdapterView;
     .param p3, "view"    # Landroid/view/View;
@@ -113,23 +113,23 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_12
 
     .line 113
     iget-object v1, p0, Lcom/winlator/widget/MultiSelectionComboBox;->selectedItemSet:Landroid/util/ArraySet;
 
     invoke-virtual {v1, v0}, Landroid/util/ArraySet;->remove(Ljava/lang/Object;)Z
 
-    goto :goto_0
+    goto :goto_17
 
     .line 115
-    :cond_0
+    :cond_12
     iget-object v1, p0, Lcom/winlator/widget/MultiSelectionComboBox;->selectedItemSet:Landroid/util/ArraySet;
 
     invoke-virtual {v1, v0}, Landroid/util/ArraySet;->add(Ljava/lang/Object;)Z
 
     .line 116
-    :goto_0
+    :goto_17
     invoke-virtual {p1}, Landroid/widget/ArrayAdapter;->notifyDataSetChanged()V
 
     .line 117
@@ -137,12 +137,12 @@
 .end method
 
 .method private updateDisplayText()V
-    .locals 4
+    .registers 5
 
     .line 66
     iget-object v0, p0, Lcom/winlator/widget/MultiSelectionComboBox;->displayText:Ljava/lang/String;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_2d
 
     iget-object v0, p0, Lcom/winlator/widget/MultiSelectionComboBox;->displayText:Ljava/lang/String;
 
@@ -150,7 +150,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_2d
 
     .line 67
     iget-object v0, p0, Lcom/winlator/widget/MultiSelectionComboBox;->items:[Ljava/lang/String;
@@ -192,10 +192,10 @@
     .line 70
     .end local v0    # "itemCount":Ljava/lang/String;
     .end local v1    # "selectedItemCount":Ljava/lang/String;
-    goto :goto_0
+    goto :goto_34
 
     .line 71
-    :cond_0
+    :cond_2d
     invoke-virtual {p0}, Lcom/winlator/widget/MultiSelectionComboBox;->getSelectedItemsAsString()Ljava/lang/String;
 
     move-result-object v0
@@ -203,14 +203,14 @@
     invoke-virtual {p0, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 72
-    :goto_0
+    :goto_34
     return-void
 .end method
 
 
 # virtual methods
 .method public getDisplayText()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 41
     iget-object v0, p0, Lcom/winlator/widget/MultiSelectionComboBox;->displayText:Ljava/lang/String;
@@ -219,7 +219,7 @@
 .end method
 
 .method public getItems()[Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 57
     iget-object v0, p0, Lcom/winlator/widget/MultiSelectionComboBox;->items:[Ljava/lang/String;
@@ -228,7 +228,7 @@
 .end method
 
 .method public getPopupWindowWidth()I
-    .locals 1
+    .registers 2
 
     .line 49
     iget v0, p0, Lcom/winlator/widget/MultiSelectionComboBox;->popupWindowWidth:I
@@ -237,7 +237,7 @@
 .end method
 
 .method public getSelectedItems()[Ljava/lang/String;
-    .locals 7
+    .registers 8
 
     .line 80
     new-instance v0, Ljava/util/ArrayList;
@@ -254,8 +254,8 @@
 
     move v4, v3
 
-    :goto_0
-    if-ge v4, v2, :cond_1
+    :goto_a
+    if-ge v4, v2, :cond_1c
 
     aget-object v5, v1, v4
 
@@ -266,18 +266,18 @@
 
     move-result v6
 
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_19
 
     invoke-virtual {v0, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .end local v5    # "item":Ljava/lang/String;
-    :cond_0
+    :cond_19
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_0
+    goto :goto_a
 
     .line 82
-    :cond_1
+    :cond_1c
     new-array v1, v3, [Ljava/lang/String;
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
@@ -290,7 +290,7 @@
 .end method
 
 .method public getSelectedItemsAsString()Ljava/lang/String;
-    .locals 7
+    .registers 8
 
     .line 86
     const-string v0, ""
@@ -303,8 +303,8 @@
 
     const/4 v3, 0x0
 
-    :goto_0
-    if-ge v3, v2, :cond_2
+    :goto_6
+    if-ge v3, v2, :cond_32
 
     aget-object v4, v1, v3
 
@@ -315,7 +315,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_1
+    if-eqz v5, :cond_2f
 
     new-instance v5, Ljava/lang/StringBuilder;
 
@@ -327,16 +327,16 @@
 
     move-result v6
 
-    if-nez v6, :cond_0
+    if-nez v6, :cond_23
 
     const-string v6, ","
 
-    goto :goto_1
+    goto :goto_25
 
-    :cond_0
+    :cond_23
     const-string v6, ""
 
-    :goto_1
+    :goto_25
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -346,37 +346,37 @@
     move-result-object v0
 
     .end local v4    # "item":Ljava/lang/String;
-    :cond_1
+    :cond_2f
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_6
 
     .line 88
-    :cond_2
+    :cond_32
     return-object v0
 .end method
 
 .method public performClick()Z
-    .locals 5
+    .registers 6
 
     .line 93
     iget-object v0, p0, Lcom/winlator/widget/MultiSelectionComboBox;->items:[Ljava/lang/String;
 
     const/4 v1, 0x1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
     iget-object v0, p0, Lcom/winlator/widget/MultiSelectionComboBox;->items:[Ljava/lang/String;
 
     array-length v0, v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_b
 
-    :cond_0
-    goto :goto_0
+    :cond_a
+    goto :goto_3f
 
     .line 94
-    :cond_1
+    :cond_b
     new-instance v0, Lcom/winlator/widget/MultiSelectionComboBox$1;
 
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -435,12 +435,12 @@
     .line 93
     .end local v0    # "adapter":Landroid/widget/ArrayAdapter;, "Landroid/widget/ArrayAdapter<Ljava/lang/String;>;"
     .end local v2    # "popupWindow":Landroidx/appcompat/widget/ListPopupWindow;
-    :goto_0
+    :goto_3f
     return v1
 .end method
 
 .method public setDisplayText(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "displayText"    # Ljava/lang/String;
 
     .line 45
@@ -451,7 +451,7 @@
 .end method
 
 .method public setItems([Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "items"    # [Ljava/lang/String;
 
     .line 61
@@ -465,7 +465,7 @@
 .end method
 
 .method public setPopupWindowWidth(I)V
-    .locals 0
+    .registers 2
     .param p1, "popupWindowWidth"    # I
 
     .line 53
@@ -476,7 +476,7 @@
 .end method
 
 .method public setSelectedItems([Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "selectedItems"    # [Ljava/lang/String;
 
     .line 75

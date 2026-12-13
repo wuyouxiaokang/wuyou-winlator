@@ -13,7 +13,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$1AdIsDn9rIKqun1AGZEzvyD-Law(Landroid/widget/Spinner;B)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-static {p0, p1}, Lcom/winlator/win32/WinVersions;->lambda$loadSpinner$0(Landroid/widget/Spinner;B)V
@@ -22,7 +22,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$i9nrlFntCdL1U16U-PFty7VGrtM(Landroid/widget/Spinner;Ljava/io/File;[Lcom/winlator/win32/WinVersions$WinVersion;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-static {p0, p1, p2}, Lcom/winlator/win32/WinVersions;->lambda$loadSpinner$1(Landroid/widget/Spinner;Ljava/io/File;[Lcom/winlator/win32/WinVersions$WinVersion;)V
@@ -31,7 +31,7 @@
 .end method
 
 .method public static getWinVersions()[Lcom/winlator/win32/WinVersions$WinVersion;
-    .locals 35
+    .registers 35
 
     .line 45
     new-instance v8, Lcom/winlator/win32/WinVersions$WinVersion;
@@ -268,7 +268,7 @@
 .end method
 
 .method private static synthetic lambda$loadSpinner$0(Landroid/widget/Spinner;B)V
-    .locals 1
+    .registers 3
     .param p0, "sWinVersion"    # Landroid/widget/Spinner;
     .param p1, "newPosition"    # B
 
@@ -292,7 +292,7 @@
 .end method
 
 .method private static synthetic lambda$loadSpinner$1(Landroid/widget/Spinner;Ljava/io/File;[Lcom/winlator/win32/WinVersions$WinVersion;)V
-    .locals 5
+    .registers 8
     .param p0, "sWinVersion"    # Landroid/widget/Spinner;
     .param p1, "systemRegFile"    # Ljava/io/File;
     .param p2, "winVersions"    # [Lcom/winlator/win32/WinVersions$WinVersion;
@@ -314,7 +314,7 @@
 
     .line 85
     .local v2, "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :try_start_0
+    :try_start_c
     const-string v3, "Software\\Microsoft\\Windows NT\\CurrentVersion"
 
     const-string v4, "ProductName"
@@ -337,10 +337,10 @@
     const/4 v3, 0x0
 
     .local v3, "i":I
-    :goto_0
+    :goto_1b
     array-length v4, p2
 
-    if-ge v3, v4, :cond_1
+    if-ge v3, v4, :cond_2f
 
     .line 89
     aget-object v4, p2, v3
@@ -350,34 +350,34 @@
     invoke-virtual {v4, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_26
+    .catchall {:try_start_c .. :try_end_26} :catchall_2d
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_2a
 
     .line 90
     int-to-byte v1, v3
 
     .line 91
-    goto :goto_1
+    goto :goto_2f
 
     .line 88
-    :cond_0
+    :cond_2a
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_1b
 
     .line 84
     .end local v0    # "productName":Ljava/lang/String;
     .end local v3    # "i":I
-    :catchall_0
+    :catchall_2d
     move-exception v0
 
-    goto :goto_2
+    goto :goto_3c
 
     .line 94
-    :cond_1
-    :goto_1
+    :cond_2f
+    :goto_2f
     invoke-virtual {v2}, Lcom/winlator/core/WineRegistryEditor;->close()V
 
     .line 96
@@ -398,25 +398,25 @@
     .line 84
     .end local v0    # "newPosition":B
     .restart local v2    # "registryEditor":Lcom/winlator/core/WineRegistryEditor;
-    :goto_2
-    :try_start_1
+    :goto_3c
+    :try_start_3c
     invoke-virtual {v2}, Lcom/winlator/core/WineRegistryEditor;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_3f
+    .catchall {:try_start_3c .. :try_end_3f} :catchall_40
 
-    goto :goto_3
+    goto :goto_44
 
-    :catchall_1
+    :catchall_40
     move-exception v3
 
     invoke-virtual {v0, v3}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_3
+    :goto_44
     throw v0
 .end method
 
 .method public static loadSpinner(Lcom/winlator/container/Container;Landroid/widget/Spinner;)V
-    .locals 6
+    .registers 8
     .param p0, "container"    # Lcom/winlator/container/Container;
     .param p1, "sWinVersion"    # Landroid/widget/Spinner;
 
@@ -440,10 +440,10 @@
     const/4 v3, 0x0
 
     .local v3, "i":I
-    :goto_0
+    :goto_a
     array-length v4, v1
 
-    if-ge v3, v4, :cond_1
+    if-ge v3, v4, :cond_1e
 
     .line 67
     aget-object v4, v1, v3
@@ -456,24 +456,24 @@
 
     move-result v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_1b
 
     .line 68
     int-to-byte v2, v3
 
     .line 69
-    goto :goto_1
+    goto :goto_1e
 
     .line 66
-    :cond_0
+    :cond_1b
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_a
 
     .line 73
     .end local v3    # "i":I
-    :cond_1
-    :goto_1
+    :cond_1e
+    :goto_1e
     new-instance v3, Landroid/widget/ArrayAdapter;
 
     const v4, 0x1090009
@@ -493,7 +493,7 @@
     invoke-virtual {p1, v3}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
     .line 77
-    if-eqz p0, :cond_3
+    if-eqz p0, :cond_57
 
     .line 78
     new-instance v3, Ljava/io/File;
@@ -512,12 +512,12 @@
 
     move-result v4
 
-    if-nez v4, :cond_2
+    if-nez v4, :cond_47
 
     return-void
 
     .line 81
-    :cond_2
+    :cond_47
     const/4 v4, 0x0
 
     invoke-virtual {p1, v4}, Landroid/widget/Spinner;->setEnabled(Z)V
@@ -535,6 +535,6 @@
 
     .line 104
     .end local v3    # "systemRegFile":Ljava/io/File;
-    :cond_3
+    :cond_57
     return-void
 .end method

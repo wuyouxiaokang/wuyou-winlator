@@ -16,7 +16,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$Nfjb5vM28XB3_TAIFagQayjQwB8(Lcom/winlator/widget/ColorPickerView;I[Landroid/widget/PopupWindow;Landroid/view/View;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/widget/ColorPickerView;->lambda$onClick$0(I[Landroid/widget/PopupWindow;Landroid/view/View;)V
@@ -25,7 +25,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -39,7 +39,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 2
+    .registers 6
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -52,7 +52,7 @@
 
     new-array v0, v0, [I
 
-    fill-array-data v0, :array_0
+    fill-array-data v0, :array_30
 
     iput-object v0, p0, Lcom/winlator/widget/ColorPickerView;->palette:[I
 
@@ -95,7 +95,7 @@
 
     nop
 
-    :array_0
+    :array_30
     .array-data 4
         0xff8f00
         0xd32f2f
@@ -109,7 +109,7 @@
 .end method
 
 .method private synthetic lambda$onClick$0(I[Landroid/widget/PopupWindow;Landroid/view/View;)V
-    .locals 2
+    .registers 6
     .param p1, "color"    # I
     .param p2, "popupWindow"    # [Landroid/widget/PopupWindow;
     .param p3, "v"    # Landroid/view/View;
@@ -125,19 +125,19 @@
 
     aget-object v1, p2, v0
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_f
 
     aget-object v0, p2, v0
 
     invoke-virtual {v0}, Landroid/widget/PopupWindow;->dismiss()V
 
     .line 122
-    :cond_0
+    :cond_f
     return-void
 .end method
 
 .method public static toARGB(I)I
-    .locals 4
+    .registers 5
     .param p0, "rgb"    # I
 
     .line 87
@@ -163,7 +163,7 @@
 .end method
 
 .method public static toRGB(I)I
-    .locals 4
+    .registers 5
     .param p0, "argb"    # I
 
     .line 91
@@ -191,7 +191,7 @@
 
 # virtual methods
 .method public getColor()I
-    .locals 1
+    .registers 2
 
     .line 52
     iget v0, p0, Lcom/winlator/widget/ColorPickerView;->currentColor:I
@@ -204,7 +204,7 @@
 .end method
 
 .method public getColorAsString()Ljava/lang/String;
-    .locals 3
+    .registers 4
 
     .line 61
     sget-object v0, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
@@ -233,7 +233,7 @@
 .end method
 
 .method public onClick(Landroid/view/View;)V
-    .locals 13
+    .registers 15
     .param p1, "anchor"    # Landroid/view/View;
 
     .line 100
@@ -346,8 +346,8 @@
 
     move v9, v3
 
-    :goto_0
-    if-ge v9, v8, :cond_1
+    :goto_5b
+    if-ge v9, v8, :cond_87
 
     aget v10, v7, v9
 
@@ -364,16 +364,16 @@
     .line 116
     iget v12, p0, Lcom/winlator/widget/ColorPickerView;->currentColor:I
 
-    if-ne v10, v12, :cond_0
+    if-ne v10, v12, :cond_6d
 
     move-object v12, v5
 
-    goto :goto_1
+    goto :goto_6f
 
-    :cond_0
+    :cond_6d
     iget-object v12, p0, Lcom/winlator/widget/ColorPickerView;->colorFrame:Landroid/graphics/Bitmap;
 
-    :goto_1
+    :goto_6f
     invoke-virtual {v11, v12}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
     .line 117
@@ -398,10 +398,10 @@
     .end local v11    # "imageView":Landroid/widget/ImageView;
     add-int/lit8 v9, v9, 0x1
 
-    goto :goto_0
+    goto :goto_5b
 
     .line 125
-    :cond_1
+    :cond_87
     const/16 v7, 0x3c
 
     invoke-static {p1, v2, v3, v7}, Lcom/winlator/core/AppUtils;->showPopupWindow(Landroid/view/View;Landroid/view/View;II)Landroid/widget/PopupWindow;
@@ -415,7 +415,7 @@
 .end method
 
 .method protected onDraw(Landroid/graphics/Canvas;)V
-    .locals 12
+    .registers 14
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     .line 66
@@ -434,15 +434,15 @@
 
     .line 70
     .local v1, "height":I
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_10
 
-    :cond_0
-    goto :goto_0
+    :cond_f
+    goto :goto_67
 
     .line 72
-    :cond_1
+    :cond_10
     int-to-float v2, v1
 
     const/high16 v3, 0x41400000    # 12.0f
@@ -562,12 +562,12 @@
     .end local v5    # "startY":F
     .end local v6    # "srcRect":Landroid/graphics/Rect;
     .end local v7    # "dstRect":Landroid/graphics/RectF;
-    :goto_0
+    :goto_67
     return-void
 .end method
 
 .method public setColor(I)V
-    .locals 1
+    .registers 3
     .param p1, "color"    # I
 
     .line 56
@@ -585,7 +585,7 @@
 .end method
 
 .method public varargs setPalette([I)V
-    .locals 0
+    .registers 2
     .param p1, "palette"    # [I
 
     .line 95

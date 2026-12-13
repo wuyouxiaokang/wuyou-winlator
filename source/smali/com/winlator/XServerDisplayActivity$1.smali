@@ -27,7 +27,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/XServerDisplayActivity;[ZLcom/winlator/core/PreloaderDialog;)V
-    .locals 0
+    .registers 4
     .param p1, "this$0"    # Lcom/winlator/XServerDisplayActivity;
 
     .line 239
@@ -45,7 +45,7 @@
 
 # virtual methods
 .method public onMapWindow(Lcom/winlator/xserver/Window;)V
-    .locals 3
+    .registers 5
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 247
@@ -57,13 +57,13 @@
 
     const/4 v2, 0x1
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_2e
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->isRenderable()Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_2e
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->getClassName()Ljava/lang/String;
 
@@ -73,11 +73,12 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_2e
 
     .line 248
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity$1;->this$0:Lcom/winlator/XServerDisplayActivity;
 
+    # getter for: Lcom/winlator/XServerDisplayActivity;->xServerView:Lcom/winlator/widget/XServerView;
     invoke-static {v0}, Lcom/winlator/XServerDisplayActivity;->access$100(Lcom/winlator/XServerDisplayActivity;)Lcom/winlator/widget/XServerView;
 
     move-result-object v0
@@ -99,12 +100,12 @@
     aput-boolean v2, v0, v1
 
     .line 253
-    :cond_0
+    :cond_2e
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity$1;->val$flags:[Z
 
     aget-boolean v0, v0, v2
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_52
 
     iget-object v0, p1, Lcom/winlator/xserver/Window;->attributes:Lcom/winlator/xserver/WindowAttributes;
 
@@ -112,13 +113,13 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_52
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->isDesktopWindow()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_52
 
     .line 254
     iget-object v0, p1, Lcom/winlator/xserver/Window;->attributes:Lcom/winlator/xserver/WindowAttributes;
@@ -132,22 +133,24 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_52
 
     invoke-virtual {p1}, Lcom/winlator/xserver/Window;->disableAllDescendants()V
 
     .line 258
-    :cond_1
+    :cond_52
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity$1;->this$0:Lcom/winlator/XServerDisplayActivity;
 
+    # getter for: Lcom/winlator/XServerDisplayActivity;->win32AppWorkarounds:Lcom/winlator/core/Win32AppWorkarounds;
     invoke-static {v0}, Lcom/winlator/XServerDisplayActivity;->access$200(Lcom/winlator/XServerDisplayActivity;)Lcom/winlator/core/Win32AppWorkarounds;
 
     move-result-object v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_63
 
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity$1;->this$0:Lcom/winlator/XServerDisplayActivity;
 
+    # getter for: Lcom/winlator/XServerDisplayActivity;->win32AppWorkarounds:Lcom/winlator/core/Win32AppWorkarounds;
     invoke-static {v0}, Lcom/winlator/XServerDisplayActivity;->access$200(Lcom/winlator/XServerDisplayActivity;)Lcom/winlator/core/Win32AppWorkarounds;
 
     move-result-object v0
@@ -155,7 +158,7 @@
     invoke-virtual {v0, p1}, Lcom/winlator/core/Win32AppWorkarounds;->applyWindowWorkarounds(Lcom/winlator/xserver/Window;)V
 
     .line 259
-    :cond_2
+    :cond_63
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity$1;->this$0:Lcom/winlator/XServerDisplayActivity;
 
     invoke-virtual {v0, p1, v2}, Lcom/winlator/XServerDisplayActivity;->changeFrameRatingVisibility(Lcom/winlator/xserver/Window;Z)V
@@ -165,7 +168,7 @@
 .end method
 
 .method public onUnmapWindow(Lcom/winlator/xserver/Window;)V
-    .locals 2
+    .registers 4
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 264
@@ -180,7 +183,7 @@
 .end method
 
 .method public onUpdateWindowContent(Lcom/winlator/xserver/Window;)V
-    .locals 2
+    .registers 4
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 242
@@ -190,10 +193,11 @@
 
     iget v1, v1, Lcom/winlator/XServerDisplayActivity;->frameRatingWindowId:I
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_11
 
     iget-object v0, p0, Lcom/winlator/XServerDisplayActivity$1;->this$0:Lcom/winlator/XServerDisplayActivity;
 
+    # getter for: Lcom/winlator/XServerDisplayActivity;->frameRating:Lcom/winlator/widget/FrameRating;
     invoke-static {v0}, Lcom/winlator/XServerDisplayActivity;->access$000(Lcom/winlator/XServerDisplayActivity;)Lcom/winlator/widget/FrameRating;
 
     move-result-object v0
@@ -201,6 +205,6 @@
     invoke-virtual {v0}, Lcom/winlator/widget/FrameRating;->update()V
 
     .line 243
-    :cond_0
+    :cond_11
     return-void
 .end method

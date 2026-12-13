@@ -30,7 +30,7 @@
 
 # direct methods
 .method private static synthetic $values()[Lcom/winlator/xserver/Property$Format;
-    .locals 3
+    .registers 3
 
     .line 14
     sget-object v0, Lcom/winlator/xserver/Property$Format;->BYTE_ARRAY:Lcom/winlator/xserver/Property$Format;
@@ -47,7 +47,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 4
+    .registers 4
 
     .line 15
     new-instance v0, Lcom/winlator/xserver/Property$Format;
@@ -97,7 +97,7 @@
 .end method
 
 .method private constructor <init>(Ljava/lang/String;II)V
-    .locals 0
+    .registers 4
     .param p3, "value"    # I
 
     .line 18
@@ -113,11 +113,11 @@
 .end method
 
 .method public static valueOf(I)Lcom/winlator/xserver/Property$Format;
-    .locals 1
+    .registers 2
     .param p0, "format"    # I
 
     .line 23
-    sparse-switch p0, :sswitch_data_0
+    sparse-switch p0, :sswitch_data_e
 
     .line 28
     const/4 v0, 0x0
@@ -125,33 +125,33 @@
     return-object v0
 
     .line 26
-    :sswitch_0
+    :sswitch_5
     sget-object v0, Lcom/winlator/xserver/Property$Format;->INT_ARRAY:Lcom/winlator/xserver/Property$Format;
 
     return-object v0
 
     .line 25
-    :sswitch_1
+    :sswitch_8
     sget-object v0, Lcom/winlator/xserver/Property$Format;->SHORT_ARRAY:Lcom/winlator/xserver/Property$Format;
 
     return-object v0
 
     .line 24
-    :sswitch_2
+    :sswitch_b
     sget-object v0, Lcom/winlator/xserver/Property$Format;->BYTE_ARRAY:Lcom/winlator/xserver/Property$Format;
 
     return-object v0
 
-    :sswitch_data_0
+    :sswitch_data_e
     .sparse-switch
-        0x8 -> :sswitch_2
-        0x10 -> :sswitch_1
-        0x20 -> :sswitch_0
+        0x8 -> :sswitch_b
+        0x10 -> :sswitch_8
+        0x20 -> :sswitch_5
     .end sparse-switch
 .end method
 
 .method public static valueOf(Ljava/lang/String;)Lcom/winlator/xserver/Property$Format;
-    .locals 1
+    .registers 2
     .param p0, "name"    # Ljava/lang/String;
 
     .line 14
@@ -167,7 +167,7 @@
 .end method
 
 .method public static values()[Lcom/winlator/xserver/Property$Format;
-    .locals 1
+    .registers 1
 
     .line 14
     sget-object v0, Lcom/winlator/xserver/Property$Format;->$VALUES:[Lcom/winlator/xserver/Property$Format;

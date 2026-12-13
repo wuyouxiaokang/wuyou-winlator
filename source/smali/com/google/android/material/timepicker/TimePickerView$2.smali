@@ -23,7 +23,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/timepicker/TimePickerView;)V
-    .locals 0
+    .registers 2
     .param p1, "this$0"    # Lcom/google/android/material/timepicker/TimePickerView;
 
     .line 104
@@ -37,7 +37,7 @@
 
 # virtual methods
 .method public onButtonChecked(Lcom/google/android/material/button/MaterialButtonToggleGroup;IZ)V
-    .locals 2
+    .registers 6
     .param p1, "group"    # Lcom/google/android/material/button/MaterialButtonToggleGroup;
     .param p2, "checkedId"    # I
     .param p3, "isChecked"    # Z
@@ -45,18 +45,18 @@
     .line 108
     sget v0, Lcom/google/android/material/R$id;->material_clock_period_pm_button:I
 
-    if-ne p2, v0, :cond_0
+    if-ne p2, v0, :cond_6
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_7
 
-    :cond_0
+    :cond_6
     const/4 v0, 0x0
 
     .line 109
     .local v0, "period":I
-    :goto_0
+    :goto_7
     iget-object v1, p0, Lcom/google/android/material/timepicker/TimePickerView$2;->this$0:Lcom/google/android/material/timepicker/TimePickerView;
 
     invoke-static {v1}, Lcom/google/android/material/timepicker/TimePickerView;->access$100(Lcom/google/android/material/timepicker/TimePickerView;)Lcom/google/android/material/timepicker/TimePickerView$OnPeriodChangeListener;

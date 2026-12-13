@@ -9,7 +9,7 @@
 
 # direct methods
 .method public constructor <init>(I)V
-    .locals 0
+    .registers 2
     .param p1, "id"    # I
 
     .line 6
@@ -25,7 +25,7 @@
 
 # virtual methods
 .method public hashCode()I
-    .locals 1
+    .registers 2
 
     .line 12
     iget v0, p0, Lcom/winlator/xserver/XResource;->id:I

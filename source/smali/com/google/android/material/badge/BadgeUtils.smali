@@ -9,7 +9,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 48
     const/4 v0, 0x0
@@ -20,7 +20,7 @@
 .end method
 
 .method public static attachBadgeDrawable(Lcom/google/android/material/badge/BadgeDrawable;Landroid/view/View;Landroid/widget/FrameLayout;)V
-    .locals 2
+    .registers 5
     .param p0, "badgeDrawable"    # Lcom/google/android/material/badge/BadgeDrawable;
     .param p1, "anchor"    # Landroid/view/View;
     .param p2, "customBadgeParent"    # Landroid/widget/FrameLayout;
@@ -33,7 +33,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_11
 
     .line 92
     invoke-virtual {p0}, Lcom/google/android/material/badge/BadgeDrawable;->getCustomBadgeParent()Landroid/widget/FrameLayout;
@@ -42,13 +42,13 @@
 
     invoke-virtual {v0, p0}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
-    goto :goto_0
+    goto :goto_1c
 
     .line 94
-    :cond_0
+    :cond_11
     sget-boolean v0, Lcom/google/android/material/badge/BadgeUtils;->USE_COMPAT_PARENT:Z
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_1d
 
     .line 97
     invoke-virtual {p1}, Landroid/view/View;->getOverlay()Landroid/view/ViewOverlay;
@@ -58,11 +58,11 @@
     invoke-virtual {v0, p0}, Landroid/view/ViewOverlay;->add(Landroid/graphics/drawable/Drawable;)V
 
     .line 101
-    :goto_0
+    :goto_1c
     return-void
 
     .line 95
-    :cond_1
+    :cond_1d
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Trying to reference null customBadgeParent"
@@ -73,43 +73,43 @@
 .end method
 
 .method public static detachBadgeDrawable(Lcom/google/android/material/badge/BadgeDrawable;Landroid/view/View;)V
-    .locals 2
+    .registers 4
     .param p0, "badgeDrawable"    # Lcom/google/android/material/badge/BadgeDrawable;
     .param p1, "anchor"    # Landroid/view/View;
 
     .line 147
-    if-nez p0, :cond_0
+    if-nez p0, :cond_3
 
     .line 148
     return-void
 
     .line 150
-    :cond_0
+    :cond_3
     sget-boolean v0, Lcom/google/android/material/badge/BadgeUtils;->USE_COMPAT_PARENT:Z
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_d
 
     invoke-virtual {p0}, Lcom/google/android/material/badge/BadgeDrawable;->getCustomBadgeParent()Landroid/widget/FrameLayout;
 
     move-result-object v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_e
 
-    :cond_1
-    goto :goto_0
+    :cond_d
+    goto :goto_16
 
     .line 153
-    :cond_2
+    :cond_e
     invoke-virtual {p1}, Landroid/view/View;->getOverlay()Landroid/view/ViewOverlay;
 
     move-result-object v0
 
     invoke-virtual {v0, p0}, Landroid/view/ViewOverlay;->remove(Landroid/graphics/drawable/Drawable;)V
 
-    goto :goto_1
+    goto :goto_1e
 
     .line 151
-    :goto_0
+    :goto_16
     invoke-virtual {p0}, Lcom/google/android/material/badge/BadgeDrawable;->getCustomBadgeParent()Landroid/widget/FrameLayout;
 
     move-result-object v0
@@ -119,12 +119,12 @@
     invoke-virtual {v0, v1}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
     .line 155
-    :goto_1
+    :goto_1e
     return-void
 .end method
 
 .method public static setBadgeDrawableBounds(Lcom/google/android/material/badge/BadgeDrawable;Landroid/view/View;Landroid/widget/FrameLayout;)V
-    .locals 1
+    .registers 4
     .param p0, "badgeDrawable"    # Lcom/google/android/material/badge/BadgeDrawable;
     .param p1, "anchor"    # Landroid/view/View;
     .param p2, "compatBadgeParent"    # Landroid/widget/FrameLayout;
@@ -149,7 +149,7 @@
 .end method
 
 .method public static updateBadgeBounds(Landroid/graphics/Rect;FFFF)V
-    .locals 4
+    .registers 9
     .param p0, "rect"    # Landroid/graphics/Rect;
     .param p1, "centerX"    # F
     .param p2, "centerY"    # F

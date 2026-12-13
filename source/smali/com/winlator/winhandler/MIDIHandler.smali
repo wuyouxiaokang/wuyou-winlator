@@ -27,7 +27,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$XY__exVBuYzPubjZKjVt3IwzECI(Lcom/winlator/winhandler/MIDIHandler;Ljava/lang/Runnable;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/winhandler/MIDIHandler;->lambda$open$2(Ljava/lang/Runnable;)V
@@ -36,7 +36,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$lq_eObUjOl06LOjlFzqgTU32Ol0(Lcom/winlator/winhandler/MIDIHandler;Landroid/media/midi/MidiDevice;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/winhandler/MIDIHandler;->lambda$outputPortConnect$0(Landroid/media/midi/MidiDevice;)V
@@ -45,7 +45,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$wwLMZiOLubwJqZbVUPTn4KO05E4(Lcom/winlator/winhandler/MIDIHandler;ILjava/nio/ByteBuffer;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/winhandler/MIDIHandler;->lambda$sendShortMsg$1(ILjava/nio/ByteBuffer;)V
@@ -54,7 +54,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 57
     const-string v0, "midihandler"
@@ -66,7 +66,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/winhandler/WinHandler;)V
-    .locals 3
+    .registers 5
     .param p1, "winHandler"    # Lcom/winlator/winhandler/WinHandler;
 
     .line 52
@@ -133,7 +133,7 @@
 .end method
 
 .method public static getInstrumentNames()[Ljava/lang/String;
-    .locals 128
+    .registers 128
 
     .line 237
     const-string v126, "Applause"
@@ -400,7 +400,7 @@
 .end method
 
 .method public static getNotes()[Ljava/lang/String;
-    .locals 13
+    .registers 13
 
     .line 241
     const/4 v0, 0x6
@@ -452,16 +452,16 @@
     const/4 v4, 0x1
 
     .local v4, "i":B
-    :goto_0
-    if-gt v4, v0, :cond_1
+    :goto_23
+    if-gt v4, v0, :cond_46
 
     .line 247
     array-length v5, v1
 
     const/4 v6, 0x0
 
-    :goto_1
-    if-ge v6, v5, :cond_0
+    :goto_27
+    if-ge v6, v5, :cond_42
 
     aget-object v7, v1, v6
 
@@ -489,19 +489,19 @@
 
     move v3, v8
 
-    goto :goto_1
+    goto :goto_27
 
     .line 246
     .end local v8    # "index":I
     .restart local v3    # "index":I
-    :cond_0
+    :cond_42
     add-int/lit8 v5, v4, 0x1
 
     int-to-byte v4, v5
 
-    goto :goto_0
+    goto :goto_23
 
-    :cond_1
+    :cond_46
     nop
 
     .line 250
@@ -513,7 +513,7 @@
 .end method
 
 .method private synthetic lambda$open$2(Ljava/lang/Runnable;)V
-    .locals 5
+    .registers 7
     .param p1, "callback"    # Ljava/lang/Runnable;
 
     .line 128
@@ -552,29 +552,29 @@
     invoke-virtual {v0, v3}, Ljava/net/DatagramSocket;->bind(Ljava/net/SocketAddress;)V
 
     .line 133
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_29
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    goto :goto_0
+    goto :goto_29
 
     .line 146
-    :catch_0
+    :catch_27
     move-exception v0
 
-    goto :goto_3
+    goto :goto_5c
 
     .line 135
-    :cond_0
-    :goto_0
+    :cond_29
+    :goto_29
     iget-boolean v0, p0, Lcom/winlator/winhandler/MIDIHandler;->opened:Z
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_2b
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_2b} :catch_27
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_5c
 
     .line 137
-    :try_start_1
+    :try_start_2d
     iget-object v0, p0, Lcom/winlator/winhandler/MIDIHandler;->socket:Ljava/net/DatagramSocket;
 
     iget-object v1, p0, Lcom/winlator/winhandler/MIDIHandler;->receivePacket:Ljava/net/DatagramPacket;
@@ -593,18 +593,18 @@
 
     move-result v0
 
-    if-ne v0, v2, :cond_1
+    if-ne v0, v2, :cond_43
 
     move v0, v2
 
-    goto :goto_1
+    goto :goto_44
 
-    :cond_1
+    :cond_43
     const/4 v0, 0x0
 
     .line 141
     .local v0, "isShortData":Z
-    :goto_1
+    :goto_44
     iget-object v1, p0, Lcom/winlator/winhandler/MIDIHandler;->receiveData:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v1}, Ljava/nio/ByteBuffer;->get()B
@@ -624,23 +624,23 @@
     move-result v4
 
     invoke-direct {p0, v1, v3, v4}, Lcom/winlator/winhandler/MIDIHandler;->processData(BBB)V
-    :try_end_1
-    .catch Ljava/net/SocketTimeoutException; {:try_start_1 .. :try_end_1} :catch_1
-    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_0
+    :try_end_59
+    .catch Ljava/net/SocketTimeoutException; {:try_start_2d .. :try_end_59} :catch_5a
+    .catch Ljava/io/IOException; {:try_start_2d .. :try_end_59} :catch_27
 
     .line 143
     .end local v0    # "isShortData":Z
-    :goto_2
-    goto :goto_0
+    :goto_59
+    goto :goto_29
 
-    :catch_1
+    :catch_5a
     move-exception v0
 
-    goto :goto_2
+    goto :goto_59
 
     .line 146
-    :cond_2
-    :goto_3
+    :cond_5c
+    :goto_5c
     nop
 
     .line 147
@@ -648,7 +648,7 @@
 .end method
 
 .method private synthetic lambda$outputPortConnect$0(Landroid/media/midi/MidiDevice;)V
-    .locals 3
+    .registers 5
     .param p1, "device"    # Landroid/media/midi/MidiDevice;
 
     .line 72
@@ -657,18 +657,18 @@
     monitor-enter v0
 
     .line 73
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_9
 
-    :try_start_0
+    :try_start_5
     iget-object v1, p0, Lcom/winlator/winhandler/MIDIHandler;->outputPort:Landroid/media/midi/MidiOutputPort;
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_a
 
-    :cond_0
-    goto :goto_0
+    :cond_9
+    goto :goto_1c
 
     .line 74
-    :cond_1
+    :cond_a
     const/4 v1, 0x0
 
     invoke-virtual {p1, v1}, Landroid/media/midi/MidiDevice;->openOutputPort(I)Landroid/media/midi/MidiOutputPort;
@@ -691,28 +691,28 @@
     return-void
 
     .line 76
-    :catchall_0
+    :catchall_1a
     move-exception v1
 
-    goto :goto_1
+    goto :goto_1e
 
     .line 73
-    :goto_0
+    :goto_1c
     monitor-exit v0
 
     return-void
 
     .line 76
-    :goto_1
+    :goto_1e
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_1f
+    .catchall {:try_start_5 .. :try_end_1f} :catchall_1a
 
     throw v1
 .end method
 
 .method private synthetic lambda$sendShortMsg$1(ILjava/nio/ByteBuffer;)V
-    .locals 2
+    .registers 5
     .param p1, "port"    # I
     .param p2, "sendData"    # Ljava/nio/ByteBuffer;
 
@@ -741,7 +741,7 @@
 .end method
 
 .method public static parseNoteNumber(Ljava/lang/String;)I
-    .locals 9
+    .registers 10
     .param p0, "note"    # Ljava/lang/String;
 
     .line 254
@@ -771,7 +771,7 @@
 
     const/4 v5, 0x1
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_1f
 
     .line 259
     invoke-virtual {v1, v5}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
@@ -788,7 +788,7 @@
     move-result v2
 
     .line 263
-    :cond_0
+    :cond_1f
     add-int/lit8 v3, v2, -0x1
 
     const/16 v6, 0xc
@@ -803,351 +803,351 @@
 
     const/4 v8, -0x1
 
-    sparse-switch v7, :sswitch_data_0
+    sparse-switch v7, :sswitch_data_110
 
-    :cond_1
-    goto/16 :goto_0
+    :cond_2c
+    goto/16 :goto_e7
 
-    :sswitch_0
+    :sswitch_2e
     const-string v4, "Gb"
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2c
 
     const/16 v4, 0x9
 
-    goto/16 :goto_1
+    goto/16 :goto_e8
 
-    :sswitch_1
+    :sswitch_3a
     const-string v4, "Eb"
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2c
 
     const/4 v4, 0x5
 
-    goto/16 :goto_1
+    goto/16 :goto_e8
 
-    :sswitch_2
+    :sswitch_45
     const-string v4, "G#"
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2c
 
     const/16 v4, 0xb
 
-    goto/16 :goto_1
+    goto/16 :goto_e8
 
-    :sswitch_3
+    :sswitch_51
     const-string v5, "Db"
 
     invoke-virtual {p0, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_1
+    if-eqz v5, :cond_2c
 
-    goto/16 :goto_1
+    goto/16 :goto_e8
 
-    :sswitch_4
+    :sswitch_5b
     const-string v4, "F#"
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2c
 
     const/16 v4, 0x8
 
-    goto/16 :goto_1
+    goto/16 :goto_e8
 
-    :sswitch_5
+    :sswitch_67
     const-string v4, "Bb"
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2c
 
     const/16 v4, 0xf
 
-    goto/16 :goto_1
+    goto/16 :goto_e8
 
-    :sswitch_6
+    :sswitch_73
     const-string v4, "D#"
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2c
 
     const/4 v4, 0x4
 
-    goto/16 :goto_1
+    goto/16 :goto_e8
 
-    :sswitch_7
+    :sswitch_7e
     const-string v4, "Ab"
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2c
 
     move v4, v6
 
-    goto/16 :goto_1
+    goto/16 :goto_e8
 
-    :sswitch_8
+    :sswitch_89
     const-string v4, "C#"
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2c
 
     move v4, v5
 
-    goto :goto_1
+    goto :goto_e8
 
-    :sswitch_9
+    :sswitch_93
     const-string v4, "A#"
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2c
 
     const/16 v4, 0xe
 
-    goto :goto_1
+    goto :goto_e8
 
-    :sswitch_a
+    :sswitch_9e
     const-string v4, "G"
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2c
 
     const/16 v4, 0xa
 
-    goto :goto_1
+    goto :goto_e8
 
-    :sswitch_b
+    :sswitch_a9
     const-string v4, "F"
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2c
 
     const/4 v4, 0x7
 
-    goto :goto_1
+    goto :goto_e8
 
-    :sswitch_c
+    :sswitch_b3
     const-string v4, "E"
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2c
 
     const/4 v4, 0x6
 
-    goto :goto_1
+    goto :goto_e8
 
-    :sswitch_d
+    :sswitch_bd
     const-string v4, "D"
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2c
 
     const/4 v4, 0x3
 
-    goto :goto_1
+    goto :goto_e8
 
-    :sswitch_e
+    :sswitch_c7
     const-string v4, "C"
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2c
 
     const/4 v4, 0x0
 
-    goto :goto_1
+    goto :goto_e8
 
-    :sswitch_f
+    :sswitch_d1
     const-string v4, "B"
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2c
 
     const/16 v4, 0x10
 
-    goto :goto_1
+    goto :goto_e8
 
-    :sswitch_10
+    :sswitch_dc
     const-string v4, "A"
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_2c
 
     const/16 v4, 0xd
 
-    goto :goto_1
+    goto :goto_e8
 
-    :goto_0
+    :goto_e7
     move v4, v8
 
-    :goto_1
-    packed-switch v4, :pswitch_data_0
+    :goto_e8
+    packed-switch v4, :pswitch_data_156
 
     .line 295
     return v8
 
     .line 293
-    :pswitch_0
+    :pswitch_ec
     add-int/lit8 v4, v3, 0xb
 
     return v4
 
     .line 291
-    :pswitch_1
+    :pswitch_ef
     add-int/lit8 v4, v3, 0xa
 
     return v4
 
     .line 288
-    :pswitch_2
+    :pswitch_f2
     add-int/lit8 v4, v3, 0x9
 
     return v4
 
     .line 286
-    :pswitch_3
+    :pswitch_f5
     add-int/lit8 v4, v3, 0x8
 
     return v4
 
     .line 283
-    :pswitch_4
+    :pswitch_f8
     add-int/lit8 v4, v3, 0x7
 
     return v4
 
     .line 281
-    :pswitch_5
+    :pswitch_fb
     add-int/lit8 v4, v3, 0x6
 
     return v4
 
     .line 278
-    :pswitch_6
+    :pswitch_fe
     add-int/lit8 v4, v3, 0x5
 
     return v4
 
     .line 276
-    :pswitch_7
+    :pswitch_101
     add-int/lit8 v4, v3, 0x4
 
     return v4
 
     .line 274
-    :pswitch_8
+    :pswitch_104
     add-int/lit8 v4, v3, 0x3
 
     return v4
 
     .line 271
-    :pswitch_9
+    :pswitch_107
     add-int/lit8 v4, v3, 0x2
 
     return v4
 
     .line 269
-    :pswitch_a
+    :pswitch_10a
     add-int/lit8 v4, v3, 0x1
 
     return v4
 
     .line 266
-    :pswitch_b
+    :pswitch_10d
     add-int/lit8 v4, v3, 0x0
 
     return v4
 
-    :sswitch_data_0
+    :sswitch_data_110
     .sparse-switch
-        0x41 -> :sswitch_10
-        0x42 -> :sswitch_f
-        0x43 -> :sswitch_e
-        0x44 -> :sswitch_d
-        0x45 -> :sswitch_c
-        0x46 -> :sswitch_b
-        0x47 -> :sswitch_a
-        0x802 -> :sswitch_9
-        0x840 -> :sswitch_8
-        0x841 -> :sswitch_7
-        0x85f -> :sswitch_6
-        0x860 -> :sswitch_5
-        0x89d -> :sswitch_4
-        0x89e -> :sswitch_3
-        0x8bc -> :sswitch_2
-        0x8bd -> :sswitch_1
-        0x8fb -> :sswitch_0
+        0x41 -> :sswitch_dc
+        0x42 -> :sswitch_d1
+        0x43 -> :sswitch_c7
+        0x44 -> :sswitch_bd
+        0x45 -> :sswitch_b3
+        0x46 -> :sswitch_a9
+        0x47 -> :sswitch_9e
+        0x802 -> :sswitch_93
+        0x840 -> :sswitch_89
+        0x841 -> :sswitch_7e
+        0x85f -> :sswitch_73
+        0x860 -> :sswitch_67
+        0x89d -> :sswitch_5b
+        0x89e -> :sswitch_51
+        0x8bc -> :sswitch_45
+        0x8bd -> :sswitch_3a
+        0x8fb -> :sswitch_2e
     .end sparse-switch
 
-    :pswitch_data_0
+    :pswitch_data_156
     .packed-switch 0x0
-        :pswitch_b
-        :pswitch_a
-        :pswitch_a
-        :pswitch_9
-        :pswitch_8
-        :pswitch_8
-        :pswitch_7
-        :pswitch_6
-        :pswitch_5
-        :pswitch_5
-        :pswitch_4
-        :pswitch_3
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_1
-        :pswitch_0
+        :pswitch_10d
+        :pswitch_10a
+        :pswitch_10a
+        :pswitch_107
+        :pswitch_104
+        :pswitch_104
+        :pswitch_101
+        :pswitch_fe
+        :pswitch_fb
+        :pswitch_fb
+        :pswitch_f8
+        :pswitch_f5
+        :pswitch_f5
+        :pswitch_f2
+        :pswitch_ef
+        :pswitch_ef
+        :pswitch_ec
     .end packed-switch
 .end method
 
@@ -1155,7 +1155,7 @@
 .end method
 
 .method private processData(BBB)V
-    .locals 8
+    .registers 12
     .param p1, "status"    # B
     .param p2, "param1"    # B
     .param p3, "param2"    # B
@@ -1169,12 +1169,12 @@
 
     .line 173
     .local v7, "channel":I
-    sparse-switch v0, :sswitch_data_0
+    sparse-switch v0, :sswitch_data_3c
 
-    goto :goto_0
+    goto :goto_3b
 
     .line 190
-    :sswitch_0
+    :sswitch_8
     iget-wide v1, p0, Lcom/winlator/winhandler/MIDIHandler;->nativePtr:J
 
     shl-int/lit8 v3, p3, 0x7
@@ -1183,19 +1183,19 @@
 
     invoke-direct {p0, v1, v2, v7, v3}, Lcom/winlator/winhandler/MIDIHandler;->pitchBend(JII)V
 
-    goto :goto_0
+    goto :goto_3b
 
     .line 187
-    :sswitch_1
+    :sswitch_11
     iget-wide v1, p0, Lcom/winlator/winhandler/MIDIHandler;->nativePtr:J
 
     invoke-direct {p0, v1, v2, v7, p2}, Lcom/winlator/winhandler/MIDIHandler;->programChange(JII)V
 
     .line 188
-    goto :goto_0
+    goto :goto_3b
 
     .line 184
-    :sswitch_2
+    :sswitch_17
     iget-wide v2, p0, Lcom/winlator/winhandler/MIDIHandler;->nativePtr:J
 
     move-object v1, p0
@@ -1209,10 +1209,10 @@
     invoke-direct/range {v1 .. v6}, Lcom/winlator/winhandler/MIDIHandler;->controlChange(JIII)V
 
     .line 185
-    goto :goto_0
+    goto :goto_3b
 
     .line 181
-    :sswitch_3
+    :sswitch_21
     iget-wide v2, p0, Lcom/winlator/winhandler/MIDIHandler;->nativePtr:J
 
     move-object v1, p0
@@ -1226,10 +1226,10 @@
     invoke-direct/range {v1 .. v6}, Lcom/winlator/winhandler/MIDIHandler;->keyPressure(JIII)V
 
     .line 182
-    goto :goto_0
+    goto :goto_3b
 
     .line 178
-    :sswitch_4
+    :sswitch_2b
     iget-wide v2, p0, Lcom/winlator/winhandler/MIDIHandler;->nativePtr:J
 
     move-object v1, p0
@@ -1243,10 +1243,10 @@
     invoke-direct/range {v1 .. v6}, Lcom/winlator/winhandler/MIDIHandler;->noteOn(JIII)V
 
     .line 179
-    goto :goto_0
+    goto :goto_3b
 
     .line 175
-    :sswitch_5
+    :sswitch_35
     iget-wide v1, p0, Lcom/winlator/winhandler/MIDIHandler;->nativePtr:J
 
     invoke-direct {p0, v1, v2, v7, p2}, Lcom/winlator/winhandler/MIDIHandler;->noteOff(JII)V
@@ -1255,17 +1255,17 @@
     nop
 
     .line 193
-    :goto_0
+    :goto_3b
     return-void
 
-    :sswitch_data_0
+    :sswitch_data_3c
     .sparse-switch
-        0x80 -> :sswitch_5
-        0x90 -> :sswitch_4
-        0xa0 -> :sswitch_3
-        0xb0 -> :sswitch_2
-        0xc0 -> :sswitch_1
-        0xe0 -> :sswitch_0
+        0x80 -> :sswitch_35
+        0x90 -> :sswitch_2b
+        0xa0 -> :sswitch_21
+        0xb0 -> :sswitch_17
+        0xc0 -> :sswitch_11
+        0xe0 -> :sswitch_8
     .end sparse-switch
 .end method
 
@@ -1275,7 +1275,7 @@
 
 # virtual methods
 .method public addClient(I)V
-    .locals 2
+    .registers 4
     .param p1, "port"    # I
 
     .line 104
@@ -1289,7 +1289,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_15
 
     iget-object v0, p0, Lcom/winlator/winhandler/MIDIHandler;->midiInClients:Ljava/util/List;
 
@@ -1300,12 +1300,12 @@
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 105
-    :cond_0
+    :cond_15
     return-void
 .end method
 
 .method public close()V
-    .locals 5
+    .registers 6
 
     .line 151
     iget-object v0, p0, Lcom/winlator/winhandler/MIDIHandler;->midiInClients:Ljava/util/List;
@@ -1315,12 +1315,12 @@
     .line 152
     iget-boolean v0, p0, Lcom/winlator/winhandler/MIDIHandler;->opened:Z
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_a
 
     return-void
 
     .line 153
-    :cond_0
+    :cond_a
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/winlator/winhandler/MIDIHandler;->opened:Z
@@ -1330,10 +1330,10 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_20
 
     .line 157
-    :try_start_0
+    :try_start_12
     iget-object v0, p0, Lcom/winlator/winhandler/MIDIHandler;->executorService:Ljava/util/concurrent/ExecutorService;
 
     sget-object v2, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
@@ -1341,27 +1341,27 @@
     const-wide/16 v3, 0x2
 
     invoke-interface {v0, v3, v4, v2}, Ljava/util/concurrent/ExecutorService;->awaitTermination(JLjava/util/concurrent/TimeUnit;)Z
-    :try_end_0
-    .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_1b
+    .catch Ljava/lang/InterruptedException; {:try_start_12 .. :try_end_1b} :catch_1c
 
     .line 159
-    :goto_0
-    goto :goto_1
+    :goto_1b
+    goto :goto_1e
 
-    :catch_0
+    :catch_1c
     move-exception v0
 
-    goto :goto_0
+    goto :goto_1b
 
     .line 160
-    :goto_1
+    :goto_1e
     iput-object v1, p0, Lcom/winlator/winhandler/MIDIHandler;->executorService:Ljava/util/concurrent/ExecutorService;
 
     .line 163
-    :cond_1
+    :cond_20
     iget-object v0, p0, Lcom/winlator/winhandler/MIDIHandler;->socket:Ljava/net/DatagramSocket;
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_2b
 
     .line 164
     iget-object v0, p0, Lcom/winlator/winhandler/MIDIHandler;->socket:Ljava/net/DatagramSocket;
@@ -1372,12 +1372,12 @@
     iput-object v1, p0, Lcom/winlator/winhandler/MIDIHandler;->socket:Ljava/net/DatagramSocket;
 
     .line 167
-    :cond_2
+    :cond_2b
     return-void
 .end method
 
 .method public destroy()V
-    .locals 4
+    .registers 5
 
     .line 212
     iget-wide v0, p0, Lcom/winlator/winhandler/MIDIHandler;->nativePtr:J
@@ -1386,7 +1386,7 @@
 
     cmp-long v0, v0, v2
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     .line 213
     iget-wide v0, p0, Lcom/winlator/winhandler/MIDIHandler;->nativePtr:J
@@ -1397,12 +1397,12 @@
     iput-wide v2, p0, Lcom/winlator/winhandler/MIDIHandler;->nativePtr:J
 
     .line 216
-    :cond_0
+    :cond_f
     return-void
 .end method
 
 .method public init()Z
-    .locals 6
+    .registers 7
 
     .line 94
     iget-wide v0, p0, Lcom/winlator/winhandler/MIDIHandler;->nativePtr:J
@@ -1413,12 +1413,12 @@
 
     const/4 v1, 0x1
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
     return v1
 
     .line 95
-    :cond_0
+    :cond_a
     invoke-direct {p0}, Lcom/winlator/winhandler/MIDIHandler;->nativeAllocate()J
 
     move-result-wide v4
@@ -1427,7 +1427,7 @@
     .local v4, "nativePtr":J
     cmp-long v0, v4, v2
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_15
 
     .line 97
     iput-wide v4, p0, Lcom/winlator/winhandler/MIDIHandler;->nativePtr:J
@@ -1436,14 +1436,14 @@
     return v1
 
     .line 100
-    :cond_1
+    :cond_15
     const/4 v0, 0x0
 
     return v0
 .end method
 
 .method public loadSoundFont(Ljava/lang/String;)V
-    .locals 2
+    .registers 4
     .param p1, "soundfontPath"    # Ljava/lang/String;
 
     .line 204
@@ -1456,7 +1456,7 @@
 .end method
 
 .method public noteOff(II)V
-    .locals 2
+    .registers 5
     .param p1, "channel"    # I
     .param p2, "note"    # I
 
@@ -1470,7 +1470,7 @@
 .end method
 
 .method public noteOn(III)V
-    .locals 6
+    .registers 10
     .param p1, "channel"    # I
     .param p2, "note"    # I
     .param p3, "velocity"    # I
@@ -1493,7 +1493,7 @@
 .end method
 
 .method public open(Ljava/lang/Runnable;)V
-    .locals 2
+    .registers 4
     .param p1, "callback"    # Ljava/lang/Runnable;
 
     .line 122
@@ -1525,7 +1525,7 @@
 .end method
 
 .method public outputPortConnect()V
-    .locals 9
+    .registers 10
 
     .line 61
     iget-object v0, p0, Lcom/winlator/winhandler/MIDIHandler;->winHandler:Lcom/winlator/winhandler/WinHandler;
@@ -1552,12 +1552,12 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_19
 
     return-void
 
     .line 64
-    :cond_0
+    :cond_19
     iget-object v1, p0, Lcom/winlator/winhandler/MIDIHandler;->winHandler:Lcom/winlator/winhandler/WinHandler;
 
     iget-object v1, v1, Lcom/winlator/winhandler/WinHandler;->activity:Lcom/winlator/XServerDisplayActivity;
@@ -1582,10 +1582,10 @@
 
     const/4 v5, 0x0
 
-    :goto_0
+    :goto_2b
     nop
 
-    if-ge v5, v4, :cond_3
+    if-ge v5, v4, :cond_61
 
     aget-object v6, v3, v5
 
@@ -1595,7 +1595,7 @@
 
     move-result v7
 
-    if-lez v7, :cond_2
+    if-lez v7, :cond_5e
 
     .line 69
     invoke-virtual {v6}, Landroid/media/midi/MidiDeviceInfo;->getProperties()Landroid/os/Bundle;
@@ -1608,7 +1608,7 @@
 
     move-result v8
 
-    if-nez v8, :cond_1
+    if-nez v8, :cond_4c
 
     const-string v8, "name"
 
@@ -1620,10 +1620,10 @@
 
     move-result v8
 
-    if-eqz v8, :cond_2
+    if-eqz v8, :cond_5e
 
     .line 71
-    :cond_1
+    :cond_4c
     new-instance v2, Lcom/winlator/winhandler/MIDIHandler$$ExternalSyntheticLambda2;
 
     invoke-direct {v2, p0}, Lcom/winlator/winhandler/MIDIHandler$$ExternalSyntheticLambda2;-><init>(Lcom/winlator/winhandler/MIDIHandler;)V
@@ -1641,24 +1641,24 @@
     invoke-virtual {v1, v6, v2, v4}, Landroid/media/midi/MidiManager;->openDevice(Landroid/media/midi/MidiDeviceInfo;Landroid/media/midi/MidiManager$OnDeviceOpenedListener;Landroid/os/Handler;)V
 
     .line 78
-    goto :goto_1
+    goto :goto_61
 
     .line 67
     .end local v6    # "info":Landroid/media/midi/MidiDeviceInfo;
     .end local v7    # "properties":Landroid/os/Bundle;
-    :cond_2
+    :cond_5e
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_0
+    goto :goto_2b
 
     .line 82
-    :cond_3
-    :goto_1
+    :cond_61
+    :goto_61
     return-void
 .end method
 
 .method public outputPortDisconnect()V
-    .locals 3
+    .registers 4
 
     .line 85
     iget-object v0, p0, Lcom/winlator/winhandler/MIDIHandler;->outputPortReceiver:Landroid/media/midi/MidiReceiver;
@@ -1666,10 +1666,10 @@
     monitor-enter v0
 
     .line 86
-    :try_start_0
+    :try_start_3
     iget-object v1, p0, Lcom/winlator/winhandler/MIDIHandler;->outputPort:Landroid/media/midi/MidiOutputPort;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_14
 
     .line 87
     iget-object v1, p0, Lcom/winlator/winhandler/MIDIHandler;->outputPort:Landroid/media/midi/MidiOutputPort;
@@ -1683,32 +1683,32 @@
 
     iput-object v1, p0, Lcom/winlator/winhandler/MIDIHandler;->outputPort:Landroid/media/midi/MidiOutputPort;
 
-    goto :goto_0
+    goto :goto_14
 
     .line 90
-    :catchall_0
+    :catchall_12
     move-exception v1
 
-    goto :goto_1
+    goto :goto_16
 
-    :cond_0
-    :goto_0
+    :cond_14
+    :goto_14
     monitor-exit v0
 
     .line 91
     return-void
 
     .line 90
-    :goto_1
+    :goto_16
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_17
+    .catchall {:try_start_3 .. :try_end_17} :catchall_12
 
     throw v1
 .end method
 
 .method public programChange(II)V
-    .locals 2
+    .registers 5
     .param p1, "channel"    # I
     .param p2, "program"    # I
 
@@ -1722,7 +1722,7 @@
 .end method
 
 .method public sendShortMsg(BBBB)Z
-    .locals 6
+    .registers 11
     .param p1, "command"    # B
     .param p2, "channel"    # B
     .param p3, "param1"    # B
@@ -1735,7 +1735,7 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_f
 
     iget-object v0, p0, Lcom/winlator/winhandler/MIDIHandler;->midiInClients:Ljava/util/List;
 
@@ -1743,13 +1743,13 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_10
 
-    :cond_0
-    goto :goto_1
+    :cond_f
+    goto :goto_4c
 
     .line 109
-    :cond_1
+    :cond_10
     const/16 v0, 0x8
 
     invoke-static {v0}, Ljava/nio/ByteBuffer;->allocate(I)Ljava/nio/ByteBuffer;
@@ -1787,12 +1787,12 @@
 
     move-result-object v2
 
-    :goto_0
+    :goto_30
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_4b
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1816,14 +1816,14 @@
 
     .line 116
     .end local v3    # "port":I
-    goto :goto_0
+    goto :goto_30
 
     .line 118
-    :cond_2
+    :cond_4b
     return v1
 
     .line 108
     .end local v0    # "sendData":Ljava/nio/ByteBuffer;
-    :goto_1
+    :goto_4c
     return v1
 .end method

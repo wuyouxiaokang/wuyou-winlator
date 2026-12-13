@@ -45,7 +45,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 56
     const/4 v0, 0x1
@@ -56,7 +56,7 @@
 .end method
 
 .method private constructor <init>(Ljava/lang/CharSequence;Landroid/text/TextPaint;I)V
-    .locals 1
+    .registers 5
     .param p1, "source"    # Ljava/lang/CharSequence;
     .param p2, "paint"    # Landroid/text/TextPaint;
     .param p3, "width"    # I
@@ -125,7 +125,7 @@
 .end method
 
 .method public static obtain(Ljava/lang/CharSequence;Landroid/text/TextPaint;I)Lcom/google/android/material/internal/StaticLayoutBuilderCompat;
-    .locals 1
+    .registers 4
     .param p0, "source"    # Ljava/lang/CharSequence;
     .param p1, "paint"    # Landroid/text/TextPaint;
     .param p2, "width"    # I
@@ -141,12 +141,12 @@
 
 # virtual methods
 .method public build()Landroid/text/StaticLayout;
-    .locals 7
+    .registers 8
 
     .line 224
     iget-object v0, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->source:Ljava/lang/CharSequence;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_8
 
     .line 225
     const-string v0, ""
@@ -154,7 +154,7 @@
     iput-object v0, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->source:Ljava/lang/CharSequence;
 
     .line 229
-    :cond_0
+    :cond_8
     const/4 v0, 0x0
 
     iget v1, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->width:I
@@ -173,7 +173,7 @@
 
     const/4 v3, 0x1
 
-    if-ne v2, v3, :cond_1
+    if-ne v2, v3, :cond_21
 
     .line 232
     iget-object v2, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->source:Ljava/lang/CharSequence;
@@ -189,7 +189,7 @@
     move-result-object v1
 
     .line 235
-    :cond_1
+    :cond_21
     invoke-interface {v1}, Ljava/lang/CharSequence;->length()I
 
     move-result v2
@@ -208,11 +208,11 @@
     .line 237
     iget-boolean v2, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->isRtl:Z
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_3a
 
     iget v2, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->maxLines:I
 
-    if-ne v2, v3, :cond_2
+    if-ne v2, v3, :cond_3a
 
     .line 238
     sget-object v2, Landroid/text/Layout$Alignment;->ALIGN_OPPOSITE:Landroid/text/Layout$Alignment;
@@ -220,7 +220,7 @@
     iput-object v2, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->alignment:Landroid/text/Layout$Alignment;
 
     .line 242
-    :cond_2
+    :cond_3a
     iget v2, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->start:I
 
     iget v4, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->end:I
@@ -246,24 +246,24 @@
     .line 247
     iget-boolean v4, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->isRtl:Z
 
-    if-eqz v4, :cond_3
+    if-eqz v4, :cond_55
 
     sget-object v4, Landroid/text/TextDirectionHeuristics;->RTL:Landroid/text/TextDirectionHeuristic;
 
-    goto :goto_0
+    goto :goto_57
 
-    :cond_3
+    :cond_55
     sget-object v4, Landroid/text/TextDirectionHeuristics;->LTR:Landroid/text/TextDirectionHeuristic;
 
     .line 250
     .local v4, "textDirectionHeuristic":Landroid/text/TextDirectionHeuristic;
-    :goto_0
+    :goto_57
     invoke-virtual {v2, v4}, Landroid/text/StaticLayout$Builder;->setTextDirection(Landroid/text/TextDirectionHeuristic;)Landroid/text/StaticLayout$Builder;
 
     .line 251
     iget-object v5, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->ellipsize:Landroid/text/TextUtils$TruncateAt;
 
-    if-eqz v5, :cond_4
+    if-eqz v5, :cond_63
 
     .line 252
     iget-object v5, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->ellipsize:Landroid/text/TextUtils$TruncateAt;
@@ -271,7 +271,7 @@
     invoke-virtual {v2, v5}, Landroid/text/StaticLayout$Builder;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)Landroid/text/StaticLayout$Builder;
 
     .line 254
-    :cond_4
+    :cond_63
     iget v5, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->maxLines:I
 
     invoke-virtual {v2, v5}, Landroid/text/StaticLayout$Builder;->setMaxLines(I)Landroid/text/StaticLayout$Builder;
@@ -283,7 +283,7 @@
 
     cmpl-float v5, v5, v6
 
-    if-nez v5, :cond_5
+    if-nez v5, :cond_77
 
     iget v5, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->lineSpacingMultiplier:F
 
@@ -291,10 +291,10 @@
 
     cmpl-float v5, v5, v6
 
-    if-eqz v5, :cond_6
+    if-eqz v5, :cond_7e
 
     .line 257
-    :cond_5
+    :cond_77
     iget v5, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->lineSpacingAdd:F
 
     iget v6, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->lineSpacingMultiplier:F
@@ -302,10 +302,10 @@
     invoke-virtual {v2, v5, v6}, Landroid/text/StaticLayout$Builder;->setLineSpacing(FF)Landroid/text/StaticLayout$Builder;
 
     .line 259
-    :cond_6
+    :cond_7e
     iget v5, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->maxLines:I
 
-    if-le v5, v3, :cond_7
+    if-le v5, v3, :cond_87
 
     .line 260
     iget v3, p0, Lcom/google/android/material/internal/StaticLayoutBuilderCompat;->hyphenationFrequency:I
@@ -313,7 +313,7 @@
     invoke-virtual {v2, v3}, Landroid/text/StaticLayout$Builder;->setHyphenationFrequency(I)Landroid/text/StaticLayout$Builder;
 
     .line 262
-    :cond_7
+    :cond_87
     invoke-virtual {v2}, Landroid/text/StaticLayout$Builder;->build()Landroid/text/StaticLayout;
 
     move-result-object v3
@@ -322,7 +322,7 @@
 .end method
 
 .method public setAlignment(Landroid/text/Layout$Alignment;)Lcom/google/android/material/internal/StaticLayoutBuilderCompat;
-    .locals 0
+    .registers 2
     .param p1, "alignment"    # Landroid/text/Layout$Alignment;
 
     .line 125
@@ -333,7 +333,7 @@
 .end method
 
 .method public setEllipsize(Landroid/text/TextUtils$TruncateAt;)Lcom/google/android/material/internal/StaticLayoutBuilderCompat;
-    .locals 0
+    .registers 2
     .param p1, "ellipsize"    # Landroid/text/TextUtils$TruncateAt;
 
     .line 218
@@ -344,7 +344,7 @@
 .end method
 
 .method public setHyphenationFrequency(I)Lcom/google/android/material/internal/StaticLayoutBuilderCompat;
-    .locals 0
+    .registers 2
     .param p1, "hyphenationFrequency"    # I
 
     .line 204
@@ -355,7 +355,7 @@
 .end method
 
 .method public setIncludePad(Z)Lcom/google/android/material/internal/StaticLayoutBuilderCompat;
-    .locals 0
+    .registers 2
     .param p1, "includePad"    # Z
 
     .line 139
@@ -366,7 +366,7 @@
 .end method
 
 .method public setIsRtl(Z)Lcom/google/android/material/internal/StaticLayoutBuilderCompat;
-    .locals 0
+    .registers 2
     .param p1, "isRtl"    # Z
 
     .line 353
@@ -377,7 +377,7 @@
 .end method
 
 .method public setLineSpacing(FF)Lcom/google/android/material/internal/StaticLayoutBuilderCompat;
-    .locals 0
+    .registers 3
     .param p1, "spacingAdd"    # F
     .param p2, "lineSpacingMultiplier"    # F
 
@@ -392,7 +392,7 @@
 .end method
 
 .method public setMaxLines(I)Lcom/google/android/material/internal/StaticLayoutBuilderCompat;
-    .locals 0
+    .registers 2
     .param p1, "maxLines"    # I
 
     .line 176

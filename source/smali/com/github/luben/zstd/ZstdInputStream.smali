@@ -9,7 +9,7 @@
 
 # direct methods
 .method public constructor <init>(Ljava/io/InputStream;)V
-    .locals 1
+    .registers 3
     .param p1, "inStream"    # Ljava/io/InputStream;
 
     .line 23
@@ -29,7 +29,7 @@
 
 # virtual methods
 .method public available()I
-    .locals 1
+    .registers 2
 
     .line 97
     iget-object v0, p0, Lcom/github/luben/zstd/ZstdInputStream;->inner:Lcom/github/luben/zstd/ZstdInputStreamNoFinalizer;
@@ -42,7 +42,7 @@
 .end method
 
 .method public close()V
-    .locals 1
+    .registers 2
 
     .line 111
     iget-object v0, p0, Lcom/github/luben/zstd/ZstdInputStream;->inner:Lcom/github/luben/zstd/ZstdInputStreamNoFinalizer;
@@ -54,7 +54,7 @@
 .end method
 
 .method protected finalize()V
-    .locals 0
+    .registers 1
 
     .line 52
     invoke-virtual {p0}, Lcom/github/luben/zstd/ZstdInputStream;->close()V
@@ -64,7 +64,7 @@
 .end method
 
 .method public markSupported()Z
-    .locals 1
+    .registers 2
 
     .line 106
     iget-object v0, p0, Lcom/github/luben/zstd/ZstdInputStream;->inner:Lcom/github/luben/zstd/ZstdInputStreamNoFinalizer;
@@ -77,7 +77,7 @@
 .end method
 
 .method public read()I
-    .locals 1
+    .registers 2
 
     .line 93
     iget-object v0, p0, Lcom/github/luben/zstd/ZstdInputStream;->inner:Lcom/github/luben/zstd/ZstdInputStreamNoFinalizer;
@@ -90,7 +90,7 @@
 .end method
 
 .method public read([BII)I
-    .locals 1
+    .registers 5
     .param p1, "dst"    # [B
     .param p2, "offset"    # I
     .param p3, "len"    # I
@@ -106,7 +106,7 @@
 .end method
 
 .method public skip(J)J
-    .locals 2
+    .registers 5
     .param p1, "numBytes"    # J
 
     .line 102

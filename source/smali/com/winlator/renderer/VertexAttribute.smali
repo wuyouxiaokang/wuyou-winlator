@@ -19,7 +19,7 @@
 
 # direct methods
 .method public constructor <init>(Ljava/lang/String;I)V
-    .locals 1
+    .registers 4
     .param p1, "name"    # Ljava/lang/String;
     .param p2, "itemSize"    # I
 
@@ -56,7 +56,7 @@
 
 # virtual methods
 .method public bind(I)V
-    .locals 7
+    .registers 9
     .param p1, "programId"    # I
 
     .line 47
@@ -67,7 +67,7 @@
 
     const/4 v1, -0x1
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_10
 
     iget-object v0, p0, Lcom/winlator/renderer/VertexAttribute;->name:Ljava/lang/String;
 
@@ -78,7 +78,7 @@
     iput v0, p0, Lcom/winlator/renderer/VertexAttribute;->location:I
 
     .line 49
-    :cond_0
+    :cond_10
     const v0, 0x8892
 
     iget v1, p0, Lcom/winlator/renderer/VertexAttribute;->bufferId:I
@@ -110,12 +110,12 @@
 .end method
 
 .method public count()I
-    .locals 2
+    .registers 3
 
     .line 77
     iget-object v0, p0, Lcom/winlator/renderer/VertexAttribute;->buffer:Ljava/nio/Buffer;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_e
 
     iget-object v0, p0, Lcom/winlator/renderer/VertexAttribute;->buffer:Ljava/nio/Buffer;
 
@@ -127,29 +127,29 @@
 
     div-int/2addr v0, v1
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_0
+    :cond_e
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_f
     return v0
 .end method
 
 .method public disable()V
-    .locals 2
+    .registers 3
 
     .line 55
     iget v0, p0, Lcom/winlator/renderer/VertexAttribute;->location:I
 
     const/4 v1, -0x1
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_6
 
     return-void
 
     .line 56
-    :cond_0
+    :cond_6
     iget v0, p0, Lcom/winlator/renderer/VertexAttribute;->location:I
 
     invoke-static {v0}, Landroid/opengl/GLES20;->glDisableVertexAttribArray(I)V
@@ -159,7 +159,7 @@
 .end method
 
 .method public put([F)V
-    .locals 1
+    .registers 3
     .param p1, "array"    # [F
 
     .line 26
@@ -179,27 +179,27 @@
 .end method
 
 .method public update()V
-    .locals 5
+    .registers 6
 
     .line 31
     iget-boolean v0, p0, Lcom/winlator/renderer/VertexAttribute;->needsUpdate:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_8
 
     iget-object v0, p0, Lcom/winlator/renderer/VertexAttribute;->buffer:Ljava/nio/Buffer;
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_9
 
-    :cond_0
-    goto :goto_0
+    :cond_8
+    goto :goto_36
 
     .line 32
-    :cond_1
+    :cond_9
     iget v0, p0, Lcom/winlator/renderer/VertexAttribute;->bufferId:I
 
     const/4 v1, 0x0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_18
 
     .line 33
     const/4 v0, 0x1
@@ -217,7 +217,7 @@
 
     .line 38
     .end local v2    # "bufferIds":[I
-    :cond_2
+    :cond_18
     iget-object v0, p0, Lcom/winlator/renderer/VertexAttribute;->buffer:Ljava/nio/Buffer;
 
     invoke-virtual {v0}, Ljava/nio/Buffer;->limit()I
@@ -252,6 +252,6 @@
 
     .line 31
     .end local v0    # "size":I
-    :goto_0
+    :goto_36
     return-void
 .end method

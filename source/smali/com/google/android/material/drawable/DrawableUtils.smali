@@ -5,21 +5,21 @@
 
 # direct methods
 .method public static updateTintFilter(Landroid/graphics/drawable/Drawable;Landroid/content/res/ColorStateList;Landroid/graphics/PorterDuff$Mode;)Landroid/graphics/PorterDuffColorFilter;
-    .locals 2
+    .registers 5
     .param p0, "drawable"    # Landroid/graphics/drawable/Drawable;
     .param p1, "tint"    # Landroid/content/res/ColorStateList;
     .param p2, "tintMode"    # Landroid/graphics/PorterDuff$Mode;
 
     .line 61
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_4
 
-    if-nez p2, :cond_1
+    if-nez p2, :cond_5
 
-    :cond_0
-    goto :goto_0
+    :cond_4
+    goto :goto_14
 
     .line 65
-    :cond_1
+    :cond_5
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->getState()[I
 
     move-result-object v0
@@ -40,7 +40,7 @@
 
     .line 62
     .end local v0    # "color":I
-    :goto_0
+    :goto_14
     const/4 v0, 0x0
 
     return-object v0

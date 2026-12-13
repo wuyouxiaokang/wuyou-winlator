@@ -37,7 +37,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 69
     const/4 v0, 0x1
@@ -48,7 +48,7 @@
 .end method
 
 .method constructor <init>(Lcom/google/android/material/textfield/TextInputLayout;)V
-    .locals 2
+    .registers 4
     .param p1, "textInputLayout"    # Lcom/google/android/material/textfield/TextInputLayout;
 
     .line 202
@@ -109,7 +109,7 @@
 .end method
 
 .method static synthetic access$000(Landroid/widget/EditText;)Landroid/widget/AutoCompleteTextView;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Landroid/widget/EditText;
 
     .line 67
@@ -121,7 +121,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;)Landroid/view/accessibility/AccessibilityManager;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
 
     .line 67
@@ -131,7 +131,7 @@
 .end method
 
 .method static synthetic access$1000(Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;)Lcom/google/android/material/textfield/TextInputLayout$AccessibilityDelegate;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
 
     .line 67
@@ -141,7 +141,7 @@
 .end method
 
 .method static synthetic access$1100(Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;)Landroid/view/View$OnFocusChangeListener;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
 
     .line 67
@@ -151,7 +151,7 @@
 .end method
 
 .method static synthetic access$1200()Z
-    .locals 1
+    .registers 1
 
     .line 67
     sget-boolean v0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->IS_LOLLIPOP:Z
@@ -160,7 +160,7 @@
 .end method
 
 .method static synthetic access$1300(Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
 
     .line 67
@@ -172,7 +172,7 @@
 .end method
 
 .method static synthetic access$1402(Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;J)J
-    .locals 0
+    .registers 3
     .param p0, "x0"    # Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
     .param p1, "x1"    # J
 
@@ -183,7 +183,7 @@
 .end method
 
 .method static synthetic access$1500(Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
 
     .line 67
@@ -193,7 +193,7 @@
 .end method
 
 .method static synthetic access$1600(Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;)Landroid/animation/ValueAnimator;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
 
     .line 67
@@ -203,7 +203,7 @@
 .end method
 
 .method static synthetic access$200(Landroid/widget/EditText;)Z
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Landroid/widget/EditText;
 
     .line 67
@@ -215,7 +215,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;Z)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
     .param p1, "x1"    # Z
 
@@ -226,7 +226,7 @@
 .end method
 
 .method static synthetic access$402(Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;Z)Z
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
     .param p1, "x1"    # Z
 
@@ -237,7 +237,7 @@
 .end method
 
 .method static synthetic access$500(Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;Landroid/widget/AutoCompleteTextView;)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
     .param p1, "x1"    # Landroid/widget/AutoCompleteTextView;
 
@@ -248,7 +248,7 @@
 .end method
 
 .method static synthetic access$600(Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;Landroid/widget/AutoCompleteTextView;)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
     .param p1, "x1"    # Landroid/widget/AutoCompleteTextView;
 
@@ -259,7 +259,7 @@
 .end method
 
 .method static synthetic access$700(Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;Landroid/widget/AutoCompleteTextView;)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
     .param p1, "x1"    # Landroid/widget/AutoCompleteTextView;
 
@@ -270,7 +270,7 @@
 .end method
 
 .method static synthetic access$800(Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;Landroid/widget/AutoCompleteTextView;)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
     .param p1, "x1"    # Landroid/widget/AutoCompleteTextView;
 
@@ -281,7 +281,7 @@
 .end method
 
 .method static synthetic access$900(Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;)Landroid/text/TextWatcher;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
 
     .line 67
@@ -291,7 +291,7 @@
 .end method
 
 .method private addRippleEffect(Landroid/widget/AutoCompleteTextView;)V
-    .locals 5
+    .registers 7
     .param p1, "editText"    # Landroid/widget/AutoCompleteTextView;
 
     .line 311
@@ -299,13 +299,13 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     .line 312
     return-void
 
     .line 315
-    :cond_0
+    :cond_7
     iget-object v0, p0, Lcom/google/android/material/textfield/EndIconDelegate;->textInputLayout:Lcom/google/android/material/textfield/TextInputLayout;
 
     invoke-virtual {v0}, Lcom/google/android/material/textfield/TextInputLayout;->getBoxBackgroundMode()I
@@ -348,30 +348,30 @@
     .local v3, "states":[[I
     const/4 v4, 0x2
 
-    if-ne v0, v4, :cond_1
+    if-ne v0, v4, :cond_2e
 
     .line 324
     invoke-direct {p0, p1, v2, v3, v1}, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->addRippleEffectOnOutlinedLayout(Landroid/widget/AutoCompleteTextView;I[[ILcom/google/android/material/shape/MaterialShapeDrawable;)V
 
-    goto :goto_0
+    goto :goto_34
 
     .line 325
-    :cond_1
+    :cond_2e
     const/4 v4, 0x1
 
-    if-ne v0, v4, :cond_2
+    if-ne v0, v4, :cond_34
 
     .line 326
     invoke-direct {p0, p1, v2, v3, v1}, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->addRippleEffectOnFilledLayout(Landroid/widget/AutoCompleteTextView;I[[ILcom/google/android/material/shape/MaterialShapeDrawable;)V
 
     .line 328
-    :cond_2
-    :goto_0
+    :cond_34
+    :goto_34
     return-void
 .end method
 
 .method private addRippleEffectOnFilledLayout(Landroid/widget/AutoCompleteTextView;I[[ILcom/google/android/material/shape/MaterialShapeDrawable;)V
-    .locals 10
+    .registers 15
     .param p1, "editText"    # Landroid/widget/AutoCompleteTextView;
     .param p2, "rippleColor"    # I
     .param p3, "states"    # [[I
@@ -402,7 +402,7 @@
     .local v2, "colors":[I
     sget-boolean v3, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->IS_LOLLIPOP:Z
 
-    if-eqz v3, :cond_0
+    if-eqz v3, :cond_23
 
     .line 371
     new-instance v3, Landroid/content/res/ColorStateList;
@@ -422,10 +422,10 @@
     .line 375
     .end local v3    # "rippleColorStateList":Landroid/content/res/ColorStateList;
     .end local v4    # "editTextBackground":Landroid/graphics/drawable/Drawable;
-    goto :goto_0
+    goto :goto_58
 
     .line 376
-    :cond_0
+    :cond_23
     new-instance v3, Lcom/google/android/material/shape/MaterialShapeDrawable;
 
     .line 377
@@ -501,12 +501,12 @@
     .end local v7    # "top":I
     .end local v8    # "end":I
     .end local v9    # "bottom":I
-    :goto_0
+    :goto_58
     return-void
 .end method
 
 .method private addRippleEffectOnOutlinedLayout(Landroid/widget/AutoCompleteTextView;I[[ILcom/google/android/material/shape/MaterialShapeDrawable;)V
-    .locals 11
+    .registers 16
     .param p1, "editText"    # Landroid/widget/AutoCompleteTextView;
     .param p2, "rippleColor"    # I
     .param p3, "states"    # [[I
@@ -561,7 +561,7 @@
     .line 343
     sget-boolean v7, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->IS_LOLLIPOP:Z
 
-    if-eqz v7, :cond_0
+    if-eqz v7, :cond_55
 
     .line 344
     invoke-virtual {v3, v2}, Lcom/google/android/material/shape/MaterialShapeDrawable;->setTint(I)V
@@ -623,11 +623,11 @@
     .end local v9    # "mask":Lcom/google/android/material/shape/MaterialShapeDrawable;
     .end local v10    # "rippleDrawable":Landroid/graphics/drawable/Drawable;
     .local v0, "editTextBackground":Landroid/graphics/drawable/LayerDrawable;
-    goto :goto_0
+    goto :goto_62
 
     .line 354
     .end local v0    # "editTextBackground":Landroid/graphics/drawable/LayerDrawable;
-    :cond_0
+    :cond_55
     new-array v1, v1, [Landroid/graphics/drawable/Drawable;
 
     aput-object v3, v1, v5
@@ -646,7 +646,7 @@
 
     .line 358
     .local v0, "editTextBackground":Landroid/graphics/drawable/LayerDrawable;
-    :goto_0
+    :goto_62
     invoke-static {p1, v0}, Landroidx/core/view/ViewCompat;->setBackground(Landroid/view/View;Landroid/graphics/drawable/Drawable;)V
 
     .line 359
@@ -654,13 +654,13 @@
 .end method
 
 .method private static castAutoCompleteTextViewOrThrow(Landroid/widget/EditText;)Landroid/widget/AutoCompleteTextView;
-    .locals 2
+    .registers 3
     .param p0, "editText"    # Landroid/widget/EditText;
 
     .line 444
     instance-of v0, p0, Landroid/widget/AutoCompleteTextView;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_8
 
     .line 450
     move-object v0, p0
@@ -670,7 +670,7 @@
     return-object v0
 
     .line 445
-    :cond_0
+    :cond_8
     new-instance v0, Ljava/lang/RuntimeException;
 
     const-string v1, "EditText needs to be an AutoCompleteTextView if an Exposed Dropdown Menu is being used."
@@ -681,7 +681,7 @@
 .end method
 
 .method private varargs getAlphaAnimator(I[F)Landroid/animation/ValueAnimator;
-    .locals 3
+    .registers 6
     .param p1, "duration"    # I
     .param p2, "values"    # [F
 
@@ -713,7 +713,7 @@
 .end method
 
 .method private getPopUpMaterialShapeDrawable(FFFI)Lcom/google/android/material/shape/MaterialShapeDrawable;
-    .locals 3
+    .registers 8
     .param p1, "topCornerRadius"    # F
     .param p2, "bottomCornerRadius"    # F
     .param p3, "elevation"    # F
@@ -772,14 +772,14 @@
 .end method
 
 .method private initAnimators()V
-    .locals 3
+    .registers 4
 
     .line 466
     const/4 v0, 0x2
 
     new-array v1, v0, [F
 
-    fill-array-data v1, :array_0
+    fill-array-data v1, :array_26
 
     const/16 v2, 0x43
 
@@ -794,7 +794,7 @@
 
     new-array v0, v0, [F
 
-    fill-array-data v0, :array_1
+    fill-array-data v0, :array_2e
 
     invoke-direct {p0, v1, v0}, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->getAlphaAnimator(I[F)Landroid/animation/ValueAnimator;
 
@@ -814,13 +814,13 @@
     .line 476
     return-void
 
-    :array_0
+    :array_26
     .array-data 4
         0x0
         0x3f800000    # 1.0f
     .end array-data
 
-    :array_1
+    :array_2e
     .array-data 4
         0x3f800000    # 1.0f
         0x0
@@ -828,7 +828,7 @@
 .end method
 
 .method private isDropdownPopupActive()Z
-    .locals 4
+    .registers 5
 
     .line 438
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -845,31 +845,31 @@
 
     cmp-long v2, v0, v2
 
-    if-ltz v2, :cond_0
+    if-ltz v2, :cond_13
 
     const-wide/16 v2, 0x12c
 
     cmp-long v2, v0, v2
 
-    if-lez v2, :cond_1
+    if-lez v2, :cond_14
 
-    :cond_0
-    goto :goto_0
+    :cond_13
+    goto :goto_16
 
-    :cond_1
+    :cond_14
     const/4 v2, 0x0
 
-    goto :goto_1
+    goto :goto_17
 
-    :goto_0
+    :goto_16
     const/4 v2, 0x1
 
-    :goto_1
+    :goto_17
     return v2
 .end method
 
 .method private static isEditable(Landroid/widget/EditText;)Z
-    .locals 1
+    .registers 2
     .param p0, "editText"    # Landroid/widget/EditText;
 
     .line 454
@@ -877,27 +877,27 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_8
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_9
 
-    :cond_0
+    :cond_8
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_9
     return v0
 .end method
 
 .method private setEndIconChecked(Z)V
-    .locals 1
+    .registers 3
     .param p1, "checked"    # Z
 
     .line 458
     iget-boolean v0, p0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->isEndIconChecked:Z
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_10
 
     .line 459
     iput-boolean p1, p0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->isEndIconChecked:Z
@@ -913,18 +913,18 @@
     invoke-virtual {v0}, Landroid/animation/ValueAnimator;->start()V
 
     .line 463
-    :cond_0
+    :cond_10
     return-void
 .end method
 
 .method private setPopupBackground(Landroid/widget/AutoCompleteTextView;)V
-    .locals 2
+    .registers 4
     .param p1, "editText"    # Landroid/widget/AutoCompleteTextView;
 
     .line 299
     sget-boolean v0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->IS_LOLLIPOP:Z
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1b
 
     .line 300
     iget-object v0, p0, Lcom/google/android/material/textfield/EndIconDelegate;->textInputLayout:Lcom/google/android/material/textfield/TextInputLayout;
@@ -937,20 +937,20 @@
     .local v0, "boxBackgroundMode":I
     const/4 v1, 0x2
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_13
 
     .line 302
     iget-object v1, p0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->outlinedPopupBackground:Lcom/google/android/material/shape/MaterialShapeDrawable;
 
     invoke-virtual {p1, v1}, Landroid/widget/AutoCompleteTextView;->setDropDownBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    goto :goto_0
+    goto :goto_1b
 
     .line 303
-    :cond_0
+    :cond_13
     const/4 v1, 0x1
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_1b
 
     .line 304
     iget-object v1, p0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->filledPopupBackground:Landroid/graphics/drawable/StateListDrawable;
@@ -959,13 +959,13 @@
 
     .line 307
     .end local v0    # "boxBackgroundMode":I
-    :cond_1
-    :goto_0
+    :cond_1b
+    :goto_1b
     return-void
 .end method
 
 .method private setUpDropdownShowHideBehavior(Landroid/widget/AutoCompleteTextView;)V
-    .locals 1
+    .registers 3
     .param p1, "editText"    # Landroid/widget/AutoCompleteTextView;
 
     .line 394
@@ -983,7 +983,7 @@
     .line 408
     sget-boolean v0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->IS_LOLLIPOP:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_19
 
     .line 409
     new-instance v0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate$8;
@@ -993,43 +993,43 @@
     invoke-virtual {p1, v0}, Landroid/widget/AutoCompleteTextView;->setOnDismissListener(Landroid/widget/AutoCompleteTextView$OnDismissListener;)V
 
     .line 419
-    :cond_0
+    :cond_19
     return-void
 .end method
 
 .method private showHideDropdown(Landroid/widget/AutoCompleteTextView;)V
-    .locals 2
+    .registers 4
     .param p1, "editText"    # Landroid/widget/AutoCompleteTextView;
 
     .line 274
-    if-nez p1, :cond_0
+    if-nez p1, :cond_3
 
     .line 275
     return-void
 
     .line 277
-    :cond_0
+    :cond_3
     invoke-direct {p0}, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->isDropdownPopupActive()Z
 
     move-result v0
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_c
 
     .line 278
     iput-boolean v1, p0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->dropdownPopupDirty:Z
 
     .line 280
-    :cond_1
+    :cond_c
     iget-boolean v0, p0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->dropdownPopupDirty:Z
 
-    if-nez v0, :cond_4
+    if-nez v0, :cond_36
 
     .line 281
     sget-boolean v0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->IS_LOLLIPOP:Z
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_1c
 
     .line 282
     iget-boolean v0, p0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->isEndIconChecked:Z
@@ -1038,10 +1038,10 @@
 
     invoke-direct {p0, v0}, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->setEndIconChecked(Z)V
 
-    goto :goto_0
+    goto :goto_27
 
     .line 284
-    :cond_2
+    :cond_1c
     iget-boolean v0, p0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->isEndIconChecked:Z
 
     xor-int/lit8 v0, v0, 0x1
@@ -1054,10 +1054,10 @@
     invoke-virtual {v0}, Lcom/google/android/material/internal/CheckableImageButton;->toggle()V
 
     .line 287
-    :goto_0
+    :goto_27
     iget-boolean v0, p0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->isEndIconChecked:Z
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_32
 
     .line 288
     invoke-virtual {p1}, Landroid/view/View;->requestFocus()Z
@@ -1065,27 +1065,27 @@
     .line 289
     invoke-virtual {p1}, Landroid/widget/AutoCompleteTextView;->showDropDown()V
 
-    goto :goto_1
+    goto :goto_38
 
     .line 291
-    :cond_3
+    :cond_32
     invoke-virtual {p1}, Landroid/widget/AutoCompleteTextView;->dismissDropDown()V
 
-    goto :goto_1
+    goto :goto_38
 
     .line 294
-    :cond_4
+    :cond_36
     iput-boolean v1, p0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->dropdownPopupDirty:Z
 
     .line 296
-    :goto_1
+    :goto_38
     return-void
 .end method
 
 
 # virtual methods
 .method initialize()V
-    .locals 9
+    .registers 10
 
     .line 207
     iget-object v0, p0, Lcom/google/android/material/textfield/EndIconDelegate;->context:Landroid/content/Context;
@@ -1192,18 +1192,18 @@
     .line 243
     sget-boolean v5, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->IS_LOLLIPOP:Z
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_55
 
     sget v5, Lcom/google/android/material/R$drawable;->mtrl_dropdown_arrow:I
 
-    goto :goto_0
+    goto :goto_57
 
-    :cond_0
+    :cond_55
     sget v5, Lcom/google/android/material/R$drawable;->mtrl_ic_arrow_drop_down:I
 
     .line 245
     .local v5, "drawableResId":I
-    :goto_0
+    :goto_57
     iget-object v6, p0, Lcom/google/android/material/textfield/EndIconDelegate;->textInputLayout:Lcom/google/android/material/textfield/TextInputLayout;
 
     iget-object v7, p0, Lcom/google/android/material/textfield/EndIconDelegate;->context:Landroid/content/Context;
@@ -1278,25 +1278,25 @@
 .end method
 
 .method isBoxBackgroundModeSupported(I)Z
-    .locals 1
+    .registers 3
     .param p1, "boxBackgroundMode"    # I
 
     .line 270
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_4
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_5
 
-    :cond_0
+    :cond_4
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_5
     return v0
 .end method
 
 .method shouldTintIconOnError()Z
-    .locals 1
+    .registers 2
 
     .line 265
     const/4 v0, 0x1

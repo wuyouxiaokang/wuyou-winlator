@@ -269,7 +269,7 @@
 
 # direct methods
 .method private static synthetic $values()[Lcom/winlator/inputcontrols/Binding;
-    .locals 128
+    .registers 128
 
     .line 10
     sget-object v0, Lcom/winlator/inputcontrols/Binding;->NONE:Lcom/winlator/inputcontrols/Binding;
@@ -536,7 +536,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 3
+    .registers 3
 
     .line 11
     new-instance v0, Lcom/winlator/inputcontrols/Binding;
@@ -1830,13 +1830,13 @@
 .end method
 
 .method private constructor <init>(Ljava/lang/String;I)V
-    .locals 2
+    .registers 5
 
     .line 14
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
     .line 17
-    :try_start_0
+    :try_start_3
     invoke-virtual {p0}, Ljava/lang/Enum;->name()Ljava/lang/String;
 
     move-result-object p1
@@ -1844,16 +1844,16 @@
     invoke-static {p1}, Lcom/winlator/xserver/XKeycode;->valueOf(Ljava/lang/String;)Lcom/winlator/xserver/XKeycode;
 
     move-result-object p1
-    :try_end_0
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_b
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_3 .. :try_end_b} :catch_c
 
     .line 35
     .local p1, "keycode":Lcom/winlator/xserver/XKeycode;
-    goto :goto_2
+    goto :goto_58
 
     .line 19
     .end local p1    # "keycode":Lcom/winlator/xserver/XKeycode;
-    :catch_0
+    :catch_c
     move-exception p1
 
     .line 20
@@ -1870,101 +1870,101 @@
 
     move-result v1
 
-    sparse-switch v1, :sswitch_data_0
+    sparse-switch v1, :sswitch_data_5c
 
-    :cond_0
-    goto :goto_0
+    :cond_1a
+    goto :goto_43
 
-    :sswitch_0
+    :sswitch_1b
     const-string v1, "KEY_PG_UP"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1a
 
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_44
 
-    :sswitch_1
+    :sswitch_25
     const-string v1, "KEY_VOL_DOWN"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1a
 
     const/4 v0, 0x3
 
-    goto :goto_1
+    goto :goto_44
 
-    :sswitch_2
+    :sswitch_2f
     const-string v1, "KEY_VOL_UP"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1a
 
     const/4 v0, 0x2
 
-    goto :goto_1
+    goto :goto_44
 
-    :sswitch_3
+    :sswitch_39
     const-string v1, "KEY_PG_DOWN"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1a
 
     const/4 v0, 0x1
 
-    goto :goto_1
+    goto :goto_44
 
-    :goto_0
+    :goto_43
     const/4 v0, -0x1
 
-    :goto_1
-    packed-switch v0, :pswitch_data_0
+    :goto_44
+    packed-switch v0, :pswitch_data_6e
 
     move-object p1, p2
 
-    goto :goto_2
+    goto :goto_58
 
     .line 32
-    :pswitch_0
+    :pswitch_49
     sget-object p2, Lcom/winlator/xserver/XKeycode;->KEY_CUSTOM_2:Lcom/winlator/xserver/XKeycode;
 
     move-object p1, p2
 
-    goto :goto_2
+    goto :goto_58
 
     .line 29
-    :pswitch_1
+    :pswitch_4d
     sget-object p2, Lcom/winlator/xserver/XKeycode;->KEY_CUSTOM_1:Lcom/winlator/xserver/XKeycode;
 
     .line 30
     move-object p1, p2
 
-    goto :goto_2
+    goto :goto_58
 
     .line 26
-    :pswitch_2
+    :pswitch_51
     sget-object p2, Lcom/winlator/xserver/XKeycode;->KEY_NEXT:Lcom/winlator/xserver/XKeycode;
 
     .line 27
     move-object p1, p2
 
-    goto :goto_2
+    goto :goto_58
 
     .line 23
-    :pswitch_3
+    :pswitch_55
     sget-object p2, Lcom/winlator/xserver/XKeycode;->KEY_PRIOR:Lcom/winlator/xserver/XKeycode;
 
     .line 24
@@ -1973,7 +1973,7 @@
     .line 36
     .end local p2    # "keycode":Lcom/winlator/xserver/XKeycode;
     .local p1, "keycode":Lcom/winlator/xserver/XKeycode;
-    :goto_2
+    :goto_58
     iput-object p1, p0, Lcom/winlator/inputcontrols/Binding;->keycode:Lcom/winlator/xserver/XKeycode;
 
     .line 37
@@ -1981,25 +1981,25 @@
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_5c
     .sparse-switch
-        -0x6a647816 -> :sswitch_3
-        -0x22135859 -> :sswitch_2
-        0x1559a6ae -> :sswitch_1
-        0x7a6da7e3 -> :sswitch_0
+        -0x6a647816 -> :sswitch_39
+        -0x22135859 -> :sswitch_2f
+        0x1559a6ae -> :sswitch_25
+        0x7a6da7e3 -> :sswitch_1b
     .end sparse-switch
 
-    :pswitch_data_0
+    :pswitch_data_6e
     .packed-switch 0x0
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_55
+        :pswitch_51
+        :pswitch_4d
+        :pswitch_49
     .end packed-switch
 .end method
 
 .method public static fromString(Ljava/lang/String;)Lcom/winlator/inputcontrols/Binding;
-    .locals 1
+    .registers 2
     .param p0, "name"    # Ljava/lang/String;
 
     .line 85
@@ -2007,55 +2007,55 @@
 
     move-result v0
 
-    sparse-switch v0, :sswitch_data_0
+    sparse-switch v0, :sswitch_data_38
 
-    :cond_0
-    goto :goto_0
+    :cond_7
+    goto :goto_26
 
-    :sswitch_0
+    :sswitch_8
     const-string v0, "KEY_SHIFT"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     const/4 v0, 0x1
 
-    goto :goto_1
+    goto :goto_27
 
-    :sswitch_1
+    :sswitch_12
     const-string v0, "KEY_CTRL"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_27
 
-    :sswitch_2
+    :sswitch_1c
     const-string v0, "KEY_ALT"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     const/4 v0, 0x2
 
-    goto :goto_1
+    goto :goto_27
 
-    :goto_0
+    :goto_26
     const/4 v0, -0x1
 
-    :goto_1
-    packed-switch v0, :pswitch_data_0
+    :goto_27
+    packed-switch v0, :pswitch_data_46
 
     .line 93
     invoke-static {p0}, Lcom/winlator/inputcontrols/Binding;->valueOf(Ljava/lang/String;)Lcom/winlator/inputcontrols/Binding;
@@ -2065,40 +2065,40 @@
     return-object v0
 
     .line 91
-    :pswitch_0
+    :pswitch_2f
     sget-object v0, Lcom/winlator/inputcontrols/Binding;->KEY_ALT_L:Lcom/winlator/inputcontrols/Binding;
 
     return-object v0
 
     .line 89
-    :pswitch_1
+    :pswitch_32
     sget-object v0, Lcom/winlator/inputcontrols/Binding;->KEY_SHIFT_L:Lcom/winlator/inputcontrols/Binding;
 
     return-object v0
 
     .line 87
-    :pswitch_2
+    :pswitch_35
     sget-object v0, Lcom/winlator/inputcontrols/Binding;->KEY_CTRL_L:Lcom/winlator/inputcontrols/Binding;
 
     return-object v0
 
-    :sswitch_data_0
+    :sswitch_data_38
     .sparse-switch
-        -0x5bbe877 -> :sswitch_2
-        0x4e3fe06b -> :sswitch_1
-        0x7a980e62 -> :sswitch_0
+        -0x5bbe877 -> :sswitch_1c
+        0x4e3fe06b -> :sswitch_12
+        0x7a980e62 -> :sswitch_8
     .end sparse-switch
 
-    :pswitch_data_0
+    :pswitch_data_46
     .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_35
+        :pswitch_32
+        :pswitch_2f
     .end packed-switch
 .end method
 
 .method public static gamepadBindingLabels()[Ljava/lang/String;
-    .locals 7
+    .registers 7
 
     .line 143
     new-instance v0, Ljava/util/ArrayList;
@@ -2117,8 +2117,8 @@
 
     move v4, v3
 
-    :goto_0
-    if-ge v4, v2, :cond_1
+    :goto_c
+    if-ge v4, v2, :cond_20
 
     aget-object v5, v1, v4
 
@@ -2127,7 +2127,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_1d
 
     invoke-virtual {v5}, Lcom/winlator/inputcontrols/Binding;->toString()Ljava/lang/String;
 
@@ -2136,13 +2136,13 @@
     invoke-virtual {v0, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .end local v5    # "binding":Lcom/winlator/inputcontrols/Binding;
-    :cond_0
+    :cond_1d
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_0
+    goto :goto_c
 
     .line 145
-    :cond_1
+    :cond_20
     new-array v1, v3, [Ljava/lang/String;
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
@@ -2155,7 +2155,7 @@
 .end method
 
 .method public static gamepadBindingValues()[Lcom/winlator/inputcontrols/Binding;
-    .locals 7
+    .registers 7
 
     .line 161
     new-instance v0, Ljava/util/ArrayList;
@@ -2174,8 +2174,8 @@
 
     move v4, v3
 
-    :goto_0
-    if-ge v4, v2, :cond_1
+    :goto_c
+    if-ge v4, v2, :cond_1c
 
     aget-object v5, v1, v4
 
@@ -2184,18 +2184,18 @@
 
     move-result v6
 
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_19
 
     invoke-virtual {v0, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .end local v5    # "binding":Lcom/winlator/inputcontrols/Binding;
-    :cond_0
+    :cond_19
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_0
+    goto :goto_c
 
     .line 163
-    :cond_1
+    :cond_1c
     new-array v1, v3, [Lcom/winlator/inputcontrols/Binding;
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
@@ -2208,7 +2208,7 @@
 .end method
 
 .method public static keyboardBindingLabels()[Ljava/lang/String;
-    .locals 7
+    .registers 7
 
     .line 137
     new-instance v0, Ljava/util/ArrayList;
@@ -2227,8 +2227,8 @@
 
     move v4, v3
 
-    :goto_0
-    if-ge v4, v2, :cond_1
+    :goto_c
+    if-ge v4, v2, :cond_20
 
     aget-object v5, v1, v4
 
@@ -2237,7 +2237,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_1d
 
     invoke-virtual {v5}, Lcom/winlator/inputcontrols/Binding;->toString()Ljava/lang/String;
 
@@ -2246,13 +2246,13 @@
     invoke-virtual {v0, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .end local v5    # "binding":Lcom/winlator/inputcontrols/Binding;
-    :cond_0
+    :cond_1d
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_0
+    goto :goto_c
 
     .line 139
-    :cond_1
+    :cond_20
     new-array v1, v3, [Ljava/lang/String;
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
@@ -2265,7 +2265,7 @@
 .end method
 
 .method public static keyboardBindingValues()[Lcom/winlator/inputcontrols/Binding;
-    .locals 7
+    .registers 7
 
     .line 155
     new-instance v0, Ljava/util/ArrayList;
@@ -2284,8 +2284,8 @@
 
     move v4, v3
 
-    :goto_0
-    if-ge v4, v2, :cond_1
+    :goto_c
+    if-ge v4, v2, :cond_1c
 
     aget-object v5, v1, v4
 
@@ -2294,18 +2294,18 @@
 
     move-result v6
 
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_19
 
     invoke-virtual {v0, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .end local v5    # "binding":Lcom/winlator/inputcontrols/Binding;
-    :cond_0
+    :cond_19
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_0
+    goto :goto_c
 
     .line 157
-    :cond_1
+    :cond_1c
     new-array v1, v3, [Lcom/winlator/inputcontrols/Binding;
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
@@ -2318,7 +2318,7 @@
 .end method
 
 .method public static mouseBindingLabels()[Ljava/lang/String;
-    .locals 7
+    .registers 7
 
     .line 131
     new-instance v0, Ljava/util/ArrayList;
@@ -2337,8 +2337,8 @@
 
     move v4, v3
 
-    :goto_0
-    if-ge v4, v2, :cond_1
+    :goto_c
+    if-ge v4, v2, :cond_20
 
     aget-object v5, v1, v4
 
@@ -2347,7 +2347,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_1d
 
     invoke-virtual {v5}, Lcom/winlator/inputcontrols/Binding;->toString()Ljava/lang/String;
 
@@ -2356,13 +2356,13 @@
     invoke-virtual {v0, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .end local v5    # "binding":Lcom/winlator/inputcontrols/Binding;
-    :cond_0
+    :cond_1d
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_0
+    goto :goto_c
 
     .line 133
-    :cond_1
+    :cond_20
     new-array v1, v3, [Ljava/lang/String;
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
@@ -2375,7 +2375,7 @@
 .end method
 
 .method public static mouseBindingValues()[Lcom/winlator/inputcontrols/Binding;
-    .locals 7
+    .registers 7
 
     .line 149
     new-instance v0, Ljava/util/ArrayList;
@@ -2394,8 +2394,8 @@
 
     move v4, v3
 
-    :goto_0
-    if-ge v4, v2, :cond_1
+    :goto_c
+    if-ge v4, v2, :cond_1c
 
     aget-object v5, v1, v4
 
@@ -2404,18 +2404,18 @@
 
     move-result v6
 
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_19
 
     invoke-virtual {v0, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .end local v5    # "binding":Lcom/winlator/inputcontrols/Binding;
-    :cond_0
+    :cond_19
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_0
+    goto :goto_c
 
     .line 151
-    :cond_1
+    :cond_1c
     new-array v1, v3, [Lcom/winlator/inputcontrols/Binding;
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
@@ -2428,7 +2428,7 @@
 .end method
 
 .method public static valueOf(Ljava/lang/String;)Lcom/winlator/inputcontrols/Binding;
-    .locals 1
+    .registers 2
     .param p0, "name"    # Ljava/lang/String;
 
     .line 10
@@ -2444,7 +2444,7 @@
 .end method
 
 .method public static values()[Lcom/winlator/inputcontrols/Binding;
-    .locals 1
+    .registers 1
 
     .line 10
     sget-object v0, Lcom/winlator/inputcontrols/Binding;->$VALUES:[Lcom/winlator/inputcontrols/Binding;
@@ -2461,7 +2461,7 @@
 
 # virtual methods
 .method public getPointerButton()Lcom/winlator/xserver/Pointer$Button;
-    .locals 2
+    .registers 3
 
     .line 98
     sget-object v0, Lcom/winlator/inputcontrols/Binding$1;->$SwitchMap$com$winlator$inputcontrols$Binding:[I
@@ -2472,7 +2472,7 @@
 
     aget v0, v0, v1
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_1c
 
     .line 110
     const/4 v0, 0x0
@@ -2480,47 +2480,47 @@
     return-object v0
 
     .line 108
-    :pswitch_0
+    :pswitch_d
     sget-object v0, Lcom/winlator/xserver/Pointer$Button;->BUTTON_SCROLL_DOWN:Lcom/winlator/xserver/Pointer$Button;
 
     return-object v0
 
     .line 106
-    :pswitch_1
+    :pswitch_10
     sget-object v0, Lcom/winlator/xserver/Pointer$Button;->BUTTON_SCROLL_UP:Lcom/winlator/xserver/Pointer$Button;
 
     return-object v0
 
     .line 104
-    :pswitch_2
+    :pswitch_13
     sget-object v0, Lcom/winlator/xserver/Pointer$Button;->BUTTON_RIGHT:Lcom/winlator/xserver/Pointer$Button;
 
     return-object v0
 
     .line 102
-    :pswitch_3
+    :pswitch_16
     sget-object v0, Lcom/winlator/xserver/Pointer$Button;->BUTTON_MIDDLE:Lcom/winlator/xserver/Pointer$Button;
 
     return-object v0
 
     .line 100
-    :pswitch_4
+    :pswitch_19
     sget-object v0, Lcom/winlator/xserver/Pointer$Button;->BUTTON_LEFT:Lcom/winlator/xserver/Pointer$Button;
 
     return-object v0
 
-    :pswitch_data_0
+    :pswitch_data_1c
     .packed-switch 0x13
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_19
+        :pswitch_16
+        :pswitch_13
+        :pswitch_10
+        :pswitch_d
     .end packed-switch
 .end method
 
 .method public isGamepad()Z
-    .locals 2
+    .registers 3
 
     .line 123
     invoke-virtual {p0}, Ljava/lang/Enum;->name()Ljava/lang/String;
@@ -2537,7 +2537,7 @@
 .end method
 
 .method public isKeyboard()Z
-    .locals 2
+    .registers 3
 
     .line 119
     invoke-virtual {p0}, Ljava/lang/Enum;->name()Ljava/lang/String;
@@ -2550,29 +2550,29 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_10
 
     sget-object v0, Lcom/winlator/inputcontrols/Binding;->NONE:Lcom/winlator/inputcontrols/Binding;
 
-    if-ne p0, v0, :cond_1
+    if-ne p0, v0, :cond_11
 
-    :cond_0
-    goto :goto_0
+    :cond_10
+    goto :goto_13
 
-    :cond_1
+    :cond_11
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_14
 
-    :goto_0
+    :goto_13
     const/4 v0, 0x1
 
-    :goto_1
+    :goto_14
     return v0
 .end method
 
 .method public isMouse()Z
-    .locals 2
+    .registers 3
 
     .line 115
     invoke-virtual {p0}, Ljava/lang/Enum;->name()Ljava/lang/String;
@@ -2589,42 +2589,42 @@
 .end method
 
 .method public isMouseMove()Z
-    .locals 1
+    .registers 2
 
     .line 127
     sget-object v0, Lcom/winlator/inputcontrols/Binding;->MOUSE_MOVE_UP:Lcom/winlator/inputcontrols/Binding;
 
-    if-eq p0, v0, :cond_0
+    if-eq p0, v0, :cond_10
 
     sget-object v0, Lcom/winlator/inputcontrols/Binding;->MOUSE_MOVE_RIGHT:Lcom/winlator/inputcontrols/Binding;
 
-    if-eq p0, v0, :cond_0
+    if-eq p0, v0, :cond_10
 
     sget-object v0, Lcom/winlator/inputcontrols/Binding;->MOUSE_MOVE_DOWN:Lcom/winlator/inputcontrols/Binding;
 
-    if-eq p0, v0, :cond_0
+    if-eq p0, v0, :cond_10
 
     sget-object v0, Lcom/winlator/inputcontrols/Binding;->MOUSE_MOVE_LEFT:Lcom/winlator/inputcontrols/Binding;
 
-    if-ne p0, v0, :cond_1
+    if-ne p0, v0, :cond_11
 
-    :cond_0
-    goto :goto_0
+    :cond_10
+    goto :goto_13
 
-    :cond_1
+    :cond_11
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_14
 
-    :goto_0
+    :goto_13
     const/4 v0, 0x1
 
-    :goto_1
+    :goto_14
     return v0
 .end method
 
 .method public toString()Ljava/lang/String;
-    .locals 3
+    .registers 4
 
     .line 42
     sget-object v0, Lcom/winlator/inputcontrols/Binding$1;->$SwitchMap$com$winlator$inputcontrols$Binding:[I
@@ -2635,7 +2635,7 @@
 
     aget v0, v0, v1
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_5e
 
     .line 80
     invoke-super {p0}, Ljava/lang/Enum;->toString()Ljava/lang/String;
@@ -2669,132 +2669,132 @@
     return-object v0
 
     .line 78
-    :pswitch_0
+    :pswitch_28
     const-string v0, "VOL -"
 
     return-object v0
 
     .line 76
-    :pswitch_1
+    :pswitch_2b
     const-string v0, "VOL +"
 
     return-object v0
 
     .line 74
-    :pswitch_2
+    :pswitch_2e
     const-string v0, "+"
 
     return-object v0
 
     .line 72
-    :pswitch_3
+    :pswitch_31
     const-string v0, "-"
 
     return-object v0
 
     .line 70
-    :pswitch_4
+    :pswitch_34
     const-string v0, "\'"
 
     return-object v0
 
     .line 68
-    :pswitch_5
+    :pswitch_37
     const-string v0, "."
 
     return-object v0
 
     .line 66
-    :pswitch_6
+    :pswitch_3a
     const-string v0, ","
 
     return-object v0
 
     .line 64
-    :pswitch_7
+    :pswitch_3d
     const-string v0, ";"
 
     return-object v0
 
     .line 62
-    :pswitch_8
+    :pswitch_40
     const-string v0, "/"
 
     return-object v0
 
     .line 60
-    :pswitch_9
+    :pswitch_43
     const-string v0, "\\"
 
     return-object v0
 
     .line 58
-    :pswitch_a
+    :pswitch_46
     const-string v0, "]"
 
     return-object v0
 
     .line 56
-    :pswitch_b
+    :pswitch_49
     const-string v0, "["
 
     return-object v0
 
     .line 54
-    :pswitch_c
+    :pswitch_4c
     const-string v0, "R ALT"
 
     return-object v0
 
     .line 52
-    :pswitch_d
+    :pswitch_4f
     const-string v0, "L ALT"
 
     return-object v0
 
     .line 50
-    :pswitch_e
+    :pswitch_52
     const-string v0, "R CTRL"
 
     return-object v0
 
     .line 48
-    :pswitch_f
+    :pswitch_55
     const-string v0, "L CTRL"
 
     return-object v0
 
     .line 46
-    :pswitch_10
+    :pswitch_58
     const-string v0, "R SHIFT"
 
     return-object v0
 
     .line 44
-    :pswitch_11
+    :pswitch_5b
     const-string v0, "L SHIFT"
 
     return-object v0
 
-    :pswitch_data_0
+    :pswitch_data_5e
     .packed-switch 0x1
-        :pswitch_11
-        :pswitch_10
-        :pswitch_f
-        :pswitch_e
-        :pswitch_d
-        :pswitch_c
-        :pswitch_b
-        :pswitch_a
-        :pswitch_9
-        :pswitch_8
-        :pswitch_7
-        :pswitch_6
-        :pswitch_5
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_5b
+        :pswitch_58
+        :pswitch_55
+        :pswitch_52
+        :pswitch_4f
+        :pswitch_4c
+        :pswitch_49
+        :pswitch_46
+        :pswitch_43
+        :pswitch_40
+        :pswitch_3d
+        :pswitch_3a
+        :pswitch_37
+        :pswitch_34
+        :pswitch_31
+        :pswitch_2e
+        :pswitch_2b
+        :pswitch_28
     .end packed-switch
 .end method

@@ -12,7 +12,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/XServerDisplayActivity;)V
-    .locals 0
+    .registers 2
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -24,15 +24,15 @@
 
 # virtual methods
 .method public run()V
-    .locals 1
+    .registers 2
 
     iget-object v0, p0, Lcom/wuyou/WlKeyboardPrompt$$ShowKb;->activity:Lcom/winlator/XServerDisplayActivity;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_5
 
     return-void
 
-    :cond_0
+    :cond_5
     invoke-virtual {v0}, Lcom/winlator/XServerDisplayActivity;->wlShowKeyboard()V
 
     return-void

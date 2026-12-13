@@ -9,7 +9,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 4
     const/4 v0, 0x0
@@ -20,7 +20,7 @@
 .end method
 
 .method public static generate()I
-    .locals 1
+    .registers 1
 
     .line 7
     sget v0, Lcom/winlator/xserver/IDGenerator;->id:I

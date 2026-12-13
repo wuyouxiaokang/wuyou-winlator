@@ -9,7 +9,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 8
     invoke-direct {p0}, Lcom/winlator/xserver/XResourceManager;-><init>()V
@@ -27,7 +27,7 @@
 
 # virtual methods
 .method public createGraphicsContext(ILcom/winlator/xserver/Drawable;)Lcom/winlator/xserver/GraphicsContext;
-    .locals 2
+    .registers 5
     .param p1, "id"    # I
     .param p2, "drawable"    # Lcom/winlator/xserver/Drawable;
 
@@ -38,14 +38,14 @@
 
     move-result v0
 
-    if-ltz v0, :cond_0
+    if-ltz v0, :cond_a
 
     const/4 v0, 0x0
 
     return-object v0
 
     .line 17
-    :cond_0
+    :cond_a
     new-instance v0, Lcom/winlator/xserver/GraphicsContext;
 
     invoke-direct {v0, p1, p2}, Lcom/winlator/xserver/GraphicsContext;-><init>(ILcom/winlator/xserver/Drawable;)V
@@ -64,7 +64,7 @@
 .end method
 
 .method public freeGraphicsContext(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 24
@@ -88,7 +88,7 @@
 .end method
 
 .method public getGraphicsContext(I)Lcom/winlator/xserver/GraphicsContext;
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 12
@@ -104,7 +104,7 @@
 .end method
 
 .method public updateGraphicsContext(Lcom/winlator/xserver/GraphicsContext;Lcom/winlator/core/Bitmask;Lcom/winlator/xconnector/XInputStream;)V
-    .locals 4
+    .registers 8
     .param p1, "graphicsContext"    # Lcom/winlator/xserver/GraphicsContext;
     .param p2, "valueMask"    # Lcom/winlator/core/Bitmask;
     .param p3, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
@@ -114,12 +114,12 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_4
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_5a
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -133,12 +133,12 @@
 
     .line 30
     .local v1, "index":I
-    sparse-switch v1, :sswitch_data_0
+    sparse-switch v1, :sswitch_data_5c
 
-    goto :goto_1
+    goto :goto_59
 
     .line 47
-    :sswitch_0
+    :sswitch_18
     invoke-static {}, Lcom/winlator/xserver/GraphicsContext$SubwindowMode;->values()[Lcom/winlator/xserver/GraphicsContext$SubwindowMode;
 
     move-result-object v2
@@ -152,18 +152,18 @@
     invoke-virtual {p1, v2}, Lcom/winlator/xserver/GraphicsContext;->setSubwindowMode(Lcom/winlator/xserver/GraphicsContext$SubwindowMode;)V
 
     .line 48
-    goto :goto_1
+    goto :goto_59
 
     .line 66
-    :sswitch_1
+    :sswitch_26
     const/4 v2, 0x4
 
     invoke-virtual {p3, v2}, Lcom/winlator/xconnector/XInputStream;->skip(I)V
 
-    goto :goto_1
+    goto :goto_59
 
     .line 44
-    :sswitch_2
+    :sswitch_2b
     invoke-virtual {p3}, Lcom/winlator/xconnector/XInputStream;->readInt()I
 
     move-result v2
@@ -171,10 +171,10 @@
     invoke-virtual {p1, v2}, Lcom/winlator/xserver/GraphicsContext;->setLineWidth(I)V
 
     .line 45
-    goto :goto_1
+    goto :goto_59
 
     .line 41
-    :sswitch_3
+    :sswitch_33
     invoke-virtual {p3}, Lcom/winlator/xconnector/XInputStream;->readInt()I
 
     move-result v2
@@ -182,10 +182,10 @@
     invoke-virtual {p1, v2}, Lcom/winlator/xserver/GraphicsContext;->setBackground(I)V
 
     .line 42
-    goto :goto_1
+    goto :goto_59
 
     .line 38
-    :sswitch_4
+    :sswitch_3b
     invoke-virtual {p3}, Lcom/winlator/xconnector/XInputStream;->readInt()I
 
     move-result v2
@@ -193,10 +193,10 @@
     invoke-virtual {p1, v2}, Lcom/winlator/xserver/GraphicsContext;->setForeground(I)V
 
     .line 39
-    goto :goto_1
+    goto :goto_59
 
     .line 35
-    :sswitch_5
+    :sswitch_43
     invoke-virtual {p3}, Lcom/winlator/xconnector/XInputStream;->readInt()I
 
     move-result v2
@@ -204,10 +204,10 @@
     invoke-virtual {p1, v2}, Lcom/winlator/xserver/GraphicsContext;->setPlaneMask(I)V
 
     .line 36
-    goto :goto_1
+    goto :goto_59
 
     .line 32
-    :sswitch_6
+    :sswitch_4b
     invoke-static {}, Lcom/winlator/xserver/GraphicsContext$Function;->values()[Lcom/winlator/xserver/GraphicsContext$Function;
 
     move-result-object v2
@@ -225,39 +225,39 @@
 
     .line 69
     .end local v1    # "index":I
-    :goto_1
-    goto :goto_0
+    :goto_59
+    goto :goto_4
 
     .line 70
-    :cond_0
+    :cond_5a
     return-void
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_5c
     .sparse-switch
-        0x1 -> :sswitch_6
-        0x2 -> :sswitch_5
-        0x4 -> :sswitch_4
-        0x8 -> :sswitch_3
-        0x10 -> :sswitch_2
-        0x20 -> :sswitch_1
-        0x40 -> :sswitch_1
-        0x80 -> :sswitch_1
-        0x100 -> :sswitch_1
-        0x200 -> :sswitch_1
-        0x400 -> :sswitch_1
-        0x800 -> :sswitch_1
-        0x1000 -> :sswitch_1
-        0x2000 -> :sswitch_1
-        0x4000 -> :sswitch_1
-        0x8000 -> :sswitch_0
-        0x10000 -> :sswitch_1
-        0x20000 -> :sswitch_1
-        0x40000 -> :sswitch_1
-        0x80000 -> :sswitch_1
-        0x100000 -> :sswitch_1
-        0x200000 -> :sswitch_1
-        0x400000 -> :sswitch_1
+        0x1 -> :sswitch_4b
+        0x2 -> :sswitch_43
+        0x4 -> :sswitch_3b
+        0x8 -> :sswitch_33
+        0x10 -> :sswitch_2b
+        0x20 -> :sswitch_26
+        0x40 -> :sswitch_26
+        0x80 -> :sswitch_26
+        0x100 -> :sswitch_26
+        0x200 -> :sswitch_26
+        0x400 -> :sswitch_26
+        0x800 -> :sswitch_26
+        0x1000 -> :sswitch_26
+        0x2000 -> :sswitch_26
+        0x4000 -> :sswitch_26
+        0x8000 -> :sswitch_18
+        0x10000 -> :sswitch_26
+        0x20000 -> :sswitch_26
+        0x40000 -> :sswitch_26
+        0x80000 -> :sswitch_26
+        0x100000 -> :sswitch_26
+        0x200000 -> :sswitch_26
+        0x400000 -> :sswitch_26
     .end sparse-switch
 .end method

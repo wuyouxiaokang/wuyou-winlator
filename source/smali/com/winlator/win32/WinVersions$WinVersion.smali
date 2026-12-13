@@ -32,7 +32,7 @@
 
 # direct methods
 .method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;)V
-    .locals 1
+    .registers 9
     .param p1, "version"    # Ljava/lang/String;
     .param p2, "description"    # Ljava/lang/String;
     .param p3, "currentVersion"    # Ljava/lang/String;
@@ -76,7 +76,7 @@
 
 # virtual methods
 .method public toString()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 40
     iget-object v0, p0, Lcom/winlator/win32/WinVersions$WinVersion;->description:Ljava/lang/String;

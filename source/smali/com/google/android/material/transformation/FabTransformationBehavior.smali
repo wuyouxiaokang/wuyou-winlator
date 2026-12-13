@@ -30,7 +30,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .registers 2
 
     .line 89
     invoke-direct {p0}, Lcom/google/android/material/transformation/ExpandableTransformationBehavior;-><init>()V
@@ -68,7 +68,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -108,7 +108,7 @@
 .end method
 
 .method private calculateChildContentContainer(Landroid/view/View;)Landroid/view/ViewGroup;
-    .locals 2
+    .registers 4
     .param p1, "view"    # Landroid/view/View;
 
     .line 710
@@ -120,7 +120,7 @@
 
     .line 711
     .local v0, "childContentContainer":Landroid/view/View;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_d
 
     .line 712
     invoke-direct {p0, v0}, Lcom/google/android/material/transformation/FabTransformationBehavior;->toViewGroupOrNull(Landroid/view/View;)Landroid/view/ViewGroup;
@@ -130,7 +130,7 @@
     return-object v1
 
     .line 716
-    :cond_0
+    :cond_d
     nop
 
     .line 722
@@ -142,7 +142,7 @@
 .end method
 
 .method private calculateChildVisibleBoundsAtEndOfExpansion(Landroid/view/View;Lcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;Lcom/google/android/material/animation/MotionTiming;Lcom/google/android/material/animation/MotionTiming;FFFFLandroid/graphics/RectF;)V
-    .locals 5
+    .registers 15
     .param p1, "child"    # Landroid/view/View;
     .param p2, "spec"    # Lcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;
     .param p3, "translationXTiming"    # Lcom/google/android/material/animation/MotionTiming;
@@ -206,7 +206,7 @@
 .end method
 
 .method private calculateDependencyWindowBounds(Landroid/view/View;Landroid/graphics/RectF;)V
-    .locals 2
+    .registers 5
     .param p1, "view"    # Landroid/view/View;
     .param p2, "rect"    # Landroid/graphics/RectF;
 
@@ -225,7 +225,7 @@
 .end method
 
 .method private calculateMotionTiming(FFZLcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;)Landroid/util/Pair;
-    .locals 3
+    .registers 8
     .param p1, "translationX"    # F
     .param p2, "translationY"    # F
     .param p3, "expanded"    # Z
@@ -236,32 +236,32 @@
 
     cmpl-float v1, p1, v0
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_9
 
     cmpl-float v1, p2, v0
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_a
 
-    :cond_0
-    goto :goto_0
+    :cond_9
+    goto :goto_38
 
     .line 546
-    :cond_1
-    if-eqz p3, :cond_2
+    :cond_a
+    if-eqz p3, :cond_10
 
     cmpg-float v1, p2, v0
 
-    if-ltz v1, :cond_3
+    if-ltz v1, :cond_16
 
-    :cond_2
-    if-nez p3, :cond_4
+    :cond_10
+    if-nez p3, :cond_27
 
     cmpl-float v0, p2, v0
 
-    if-lez v0, :cond_4
+    if-lez v0, :cond_27
 
     .line 548
-    :cond_3
+    :cond_16
     iget-object v0, p4, Lcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;->timings:Lcom/google/android/material/animation/MotionSpec;
 
     const-string v1, "translationXCurveUpwards"
@@ -281,12 +281,12 @@
     move-result-object v1
 
     .local v1, "translationYTiming":Lcom/google/android/material/animation/MotionTiming;
-    goto :goto_1
+    goto :goto_48
 
     .line 552
     .end local v0    # "translationXTiming":Lcom/google/android/material/animation/MotionTiming;
     .end local v1    # "translationYTiming":Lcom/google/android/material/animation/MotionTiming;
-    :cond_4
+    :cond_27
     iget-object v0, p4, Lcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;->timings:Lcom/google/android/material/animation/MotionSpec;
 
     const-string v1, "translationXCurveDownwards"
@@ -306,12 +306,12 @@
     move-result-object v1
 
     .restart local v1    # "translationYTiming":Lcom/google/android/material/animation/MotionTiming;
-    goto :goto_1
+    goto :goto_48
 
     .line 544
     .end local v0    # "translationXTiming":Lcom/google/android/material/animation/MotionTiming;
     .end local v1    # "translationYTiming":Lcom/google/android/material/animation/MotionTiming;
-    :goto_0
+    :goto_38
     iget-object v0, p4, Lcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;->timings:Lcom/google/android/material/animation/MotionSpec;
 
     const-string v1, "translationXLinear"
@@ -332,7 +332,7 @@
 
     .line 556
     .restart local v1    # "translationYTiming":Lcom/google/android/material/animation/MotionTiming;
-    :goto_1
+    :goto_48
     new-instance v2, Landroid/util/Pair;
 
     invoke-direct {v2, v0, v1}, Landroid/util/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
@@ -341,7 +341,7 @@
 .end method
 
 .method private calculateTranslationX(Landroid/view/View;Landroid/view/View;Lcom/google/android/material/animation/Positioning;)F
-    .locals 5
+    .registers 9
     .param p1, "dependency"    # Landroid/view/View;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "positioning"    # Lcom/google/android/material/animation/Positioning;
@@ -369,13 +369,13 @@
 
     and-int/lit8 v3, v3, 0x7
 
-    packed-switch v3, :pswitch_data_0
+    packed-switch v3, :pswitch_data_30
 
-    :pswitch_0
-    goto :goto_0
+    :pswitch_12
+    goto :goto_2c
 
     .line 576
-    :pswitch_1
+    :pswitch_13
     iget v3, v1, Landroid/graphics/RectF;->right:F
 
     iget v4, v0, Landroid/graphics/RectF;->right:F
@@ -383,10 +383,10 @@
     sub-float v2, v3, v4
 
     .line 577
-    goto :goto_0
+    goto :goto_2c
 
     .line 570
-    :pswitch_2
+    :pswitch_1a
     iget v3, v1, Landroid/graphics/RectF;->left:F
 
     iget v4, v0, Landroid/graphics/RectF;->left:F
@@ -394,10 +394,10 @@
     sub-float v2, v3, v4
 
     .line 571
-    goto :goto_0
+    goto :goto_2c
 
     .line 573
-    :pswitch_3
+    :pswitch_21
     invoke-virtual {v1}, Landroid/graphics/RectF;->centerX()F
 
     move-result v3
@@ -412,7 +412,7 @@
     nop
 
     .line 581
-    :goto_0
+    :goto_2c
     iget v3, p3, Lcom/google/android/material/animation/Positioning;->xAdjustment:F
 
     add-float/2addr v2, v3
@@ -420,18 +420,18 @@
     .line 582
     return v2
 
-    :pswitch_data_0
+    :pswitch_data_30
     .packed-switch 0x1
-        :pswitch_3
-        :pswitch_0
-        :pswitch_2
-        :pswitch_0
-        :pswitch_1
+        :pswitch_21
+        :pswitch_12
+        :pswitch_1a
+        :pswitch_12
+        :pswitch_13
     .end packed-switch
 .end method
 
 .method private calculateTranslationY(Landroid/view/View;Landroid/view/View;Lcom/google/android/material/animation/Positioning;)F
-    .locals 5
+    .registers 9
     .param p1, "dependency"    # Landroid/view/View;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "positioning"    # Lcom/google/android/material/animation/Positioning;
@@ -459,12 +459,12 @@
 
     and-int/lit8 v3, v3, 0x70
 
-    sparse-switch v3, :sswitch_data_0
+    sparse-switch v3, :sswitch_data_30
 
-    goto :goto_0
+    goto :goto_2c
 
     .line 602
-    :sswitch_0
+    :sswitch_13
     iget v3, v1, Landroid/graphics/RectF;->bottom:F
 
     iget v4, v0, Landroid/graphics/RectF;->bottom:F
@@ -472,10 +472,10 @@
     sub-float v2, v3, v4
 
     .line 603
-    goto :goto_0
+    goto :goto_2c
 
     .line 596
-    :sswitch_1
+    :sswitch_1a
     iget v3, v1, Landroid/graphics/RectF;->top:F
 
     iget v4, v0, Landroid/graphics/RectF;->top:F
@@ -483,10 +483,10 @@
     sub-float v2, v3, v4
 
     .line 597
-    goto :goto_0
+    goto :goto_2c
 
     .line 599
-    :sswitch_2
+    :sswitch_21
     invoke-virtual {v1}, Landroid/graphics/RectF;->centerY()F
 
     move-result v3
@@ -501,7 +501,7 @@
     nop
 
     .line 607
-    :goto_0
+    :goto_2c
     iget v3, p3, Lcom/google/android/material/animation/Positioning;->yAdjustment:F
 
     add-float/2addr v2, v3
@@ -509,16 +509,16 @@
     .line 608
     return v2
 
-    :sswitch_data_0
+    :sswitch_data_30
     .sparse-switch
-        0x10 -> :sswitch_2
-        0x30 -> :sswitch_1
-        0x50 -> :sswitch_0
+        0x10 -> :sswitch_21
+        0x30 -> :sswitch_1a
+        0x50 -> :sswitch_13
     .end sparse-switch
 .end method
 
 .method private calculateValueOfAnimationAtEndOfExpansion(Lcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;Lcom/google/android/material/animation/MotionTiming;FF)F
-    .locals 9
+    .registers 14
     .param p1, "spec"    # Lcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;
     .param p2, "timing"    # Lcom/google/android/material/animation/MotionTiming;
     .param p3, "from"    # F
@@ -591,7 +591,7 @@
 .end method
 
 .method private calculateWindowBounds(Landroid/view/View;Landroid/graphics/RectF;)V
-    .locals 4
+    .registers 7
     .param p1, "view"    # Landroid/view/View;
     .param p2, "rect"    # Landroid/graphics/RectF;
 
@@ -666,7 +666,7 @@
 .end method
 
 .method private createChildrenFadeAnimation(Landroid/view/View;Landroid/view/View;ZZLcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;Ljava/util/List;Ljava/util/List;)V
-    .locals 5
+    .registers 13
     .param p1, "unusedDependency"    # Landroid/view/View;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "expanded"    # Z
@@ -682,13 +682,13 @@
 
     instance-of v2, p2, Landroid/view/ViewGroup;
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_7
 
     .line 503
     return-void
 
     .line 505
-    :cond_0
+    :cond_7
     nop
 
     .line 511
@@ -698,19 +698,19 @@
 
     .line 512
     .local v2, "childContentContainer":Landroid/view/ViewGroup;
-    if-nez v2, :cond_1
+    if-nez v2, :cond_f
 
     .line 513
     return-void
 
     .line 518
-    :cond_1
+    :cond_f
     const/4 v3, 0x0
 
-    if-eqz p3, :cond_3
+    if-eqz p3, :cond_2a
 
     .line 519
-    if-nez p4, :cond_2
+    if-nez p4, :cond_1d
 
     .line 520
     sget-object v4, Lcom/google/android/material/animation/ChildrenAlphaProperty;->CHILDREN_ALPHA:Landroid/util/Property;
@@ -722,7 +722,7 @@
     invoke-virtual {v4, v2, v3}, Landroid/util/Property;->set(Ljava/lang/Object;Ljava/lang/Object;)V
 
     .line 522
-    :cond_2
+    :cond_1d
     sget-object v3, Lcom/google/android/material/animation/ChildrenAlphaProperty;->CHILDREN_ALPHA:Landroid/util/Property;
 
     new-array v1, v1, [F
@@ -737,11 +737,11 @@
     move-result-object v0
 
     .local v0, "animator":Landroid/animation/Animator;
-    goto :goto_0
+    goto :goto_34
 
     .line 525
     .end local v0    # "animator":Landroid/animation/Animator;
-    :cond_3
+    :cond_2a
     sget-object v4, Lcom/google/android/material/animation/ChildrenAlphaProperty;->CHILDREN_ALPHA:Landroid/util/Property;
 
     new-array v1, v1, [F
@@ -755,7 +755,7 @@
 
     .line 529
     .restart local v0    # "animator":Landroid/animation/Animator;
-    :goto_0
+    :goto_34
     iget-object v1, p5, Lcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;->timings:Lcom/google/android/material/animation/MotionSpec;
 
     const-string v3, "contentFade"
@@ -776,7 +776,7 @@
 .end method
 
 .method private createColorAnimation(Landroid/view/View;Landroid/view/View;ZZLcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;Ljava/util/List;Ljava/util/List;)V
-    .locals 0
+    .registers 8
     .param p1, "dependency"    # Landroid/view/View;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "expanded"    # Z
@@ -793,7 +793,7 @@
 .end method
 
 .method private createDependencyTranslationAnimation(Landroid/view/View;Landroid/view/View;ZLcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;Ljava/util/List;)V
-    .locals 10
+    .registers 16
     .param p1, "dependency"    # Landroid/view/View;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "expanded"    # Z
@@ -844,16 +844,16 @@
     .local v6, "translationYTiming":Lcom/google/android/material/animation/MotionTiming;
     sget-object v7, Landroid/view/View;->TRANSLATION_X:Landroid/util/Property;
 
-    if-eqz p3, :cond_0
+    if-eqz p3, :cond_21
 
     move v8, v2
 
-    goto :goto_0
+    goto :goto_23
 
-    :cond_0
+    :cond_21
     iget v8, p0, Lcom/google/android/material/transformation/FabTransformationBehavior;->dependencyOriginalTranslationX:F
 
-    :goto_0
+    :goto_23
     new-array v9, v1, [F
 
     aput v8, v9, v0
@@ -867,16 +867,16 @@
     .local v7, "translationXAnimator":Landroid/animation/ValueAnimator;
     sget-object v8, Landroid/view/View;->TRANSLATION_Y:Landroid/util/Property;
 
-    if-eqz p3, :cond_1
+    if-eqz p3, :cond_31
 
     move v9, v3
 
-    goto :goto_1
+    goto :goto_33
 
-    :cond_1
+    :cond_31
     iget v9, p0, Lcom/google/android/material/transformation/FabTransformationBehavior;->dependencyOriginalTranslationY:F
 
-    :goto_1
+    :goto_33
     new-array v1, v1, [F
 
     aput v9, v1, v0
@@ -904,7 +904,7 @@
 .end method
 
 .method private createElevationAnimation(Landroid/view/View;Landroid/view/View;ZZLcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;Ljava/util/List;Ljava/util/List;)V
-    .locals 5
+    .registers 13
     .param p1, "dependency"    # Landroid/view/View;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "expanded"    # Z
@@ -930,10 +930,10 @@
 
     .line 210
     .local v2, "translationZ":F
-    if-eqz p3, :cond_1
+    if-eqz p3, :cond_1f
 
     .line 211
-    if-nez p4, :cond_0
+    if-nez p4, :cond_13
 
     .line 212
     neg-float v3, v2
@@ -941,7 +941,7 @@
     invoke-virtual {p2, v3}, Landroid/view/View;->setTranslationZ(F)V
 
     .line 214
-    :cond_0
+    :cond_13
     sget-object v3, Landroid/view/View;->TRANSLATION_Z:Landroid/util/Property;
 
     new-array v1, v1, [F
@@ -955,11 +955,11 @@
     move-result-object v0
 
     .local v0, "animator":Landroid/animation/Animator;
-    goto :goto_0
+    goto :goto_2a
 
     .line 216
     .end local v0    # "animator":Landroid/animation/Animator;
-    :cond_1
+    :cond_1f
     sget-object v3, Landroid/view/View;->TRANSLATION_Z:Landroid/util/Property;
 
     neg-float v4, v2
@@ -974,7 +974,7 @@
 
     .line 219
     .restart local v0    # "animator":Landroid/animation/Animator;
-    :goto_0
+    :goto_2a
     iget-object v1, p5, Lcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;->timings:Lcom/google/android/material/animation/MotionSpec;
 
     const-string v3, "elevation"
@@ -995,7 +995,7 @@
 .end method
 
 .method private createExpansionAnimation(Landroid/view/View;Landroid/view/View;ZZLcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;FFLjava/util/List;Ljava/util/List;)V
-    .locals 0
+    .registers 10
     .param p1, "dependency"    # Landroid/view/View;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "expanded"    # Z
@@ -1014,7 +1014,7 @@
 .end method
 
 .method private createIconFadeAnimation(Landroid/view/View;Landroid/view/View;ZZLcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;Ljava/util/List;Ljava/util/List;)V
-    .locals 0
+    .registers 8
     .param p1, "dependency"    # Landroid/view/View;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "expanded"    # Z
@@ -1031,7 +1031,7 @@
 .end method
 
 .method private createTranslationAnimation(Landroid/view/View;Landroid/view/View;ZZLcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;Ljava/util/List;Ljava/util/List;Landroid/graphics/RectF;)V
-    .locals 25
+    .registers 34
     .param p1, "dependency"    # Landroid/view/View;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "expanded"    # Z
@@ -1099,10 +1099,10 @@
 
     .line 278
     .local v5, "translationYTiming":Lcom/google/android/material/animation/MotionTiming;
-    if-eqz v13, :cond_1
+    if-eqz v13, :cond_79
 
     .line 279
-    if-nez p4, :cond_0
+    if-nez p4, :cond_35
 
     .line 280
     neg-float v2, v9
@@ -1115,7 +1115,7 @@
     invoke-virtual {v12, v2}, Landroid/view/View;->setTranslationY(F)V
 
     .line 283
-    :cond_0
+    :cond_35
     sget-object v2, Landroid/view/View;->TRANSLATION_X:Landroid/util/Property;
 
     const/4 v3, 0x0
@@ -1202,7 +1202,7 @@
 
     move/from16 v3, v24
 
-    goto :goto_0
+    goto :goto_9e
 
     .line 297
     .end local v10    # "translationX":F
@@ -1217,7 +1217,7 @@
     .restart local v7    # "motionTiming":Landroid/util/Pair;, "Landroid/util/Pair<Lcom/google/android/material/animation/MotionTiming;Lcom/google/android/material/animation/MotionTiming;>;"
     .restart local v8    # "translationY":F
     .restart local v9    # "translationX":F
-    :cond_1
+    :cond_79
     move-object/from16 v22, v5
 
     move-object/from16 v23, v6
@@ -1276,7 +1276,7 @@
     .end local v16    # "translationXAnimator":Landroid/animation/ValueAnimator;
     .local v0, "translationXAnimator":Landroid/animation/ValueAnimator;
     .local v1, "translationYAnimator":Landroid/animation/ValueAnimator;
-    :goto_0
+    :goto_9e
     move-object/from16 v2, v23
 
     .end local v23    # "translationXTiming":Lcom/google/android/material/animation/MotionTiming;
@@ -1301,13 +1301,13 @@
 .end method
 
 .method private toViewGroupOrNull(Landroid/view/View;)Landroid/view/ViewGroup;
-    .locals 1
+    .registers 3
     .param p1, "view"    # Landroid/view/View;
 
     .line 727
     instance-of v0, p1, Landroid/view/ViewGroup;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_8
 
     .line 728
     move-object v0, p1
@@ -1317,7 +1317,7 @@
     return-object v0
 
     .line 730
-    :cond_0
+    :cond_8
     const/4 v0, 0x0
 
     return-object v0
@@ -1326,7 +1326,7 @@
 
 # virtual methods
 .method public layoutDependsOn(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;)Z
-    .locals 3
+    .registers 7
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "dependency"    # Landroid/view/View;
@@ -1338,14 +1338,14 @@
 
     const/16 v1, 0x8
 
-    if-eq v0, v1, :cond_3
+    if-eq v0, v1, :cond_1f
 
     .line 104
     instance-of v0, p3, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_1e
 
     .line 105
     move-object v0, p3
@@ -1359,27 +1359,27 @@
 
     .line 107
     .local v0, "expandedComponentIdHint":I
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1c
 
     invoke-virtual {p2}, Landroid/view/View;->getId()I
 
     move-result v2
 
-    if-ne v0, v2, :cond_1
+    if-ne v0, v2, :cond_1d
 
-    :cond_0
+    :cond_1c
     const/4 v1, 0x1
 
-    :cond_1
+    :cond_1d
     return v1
 
     .line 109
     .end local v0    # "expandedComponentIdHint":I
-    :cond_2
+    :cond_1e
     return v1
 
     .line 100
-    :cond_3
+    :cond_1f
     new-instance v0, Ljava/lang/IllegalStateException;
 
     const-string v1, "This behavior cannot be attached to a GONE view. Set the view to INVISIBLE instead."
@@ -1390,13 +1390,13 @@
 .end method
 
 .method public onAttachedToLayoutParams(Landroidx/coordinatorlayout/widget/CoordinatorLayout$LayoutParams;)V
-    .locals 1
+    .registers 3
     .param p1, "lp"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout$LayoutParams;
 
     .line 115
     iget v0, p1, Landroidx/coordinatorlayout/widget/CoordinatorLayout$LayoutParams;->dodgeInsetEdges:I
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_8
 
     .line 118
     const/16 v0, 0x50
@@ -1404,12 +1404,12 @@
     iput v0, p1, Landroidx/coordinatorlayout/widget/CoordinatorLayout$LayoutParams;->dodgeInsetEdges:I
 
     .line 120
-    :cond_0
+    :cond_8
     return-void
 .end method
 
 .method protected onCreateExpandedStateChangeAnimation(Landroid/view/View;Landroid/view/View;ZZ)Landroid/animation/AnimatorSet;
-    .locals 18
+    .registers 23
     .param p1, "dependency"    # Landroid/view/View;
     .param p2, "child"    # Landroid/view/View;
     .param p3, "expanded"    # Z
@@ -1430,7 +1430,7 @@
 
     .line 131
     .local v12, "spec":Lcom/google/android/material/transformation/FabTransformationBehavior$FabTransformationSpec;
-    if-eqz v11, :cond_0
+    if-eqz v11, :cond_1a
 
     .line 132
     invoke-virtual/range {p1 .. p1}, Landroid/view/View;->getTranslationX()F
@@ -1447,7 +1447,7 @@
     iput v0, v10, Lcom/google/android/material/transformation/FabTransformationBehavior;->dependencyOriginalTranslationY:F
 
     .line 136
-    :cond_0
+    :cond_1a
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
@@ -1586,8 +1586,8 @@
     move-result v4
 
     .local v4, "count":I
-    :goto_0
-    if-ge v1, v4, :cond_1
+    :goto_87
+    if-ge v1, v4, :cond_95
 
     .line 191
     invoke-interface {v14, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -1601,9 +1601,9 @@
     .line 190
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_87
 
-    :cond_1
+    :cond_95
     nop
 
     .line 193

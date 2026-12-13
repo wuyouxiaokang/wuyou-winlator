@@ -17,7 +17,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$fxcRMdFpDI_pe4kGxJ9o-AR7vug(Lcom/winlator/contentdialog/CreateFolderDialog;Landroid/widget/EditText;Ljava/util/ArrayList;Landroid/widget/Spinner;)V
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/contentdialog/CreateFolderDialog;->lambda$new$0(Landroid/widget/EditText;Ljava/util/ArrayList;Landroid/widget/Spinner;)V
@@ -26,7 +26,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/container/ContainerManager;)V
-    .locals 8
+    .registers 10
     .param p1, "manager"    # Lcom/winlator/container/ContainerManager;
 
     .line 22
@@ -90,12 +90,12 @@
 
     move-result-object v5
 
-    :goto_0
+    :goto_37
     invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v6
 
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_4b
 
     invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -110,11 +110,11 @@
 
     invoke-virtual {v4, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    goto :goto_0
+    goto :goto_37
 
     .line 33
     .end local v6    # "container":Lcom/winlator/container/Container;
-    :cond_0
+    :cond_4b
     new-instance v5, Landroid/widget/ArrayAdapter;
 
     const v6, 0x1090009
@@ -135,7 +135,7 @@
 .end method
 
 .method private synthetic lambda$new$0(Landroid/widget/EditText;Ljava/util/ArrayList;Landroid/widget/Spinner;)V
-    .locals 3
+    .registers 7
     .param p1, "etName"    # Landroid/widget/EditText;
     .param p2, "containers"    # Ljava/util/ArrayList;
     .param p3, "sContainer"    # Landroid/widget/Spinner;
@@ -169,27 +169,27 @@
     .local v1, "container":Lcom/winlator/container/Container;
     iget-object v2, p0, Lcom/winlator/contentdialog/CreateFolderDialog;->onCreateFolderListener:Lcom/winlator/contentdialog/CreateFolderDialog$OnCreateFolderListener;
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_25
 
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_25
 
     iget-object v2, p0, Lcom/winlator/contentdialog/CreateFolderDialog;->onCreateFolderListener:Lcom/winlator/contentdialog/CreateFolderDialog$OnCreateFolderListener;
 
     invoke-interface {v2, v1, v0}, Lcom/winlator/contentdialog/CreateFolderDialog$OnCreateFolderListener;->onCreateFolder(Lcom/winlator/container/Container;Ljava/lang/String;)V
 
     .line 40
-    :cond_0
+    :cond_25
     return-void
 .end method
 
 
 # virtual methods
 .method public setOnCreateFolderListener(Lcom/winlator/contentdialog/CreateFolderDialog$OnCreateFolderListener;)V
-    .locals 0
+    .registers 2
     .param p1, "onCreateFolderListener"    # Lcom/winlator/contentdialog/CreateFolderDialog$OnCreateFolderListener;
 
     .line 44

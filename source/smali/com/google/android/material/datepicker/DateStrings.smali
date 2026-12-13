@@ -5,7 +5,7 @@
 
 # direct methods
 .method static getMonthDayOfWeekDay(J)Ljava/lang/String;
-    .locals 1
+    .registers 3
     .param p0, "timeInMillis"    # J
 
     .line 85
@@ -21,7 +21,7 @@
 .end method
 
 .method static getMonthDayOfWeekDay(JLjava/util/Locale;)Ljava/lang/String;
-    .locals 2
+    .registers 5
     .param p0, "timeInMillis"    # J
     .param p2, "locale"    # Ljava/util/Locale;
 
@@ -45,7 +45,7 @@
 .end method
 
 .method static getYearMonth(Landroid/content/Context;J)Ljava/lang/String;
-    .locals 5
+    .registers 8
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "timeInMillis"    # J
 
@@ -76,7 +76,7 @@
 .end method
 
 .method static getYearMonthDayOfWeekDay(J)Ljava/lang/String;
-    .locals 1
+    .registers 3
     .param p0, "timeInMillis"    # J
 
     .line 96
@@ -92,7 +92,7 @@
 .end method
 
 .method static getYearMonthDayOfWeekDay(JLjava/util/Locale;)Ljava/lang/String;
-    .locals 2
+    .registers 5
     .param p0, "timeInMillis"    # J
     .param p2, "locale"    # Ljava/util/Locale;
 

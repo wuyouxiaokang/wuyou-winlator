@@ -17,7 +17,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/Drawable;IIZLcom/winlator/renderer/FullscreenTransformation;)V
-    .locals 1
+    .registers 7
     .param p1, "content"    # Lcom/winlator/xserver/Drawable;
     .param p2, "rootX"    # I
     .param p3, "rootY"    # I

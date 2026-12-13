@@ -31,7 +31,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$8wtHW09uRmCedj6xyBSpMZyTyZs(Lcom/winlator/winhandler/GamepadHandler;I)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/winhandler/GamepadHandler;->lambda$handleGetGamepadRequest$0(I)V
@@ -40,7 +40,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$bWmfYegZAJBOP9qVkLp3TCM0f_Y(Lcom/winlator/winhandler/GamepadHandler;Ljava/nio/ByteBuffer;BLcom/winlator/inputcontrols/GamepadState;I)V
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/winlator/winhandler/GamepadHandler;->lambda$sendGamepadState$1(Ljava/nio/ByteBuffer;BLcom/winlator/inputcontrols/GamepadState;I)V
@@ -49,7 +49,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/winhandler/WinHandler;)V
-    .locals 2
+    .registers 4
     .param p1, "winHandler"    # Lcom/winlator/winhandler/WinHandler;
 
     .line 67
@@ -96,7 +96,7 @@
 .end method
 
 .method private getConnectedControllerById(I)Lcom/winlator/inputcontrols/ExternalController;
-    .locals 4
+    .registers 6
     .param p1, "deviceId"    # I
 
     .line 265
@@ -105,19 +105,19 @@
     monitor-enter v0
 
     .line 266
-    :try_start_0
+    :try_start_3
     iget-object v1, p0, Lcom/winlator/winhandler/GamepadHandler;->connectedControllers:Ljava/util/ArrayList;
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
 
-    :goto_0
+    :goto_9
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_21
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -131,7 +131,7 @@
 
     move-result v3
 
-    if-ne v3, p1, :cond_0
+    if-ne v3, p1, :cond_1f
 
     monitor-exit v0
 
@@ -139,22 +139,22 @@
 
     .line 271
     .end local v2    # "controller":Lcom/winlator/inputcontrols/ExternalController;
-    :catchall_0
+    :catchall_1d
     move-exception v1
 
-    goto :goto_1
+    goto :goto_24
 
     .line 267
     .restart local v2    # "controller":Lcom/winlator/inputcontrols/ExternalController;
-    :cond_0
+    :cond_1f
     nop
 
     .line 268
     .end local v2    # "controller":Lcom/winlator/inputcontrols/ExternalController;
-    goto :goto_0
+    goto :goto_9
 
     .line 270
-    :cond_1
+    :cond_21
     monitor-exit v0
 
     const/4 v0, 0x0
@@ -162,16 +162,16 @@
     return-object v0
 
     .line 271
-    :goto_1
+    :goto_24
     monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_25
+    .catchall {:try_start_3 .. :try_end_25} :catchall_1d
 
     throw v1
 .end method
 
 .method private isAnyGamepadConnected()Z
-    .locals 5
+    .registers 6
 
     .line 132
     iget-object v0, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadSlots:[Lcom/winlator/inputcontrols/GamepadSlot;
@@ -182,31 +182,31 @@
 
     move v3, v2
 
-    :goto_0
-    if-ge v3, v1, :cond_1
+    :goto_5
+    if-ge v3, v1, :cond_10
 
     aget-object v4, v0, v3
 
     .local v4, "gamepadSlot":Lcom/winlator/inputcontrols/GamepadSlot;
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_d
 
     const/4 v0, 0x1
 
     return v0
 
     .end local v4    # "gamepadSlot":Lcom/winlator/inputcontrols/GamepadSlot;
-    :cond_0
+    :cond_d
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_5
 
     .line 133
-    :cond_1
+    :cond_10
     return v2
 .end method
 
 .method private synthetic lambda$handleGetGamepadRequest$0(I)V
-    .locals 10
+    .registers 12
     .param p1, "port"    # I
 
     .line 146
@@ -236,7 +236,7 @@
 
     const/4 v4, 0x1
 
-    if-ne v3, v4, :cond_0
+    if-ne v3, v4, :cond_17
 
     .line 154
     const/16 v1, 0xa
@@ -244,13 +244,13 @@
     .line 155
     const/4 v2, 0x1
 
-    goto :goto_0
+    goto :goto_1e
 
     .line 157
-    :cond_0
+    :cond_17
     iget-byte v3, p0, Lcom/winlator/winhandler/GamepadHandler;->dinputMapperType:B
 
-    if-nez v3, :cond_1
+    if-nez v3, :cond_1e
 
     .line 158
     const/16 v1, 0xc
@@ -259,15 +259,15 @@
     const/4 v2, 0x0
 
     .line 162
-    :cond_1
-    :goto_0
+    :cond_1e
+    :goto_1e
     const/4 v3, 0x0
 
     .local v3, "i":B
-    :goto_1
+    :goto_1f
     const/4 v5, 0x4
 
-    if-ge v3, v5, :cond_5
+    if-ge v3, v5, :cond_ae
 
     .line 163
     mul-int/lit8 v5, v3, 0x3c
@@ -283,7 +283,7 @@
 
     const/4 v6, 0x0
 
-    if-eqz v5, :cond_4
+    if-eqz v5, :cond_94
 
     .line 165
     invoke-virtual {v0, v4}, Ljava/nio/ByteBuffer;->put(B)Ljava/nio/ByteBuffer;
@@ -301,7 +301,7 @@
     .line 168
     iget-object v5, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadPlayerConfigs:[Lcom/winlator/winhandler/GamepadPlayerConfig;
 
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_48
 
     iget-object v5, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadPlayerConfigs:[Lcom/winlator/winhandler/GamepadPlayerConfig;
 
@@ -309,16 +309,16 @@
 
     iget-boolean v5, v5, Lcom/winlator/winhandler/GamepadPlayerConfig;->vibration:Z
 
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_48
 
     move v5, v4
 
-    goto :goto_2
+    goto :goto_49
 
-    :cond_2
+    :cond_48
     move v5, v6
 
-    :goto_2
+    :goto_49
     int-to-byte v5, v5
 
     invoke-virtual {v0, v5}, Ljava/nio/ByteBuffer;->put(B)Ljava/nio/ByteBuffer;
@@ -330,7 +330,7 @@
 
     const/4 v7, 0x2
 
-    if-ne v5, v7, :cond_3
+    if-ne v5, v7, :cond_62
 
     .line 171
     iget-object v5, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadModelIds:[S
@@ -346,10 +346,10 @@
 
     invoke-virtual {v0, v5}, Ljava/nio/ByteBuffer;->putShort(S)Ljava/nio/ByteBuffer;
 
-    goto :goto_3
+    goto :goto_78
 
     .line 175
-    :cond_3
+    :cond_62
     iget-object v5, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadSlots:[Lcom/winlator/inputcontrols/GamepadSlot;
 
     aget-object v5, v5, v3
@@ -372,7 +372,7 @@
     invoke-virtual {v0, v5}, Ljava/nio/ByteBuffer;->putShort(S)Ljava/nio/ByteBuffer;
 
     .line 179
-    :goto_3
+    :goto_78
     iget-object v5, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadSlots:[Lcom/winlator/inputcontrols/GamepadSlot;
 
     aget-object v5, v5, v3
@@ -412,10 +412,10 @@
     .end local v5    # "name":Ljava/lang/String;
     .end local v7    # "bytes":[B
     .end local v8    # "nameLength":B
-    goto :goto_4
+    goto :goto_a9
 
     .line 186
-    :cond_4
+    :cond_94
     invoke-virtual {v0, v6}, Ljava/nio/ByteBuffer;->put(B)Ljava/nio/ByteBuffer;
 
     .line 187
@@ -437,14 +437,14 @@
     invoke-virtual {v0, v6}, Ljava/nio/ByteBuffer;->put(B)Ljava/nio/ByteBuffer;
 
     .line 162
-    :goto_4
+    :goto_a9
     add-int/lit8 v5, v3, 0x1
 
     int-to-byte v3, v5
 
-    goto/16 :goto_1
+    goto/16 :goto_1f
 
-    :cond_5
+    :cond_ae
     nop
 
     .line 196
@@ -458,7 +458,7 @@
 .end method
 
 .method private synthetic lambda$sendGamepadState$1(Ljava/nio/ByteBuffer;BLcom/winlator/inputcontrols/GamepadState;I)V
-    .locals 2
+    .registers 7
     .param p1, "buffer"    # Ljava/nio/ByteBuffer;
     .param p2, "slot"    # B
     .param p3, "state"    # Lcom/winlator/inputcontrols/GamepadState;
@@ -495,7 +495,7 @@
 .end method
 
 .method public static loadGamepadModels(Landroid/content/Context;)Ljava/util/ArrayList;
-    .locals 8
+    .registers 9
     .param p0, "context"    # Landroid/content/Context;
 
     .line 311
@@ -520,7 +520,7 @@
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 314
-    :try_start_0
+    :try_start_15
     new-instance v1, Lorg/json/JSONArray;
 
     const-string v2, "gamepad_models.json"
@@ -536,12 +536,12 @@
     const/4 v2, 0x0
 
     .local v2, "i":I
-    :goto_0
+    :goto_21
     invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
 
     move-result v3
 
-    if-ge v2, v3, :cond_0
+    if-ge v2, v3, :cond_57
 
     .line 317
     invoke-virtual {v1, v2}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
@@ -591,8 +591,8 @@
     invoke-direct {v6, v7, v4, v5}, Lcom/winlator/winhandler/GamepadHandler$GamepadModel;-><init>(Ljava/lang/String;SS)V
 
     invoke-virtual {v0, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_51
+    .catch Lorg/json/JSONException; {:try_start_15 .. :try_end_51} :catch_55
 
     .line 316
     nop
@@ -602,26 +602,26 @@
     .end local v5    # "productId":S
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_21
 
     .line 323
     .end local v1    # "jsonArray":Lorg/json/JSONArray;
     .end local v2    # "i":I
-    :catch_0
+    :catch_55
     move-exception v1
 
-    goto :goto_1
+    goto :goto_58
 
     .line 316
     .restart local v1    # "jsonArray":Lorg/json/JSONArray;
     .restart local v2    # "i":I
-    :cond_0
+    :cond_57
     nop
 
     .line 323
     .end local v1    # "jsonArray":Lorg/json/JSONArray;
     .end local v2    # "i":I
-    :goto_1
+    :goto_58
     nop
 
     .line 324
@@ -629,7 +629,7 @@
 .end method
 
 .method private updateGamepadSlots()V
-    .locals 13
+    .registers 14
 
     .line 72
     const/4 v0, 0x0
@@ -640,7 +640,7 @@
 
     const/4 v3, 0x4
 
-    if-nez v2, :cond_0
+    if-nez v2, :cond_3a
 
     .line 73
     iget-object v2, p0, Lcom/winlator/winhandler/GamepadHandler;->winHandler:Lcom/winlator/winhandler/WinHandler;
@@ -661,8 +661,8 @@
     const/4 v4, 0x0
 
     .local v4, "i":B
-    :goto_0
-    if-ge v4, v3, :cond_0
+    :goto_14
+    if-ge v4, v3, :cond_3a
 
     .line 76
     iget-object v5, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadPlayerConfigs:[Lcom/winlator/winhandler/GamepadPlayerConfig;
@@ -698,17 +698,17 @@
 
     int-to-byte v4, v5
 
-    goto :goto_0
+    goto :goto_14
 
     .line 80
     .end local v2    # "preferences":Landroid/content/SharedPreferences;
     .end local v4    # "i":B
-    :cond_0
+    :cond_3a
     iget-object v2, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadModelIds:[S
 
     const/4 v4, 0x0
 
-    if-nez v2, :cond_2
+    if-nez v2, :cond_78
 
     .line 81
     iget-object v2, p0, Lcom/winlator/winhandler/GamepadHandler;->winHandler:Lcom/winlator/winhandler/WinHandler;
@@ -729,7 +729,7 @@
 
     .line 83
     .local v5, "gamepadModel":Ljava/lang/String;
-    if-eqz v5, :cond_1
+    if-eqz v5, :cond_74
 
     .line 84
     nop
@@ -774,10 +774,10 @@
 
     iput-object v8, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadModelIds:[S
 
-    goto :goto_1
+    goto :goto_78
 
     .line 89
-    :cond_1
+    :cond_74
     new-array v6, v0, [S
 
     iput-object v6, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadModelIds:[S
@@ -785,8 +785,8 @@
     .line 92
     .end local v2    # "preferences":Landroid/content/SharedPreferences;
     .end local v5    # "gamepadModel":Ljava/lang/String;
-    :cond_2
-    :goto_1
+    :cond_78
+    :goto_78
     iget-object v2, p0, Lcom/winlator/winhandler/GamepadHandler;->winHandler:Lcom/winlator/winhandler/WinHandler;
 
     iget-object v2, v2, Lcom/winlator/winhandler/WinHandler;->activity:Lcom/winlator/XServerDisplayActivity;
@@ -801,29 +801,29 @@
 
     .line 93
     .local v2, "profile":Lcom/winlator/inputcontrols/ControlsProfile;
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_8e
 
     invoke-virtual {v2}, Lcom/winlator/inputcontrols/ControlsProfile;->isVirtualGamepad()Z
 
     move-result v5
 
-    if-eqz v5, :cond_3
+    if-eqz v5, :cond_8e
 
     move v5, v1
 
-    goto :goto_2
+    goto :goto_8f
 
-    :cond_3
+    :cond_8e
     move v5, v0
 
     .line 95
     .local v5, "useVirtualGamepad":Z
-    :goto_2
+    :goto_8f
     const/4 v6, 0x0
 
     .local v6, "i":B
-    :goto_3
-    if-ge v6, v3, :cond_4
+    :goto_90
+    if-ge v6, v3, :cond_9a
 
     iget-object v7, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadSlots:[Lcom/winlator/inputcontrols/GamepadSlot;
 
@@ -833,25 +833,25 @@
 
     int-to-byte v6, v7
 
-    goto :goto_3
+    goto :goto_90
 
     .line 97
     .end local v6    # "i":B
-    :cond_4
+    :cond_9a
     iget-object v6, p0, Lcom/winlator/winhandler/GamepadHandler;->connectedControllers:Ljava/util/ArrayList;
 
     monitor-enter v6
 
     .line 98
-    :try_start_0
+    :try_start_9d
     iget-object v7, p0, Lcom/winlator/winhandler/GamepadHandler;->connectedControllers:Ljava/util/ArrayList;
 
     invoke-static {v7}, Lcom/winlator/inputcontrols/ExternalController;->updateConnectedControllers(Ljava/util/ArrayList;)V
 
     .line 99
     monitor-exit v6
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_a3
+    .catchall {:try_start_9d .. :try_end_a3} :catchall_127
 
     .line 101
     const/4 v6, 0x1
@@ -861,8 +861,8 @@
     const/4 v7, 0x0
 
     .local v7, "i":B
-    :goto_4
-    if-ge v7, v3, :cond_a
+    :goto_a5
+    if-ge v7, v3, :cond_f7
 
     .line 103
     iget-object v8, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadPlayerConfigs:[Lcom/winlator/winhandler/GamepadPlayerConfig;
@@ -877,15 +877,15 @@
 
     move-result v9
 
-    if-eqz v9, :cond_5
+    if-eqz v9, :cond_b4
 
-    goto :goto_7
+    goto :goto_f3
 
     .line 105
-    :cond_5
+    :cond_b4
     iget-byte v9, v8, Lcom/winlator/winhandler/GamepadPlayerConfig;->mode:B
 
-    if-nez v9, :cond_8
+    if-nez v9, :cond_e0
 
     .line 106
     iget-object v9, p0, Lcom/winlator/winhandler/GamepadHandler;->connectedControllers:Ljava/util/ArrayList;
@@ -894,14 +894,14 @@
 
     move-result-object v9
 
-    :goto_5
+    :goto_be
     invoke-interface {v9}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v10
 
     nop
 
-    if-eqz v10, :cond_7
+    if-eqz v10, :cond_df
 
     invoke-interface {v9}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -921,7 +921,7 @@
 
     move-result v11
 
-    if-eqz v11, :cond_6
+    if-eqz v11, :cond_dd
 
     .line 108
     iget-object v9, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadSlots:[Lcom/winlator/inputcontrols/GamepadSlot;
@@ -932,23 +932,23 @@
     const/4 v6, 0x0
 
     .line 110
-    goto :goto_6
+    goto :goto_df
 
     .line 107
-    :cond_6
+    :cond_dd
     nop
 
     .line 112
     .end local v10    # "controller":Lcom/winlator/inputcontrols/ExternalController;
-    goto :goto_5
+    goto :goto_be
 
-    :cond_7
-    :goto_6
-    goto :goto_7
+    :cond_df
+    :goto_df
+    goto :goto_f3
 
     .line 114
-    :cond_8
-    if-eqz v5, :cond_9
+    :cond_e0
+    if-eqz v5, :cond_f3
 
     invoke-virtual {v2}, Lcom/winlator/inputcontrols/ControlsProfile;->getName()Ljava/lang/String;
 
@@ -960,7 +960,7 @@
 
     move-result v9
 
-    if-eqz v9, :cond_9
+    if-eqz v9, :cond_f3
 
     .line 115
     iget-object v9, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadSlots:[Lcom/winlator/inputcontrols/GamepadSlot;
@@ -972,30 +972,30 @@
 
     .line 102
     .end local v8    # "config":Lcom/winlator/winhandler/GamepadPlayerConfig;
-    :cond_9
-    :goto_7
+    :cond_f3
+    :goto_f3
     add-int/lit8 v8, v7, 0x1
 
     int-to-byte v7, v8
 
-    goto :goto_4
+    goto :goto_a5
 
-    :cond_a
+    :cond_f7
     nop
 
     .line 120
     .end local v7    # "i":B
-    if-eqz v6, :cond_e
+    if-eqz v6, :cond_126
 
     .line 121
-    if-eqz v5, :cond_b
+    if-eqz v5, :cond_100
 
     iget-object v7, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadSlots:[Lcom/winlator/inputcontrols/GamepadSlot;
 
     aput-object v2, v7, v0
 
     .line 122
-    :cond_b
+    :cond_100
     const/4 v0, 0x0
 
     .line 123
@@ -1003,20 +1003,20 @@
     const/4 v7, 0x0
 
     .restart local v7    # "i":B
-    :goto_8
-    if-ge v7, v3, :cond_e
+    :goto_102
+    if-ge v7, v3, :cond_126
 
     .line 124
     iget-object v8, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadSlots:[Lcom/winlator/inputcontrols/GamepadSlot;
 
     aget-object v8, v8, v7
 
-    if-eqz v8, :cond_c
+    if-eqz v8, :cond_10b
 
-    goto :goto_a
+    goto :goto_122
 
     .line 125
-    :cond_c
+    :cond_10b
     iget-object v8, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadSlots:[Lcom/winlator/inputcontrols/GamepadSlot;
 
     iget-object v9, p0, Lcom/winlator/winhandler/GamepadHandler;->connectedControllers:Ljava/util/ArrayList;
@@ -1025,7 +1025,7 @@
 
     move-result v9
 
-    if-ge v0, v9, :cond_d
+    if-ge v0, v9, :cond_11e
 
     iget-object v9, p0, Lcom/winlator/winhandler/GamepadHandler;->connectedControllers:Ljava/util/ArrayList;
 
@@ -1035,46 +1035,46 @@
 
     check-cast v9, Lcom/winlator/inputcontrols/GamepadSlot;
 
-    goto :goto_9
+    goto :goto_11f
 
-    :cond_d
+    :cond_11e
     move-object v9, v4
 
-    :goto_9
+    :goto_11f
     aput-object v9, v8, v7
 
     .line 126
     add-int/2addr v0, v1
 
     .line 123
-    :goto_a
+    :goto_122
     add-int/lit8 v8, v7, 0x1
 
     int-to-byte v7, v8
 
-    goto :goto_8
+    goto :goto_102
 
     .line 129
     .end local v0    # "index":I
     .end local v7    # "i":B
-    :cond_e
+    :cond_126
     return-void
 
     .line 99
     .end local v6    # "autoAssign":Z
-    :catchall_0
+    :catchall_127
     move-exception v0
 
-    :try_start_1
+    :try_start_128
     monitor-exit v6
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_129
+    .catchall {:try_start_128 .. :try_end_129} :catchall_127
 
     throw v0
 .end method
 
 .method private writeStateToBuffer(Ljava/nio/ByteBuffer;Lcom/winlator/inputcontrols/GamepadState;)V
-    .locals 4
+    .registers 7
     .param p1, "buffer"    # Ljava/nio/ByteBuffer;
     .param p2, "state"    # Lcom/winlator/inputcontrols/GamepadState;
 
@@ -1085,7 +1085,7 @@
 
     const v2, 0x46fffe00    # 32767.0f
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_45
 
     .line 202
     iget-short v0, p2, Lcom/winlator/inputcontrols/GamepadState;->buttons:S
@@ -1165,13 +1165,13 @@
 
     invoke-virtual {p1, v0}, Ljava/nio/ByteBuffer;->putShort(S)Ljava/nio/ByteBuffer;
 
-    goto :goto_0
+    goto :goto_88
 
     .line 211
-    :cond_0
+    :cond_45
     iget-byte v0, p0, Lcom/winlator/winhandler/GamepadHandler;->dinputMapperType:B
 
-    if-nez v0, :cond_3
+    if-nez v0, :cond_88
 
     .line 212
     iget-short v0, p2, Lcom/winlator/inputcontrols/GamepadState;->buttons:S
@@ -1184,26 +1184,26 @@
 
     cmpl-float v1, v1, v3
 
-    if-lez v1, :cond_1
+    if-lez v1, :cond_55
 
     or-int/lit16 v1, v0, 0x400
 
     int-to-short v0, v1
 
     .line 214
-    :cond_1
+    :cond_55
     iget v1, p2, Lcom/winlator/inputcontrols/GamepadState;->triggerR:F
 
     cmpl-float v1, v1, v3
 
-    if-lez v1, :cond_2
+    if-lez v1, :cond_5e
 
     or-int/lit16 v1, v0, 0x800
 
     int-to-short v0, v1
 
     .line 215
-    :cond_2
+    :cond_5e
     invoke-virtual {p1, v0}, Ljava/nio/ByteBuffer;->putShort(S)Ljava/nio/ByteBuffer;
 
     .line 216
@@ -1259,15 +1259,15 @@
 
     .line 222
     .end local v0    # "buttons":S
-    :cond_3
-    :goto_0
+    :cond_88
+    :goto_88
     return-void
 .end method
 
 
 # virtual methods
 .method public handleGetGamepadRequest(I)V
-    .locals 3
+    .registers 5
     .param p1, "port"    # I
 
     .line 137
@@ -1292,10 +1292,10 @@
 
     const/4 v2, -0x1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_20
 
     .line 141
-    if-ne v0, v2, :cond_1
+    if-ne v0, v2, :cond_27
 
     iget-object v1, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadClients:Ljava/util/List;
 
@@ -1305,19 +1305,19 @@
 
     invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    goto :goto_0
+    goto :goto_27
 
     .line 143
-    :cond_0
-    if-eq v0, v2, :cond_1
+    :cond_20
+    if-eq v0, v2, :cond_27
 
     iget-object v1, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadClients:Ljava/util/List;
 
     invoke-interface {v1, v0}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
     .line 145
-    :cond_1
-    :goto_0
+    :cond_27
+    :goto_27
     iget-object v1, p0, Lcom/winlator/winhandler/GamepadHandler;->winHandler:Lcom/winlator/winhandler/WinHandler;
 
     new-instance v2, Lcom/winlator/winhandler/GamepadHandler$$ExternalSyntheticLambda1;
@@ -1331,7 +1331,7 @@
 .end method
 
 .method public handleReleaseGamepadRequest(I)V
-    .locals 2
+    .registers 4
     .param p1, "port"    # I
 
     .line 245
@@ -1349,19 +1349,19 @@
     .local v0, "index":I
     const/4 v1, -0x1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_12
 
     iget-object v1, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadClients:Ljava/util/List;
 
     invoke-interface {v1, v0}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
     .line 247
-    :cond_0
+    :cond_12
     return-void
 .end method
 
 .method public handleSetGamepadStateRequest(I)V
-    .locals 7
+    .registers 9
     .param p1, "port"    # I
 
     .line 250
@@ -1377,17 +1377,17 @@
 
     .line 252
     .local v1, "slot":B
-    if-ltz v1, :cond_0
+    if-ltz v1, :cond_d
 
     const/4 v2, 0x4
 
-    if-lt v1, v2, :cond_1
+    if-lt v1, v2, :cond_e
 
-    :cond_0
-    goto :goto_0
+    :cond_d
+    goto :goto_29
 
     .line 253
-    :cond_1
+    :cond_e
     invoke-virtual {v0}, Ljava/nio/ByteBuffer;->getInt()I
 
     move-result v2
@@ -1412,12 +1412,12 @@
 
     .line 258
     .local v5, "gamepadSlot":Lcom/winlator/inputcontrols/GamepadSlot;
-    if-nez v5, :cond_2
+    if-nez v5, :cond_21
 
     return-void
 
     .line 260
-    :cond_2
+    :cond_21
     invoke-interface {v5}, Lcom/winlator/inputcontrols/GamepadSlot;->getGamepadVibration()Lcom/winlator/inputcontrols/GamepadVibration;
 
     move-result-object v6
@@ -1435,12 +1435,12 @@
     .end local v4    # "durationMs":I
     .end local v5    # "gamepadSlot":Lcom/winlator/inputcontrols/GamepadSlot;
     .end local v6    # "vibration":Lcom/winlator/inputcontrols/GamepadVibration;
-    :goto_0
+    :goto_29
     return-void
 .end method
 
 .method protected onGenericMotionEvent(Landroid/view/MotionEvent;)Z
-    .locals 2
+    .registers 4
     .param p1, "event"    # Landroid/view/MotionEvent;
 
     .line 275
@@ -1458,7 +1458,7 @@
 
     .line 277
     .local v1, "controller":Lcom/winlator/inputcontrols/ExternalController;
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_14
 
     .line 278
     invoke-virtual {v1, p1}, Lcom/winlator/inputcontrols/ExternalController;->updateStateFromMotionEvent(Landroid/view/MotionEvent;)Z
@@ -1466,17 +1466,17 @@
     move-result v0
 
     .line 279
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     invoke-virtual {p0, v1}, Lcom/winlator/winhandler/GamepadHandler;->sendGamepadState(Lcom/winlator/inputcontrols/GamepadSlot;)V
 
     .line 281
-    :cond_0
+    :cond_14
     return v0
 .end method
 
 .method protected onKeyEvent(Landroid/view/KeyEvent;)Z
-    .locals 4
+    .registers 6
     .param p1, "event"    # Landroid/view/KeyEvent;
 
     .line 285
@@ -1494,13 +1494,13 @@
 
     .line 287
     .local v1, "controller":Lcom/winlator/inputcontrols/ExternalController;
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_28
 
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getRepeatCount()I
 
     move-result v2
 
-    if-nez v2, :cond_2
+    if-nez v2, :cond_28
 
     .line 288
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I
@@ -1509,20 +1509,20 @@
 
     .line 290
     .local v2, "action":I
-    if-nez v2, :cond_0
+    if-nez v2, :cond_1c
 
     .line 291
     invoke-virtual {v1, p1}, Lcom/winlator/inputcontrols/ExternalController;->updateStateFromKeyEvent(Landroid/view/KeyEvent;)Z
 
     move-result v0
 
-    goto :goto_0
+    goto :goto_23
 
     .line 293
-    :cond_0
+    :cond_1c
     const/4 v3, 0x1
 
-    if-ne v2, v3, :cond_1
+    if-ne v2, v3, :cond_23
 
     .line 294
     invoke-virtual {v1, p1}, Lcom/winlator/inputcontrols/ExternalController;->updateStateFromKeyEvent(Landroid/view/KeyEvent;)Z
@@ -1530,20 +1530,20 @@
     move-result v0
 
     .line 297
-    :cond_1
-    :goto_0
-    if-eqz v0, :cond_2
+    :cond_23
+    :goto_23
+    if-eqz v0, :cond_28
 
     invoke-virtual {p0, v1}, Lcom/winlator/winhandler/GamepadHandler;->sendGamepadState(Lcom/winlator/inputcontrols/GamepadSlot;)V
 
     .line 299
     .end local v2    # "action":I
-    :cond_2
+    :cond_28
     return v0
 .end method
 
 .method public sendGamepadState(Lcom/winlator/inputcontrols/GamepadSlot;)V
-    .locals 13
+    .registers 15
     .param p1, "gamepadSlot"    # Lcom/winlator/inputcontrols/GamepadSlot;
 
     .line 225
@@ -1551,7 +1551,7 @@
 
     iget-boolean v0, v0, Lcom/winlator/winhandler/WinHandler;->initReceived:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_16
 
     iget-object v0, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadClients:Ljava/util/List;
 
@@ -1559,7 +1559,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_16
 
     iget-object v0, p0, Lcom/winlator/winhandler/GamepadHandler;->sendingState:Ljava/util/concurrent/atomic/AtomicBoolean;
 
@@ -1567,13 +1567,13 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_17
 
-    :cond_0
-    goto :goto_1
+    :cond_16
+    goto :goto_58
 
     .line 226
-    :cond_1
+    :cond_17
     iget-object v0, p0, Lcom/winlator/winhandler/GamepadHandler;->gamepadSlots:[Lcom/winlator/inputcontrols/GamepadSlot;
 
     invoke-static {v0, p1}, Lcom/winlator/core/ArrayUtils;->indexOf([Ljava/lang/Object;Ljava/lang/Object;)I
@@ -1586,12 +1586,12 @@
     .local v0, "slot":B
     const/4 v1, -0x1
 
-    if-ne v0, v1, :cond_2
+    if-ne v0, v1, :cond_22
 
     return-void
 
     .line 228
-    :cond_2
+    :cond_22
     invoke-interface {p1}, Lcom/winlator/inputcontrols/GamepadSlot;->getGamepadState()Lcom/winlator/inputcontrols/GamepadState;
 
     move-result-object v7
@@ -1617,12 +1617,12 @@
 
     move-result-object v9
 
-    :goto_0
+    :goto_36
     invoke-interface {v9}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_57
 
     invoke-interface {v9}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1658,22 +1658,22 @@
 
     .line 241
     .end local v10    # "port":I
-    goto :goto_0
+    goto :goto_36
 
     .line 242
-    :cond_3
+    :cond_57
     return-void
 
     .line 225
     .end local v0    # "slot":B
     .end local v7    # "state":Lcom/winlator/inputcontrols/GamepadState;
     .end local v8    # "buffer":Ljava/nio/ByteBuffer;
-    :goto_1
+    :goto_58
     return-void
 .end method
 
 .method public setDInputMapperType(B)V
-    .locals 0
+    .registers 2
     .param p1, "dinputMapperType"    # B
 
     .line 307

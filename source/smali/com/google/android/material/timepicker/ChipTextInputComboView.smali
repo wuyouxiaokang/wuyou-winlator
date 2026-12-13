@@ -28,7 +28,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -42,7 +42,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 4
+    .registers 8
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -146,7 +146,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/google/android/material/timepicker/ChipTextInputComboView;Ljava/lang/CharSequence;)Ljava/lang/String;
-    .locals 1
+    .registers 3
     .param p0, "x0"    # Lcom/google/android/material/timepicker/ChipTextInputComboView;
     .param p1, "x1"    # Ljava/lang/CharSequence;
 
@@ -159,7 +159,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/google/android/material/timepicker/ChipTextInputComboView;)Lcom/google/android/material/chip/Chip;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/timepicker/ChipTextInputComboView;
 
     .line 49
@@ -169,7 +169,7 @@
 .end method
 
 .method private formatText(Ljava/lang/CharSequence;)Ljava/lang/String;
-    .locals 1
+    .registers 3
     .param p1, "text"    # Ljava/lang/CharSequence;
 
     .line 123
@@ -185,7 +185,7 @@
 .end method
 
 .method private updateHintLocales()V
-    .locals 3
+    .registers 4
 
     .line 83
     nop
@@ -224,7 +224,7 @@
 
 # virtual methods
 .method public isChecked()Z
-    .locals 1
+    .registers 2
 
     .line 92
     iget-object v0, p0, Lcom/google/android/material/timepicker/ChipTextInputComboView;->chip:Lcom/google/android/material/chip/Chip;
@@ -237,7 +237,7 @@
 .end method
 
 .method protected onConfigurationChanged(Landroid/content/res/Configuration;)V
-    .locals 0
+    .registers 2
     .param p1, "newConfig"    # Landroid/content/res/Configuration;
 
     .line 176
@@ -251,7 +251,7 @@
 .end method
 
 .method public setChecked(Z)V
-    .locals 3
+    .registers 5
     .param p1, "checked"    # Z
 
     .line 97
@@ -264,26 +264,26 @@
 
     const/4 v1, 0x0
 
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_c
 
     move v2, v1
 
-    goto :goto_0
+    goto :goto_d
 
-    :cond_0
+    :cond_c
     const/4 v2, 0x4
 
-    :goto_0
+    :goto_d
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
 
     .line 99
     iget-object v0, p0, Lcom/google/android/material/timepicker/ChipTextInputComboView;->chip:Lcom/google/android/material/chip/Chip;
 
-    if-eqz p1, :cond_1
+    if-eqz p1, :cond_16
 
     const/16 v1, 0x8
 
-    :cond_1
+    :cond_16
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
     .line 100
@@ -291,7 +291,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_3f
 
     .line 101
     iget-object v0, p0, Lcom/google/android/material/timepicker/ChipTextInputComboView;->editText:Landroid/widget/EditText;
@@ -309,7 +309,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_3f
 
     .line 103
     iget-object v0, p0, Lcom/google/android/material/timepicker/ChipTextInputComboView;->editText:Landroid/widget/EditText;
@@ -327,12 +327,12 @@
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setSelection(I)V
 
     .line 106
-    :cond_2
+    :cond_3f
     return-void
 .end method
 
 .method public setOnClickListener(Landroid/view/View$OnClickListener;)V
-    .locals 1
+    .registers 3
     .param p1, "l"    # Landroid/view/View$OnClickListener;
 
     .line 128
@@ -345,7 +345,7 @@
 .end method
 
 .method public setTag(ILjava/lang/Object;)V
-    .locals 1
+    .registers 4
     .param p1, "key"    # I
     .param p2, "tag"    # Ljava/lang/Object;
 
@@ -359,7 +359,7 @@
 .end method
 
 .method public toggle()V
-    .locals 1
+    .registers 2
 
     .line 110
     iget-object v0, p0, Lcom/google/android/material/timepicker/ChipTextInputComboView;->chip:Lcom/google/android/material/chip/Chip;

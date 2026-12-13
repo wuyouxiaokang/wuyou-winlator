@@ -13,7 +13,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attributeSet"    # Landroid/util/AttributeSet;
 
@@ -27,7 +27,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 8
+    .registers 12
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attributeSet"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -79,7 +79,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_34
 
     .line 90
     sget v2, Lcom/google/android/material/R$styleable;->MaterialAutoCompleteTextView_android_inputType:I
@@ -91,7 +91,7 @@
 
     .line 93
     .local v0, "inputType":I
-    if-nez v0, :cond_0
+    if-nez v0, :cond_34
 
     .line 94
     const/4 v2, 0x0
@@ -100,7 +100,7 @@
 
     .line 98
     .end local v0    # "inputType":I
-    :cond_0
+    :cond_34
     nop
 
     .line 99
@@ -166,7 +166,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/google/android/material/textfield/MaterialAutoCompleteTextView;)Landroidx/appcompat/widget/ListPopupWindow;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/textfield/MaterialAutoCompleteTextView;
 
     .line 56
@@ -176,7 +176,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/google/android/material/textfield/MaterialAutoCompleteTextView;Ljava/lang/Object;)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/textfield/MaterialAutoCompleteTextView;
     .param p1, "x1"    # Ljava/lang/Object;
 
@@ -187,7 +187,7 @@
 .end method
 
 .method private findTextInputLayoutAncestor()Lcom/google/android/material/textfield/TextInputLayout;
-    .locals 2
+    .registers 3
 
     .line 241
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
@@ -196,13 +196,13 @@
 
     .line 242
     .local v0, "parent":Landroid/view/ViewParent;
-    :goto_0
-    if-eqz v0, :cond_1
+    :goto_4
+    if-eqz v0, :cond_13
 
     .line 243
     instance-of v1, v0, Lcom/google/android/material/textfield/TextInputLayout;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_e
 
     .line 244
     move-object v1, v0
@@ -212,22 +212,22 @@
     return-object v1
 
     .line 246
-    :cond_0
+    :cond_e
     invoke-interface {v0}, Landroid/view/ViewParent;->getParent()Landroid/view/ViewParent;
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_4
 
     .line 248
-    :cond_1
+    :cond_13
     const/4 v1, 0x0
 
     return-object v1
 .end method
 
 .method private measureContentWidth()I
-    .locals 13
+    .registers 14
 
     .line 193
     invoke-virtual {p0}, Landroid/widget/AutoCompleteTextView;->getAdapter()Landroid/widget/ListAdapter;
@@ -244,15 +244,15 @@
     .local v1, "textInputLayout":Lcom/google/android/material/textfield/TextInputLayout;
     const/4 v2, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_d
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_f
 
-    :cond_0
-    goto/16 :goto_1
+    :cond_d
+    goto/16 :goto_8c
 
     .line 199
-    :cond_1
+    :cond_f
     const/4 v3, 0x0
 
     .line 200
@@ -327,8 +327,8 @@
     move v8, v2
 
     .local v8, "i":I
-    :goto_0
-    if-ge v8, v9, :cond_4
+    :goto_3f
+    if-ge v8, v9, :cond_6a
 
     .line 212
     invoke-interface {v0, v8}, Landroid/widget/Adapter;->getItemViewType(I)I
@@ -337,7 +337,7 @@
 
     .line 213
     .local v10, "positionType":I
-    if-eq v10, v5, :cond_2
+    if-eq v10, v5, :cond_49
 
     .line 214
     move v5, v10
@@ -346,7 +346,7 @@
     const/4 v4, 0x0
 
     .line 217
-    :cond_2
+    :cond_49
     invoke-interface {v0, v8, v4, v1}, Landroid/widget/Adapter;->getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
 
     move-result-object v4
@@ -356,7 +356,7 @@
 
     move-result-object v11
 
-    if-nez v11, :cond_3
+    if-nez v11, :cond_5c
 
     .line 219
     new-instance v11, Landroid/view/ViewGroup$LayoutParams;
@@ -368,7 +368,7 @@
     invoke-virtual {v4, v11}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 223
-    :cond_3
+    :cond_5c
     invoke-virtual {v4, v6, v7}, Landroid/view/View;->measure(II)V
 
     .line 224
@@ -384,9 +384,9 @@
     .end local v10    # "positionType":I
     add-int/lit8 v8, v8, 0x1
 
-    goto :goto_0
+    goto :goto_3f
 
-    :cond_4
+    :cond_6a
     nop
 
     .line 227
@@ -399,7 +399,7 @@
 
     .line 228
     .local v8, "background":Landroid/graphics/drawable/Drawable;
-    if-eqz v8, :cond_5
+    if-eqz v8, :cond_82
 
     .line 229
     iget-object v10, p0, Lcom/google/android/material/textfield/MaterialAutoCompleteTextView;->tempRect:Landroid/graphics/Rect;
@@ -420,7 +420,7 @@
     add-int/2addr v3, v10
 
     .line 233
-    :cond_5
+    :cond_82
     invoke-virtual {v1}, Lcom/google/android/material/textfield/TextInputLayout;->getEndIconView()Lcom/google/android/material/internal/CheckableImageButton;
 
     move-result-object v10
@@ -446,12 +446,12 @@
     .end local v8    # "background":Landroid/graphics/drawable/Drawable;
     .end local v9    # "end":I
     .end local v10    # "iconWidth":I
-    :goto_1
+    :goto_8c
     return v2
 .end method
 
 .method private updateText(Ljava/lang/Object;)V
-    .locals 2
+    .registers 4
     .param p1, "selectedItem"    # Ljava/lang/Object;
 
     .line 253
@@ -473,7 +473,7 @@
 
 # virtual methods
 .method public getHint()Ljava/lang/CharSequence;
-    .locals 2
+    .registers 3
 
     .line 169
     invoke-direct {p0}, Lcom/google/android/material/textfield/MaterialAutoCompleteTextView;->findTextInputLayoutAncestor()Lcom/google/android/material/textfield/TextInputLayout;
@@ -482,13 +482,13 @@
 
     .line 170
     .local v0, "textInputLayout":Lcom/google/android/material/textfield/TextInputLayout;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_11
 
     invoke-virtual {v0}, Lcom/google/android/material/textfield/TextInputLayout;->isProvidingHint()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_11
 
     .line 171
     invoke-virtual {v0}, Lcom/google/android/material/textfield/TextInputLayout;->getHint()Ljava/lang/CharSequence;
@@ -498,7 +498,7 @@
     return-object v1
 
     .line 173
-    :cond_0
+    :cond_11
     invoke-super {p0}, Landroid/widget/TextView;->getHint()Ljava/lang/CharSequence;
 
     move-result-object v1
@@ -507,7 +507,7 @@
 .end method
 
 .method protected onAttachedToWindow()V
-    .locals 2
+    .registers 3
 
     .line 150
     invoke-super {p0}, Landroid/view/View;->onAttachedToWindow()V
@@ -519,28 +519,28 @@
 
     .line 156
     .local v0, "layout":Lcom/google/android/material/textfield/TextInputLayout;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_20
 
     .line 157
     invoke-virtual {v0}, Lcom/google/android/material/textfield/TextInputLayout;->isProvidingHint()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_20
 
     .line 158
     invoke-super {p0}, Landroid/widget/TextView;->getHint()Ljava/lang/CharSequence;
 
     move-result-object v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_20
 
     .line 159
     invoke-static {}, Lcom/google/android/material/internal/ManufacturerUtils;->isMeizuDevice()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_20
 
     .line 160
     const-string v1, ""
@@ -548,12 +548,12 @@
     invoke-virtual {p0, v1}, Landroid/widget/TextView;->setHint(Ljava/lang/CharSequence;)V
 
     .line 162
-    :cond_0
+    :cond_20
     return-void
 .end method
 
 .method protected onMeasure(II)V
-    .locals 3
+    .registers 6
     .param p1, "widthMeasureSpec"    # I
     .param p2, "heightMeasureSpec"    # I
 
@@ -567,7 +567,7 @@
 
     const/high16 v1, -0x80000000
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_27
 
     .line 183
     invoke-virtual {p0}, Landroid/view/View;->getMeasuredWidth()I
@@ -607,12 +607,12 @@
 
     .line 190
     .end local v0    # "measuredWidth":I
-    :cond_0
+    :cond_27
     return-void
 .end method
 
 .method public setAdapter(Landroid/widget/ListAdapter;)V
-    .locals 2
+    .registers 4
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "<T::",
@@ -641,12 +641,12 @@
 .end method
 
 .method public showDropDown()V
-    .locals 1
+    .registers 2
 
     .line 135
     iget-object v0, p0, Lcom/google/android/material/textfield/MaterialAutoCompleteTextView;->accessibilityManager:Landroid/view/accessibility/AccessibilityManager;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
     iget-object v0, p0, Lcom/google/android/material/textfield/MaterialAutoCompleteTextView;->accessibilityManager:Landroid/view/accessibility/AccessibilityManager;
 
@@ -654,20 +654,20 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
     .line 136
     iget-object v0, p0, Lcom/google/android/material/textfield/MaterialAutoCompleteTextView;->modalListPopup:Landroidx/appcompat/widget/ListPopupWindow;
 
     invoke-virtual {v0}, Landroidx/appcompat/widget/ListPopupWindow;->show()V
 
-    goto :goto_0
+    goto :goto_15
 
     .line 138
-    :cond_0
+    :cond_12
     invoke-super {p0}, Landroid/widget/AutoCompleteTextView;->showDropDown()V
 
     .line 140
-    :goto_0
+    :goto_15
     return-void
 .end method

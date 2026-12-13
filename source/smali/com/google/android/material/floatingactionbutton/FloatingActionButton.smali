@@ -60,7 +60,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 110
     sget v0, Lcom/google/android/material/R$style;->Widget_Design_FloatingActionButton:I
@@ -71,7 +71,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -85,7 +85,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 16
+    .registers 20
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyleAttr"    # I
@@ -448,7 +448,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/google/android/material/floatingactionbutton/FloatingActionButton;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
 
     .line 101
@@ -458,7 +458,7 @@
 .end method
 
 .method static synthetic access$101(Lcom/google/android/material/floatingactionbutton/FloatingActionButton;Landroid/graphics/drawable/Drawable;)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
     .param p1, "x1"    # Landroid/graphics/drawable/Drawable;
 
@@ -469,7 +469,7 @@
 .end method
 
 .method private createImpl()Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;
-    .locals 2
+    .registers 3
 
     .line 1452
     nop
@@ -487,12 +487,12 @@
 .end method
 
 .method private getImpl()Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;
-    .locals 1
+    .registers 2
 
     .line 1444
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->impl:Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_a
 
     .line 1445
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->createImpl()Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;
@@ -502,20 +502,20 @@
     iput-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->impl:Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;
 
     .line 1447
-    :cond_0
+    :cond_a
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->impl:Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;
 
     return-object v0
 .end method
 
 .method private getSizeDimension(I)I
-    .locals 5
+    .registers 7
     .param p1, "size"    # I
 
     .line 788
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->customSize:I
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     .line 789
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->customSize:I
@@ -523,17 +523,17 @@
     return v0
 
     .line 792
-    :cond_0
+    :cond_7
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
     .line 793
     .local v0, "res":Landroid/content/res/Resources;
-    packed-switch p1, :pswitch_data_0
+    packed-switch p1, :pswitch_data_3e
 
     .line 805
-    :pswitch_0
+    :pswitch_e
     sget v1, Lcom/google/android/material/R$dimen;->design_fab_size_normal:I
 
     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
@@ -543,7 +543,7 @@
     return v1
 
     .line 802
-    :pswitch_1
+    :pswitch_15
     sget v1, Lcom/google/android/material/R$dimen;->design_fab_size_mini:I
 
     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
@@ -553,7 +553,7 @@
     return v1
 
     .line 796
-    :pswitch_2
+    :pswitch_1c
     invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
 
     move-result-object v1
@@ -576,7 +576,7 @@
 
     const/16 v4, 0x1d6
 
-    if-ge v3, v4, :cond_1
+    if-ge v3, v4, :cond_36
 
     .line 799
     const/4 v3, 0x1
@@ -585,9 +585,9 @@
 
     move-result v3
 
-    goto :goto_0
+    goto :goto_3c
 
-    :cond_1
+    :cond_36
     nop
 
     .line 800
@@ -598,21 +598,21 @@
     move-result v3
 
     .line 798
-    :goto_0
+    :goto_3c
     return v3
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_3e
     .packed-switch -0x1
-        :pswitch_2
-        :pswitch_0
-        :pswitch_1
+        :pswitch_1c
+        :pswitch_e
+        :pswitch_15
     .end packed-switch
 .end method
 
 .method private offsetRectWithShadow(Landroid/graphics/Rect;)V
-    .locals 2
+    .registers 4
     .param p1, "rect"    # Landroid/graphics/Rect;
 
     .line 892
@@ -664,7 +664,7 @@
 .end method
 
 .method private onApplySupportImageTint()V
-    .locals 5
+    .registers 6
 
     .line 474
     invoke-virtual {p0}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
@@ -673,16 +673,16 @@
 
     .line 475
     .local v0, "drawable":Landroid/graphics/drawable/Drawable;
-    if-nez v0, :cond_0
+    if-nez v0, :cond_7
 
     .line 476
     return-void
 
     .line 479
-    :cond_0
+    :cond_7
     iget-object v1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->imageTint:Landroid/content/res/ColorStateList;
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_f
 
     .line 480
     invoke-static {v0}, Landroidx/core/graphics/drawable/DrawableCompat;->clearColorFilter(Landroid/graphics/drawable/Drawable;)V
@@ -691,7 +691,7 @@
     return-void
 
     .line 484
-    :cond_1
+    :cond_f
     iget-object v1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->imageTint:Landroid/content/res/ColorStateList;
 
     invoke-virtual {p0}, Landroid/view/View;->getDrawableState()[I
@@ -710,13 +710,13 @@
 
     .line 486
     .local v2, "mode":Landroid/graphics/PorterDuff$Mode;
-    if-nez v2, :cond_2
+    if-nez v2, :cond_20
 
     .line 487
     sget-object v2, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
 
     .line 490
-    :cond_2
+    :cond_20
     nop
 
     .line 491
@@ -736,7 +736,7 @@
 .end method
 
 .method private static resolveAdjustedSize(II)I
-    .locals 4
+    .registers 6
     .param p0, "desiredSize"    # I
     .param p1, "measureSpec"    # I
 
@@ -757,7 +757,7 @@
 
     .line 908
     .local v2, "specSize":I
-    sparse-switch v1, :sswitch_data_0
+    sparse-switch v1, :sswitch_data_1c
 
     .line 925
     new-instance v3, Ljava/lang/IllegalArgumentException;
@@ -767,21 +767,21 @@
     throw v3
 
     .line 922
-    :sswitch_0
+    :sswitch_12
     move v0, v2
 
     .line 923
-    goto :goto_0
+    goto :goto_1b
 
     .line 912
-    :sswitch_1
+    :sswitch_14
     move v0, p0
 
     .line 913
-    goto :goto_0
+    goto :goto_1b
 
     .line 918
-    :sswitch_2
+    :sswitch_16
     invoke-static {p0, v2}, Ljava/lang/Math;->min(II)I
 
     move-result v0
@@ -790,23 +790,23 @@
     nop
 
     .line 927
-    :goto_0
+    :goto_1b
     return v0
 
-    :sswitch_data_0
+    :sswitch_data_1c
     .sparse-switch
-        -0x80000000 -> :sswitch_2
-        0x0 -> :sswitch_1
-        0x40000000 -> :sswitch_0
+        -0x80000000 -> :sswitch_16
+        0x0 -> :sswitch_14
+        0x40000000 -> :sswitch_12
     .end sparse-switch
 .end method
 
 .method private wrapOnVisibilityChangedListener(Lcom/google/android/material/floatingactionbutton/FloatingActionButton$OnVisibilityChangedListener;)Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl$InternalVisibilityChangedListener;
-    .locals 1
+    .registers 3
     .param p1, "listener"    # Lcom/google/android/material/floatingactionbutton/FloatingActionButton$OnVisibilityChangedListener;
 
     .line 717
-    if-nez p1, :cond_0
+    if-nez p1, :cond_4
 
     .line 718
     const/4 v0, 0x0
@@ -814,7 +814,7 @@
     return-object v0
 
     .line 721
-    :cond_0
+    :cond_4
     new-instance v0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton$1;
 
     invoke-direct {v0, p0, p1}, Lcom/google/android/material/floatingactionbutton/FloatingActionButton$1;-><init>(Lcom/google/android/material/floatingactionbutton/FloatingActionButton;Lcom/google/android/material/floatingactionbutton/FloatingActionButton$OnVisibilityChangedListener;)V
@@ -825,7 +825,7 @@
 
 # virtual methods
 .method public addOnHideAnimationListener(Landroid/animation/Animator$AnimatorListener;)V
-    .locals 1
+    .registers 3
     .param p1, "listener"    # Landroid/animation/Animator$AnimatorListener;
 
     .line 627
@@ -840,7 +840,7 @@
 .end method
 
 .method public addOnShowAnimationListener(Landroid/animation/Animator$AnimatorListener;)V
-    .locals 1
+    .registers 3
     .param p1, "listener"    # Landroid/animation/Animator$AnimatorListener;
 
     .line 595
@@ -855,7 +855,7 @@
 .end method
 
 .method public addTransformationCallback(Lcom/google/android/material/animation/TransformationCallback;)V
-    .locals 2
+    .registers 4
 
     .line 1359
     .local p1, "listener":Lcom/google/android/material/animation/TransformationCallback;, "Lcom/google/android/material/animation/TransformationCallback<+Lcom/google/android/material/floatingactionbutton/FloatingActionButton;>;"
@@ -874,7 +874,7 @@
 .end method
 
 .method protected drawableStateChanged()V
-    .locals 2
+    .registers 3
 
     .line 823
     invoke-super {p0}, Landroid/view/View;->drawableStateChanged()V
@@ -895,7 +895,7 @@
 .end method
 
 .method public getBackgroundTintList()Landroid/content/res/ColorStateList;
-    .locals 1
+    .registers 2
 
     .line 363
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->backgroundTint:Landroid/content/res/ColorStateList;
@@ -904,7 +904,7 @@
 .end method
 
 .method public getBackgroundTintMode()Landroid/graphics/PorterDuff$Mode;
-    .locals 1
+    .registers 2
 
     .line 389
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->backgroundTintMode:Landroid/graphics/PorterDuff$Mode;
@@ -913,7 +913,7 @@
 .end method
 
 .method public getBehavior()Landroidx/coordinatorlayout/widget/CoordinatorLayout$Behavior;
-    .locals 1
+    .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",
@@ -930,7 +930,7 @@
 .end method
 
 .method public getCompatElevation()F
-    .locals 1
+    .registers 2
 
     .line 1208
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->getImpl()Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;
@@ -945,7 +945,7 @@
 .end method
 
 .method public getCompatHoveredFocusedTranslationZ()F
-    .locals 1
+    .registers 2
 
     .line 1244
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->getImpl()Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;
@@ -960,7 +960,7 @@
 .end method
 
 .method public getCompatPressedTranslationZ()F
-    .locals 1
+    .registers 2
 
     .line 1281
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->getImpl()Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;
@@ -975,7 +975,7 @@
 .end method
 
 .method public getContentBackground()Landroid/graphics/drawable/Drawable;
-    .locals 1
+    .registers 2
 
     .line 901
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->getImpl()Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;
@@ -990,7 +990,7 @@
 .end method
 
 .method public getContentRect(Landroid/graphics/Rect;)Z
-    .locals 3
+    .registers 5
     .param p1, "rect"    # Landroid/graphics/Rect;
 
     .line 873
@@ -1000,7 +1000,7 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_17
 
     .line 874
     invoke-virtual {p0}, Landroid/view/View;->getWidth()I
@@ -1022,12 +1022,12 @@
     return v0
 
     .line 878
-    :cond_0
+    :cond_17
     return v1
 .end method
 
 .method public getCustomSize()I
-    .locals 1
+    .registers 2
 
     .line 770
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->customSize:I
@@ -1036,7 +1036,7 @@
 .end method
 
 .method public getExpandedComponentIdHint()I
-    .locals 1
+    .registers 2
 
     .line 651
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->expandableWidgetHelper:Lcom/google/android/material/expandable/ExpandableWidgetHelper;
@@ -1049,7 +1049,7 @@
 .end method
 
 .method public getHideMotionSpec()Lcom/google/android/material/animation/MotionSpec;
-    .locals 1
+    .registers 2
 
     .line 1335
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->getImpl()Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;
@@ -1064,7 +1064,7 @@
 .end method
 
 .method public getMeasuredContentRect(Landroid/graphics/Rect;)V
-    .locals 3
+    .registers 5
     .param p1, "rect"    # Landroid/graphics/Rect;
 
     .line 887
@@ -1088,14 +1088,14 @@
 .end method
 
 .method public getRippleColor()I
-    .locals 1
+    .registers 2
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
     .line 303
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->rippleColor:Landroid/content/res/ColorStateList;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_b
 
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->rippleColor:Landroid/content/res/ColorStateList;
 
@@ -1103,17 +1103,17 @@
 
     move-result v0
 
-    goto :goto_0
+    goto :goto_c
 
-    :cond_0
+    :cond_b
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_c
     return v0
 .end method
 
 .method public getRippleColorStateList()Landroid/content/res/ColorStateList;
-    .locals 1
+    .registers 2
 
     .line 314
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->rippleColor:Landroid/content/res/ColorStateList;
@@ -1122,7 +1122,7 @@
 .end method
 
 .method public getShapeAppearanceModel()Lcom/google/android/material/shape/ShapeAppearanceModel;
-    .locals 1
+    .registers 2
 
     .line 538
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->getImpl()Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;
@@ -1143,7 +1143,7 @@
 .end method
 
 .method public getShowMotionSpec()Lcom/google/android/material/animation/MotionSpec;
-    .locals 1
+    .registers 2
 
     .line 1311
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->getImpl()Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;
@@ -1158,7 +1158,7 @@
 .end method
 
 .method public getSize()I
-    .locals 1
+    .registers 2
 
     .line 711
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->size:I
@@ -1167,7 +1167,7 @@
 .end method
 
 .method getSizeDimension()I
-    .locals 1
+    .registers 2
 
     .line 784
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->size:I
@@ -1180,7 +1180,7 @@
 .end method
 
 .method public getSupportBackgroundTintList()Landroid/content/res/ColorStateList;
-    .locals 1
+    .registers 2
 
     .line 423
     invoke-virtual {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->getBackgroundTintList()Landroid/content/res/ColorStateList;
@@ -1191,7 +1191,7 @@
 .end method
 
 .method public getSupportBackgroundTintMode()Landroid/graphics/PorterDuff$Mode;
-    .locals 1
+    .registers 2
 
     .line 442
     invoke-virtual {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->getBackgroundTintMode()Landroid/graphics/PorterDuff$Mode;
@@ -1202,7 +1202,7 @@
 .end method
 
 .method public getSupportImageTintList()Landroid/content/res/ColorStateList;
-    .locals 1
+    .registers 2
 
     .line 456
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->imageTint:Landroid/content/res/ColorStateList;
@@ -1211,7 +1211,7 @@
 .end method
 
 .method public getSupportImageTintMode()Landroid/graphics/PorterDuff$Mode;
-    .locals 1
+    .registers 2
 
     .line 470
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->imageMode:Landroid/graphics/PorterDuff$Mode;
@@ -1220,7 +1220,7 @@
 .end method
 
 .method public getUseCompatPadding()Z
-    .locals 1
+    .registers 2
 
     .line 679
     iget-boolean v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->compatPadding:Z
@@ -1229,7 +1229,7 @@
 .end method
 
 .method hide(Lcom/google/android/material/floatingactionbutton/FloatingActionButton$OnVisibilityChangedListener;Z)V
-    .locals 2
+    .registers 5
     .param p1, "listener"    # Lcom/google/android/material/floatingactionbutton/FloatingActionButton$OnVisibilityChangedListener;
     .param p2, "fromUser"    # Z
 
@@ -1249,7 +1249,7 @@
 .end method
 
 .method public isExpanded()Z
-    .locals 1
+    .registers 2
 
     .line 641
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->expandableWidgetHelper:Lcom/google/android/material/expandable/ExpandableWidgetHelper;
@@ -1262,7 +1262,7 @@
 .end method
 
 .method public jumpDrawablesToCurrentState()V
-    .locals 1
+    .registers 2
 
     .line 829
     invoke-super {p0}, Landroid/view/View;->jumpDrawablesToCurrentState()V
@@ -1279,7 +1279,7 @@
 .end method
 
 .method protected onAttachedToWindow()V
-    .locals 1
+    .registers 2
 
     .line 811
     invoke-super {p0}, Landroid/view/View;->onAttachedToWindow()V
@@ -1296,7 +1296,7 @@
 .end method
 
 .method protected onDetachedFromWindow()V
-    .locals 1
+    .registers 2
 
     .line 817
     invoke-super {p0}, Landroid/view/View;->onDetachedFromWindow()V
@@ -1313,7 +1313,7 @@
 .end method
 
 .method protected onMeasure(II)V
-    .locals 7
+    .registers 10
     .param p1, "widthMeasureSpec"    # I
     .param p2, "heightMeasureSpec"    # I
 
@@ -1389,13 +1389,13 @@
 .end method
 
 .method protected onRestoreInstanceState(Landroid/os/Parcelable;)V
-    .locals 4
+    .registers 6
     .param p1, "state"    # Landroid/os/Parcelable;
 
     .line 851
     instance-of v0, p1, Lcom/google/android/material/stateful/ExtendableSavedState;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_8
 
     .line 852
     invoke-super {p0, p1}, Landroid/view/View;->onRestoreInstanceState(Landroid/os/Parcelable;)V
@@ -1404,7 +1404,7 @@
     return-void
 
     .line 856
-    :cond_0
+    :cond_8
     move-object v0, p1
 
     check-cast v0, Lcom/google/android/material/stateful/ExtendableSavedState;
@@ -1443,7 +1443,7 @@
 .end method
 
 .method protected onSaveInstanceState()Landroid/os/Parcelable;
-    .locals 5
+    .registers 6
 
     .line 835
     invoke-super {p0}, Landroid/view/View;->onSaveInstanceState()Landroid/os/Parcelable;
@@ -1452,7 +1452,7 @@
 
     .line 836
     .local v0, "superState":Landroid/os/Parcelable;
-    if-nez v0, :cond_0
+    if-nez v0, :cond_c
 
     .line 837
     new-instance v1, Landroid/os/Bundle;
@@ -1462,7 +1462,7 @@
     move-object v0, v1
 
     .line 840
-    :cond_0
+    :cond_c
     new-instance v1, Lcom/google/android/material/stateful/ExtendableSavedState;
 
     invoke-direct {v1, v0}, Lcom/google/android/material/stateful/ExtendableSavedState;-><init>(Landroid/os/Parcelable;)V
@@ -1488,7 +1488,7 @@
 .end method
 
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
-    .locals 3
+    .registers 5
     .param p1, "ev"    # Landroid/view/MotionEvent;
 
     .line 932
@@ -1496,7 +1496,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_22
 
     .line 934
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->touchArea:Landroid/graphics/Rect;
@@ -1505,7 +1505,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_22
 
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->touchArea:Landroid/graphics/Rect;
 
@@ -1525,7 +1525,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_22
 
     .line 935
     const/4 v0, 0x0
@@ -1533,7 +1533,7 @@
     return v0
 
     .line 938
-    :cond_0
+    :cond_22
     invoke-super {p0, p1}, Landroid/view/View;->onTouchEvent(Landroid/view/MotionEvent;)Z
 
     move-result v0
@@ -1542,7 +1542,7 @@
 .end method
 
 .method public setBackgroundColor(I)V
-    .locals 2
+    .registers 4
     .param p1, "color"    # I
 
     .line 507
@@ -1557,7 +1557,7 @@
 .end method
 
 .method public setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
-    .locals 2
+    .registers 4
     .param p1, "background"    # Landroid/graphics/drawable/Drawable;
 
     .line 497
@@ -1572,7 +1572,7 @@
 .end method
 
 .method public setBackgroundResource(I)V
-    .locals 2
+    .registers 4
     .param p1, "resid"    # I
 
     .line 502
@@ -1587,13 +1587,13 @@
 .end method
 
 .method public setBackgroundTintList(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "tint"    # Landroid/content/res/ColorStateList;
 
     .line 374
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->backgroundTint:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_d
 
     .line 375
     iput-object p1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->backgroundTint:Landroid/content/res/ColorStateList;
@@ -1606,18 +1606,18 @@
     invoke-virtual {v0, p1}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->setBackgroundTintList(Landroid/content/res/ColorStateList;)V
 
     .line 378
-    :cond_0
+    :cond_d
     return-void
 .end method
 
 .method public setBackgroundTintMode(Landroid/graphics/PorterDuff$Mode;)V
-    .locals 1
+    .registers 3
     .param p1, "tintMode"    # Landroid/graphics/PorterDuff$Mode;
 
     .line 401
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->backgroundTintMode:Landroid/graphics/PorterDuff$Mode;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_d
 
     .line 402
     iput-object p1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->backgroundTintMode:Landroid/graphics/PorterDuff$Mode;
@@ -1630,12 +1630,12 @@
     invoke-virtual {v0, p1}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->setBackgroundTintMode(Landroid/graphics/PorterDuff$Mode;)V
 
     .line 405
-    :cond_0
+    :cond_d
     return-void
 .end method
 
 .method public setCompatElevation(F)V
-    .locals 1
+    .registers 3
     .param p1, "elevation"    # F
 
     .line 1220
@@ -1650,7 +1650,7 @@
 .end method
 
 .method public setCompatElevationResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1232
@@ -1669,7 +1669,7 @@
 .end method
 
 .method public setCompatHoveredFocusedTranslationZ(F)V
-    .locals 1
+    .registers 3
     .param p1, "translationZ"    # F
 
     .line 1257
@@ -1684,7 +1684,7 @@
 .end method
 
 .method public setCompatHoveredFocusedTranslationZResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1270
@@ -1703,7 +1703,7 @@
 .end method
 
 .method public setCompatPressedTranslationZ(F)V
-    .locals 1
+    .registers 3
     .param p1, "translationZ"    # F
 
     .line 1293
@@ -1718,7 +1718,7 @@
 .end method
 
 .method public setCompatPressedTranslationZResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1305
@@ -1737,16 +1737,16 @@
 .end method
 
 .method public setCustomSize(I)V
-    .locals 2
+    .registers 4
     .param p1, "size"    # I
 
     .line 753
-    if-ltz p1, :cond_1
+    if-ltz p1, :cond_c
 
     .line 757
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->customSize:I
 
-    if-eq p1, v0, :cond_0
+    if-eq p1, v0, :cond_b
 
     .line 758
     iput p1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->customSize:I
@@ -1755,11 +1755,11 @@
     invoke-virtual {p0}, Landroid/view/View;->requestLayout()V
 
     .line 761
-    :cond_0
+    :cond_b
     return-void
 
     .line 754
-    :cond_1
+    :cond_c
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Custom size must be non-negative"
@@ -1770,7 +1770,7 @@
 .end method
 
 .method public setElevation(F)V
-    .locals 1
+    .registers 3
     .param p1, "elevation"    # F
 
     .line 1196
@@ -1788,7 +1788,7 @@
 .end method
 
 .method public setEnsureMinTouchTargetSize(Z)V
-    .locals 1
+    .registers 3
     .param p1, "flag"    # Z
 
     .line 559
@@ -1800,7 +1800,7 @@
 
     move-result v0
 
-    if-eq p1, v0, :cond_0
+    if-eq p1, v0, :cond_14
 
     .line 560
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->getImpl()Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;
@@ -1813,12 +1813,12 @@
     invoke-virtual {p0}, Landroid/view/View;->requestLayout()V
 
     .line 563
-    :cond_0
+    :cond_14
     return-void
 .end method
 
 .method public setExpandedComponentIdHint(I)V
-    .locals 1
+    .registers 3
     .param p1, "expandedComponentIdHint"    # I
 
     .line 646
@@ -1831,7 +1831,7 @@
 .end method
 
 .method public setHideMotionSpec(Lcom/google/android/material/animation/MotionSpec;)V
-    .locals 1
+    .registers 3
     .param p1, "spec"    # Lcom/google/android/material/animation/MotionSpec;
 
     .line 1344
@@ -1846,7 +1846,7 @@
 .end method
 
 .method public setHideMotionSpecResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1353
@@ -1865,7 +1865,7 @@
 .end method
 
 .method public setImageDrawable(Landroid/graphics/drawable/Drawable;)V
-    .locals 1
+    .registers 3
     .param p1, "drawable"    # Landroid/graphics/drawable/Drawable;
 
     .line 519
@@ -1873,7 +1873,7 @@
 
     move-result-object v0
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_17
 
     .line 520
     invoke-super {p0, p1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
@@ -1888,18 +1888,18 @@
     .line 522
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->imageTint:Landroid/content/res/ColorStateList;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_17
 
     .line 523
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->onApplySupportImageTint()V
 
     .line 526
-    :cond_0
+    :cond_17
     return-void
 .end method
 
 .method public setImageResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "resId"    # I
 
     .line 513
@@ -1915,7 +1915,7 @@
 .end method
 
 .method public setRippleColor(I)V
-    .locals 1
+    .registers 3
     .param p1, "color"    # I
 
     .line 328
@@ -1930,13 +1930,13 @@
 .end method
 
 .method public setRippleColor(Landroid/content/res/ColorStateList;)V
-    .locals 2
+    .registers 4
     .param p1, "color"    # Landroid/content/res/ColorStateList;
 
     .line 342
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->rippleColor:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_f
 
     .line 343
     iput-object p1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->rippleColor:Landroid/content/res/ColorStateList;
@@ -1951,12 +1951,12 @@
     invoke-virtual {v0, v1}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->setRippleColor(Landroid/content/res/ColorStateList;)V
 
     .line 346
-    :cond_0
+    :cond_f
     return-void
 .end method
 
 .method public setScaleX(F)V
-    .locals 1
+    .registers 3
     .param p1, "scaleX"    # F
 
     .line 1422
@@ -1974,7 +1974,7 @@
 .end method
 
 .method public setScaleY(F)V
-    .locals 1
+    .registers 3
     .param p1, "scaleY"    # F
 
     .line 1428
@@ -1992,7 +1992,7 @@
 .end method
 
 .method public setShadowPaddingEnabled(Z)V
-    .locals 1
+    .registers 3
     .param p1, "shadowPaddingEnabled"    # Z
 
     .line 1440
@@ -2007,7 +2007,7 @@
 .end method
 
 .method public setShapeAppearanceModel(Lcom/google/android/material/shape/ShapeAppearanceModel;)V
-    .locals 1
+    .registers 3
     .param p1, "shapeAppearance"    # Lcom/google/android/material/shape/ShapeAppearanceModel;
 
     .line 531
@@ -2022,7 +2022,7 @@
 .end method
 
 .method public setShowMotionSpec(Lcom/google/android/material/animation/MotionSpec;)V
-    .locals 1
+    .registers 3
     .param p1, "spec"    # Lcom/google/android/material/animation/MotionSpec;
 
     .line 1320
@@ -2037,7 +2037,7 @@
 .end method
 
 .method public setShowMotionSpecResource(I)V
-    .locals 1
+    .registers 3
     .param p1, "id"    # I
 
     .line 1329
@@ -2056,7 +2056,7 @@
 .end method
 
 .method public setSize(I)V
-    .locals 1
+    .registers 3
     .param p1, "size"    # I
 
     .line 696
@@ -2067,7 +2067,7 @@
     .line 697
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->size:I
 
-    if-eq p1, v0, :cond_0
+    if-eq p1, v0, :cond_c
 
     .line 698
     iput p1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->size:I
@@ -2076,12 +2076,12 @@
     invoke-virtual {p0}, Landroid/view/View;->requestLayout()V
 
     .line 701
-    :cond_0
+    :cond_c
     return-void
 .end method
 
 .method public setSupportBackgroundTintList(Landroid/content/res/ColorStateList;)V
-    .locals 0
+    .registers 2
     .param p1, "tint"    # Landroid/content/res/ColorStateList;
 
     .line 413
@@ -2092,7 +2092,7 @@
 .end method
 
 .method public setSupportBackgroundTintMode(Landroid/graphics/PorterDuff$Mode;)V
-    .locals 0
+    .registers 2
     .param p1, "tintMode"    # Landroid/graphics/PorterDuff$Mode;
 
     .line 432
@@ -2103,13 +2103,13 @@
 .end method
 
 .method public setSupportImageTintList(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .registers 3
     .param p1, "tint"    # Landroid/content/res/ColorStateList;
 
     .line 447
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->imageTint:Landroid/content/res/ColorStateList;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_9
 
     .line 448
     iput-object p1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->imageTint:Landroid/content/res/ColorStateList;
@@ -2118,18 +2118,18 @@
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->onApplySupportImageTint()V
 
     .line 451
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method public setSupportImageTintMode(Landroid/graphics/PorterDuff$Mode;)V
-    .locals 1
+    .registers 3
     .param p1, "tintMode"    # Landroid/graphics/PorterDuff$Mode;
 
     .line 461
     iget-object v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->imageMode:Landroid/graphics/PorterDuff$Mode;
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_9
 
     .line 462
     iput-object p1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->imageMode:Landroid/graphics/PorterDuff$Mode;
@@ -2138,12 +2138,12 @@
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->onApplySupportImageTint()V
 
     .line 465
-    :cond_0
+    :cond_9
     return-void
 .end method
 
 .method public setTranslationX(F)V
-    .locals 1
+    .registers 3
     .param p1, "translationX"    # F
 
     .line 1404
@@ -2161,7 +2161,7 @@
 .end method
 
 .method public setTranslationY(F)V
-    .locals 1
+    .registers 3
     .param p1, "translationY"    # F
 
     .line 1410
@@ -2179,7 +2179,7 @@
 .end method
 
 .method public setTranslationZ(F)V
-    .locals 1
+    .registers 3
     .param p1, "translationZ"    # F
 
     .line 1416
@@ -2197,13 +2197,13 @@
 .end method
 
 .method public setUseCompatPadding(Z)V
-    .locals 1
+    .registers 3
     .param p1, "useCompatPadding"    # Z
 
     .line 664
     iget-boolean v0, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->compatPadding:Z
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, p1, :cond_d
 
     .line 665
     iput-boolean p1, p0, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->compatPadding:Z
@@ -2216,12 +2216,12 @@
     invoke-virtual {v0}, Lcom/google/android/material/floatingactionbutton/FloatingActionButtonImpl;->onCompatShadowChanged()V
 
     .line 668
-    :cond_0
+    :cond_d
     return-void
 .end method
 
 .method public setVisibility(I)V
-    .locals 0
+    .registers 2
     .param p1, "visibility"    # I
 
     .line 567
@@ -2232,7 +2232,7 @@
 .end method
 
 .method show(Lcom/google/android/material/floatingactionbutton/FloatingActionButton$OnVisibilityChangedListener;Z)V
-    .locals 2
+    .registers 5
     .param p1, "listener"    # Lcom/google/android/material/floatingactionbutton/FloatingActionButton$OnVisibilityChangedListener;
     .param p2, "fromUser"    # Z
 

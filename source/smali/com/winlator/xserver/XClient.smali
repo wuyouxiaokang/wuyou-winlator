@@ -30,7 +30,7 @@
 
 # direct methods
 .method public constructor <init>(JILcom/winlator/xserver/XServer;)V
-    .locals 3
+    .registers 8
     .param p1, "nativePtr"    # J
     .param p3, "fd"    # I
     .param p4, "xServer"    # Lcom/winlator/xserver/XServer;
@@ -77,7 +77,7 @@
 
     .line 32
     .local v0, "lock":Lcom/winlator/xserver/XLock;
-    :try_start_0
+    :try_start_23
     iget-object v1, p4, Lcom/winlator/xserver/XServer;->resourceIDs:Lcom/winlator/xserver/ResourceIDs;
 
     invoke-virtual {v1}, Lcom/winlator/xserver/ResourceIDs;->get()Ljava/lang/Integer;
@@ -105,47 +105,47 @@
     iget-object v1, p4, Lcom/winlator/xserver/XServer;->cursorManager:Lcom/winlator/xserver/CursorManager;
 
     invoke-virtual {v1, p0}, Lcom/winlator/xserver/XResourceManager;->addOnResourceLifecycleListener(Lcom/winlator/xserver/XResourceManager$OnResourceLifecycleListener;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_3f
+    .catchall {:try_start_23 .. :try_end_3f} :catchall_45
 
     .line 37
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_44
 
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
 
     .line 38
     .end local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :cond_0
+    :cond_44
     return-void
 
     .line 31
     .restart local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :catchall_0
+    :catchall_45
     move-exception v1
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_50
 
-    :try_start_1
+    :try_start_48
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_4b
+    .catchall {:try_start_48 .. :try_end_4b} :catchall_4c
 
-    goto :goto_0
+    goto :goto_50
 
-    :catchall_1
+    :catchall_4c
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_1
-    :goto_0
+    :cond_50
+    :goto_50
     throw v1
 .end method
 
 
 # virtual methods
 .method public addOnDestroyListener(Lcom/winlator/core/Callback;)V
-    .locals 1
+    .registers 3
 
     .line 164
     .local p1, "onDestroyListener":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Lcom/winlator/xserver/XClient;>;"
@@ -155,19 +155,19 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_d
 
     iget-object v0, p0, Lcom/winlator/xserver/XClient;->onDestroyListeners:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 165
-    :cond_0
+    :cond_d
     return-void
 .end method
 
 .method public destroy()V
-    .locals 2
+    .registers 3
 
     .line 173
     invoke-super {p0}, Lcom/winlator/xconnector/ConnectedClient;->destroy()V
@@ -179,12 +179,12 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_9
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_19
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -196,15 +196,15 @@
     invoke-interface {v1, p0}, Lcom/winlator/core/Callback;->call(Ljava/lang/Object;)V
 
     .end local v1    # "onDestroyListener":Lcom/winlator/core/Callback;, "Lcom/winlator/core/Callback<Lcom/winlator/xserver/XClient;>;"
-    goto :goto_0
+    goto :goto_9
 
     .line 176
-    :cond_0
+    :cond_19
     return-void
 .end method
 
 .method public freeResources()V
-    .locals 4
+    .registers 5
 
     .line 76
     iget-object v0, p0, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
@@ -215,15 +215,15 @@
 
     .line 77
     .local v0, "lock":Lcom/winlator/xserver/XLock;
-    :goto_0
-    :try_start_0
+    :goto_6
+    :try_start_6
     iget-object v1, p0, Lcom/winlator/xserver/XClient;->resources:Ljava/util/ArrayList;
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v1
 
-    if-nez v1, :cond_4
+    if-nez v1, :cond_59
 
     .line 78
     iget-object v1, p0, Lcom/winlator/xserver/XClient;->resources:Ljava/util/ArrayList;
@@ -246,7 +246,7 @@
     .local v1, "resource":Lcom/winlator/xserver/XResource;
     instance-of v2, v1, Lcom/winlator/xserver/Window;
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_2f
 
     .line 80
     iget-object v2, p0, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
@@ -257,21 +257,21 @@
 
     invoke-virtual {v2, v3}, Lcom/winlator/xserver/WindowManager;->destroyWindow(I)V
 
-    goto :goto_1
+    goto :goto_58
 
     .line 76
     .end local v1    # "resource":Lcom/winlator/xserver/XResource;
-    :catchall_0
+    :catchall_2c
     move-exception v1
 
-    goto/16 :goto_3
+    goto/16 :goto_a8
 
     .line 82
     .restart local v1    # "resource":Lcom/winlator/xserver/XResource;
-    :cond_0
+    :cond_2f
     instance-of v2, v1, Lcom/winlator/xserver/Pixmap;
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_3d
 
     .line 83
     iget-object v2, p0, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
@@ -282,13 +282,13 @@
 
     invoke-virtual {v2, v3}, Lcom/winlator/xserver/PixmapManager;->freePixmap(I)V
 
-    goto :goto_1
+    goto :goto_58
 
     .line 85
-    :cond_1
+    :cond_3d
     instance-of v2, v1, Lcom/winlator/xserver/GraphicsContext;
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_4b
 
     .line 86
     iget-object v2, p0, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
@@ -299,13 +299,13 @@
 
     invoke-virtual {v2, v3}, Lcom/winlator/xserver/GraphicsContextManager;->freeGraphicsContext(I)V
 
-    goto :goto_1
+    goto :goto_58
 
     .line 88
-    :cond_2
+    :cond_4b
     instance-of v2, v1, Lcom/winlator/xserver/Cursor;
 
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_58
 
     .line 89
     iget-object v2, p0, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
@@ -318,20 +318,20 @@
 
     .line 91
     .end local v1    # "resource":Lcom/winlator/xserver/XResource;
-    :cond_3
-    :goto_1
-    goto :goto_0
+    :cond_58
+    :goto_58
+    goto :goto_6
 
     .line 93
-    :cond_4
-    :goto_2
+    :cond_59
+    :goto_59
     iget-object v1, p0, Lcom/winlator/xserver/XClient;->eventListeners:Landroidx/collection/ArrayMap;
 
     invoke-virtual {v1}, Landroidx/collection/SimpleArrayMap;->isEmpty()Z
 
     move-result v1
 
-    if-nez v1, :cond_5
+    if-nez v1, :cond_7d
 
     .line 94
     iget-object v1, p0, Lcom/winlator/xserver/XClient;->eventListeners:Landroidx/collection/ArrayMap;
@@ -364,10 +364,10 @@
 
     .line 96
     .end local v1    # "i":I
-    goto :goto_2
+    goto :goto_59
 
     .line 98
-    :cond_5
+    :cond_7d
     iget-object v1, p0, Lcom/winlator/xserver/XClient;->xServer:Lcom/winlator/xserver/XServer;
 
     iget-object v1, v1, Lcom/winlator/xserver/XServer;->windowManager:Lcom/winlator/xserver/WindowManager;
@@ -403,43 +403,43 @@
     iget-object v2, p0, Lcom/winlator/xserver/XClient;->resourceIDBase:Ljava/lang/Integer;
 
     invoke-virtual {v1, v2}, Lcom/winlator/xserver/ResourceIDs;->free(Ljava/lang/Integer;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_a2
+    .catchall {:try_start_6 .. :try_end_a2} :catchall_2c
 
     .line 103
-    if-eqz v0, :cond_6
+    if-eqz v0, :cond_a7
 
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
 
     .line 104
     .end local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :cond_6
+    :cond_a7
     return-void
 
     .line 76
     .restart local v0    # "lock":Lcom/winlator/xserver/XLock;
-    :goto_3
-    if-eqz v0, :cond_7
+    :goto_a8
+    if-eqz v0, :cond_b2
 
-    :try_start_1
+    :try_start_aa
     invoke-interface {v0}, Lcom/winlator/xserver/XLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_ad
+    .catchall {:try_start_aa .. :try_end_ad} :catchall_ae
 
-    goto :goto_4
+    goto :goto_b2
 
-    :catchall_1
+    :catchall_ae
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_7
-    :goto_4
+    :cond_b2
+    :goto_b2
     throw v1
 .end method
 
 .method public generateSequenceNumber()V
-    .locals 1
+    .registers 2
 
     .line 107
     iget-short v0, p0, Lcom/winlator/xserver/XClient;->sequenceNumber:S
@@ -455,7 +455,7 @@
 .end method
 
 .method public getEventMaskForWindow(Lcom/winlator/xserver/Window;)Lcom/winlator/core/Bitmask;
-    .locals 2
+    .registers 4
     .param p1, "window"    # Lcom/winlator/xserver/Window;
 
     .line 149
@@ -469,23 +469,23 @@
 
     .line 150
     .local v0, "eventListener":Lcom/winlator/xserver/EventListener;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_d
 
     iget-object v1, v0, Lcom/winlator/xserver/EventListener;->eventMask:Lcom/winlator/core/Bitmask;
 
-    goto :goto_0
+    goto :goto_12
 
-    :cond_0
+    :cond_d
     new-instance v1, Lcom/winlator/core/Bitmask;
 
     invoke-direct {v1}, Lcom/winlator/core/Bitmask;-><init>()V
 
-    :goto_0
+    :goto_12
     return-object v1
 .end method
 
 .method public getInputStream()Lcom/winlator/xconnector/XInputStream;
-    .locals 1
+    .registers 2
 
     .line 141
     iget-object v0, p0, Lcom/winlator/xconnector/ConnectedClient;->inputStream:Lcom/winlator/xconnector/XInputStream;
@@ -494,7 +494,7 @@
 .end method
 
 .method public getOutputStream()Lcom/winlator/xconnector/XOutputStream;
-    .locals 1
+    .registers 2
 
     .line 145
     iget-object v0, p0, Lcom/winlator/xconnector/ConnectedClient;->outputStream:Lcom/winlator/xconnector/XOutputStream;
@@ -503,7 +503,7 @@
 .end method
 
 .method public getRemainingRequestLength()I
-    .locals 2
+    .registers 3
 
     .line 132
     iget v0, p0, Lcom/winlator/xserver/XClient;->initialLength:I
@@ -526,7 +526,7 @@
 .end method
 
 .method public getRequestData()B
-    .locals 1
+    .registers 2
 
     .line 124
     iget-byte v0, p0, Lcom/winlator/xserver/XClient;->requestData:B
@@ -535,7 +535,7 @@
 .end method
 
 .method public getSequenceNumber()S
-    .locals 1
+    .registers 2
 
     .line 111
     iget-short v0, p0, Lcom/winlator/xserver/XClient;->sequenceNumber:S
@@ -544,7 +544,7 @@
 .end method
 
 .method public isAuthenticated()Z
-    .locals 1
+    .registers 2
 
     .line 68
     iget-boolean v0, p0, Lcom/winlator/xserver/XClient;->authenticated:Z
@@ -553,7 +553,7 @@
 .end method
 
 .method public isInterestedIn(ILcom/winlator/xserver/Window;)Z
-    .locals 2
+    .registers 5
     .param p1, "eventId"    # I
     .param p2, "window"    # Lcom/winlator/xserver/Window;
 
@@ -568,27 +568,27 @@
 
     .line 64
     .local v0, "eventListener":Lcom/winlator/xserver/EventListener;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_12
 
     invoke-virtual {v0, p1}, Lcom/winlator/xserver/EventListener;->isInterestedIn(I)Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_12
 
     const/4 v1, 0x1
 
-    goto :goto_0
+    goto :goto_13
 
-    :cond_0
+    :cond_12
     const/4 v1, 0x0
 
-    :goto_0
+    :goto_13
     return v1
 .end method
 
 .method public isValidResourceId(I)Z
-    .locals 2
+    .registers 4
     .param p1, "id"    # I
 
     .line 160
@@ -610,20 +610,20 @@
 .end method
 
 .method public onFreeResource(Lcom/winlator/xserver/XResource;)V
-    .locals 1
+    .registers 3
     .param p1, "resource"    # Lcom/winlator/xserver/XResource;
 
     .line 155
     instance-of v0, p1, Lcom/winlator/xserver/Window;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_9
 
     iget-object v0, p0, Lcom/winlator/xserver/XClient;->eventListeners:Landroidx/collection/ArrayMap;
 
     invoke-virtual {v0, p1}, Landroidx/collection/SimpleArrayMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 156
-    :cond_0
+    :cond_9
     iget-object v0, p0, Lcom/winlator/xserver/XClient;->resources:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
@@ -633,7 +633,7 @@
 .end method
 
 .method public registerAsOwnerOfResource(Lcom/winlator/xserver/XResource;)V
-    .locals 1
+    .registers 3
     .param p1, "resource"    # Lcom/winlator/xserver/XResource;
 
     .line 41
@@ -646,7 +646,7 @@
 .end method
 
 .method public sendEvent(Lcom/winlator/xserver/events/Event;)V
-    .locals 2
+    .registers 4
     .param p1, "event"    # Lcom/winlator/xserver/events/Event;
 
     .line 55
@@ -656,14 +656,14 @@
     iget-object v1, p0, Lcom/winlator/xconnector/ConnectedClient;->outputStream:Lcom/winlator/xconnector/XOutputStream;
 
     invoke-virtual {p1, v0, v1}, Lcom/winlator/xserver/events/Event;->send(SLcom/winlator/xconnector/XOutputStream;)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_7
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_7} :catch_8
 
     .line 59
-    goto :goto_0
+    goto :goto_c
 
     .line 57
-    :catch_0
+    :catch_8
     move-exception v0
 
     .line 58
@@ -672,12 +672,12 @@
 
     .line 60
     .end local v0    # "e":Ljava/io/IOException;
-    :goto_0
+    :goto_c
     return-void
 .end method
 
 .method public setAuthenticated(Z)V
-    .locals 0
+    .registers 2
     .param p1, "authenticated"    # Z
 
     .line 72
@@ -688,7 +688,7 @@
 .end method
 
 .method public setEventListenerForWindow(Lcom/winlator/xserver/Window;Lcom/winlator/core/Bitmask;)V
-    .locals 2
+    .registers 5
     .param p1, "window"    # Lcom/winlator/xserver/Window;
     .param p2, "eventMask"    # Lcom/winlator/core/Bitmask;
 
@@ -703,22 +703,22 @@
 
     .line 46
     .local v0, "eventListener":Lcom/winlator/xserver/EventListener;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_d
 
     invoke-virtual {p1, v0}, Lcom/winlator/xserver/Window;->removeEventListener(Lcom/winlator/xserver/EventListener;)V
 
     .line 47
-    :cond_0
+    :cond_d
     invoke-virtual {p2}, Lcom/winlator/core/Bitmask;->isEmpty()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_14
 
     return-void
 
     .line 48
-    :cond_1
+    :cond_14
     new-instance v1, Lcom/winlator/xserver/EventListener;
 
     invoke-direct {v1, p0, p2}, Lcom/winlator/xserver/EventListener;-><init>(Lcom/winlator/xserver/XClient;Lcom/winlator/core/Bitmask;)V
@@ -738,7 +738,7 @@
 .end method
 
 .method public setRequestData(B)V
-    .locals 0
+    .registers 2
     .param p1, "requestData"    # B
 
     .line 128
@@ -749,7 +749,7 @@
 .end method
 
 .method public setRequestLength(I)V
-    .locals 1
+    .registers 3
     .param p1, "requestLength"    # I
 
     .line 119
@@ -769,7 +769,7 @@
 .end method
 
 .method public skipRequest()V
-    .locals 2
+    .registers 3
 
     .line 137
     iget-object v0, p0, Lcom/winlator/xconnector/ConnectedClient;->inputStream:Lcom/winlator/xconnector/XInputStream;

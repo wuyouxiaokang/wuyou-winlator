@@ -15,7 +15,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;)V
-    .locals 1
+    .registers 3
     .param p1, "context"    # Landroid/content/Context;
 
     .line 34
@@ -34,7 +34,7 @@
 .end method
 
 .method private copyAssetProfilesIfNeeded()V
-    .locals 20
+    .registers 21
 
     .line 54
     move-object/from16 v1, p0
@@ -53,7 +53,7 @@
 
     const-string v3, "inputcontrols/profiles"
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_16
 
     .line 56
     iget-object v0, v1, Lcom/winlator/inputcontrols/InputControlsManager;->context:Landroid/content/Context;
@@ -64,7 +64,7 @@
     return-void
 
     .line 60
-    :cond_0
+    :cond_16
     iget-object v0, v1, Lcom/winlator/inputcontrols/InputControlsManager;->context:Landroid/content/Context;
 
     invoke-static {v0}, Landroidx/preference/PreferenceManager;->getDefaultSharedPreferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -91,12 +91,12 @@
 
     .line 64
     .local v7, "oldVersion":I
-    if-ne v7, v5, :cond_1
+    if-ne v7, v5, :cond_2c
 
     return-void
 
     .line 65
-    :cond_1
+    :cond_2c
     invoke-interface {v4}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v8
@@ -114,13 +114,13 @@
 
     .line 68
     .local v8, "files":[Ljava/io/File;
-    if-nez v8, :cond_2
+    if-nez v8, :cond_3e
 
     return-void
 
     .line 71
-    :cond_2
-    :try_start_0
+    :cond_3e
+    :try_start_3e
     iget-object v0, v1, Lcom/winlator/inputcontrols/InputControlsManager;->context:Landroid/content/Context;
 
     invoke-virtual {v0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
@@ -139,8 +139,8 @@
 
     move v10, v6
 
-    :goto_0
-    if-ge v10, v9, :cond_6
+    :goto_4a
+    if-ge v10, v9, :cond_c9
 
     aget-object v11, v3, v10
 
@@ -180,8 +180,8 @@
     .local v14, "targetFile":Ljava/io/File;
     array-length v15, v8
 
-    :goto_1
-    if-ge v6, v15, :cond_4
+    :goto_6b
+    if-ge v6, v15, :cond_ae
 
     aget-object v16, v8, v6
 
@@ -194,8 +194,8 @@
     .end local v0    # "assetManager":Landroid/content/res/AssetManager;
     .local v16, "assetManager":Landroid/content/res/AssetManager;
     iget-object v0, v1, Lcom/winlator/inputcontrols/InputControlsManager;->context:Landroid/content/Context;
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_2
+    :try_end_75
+    .catch Ljava/io/IOException; {:try_start_3e .. :try_end_75} :catch_a8
 
     move-object/from16 v18, v2
 
@@ -204,7 +204,7 @@
     .end local v17    # "file":Ljava/io/File;
     .local v2, "file":Ljava/io/File;
     .local v18, "profilesDir":Ljava/io/File;
-    :try_start_1
+    :try_start_79
     invoke-static {v0, v2}, Lcom/winlator/inputcontrols/InputControlsManager;->loadProfile(Landroid/content/Context;Ljava/io/File;)Lcom/winlator/inputcontrols/ControlsProfile;
 
     move-result-object v0
@@ -216,17 +216,17 @@
     .end local v3    # "assetFiles":[Ljava/lang/String;
     .local v17, "assetFiles":[Ljava/lang/String;
     iget v3, v13, Lcom/winlator/inputcontrols/ControlsProfile;->id:I
-    :try_end_1
-    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_1
+    :try_end_81
+    .catch Ljava/io/IOException; {:try_start_79 .. :try_end_81} :catch_a4
 
     move-object/from16 v19, v4
 
     .end local v4    # "preferences":Landroid/content/SharedPreferences;
     .local v19, "preferences":Landroid/content/SharedPreferences;
-    :try_start_2
+    :try_start_83
     iget v4, v0, Lcom/winlator/inputcontrols/ControlsProfile;->id:I
 
-    if-ne v3, v4, :cond_3
+    if-ne v3, v4, :cond_99
 
     invoke-virtual {v13}, Lcom/winlator/inputcontrols/ControlsProfile;->getName()Ljava/lang/String;
 
@@ -240,13 +240,13 @@
 
     move-result v3
 
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_99
 
     .line 81
     move-object v14, v2
 
     .line 82
-    goto :goto_2
+    goto :goto_b6
 
     .line 91
     .end local v0    # "targetProfile":Lcom/winlator/inputcontrols/ControlsProfile;
@@ -257,10 +257,10 @@
     .end local v14    # "targetFile":Ljava/io/File;
     .end local v16    # "assetManager":Landroid/content/res/AssetManager;
     .end local v17    # "assetFiles":[Ljava/lang/String;
-    :catch_0
+    :catch_97
     move-exception v0
 
-    goto :goto_3
+    goto :goto_d1
 
     .line 78
     .restart local v11    # "assetFile":Ljava/lang/String;
@@ -269,7 +269,7 @@
     .restart local v14    # "targetFile":Ljava/io/File;
     .restart local v16    # "assetManager":Landroid/content/res/AssetManager;
     .restart local v17    # "assetFiles":[Ljava/lang/String;
-    :cond_3
+    :cond_99
     add-int/lit8 v6, v6, 0x1
 
     move-object/from16 v0, v16
@@ -280,7 +280,7 @@
 
     move-object/from16 v4, v19
 
-    goto :goto_1
+    goto :goto_6b
 
     .line 91
     .end local v11    # "assetFile":Ljava/lang/String;
@@ -291,20 +291,20 @@
     .end local v17    # "assetFiles":[Ljava/lang/String;
     .end local v19    # "preferences":Landroid/content/SharedPreferences;
     .restart local v4    # "preferences":Landroid/content/SharedPreferences;
-    :catch_1
+    :catch_a4
     move-exception v0
 
     move-object/from16 v19, v4
 
     .end local v4    # "preferences":Landroid/content/SharedPreferences;
     .restart local v19    # "preferences":Landroid/content/SharedPreferences;
-    goto :goto_3
+    goto :goto_d1
 
     .end local v18    # "profilesDir":Ljava/io/File;
     .end local v19    # "preferences":Landroid/content/SharedPreferences;
     .local v2, "profilesDir":Ljava/io/File;
     .restart local v4    # "preferences":Landroid/content/SharedPreferences;
-    :catch_2
+    :catch_a8
     move-exception v0
 
     move-object/from16 v18, v2
@@ -315,7 +315,7 @@
     .end local v4    # "preferences":Landroid/content/SharedPreferences;
     .restart local v18    # "profilesDir":Ljava/io/File;
     .restart local v19    # "preferences":Landroid/content/SharedPreferences;
-    goto :goto_3
+    goto :goto_d1
 
     .line 78
     .end local v18    # "profilesDir":Ljava/io/File;
@@ -328,7 +328,7 @@
     .restart local v12    # "assetPath":Ljava/lang/String;
     .restart local v13    # "originProfile":Lcom/winlator/inputcontrols/ControlsProfile;
     .restart local v14    # "targetFile":Ljava/io/File;
-    :cond_4
+    :cond_ae
     move-object/from16 v16, v0
 
     move-object/from16 v18, v2
@@ -346,22 +346,22 @@
     .restart local v17    # "assetFiles":[Ljava/lang/String;
     .restart local v18    # "profilesDir":Ljava/io/File;
     .restart local v19    # "preferences":Landroid/content/SharedPreferences;
-    :goto_2
-    if-eqz v14, :cond_5
+    :goto_b6
+    if-eqz v14, :cond_bd
 
     .line 87
     iget-object v0, v1, Lcom/winlator/inputcontrols/InputControlsManager;->context:Landroid/content/Context;
 
     invoke-static {v0, v12, v14}, Lcom/winlator/core/FileUtils;->copy(Landroid/content/Context;Ljava/lang/String;Ljava/io/File;)V
-    :try_end_2
-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
+    :try_end_bd
+    .catch Ljava/io/IOException; {:try_start_83 .. :try_end_bd} :catch_97
 
     .line 73
     .end local v11    # "assetFile":Ljava/lang/String;
     .end local v12    # "assetPath":Ljava/lang/String;
     .end local v13    # "originProfile":Lcom/winlator/inputcontrols/ControlsProfile;
     .end local v14    # "targetFile":Ljava/io/File;
-    :cond_5
+    :cond_bd
     add-int/lit8 v10, v10, 0x1
 
     move-object/from16 v0, v16
@@ -374,7 +374,7 @@
 
     const/4 v6, 0x0
 
-    goto :goto_0
+    goto :goto_4a
 
     .end local v16    # "assetManager":Landroid/content/res/AssetManager;
     .end local v17    # "assetFiles":[Ljava/lang/String;
@@ -384,7 +384,7 @@
     .restart local v2    # "profilesDir":Ljava/io/File;
     .restart local v3    # "assetFiles":[Ljava/lang/String;
     .restart local v4    # "preferences":Landroid/content/SharedPreferences;
-    :cond_6
+    :cond_c9
     move-object/from16 v16, v0
 
     move-object/from16 v18, v2
@@ -400,7 +400,7 @@
     .end local v4    # "preferences":Landroid/content/SharedPreferences;
     .restart local v18    # "profilesDir":Ljava/io/File;
     .restart local v19    # "preferences":Landroid/content/SharedPreferences;
-    :goto_3
+    :goto_d1
     nop
 
     .line 92
@@ -408,7 +408,7 @@
 .end method
 
 .method public static getProfilesDir(Landroid/content/Context;)Ljava/io/File;
-    .locals 3
+    .registers 4
     .param p0, "context"    # Landroid/content/Context;
 
     .line 39
@@ -428,17 +428,17 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_14
 
     invoke-virtual {v0}, Ljava/io/File;->mkdir()Z
 
     .line 41
-    :cond_0
+    :cond_14
     return-object v0
 .end method
 
 .method public static loadProfile(Landroid/content/Context;Ljava/io/File;)Lcom/winlator/inputcontrols/ControlsProfile;
-    .locals 2
+    .registers 4
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "file"    # Ljava/io/File;
 
@@ -451,13 +451,13 @@
     invoke-static {p0, v0}, Lcom/winlator/inputcontrols/InputControlsManager;->loadProfile(Landroid/content/Context;Ljava/io/InputStream;)Lcom/winlator/inputcontrols/ControlsProfile;
 
     move-result-object v0
-    :try_end_0
-    .catch Ljava/io/FileNotFoundException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_9
+    .catch Ljava/io/FileNotFoundException; {:try_start_0 .. :try_end_9} :catch_a
 
     return-object v0
 
     .line 198
-    :catch_0
+    :catch_a
     move-exception v0
 
     .line 199
@@ -468,7 +468,7 @@
 .end method
 
 .method public static loadProfile(Landroid/content/Context;Ljava/io/InputStream;)Lcom/winlator/inputcontrols/ControlsProfile;
-    .locals 10
+    .registers 12
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "inStream"    # Ljava/io/InputStream;
 
@@ -483,8 +483,8 @@
     invoke-direct {v1, p1, v2}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
 
     invoke-direct {v0, v1}, Landroid/util/JsonReader;-><init>(Ljava/io/Reader;)V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_c
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_c} :catch_7d
 
     .line 205
     .local v0, "reader":Landroid/util/JsonReader;
@@ -512,16 +512,16 @@
 
     .line 212
     .local v6, "numFieldsToBreak":B
-    :try_start_1
+    :try_start_13
     invoke-virtual {v0}, Landroid/util/JsonReader;->beginObject()V
 
     .line 213
-    :goto_0
+    :goto_16
     invoke-virtual {v0}, Landroid/util/JsonReader;->hasNext()Z
 
     move-result v7
 
-    if-eqz v7, :cond_5
+    if-eqz v7, :cond_6a
 
     .line 214
     invoke-virtual {v0}, Landroid/util/JsonReader;->nextName()Ljava/lang/String;
@@ -536,7 +536,7 @@
 
     move-result v8
 
-    if-eqz v8, :cond_0
+    if-eqz v8, :cond_32
 
     .line 217
     invoke-virtual {v0}, Landroid/util/JsonReader;->nextInt()I
@@ -548,7 +548,7 @@
     .line 218
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_1
+    goto :goto_69
 
     .line 204
     .end local v1    # "profileId":I
@@ -558,10 +558,10 @@
     .end local v5    # "fieldsRead":I
     .end local v6    # "numFieldsToBreak":B
     .end local v7    # "name":Ljava/lang/String;
-    :catchall_0
+    :catchall_30
     move-exception v1
 
-    goto :goto_3
+    goto :goto_7f
 
     .line 220
     .restart local v1    # "profileId":I
@@ -571,14 +571,14 @@
     .restart local v5    # "fieldsRead":I
     .restart local v6    # "numFieldsToBreak":B
     .restart local v7    # "name":Ljava/lang/String;
-    :cond_0
+    :cond_32
     const-string v8, "name"
 
     invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v8
 
-    if-eqz v8, :cond_1
+    if-eqz v8, :cond_42
 
     .line 221
     invoke-virtual {v0}, Landroid/util/JsonReader;->nextString()Ljava/lang/String;
@@ -590,17 +590,17 @@
     .line 222
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_1
+    goto :goto_69
 
     .line 224
-    :cond_1
+    :cond_42
     const-string v8, "cursorSpeed"
 
     invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v8
 
-    if-eqz v8, :cond_2
+    if-eqz v8, :cond_52
 
     .line 225
     invoke-virtual {v0}, Landroid/util/JsonReader;->nextDouble()D
@@ -612,17 +612,17 @@
     .line 226
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_1
+    goto :goto_69
 
     .line 228
-    :cond_2
+    :cond_52
     const-string v8, "disableMouseInput"
 
     invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v8
 
-    if-eqz v8, :cond_3
+    if-eqz v8, :cond_62
 
     .line 229
     invoke-virtual {v0}, Landroid/util/JsonReader;->nextBoolean()Z
@@ -634,28 +634,28 @@
     .line 230
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_1
+    goto :goto_69
 
     .line 233
-    :cond_3
+    :cond_62
     const/4 v8, 0x4
 
-    if-ne v5, v8, :cond_4
+    if-ne v5, v8, :cond_66
 
-    goto :goto_2
+    goto :goto_6a
 
     .line 234
-    :cond_4
+    :cond_66
     invoke-virtual {v0}, Landroid/util/JsonReader;->skipValue()V
 
     .line 236
     .end local v7    # "name":Ljava/lang/String;
-    :goto_1
-    goto :goto_0
+    :goto_69
+    goto :goto_16
 
     .line 238
-    :cond_5
-    :goto_2
+    :cond_6a
+    :goto_6a
     new-instance v7, Lcom/winlator/inputcontrols/ControlsProfile;
 
     invoke-direct {v7, p0, v1}, Lcom/winlator/inputcontrols/ControlsProfile;-><init>(Landroid/content/Context;I)V
@@ -669,17 +669,17 @@
 
     .line 241
     invoke-virtual {v7, v4}, Lcom/winlator/inputcontrols/ControlsProfile;->setDisableMouseInput(Z)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_78
+    .catchall {:try_start_13 .. :try_end_78} :catchall_30
 
     .line 242
     nop
 
     .line 243
-    :try_start_2
+    :try_start_79
     invoke-virtual {v0}, Landroid/util/JsonReader;->close()V
-    :try_end_2
-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
+    :try_end_7c
+    .catch Ljava/io/IOException; {:try_start_79 .. :try_end_7c} :catch_7d
 
     .line 242
     return-object v7
@@ -693,39 +693,39 @@
     .end local v5    # "fieldsRead":I
     .end local v6    # "numFieldsToBreak":B
     .end local v7    # "profile":Lcom/winlator/inputcontrols/ControlsProfile;
-    :catch_0
+    :catch_7d
     move-exception v0
 
-    goto :goto_5
+    goto :goto_88
 
     .line 204
     .restart local v0    # "reader":Landroid/util/JsonReader;
-    :goto_3
-    :try_start_3
+    :goto_7f
+    :try_start_7f
     invoke-virtual {v0}, Landroid/util/JsonReader;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    :try_end_82
+    .catchall {:try_start_7f .. :try_end_82} :catchall_83
 
-    goto :goto_4
+    goto :goto_87
 
-    :catchall_1
+    :catchall_83
     move-exception v2
 
-    :try_start_4
+    :try_start_84
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local p0    # "context":Landroid/content/Context;
     .end local p1    # "inStream":Ljava/io/InputStream;
-    :goto_4
+    :goto_87
     throw v1
-    :try_end_4
-    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_88
+    .catch Ljava/io/IOException; {:try_start_84 .. :try_end_88} :catch_7d
 
     .line 244
     .end local v0    # "reader":Landroid/util/JsonReader;
     .restart local p0    # "context":Landroid/content/Context;
     .restart local p1    # "inStream":Ljava/io/InputStream;
-    :goto_5
+    :goto_88
     nop
 
     .line 245
@@ -738,7 +738,7 @@
 
 # virtual methods
 .method public createProfile(Ljava/lang/String;)Lcom/winlator/inputcontrols/ControlsProfile;
-    .locals 3
+    .registers 5
     .param p1, "name"    # Ljava/lang/String;
 
     .line 114
@@ -771,7 +771,7 @@
 .end method
 
 .method public duplicateProfile(Lcom/winlator/inputcontrols/ControlsProfile;)Lcom/winlator/inputcontrols/ControlsProfile;
-    .locals 7
+    .registers 9
     .param p1, "source"    # Lcom/winlator/inputcontrols/ControlsProfile;
 
     .line 123
@@ -781,7 +781,7 @@
 
     .line 124
     .local v1, "i":I
-    :goto_0
+    :goto_3
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -818,14 +818,14 @@
 
     move-result-object v4
 
-    :goto_1
+    :goto_27
     invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v5
 
     nop
 
-    if-eqz v5, :cond_1
+    if-eqz v5, :cond_42
 
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -843,30 +843,30 @@
 
     move-result v6
 
-    if-eqz v6, :cond_0
+    if-eqz v6, :cond_40
 
     .line 128
     const/4 v3, 0x1
 
     .line 129
-    goto :goto_2
+    goto :goto_42
 
     .line 127
-    :cond_0
+    :cond_40
     nop
 
     .line 131
     .end local v5    # "profile":Lcom/winlator/inputcontrols/ControlsProfile;
-    goto :goto_1
+    goto :goto_27
 
     .line 132
-    :cond_1
-    :goto_2
+    :cond_42
+    :goto_42
     nop
 
     nop
 
-    if-nez v3, :cond_3
+    if-nez v3, :cond_8d
 
     .line 135
     .end local v1    # "i":I
@@ -887,7 +887,7 @@
 
     .line 139
     .local v3, "newFile":Ljava/io/File;
-    :try_start_0
+    :try_start_52
     new-instance v4, Lorg/json/JSONObject;
 
     iget-object v5, p0, Lcom/winlator/inputcontrols/InputControlsManager;->context:Landroid/content/Context;
@@ -920,37 +920,37 @@
 
     move-result v5
 
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_79
 
     invoke-virtual {v4, v0}, Lorg/json/JSONObject;->remove(Ljava/lang/String;)Ljava/lang/Object;
 
-    goto :goto_3
+    goto :goto_79
 
     .line 145
     .end local v4    # "data":Lorg/json/JSONObject;
-    :catch_0
+    :catch_77
     move-exception v0
 
-    goto :goto_4
+    goto :goto_81
 
     .line 143
     .restart local v4    # "data":Lorg/json/JSONObject;
-    :cond_2
-    :goto_3
+    :cond_79
+    :goto_79
     invoke-virtual {v4}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
 
     move-result-object v0
 
     invoke-static {v3, v0}, Lcom/winlator/core/FileUtils;->writeString(Ljava/io/File;Ljava/lang/String;)Z
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_80
+    .catch Lorg/json/JSONException; {:try_start_52 .. :try_end_80} :catch_77
 
     .line 145
     nop
 
     .line 147
     .end local v4    # "data":Lorg/json/JSONObject;
-    :goto_4
+    :goto_81
     iget-object v0, p0, Lcom/winlator/inputcontrols/InputControlsManager;->context:Landroid/content/Context;
 
     invoke-static {v0, v3}, Lcom/winlator/inputcontrols/InputControlsManager;->loadProfile(Landroid/content/Context;Ljava/io/File;)Lcom/winlator/inputcontrols/ControlsProfile;
@@ -970,14 +970,14 @@
     .end local v0    # "profile":Lcom/winlator/inputcontrols/ControlsProfile;
     .end local v3    # "newFile":Ljava/io/File;
     .local v1, "i":I
-    :cond_3
+    :cond_8d
     add-int/lit8 v1, v1, 0x1
 
-    goto/16 :goto_0
+    goto/16 :goto_3
 .end method
 
 .method public exportProfile(Lcom/winlator/inputcontrols/ControlsProfile;)Ljava/io/File;
-    .locals 5
+    .registers 7
     .param p1, "profile"    # Lcom/winlator/inputcontrols/ControlsProfile;
 
     .line 187
@@ -1047,16 +1047,16 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_45
 
     move-object v4, v1
 
-    :cond_0
+    :cond_45
     return-object v4
 .end method
 
 .method public getProfile(I)Lcom/winlator/inputcontrols/ControlsProfile;
-    .locals 3
+    .registers 5
     .param p1, "id"    # I
 
     .line 250
@@ -1068,12 +1068,12 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_8
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_1a
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1084,23 +1084,23 @@
     .local v1, "profile":Lcom/winlator/inputcontrols/ControlsProfile;
     iget v2, v1, Lcom/winlator/inputcontrols/ControlsProfile;->id:I
 
-    if-ne v2, p1, :cond_0
+    if-ne v2, p1, :cond_19
 
     return-object v1
 
     .end local v1    # "profile":Lcom/winlator/inputcontrols/ControlsProfile;
-    :cond_0
-    goto :goto_0
+    :cond_19
+    goto :goto_8
 
     .line 251
-    :cond_1
+    :cond_1a
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method public getProfiles()Ljava/util/ArrayList;
-    .locals 1
+    .registers 2
 
     .line 45
     const/4 v0, 0x0
@@ -1113,25 +1113,25 @@
 .end method
 
 .method public getProfiles(Z)Ljava/util/ArrayList;
-    .locals 1
+    .registers 3
     .param p1, "ignoreTemplates"    # Z
 
     .line 49
     iget-boolean v0, p0, Lcom/winlator/inputcontrols/InputControlsManager;->profilesLoaded:Z
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_7
 
     invoke-virtual {p0, p1}, Lcom/winlator/inputcontrols/InputControlsManager;->loadProfiles(Z)V
 
     .line 50
-    :cond_0
+    :cond_7
     iget-object v0, p0, Lcom/winlator/inputcontrols/InputControlsManager;->profiles:Ljava/util/ArrayList;
 
     return-object v0
 .end method
 
 .method public importProfile(Lorg/json/JSONObject;)Lcom/winlator/inputcontrols/ControlsProfile;
-    .locals 9
+    .registers 11
     .param p1, "data"    # Lorg/json/JSONObject;
 
     .line 159
@@ -1139,12 +1139,12 @@
 
     const/4 v1, 0x0
 
-    :try_start_0
+    :try_start_3
     invoke-virtual {p1, v0}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_11
 
     const-string v2, "name"
 
@@ -1152,13 +1152,13 @@
 
     move-result v2
 
-    if-nez v2, :cond_1
+    if-nez v2, :cond_12
 
-    :cond_0
-    goto :goto_3
+    :cond_11
+    goto :goto_65
 
     .line 160
-    :cond_1
+    :cond_12
     iget v2, p0, Lcom/winlator/inputcontrols/InputControlsManager;->maxProfileId:I
 
     add-int/lit8 v2, v2, 0x1
@@ -1200,14 +1200,14 @@
     const/4 v5, 0x0
 
     .local v5, "i":I
-    :goto_0
+    :goto_30
     iget-object v6, p0, Lcom/winlator/inputcontrols/InputControlsManager;->profiles:Ljava/util/ArrayList;
 
     invoke-virtual {v6}, Ljava/util/ArrayList;->size()I
 
     move-result v6
 
-    if-ge v5, v6, :cond_3
+    if-ge v5, v6, :cond_56
 
     .line 168
     iget-object v6, p0, Lcom/winlator/inputcontrols/InputControlsManager;->profiles:Ljava/util/ArrayList;
@@ -1232,23 +1232,23 @@
 
     move-result v7
 
-    if-eqz v7, :cond_2
+    if-eqz v7, :cond_50
 
     .line 170
     move v4, v5
 
     .line 171
-    goto :goto_1
+    goto :goto_56
 
     .line 169
-    :cond_2
+    :cond_50
     nop
 
     .line 167
     .end local v6    # "profile":Lcom/winlator/inputcontrols/ControlsProfile;
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_0
+    goto :goto_30
 
     .line 181
     .end local v0    # "newProfile":Lcom/winlator/inputcontrols/ControlsProfile;
@@ -1256,39 +1256,39 @@
     .end local v3    # "newFile":Ljava/io/File;
     .end local v4    # "foundIndex":I
     .end local v5    # "i":I
-    :catch_0
+    :catch_54
     move-exception v0
 
-    goto :goto_4
+    goto :goto_66
 
     .line 175
     .restart local v0    # "newProfile":Lcom/winlator/inputcontrols/ControlsProfile;
     .restart local v2    # "newId":I
     .restart local v3    # "newFile":Ljava/io/File;
     .restart local v4    # "foundIndex":I
-    :cond_3
-    :goto_1
+    :cond_56
+    :goto_56
     const/4 v5, -0x1
 
-    if-eq v4, v5, :cond_4
+    if-eq v4, v5, :cond_5f
 
     .line 176
     iget-object v5, p0, Lcom/winlator/inputcontrols/InputControlsManager;->profiles:Ljava/util/ArrayList;
 
     invoke-virtual {v5, v4, v0}, Ljava/util/ArrayList;->set(ILjava/lang/Object;)Ljava/lang/Object;
 
-    goto :goto_2
+    goto :goto_64
 
     .line 178
-    :cond_4
+    :cond_5f
     iget-object v5, p0, Lcom/winlator/inputcontrols/InputControlsManager;->profiles:Ljava/util/ArrayList;
 
     invoke-virtual {v5, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_64
+    .catch Lorg/json/JSONException; {:try_start_3 .. :try_end_64} :catch_54
 
     .line 179
-    :goto_2
+    :goto_64
     return-object v0
 
     .line 159
@@ -1296,11 +1296,11 @@
     .end local v2    # "newId":I
     .end local v3    # "newFile":Ljava/io/File;
     .end local v4    # "foundIndex":I
-    :goto_3
+    :goto_65
     return-object v1
 
     .line 181
-    :goto_4
+    :goto_66
     nop
 
     .line 182
@@ -1309,7 +1309,7 @@
 .end method
 
 .method public loadProfiles(Z)V
-    .locals 9
+    .registers 11
     .param p1, "ignoreTemplates"    # Z
 
     .line 95
@@ -1336,17 +1336,17 @@
 
     .line 100
     .local v2, "files":[Ljava/io/File;
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_39
 
     .line 101
     array-length v3, v2
 
     const/4 v4, 0x0
 
-    :goto_0
+    :goto_16
     nop
 
-    if-ge v4, v3, :cond_2
+    if-ge v4, v3, :cond_39
 
     aget-object v5, v2, v4
 
@@ -1360,19 +1360,19 @@
 
     .line 103
     .local v6, "profile":Lcom/winlator/inputcontrols/ControlsProfile;
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_29
 
     invoke-virtual {v6}, Lcom/winlator/inputcontrols/ControlsProfile;->isTemplate()Z
 
     move-result v7
 
-    if-nez v7, :cond_1
+    if-nez v7, :cond_2c
 
-    :cond_0
+    :cond_29
     invoke-virtual {v1, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 104
-    :cond_1
+    :cond_2c
     iget v7, p0, Lcom/winlator/inputcontrols/InputControlsManager;->maxProfileId:I
 
     iget v8, v6, Lcom/winlator/inputcontrols/ControlsProfile;->id:I
@@ -1388,10 +1388,10 @@
     .end local v6    # "profile":Lcom/winlator/inputcontrols/ControlsProfile;
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_0
+    goto :goto_16
 
     .line 108
-    :cond_2
+    :cond_39
     invoke-static {v1}, Ljava/util/Collections;->sort(Ljava/util/List;)V
 
     .line 109
@@ -1407,7 +1407,7 @@
 .end method
 
 .method public removeProfile(Lcom/winlator/inputcontrols/ControlsProfile;)V
-    .locals 2
+    .registers 4
     .param p1, "profile"    # Lcom/winlator/inputcontrols/ControlsProfile;
 
     .line 153
@@ -1425,19 +1425,19 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_19
 
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_19
 
     iget-object v1, p0, Lcom/winlator/inputcontrols/InputControlsManager;->profiles:Ljava/util/ArrayList;
 
     invoke-virtual {v1, p1}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
 
     .line 155
-    :cond_0
+    :cond_19
     return-void
 .end method

@@ -24,7 +24,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 2
+    .registers 3
 
     .line 6
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V

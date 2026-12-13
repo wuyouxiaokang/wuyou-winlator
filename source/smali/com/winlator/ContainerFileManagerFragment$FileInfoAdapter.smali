@@ -28,7 +28,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$1FtwkdXAZB4zYRdZDt0h4oH64Eg(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;Lcom/winlator/container/FileInfo;Landroid/content/Context;Landroid/view/MenuItem;)Z
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->lambda$showListItemMenu$5(Lcom/winlator/container/FileInfo;Landroid/content/Context;Landroid/view/MenuItem;)Z
@@ -39,7 +39,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$AYMT3f3Ac8BWzsmi0cwzmpBM6Ug(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;Lcom/winlator/container/FileInfo;Ljava/lang/String;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->lambda$showListItemMenu$4(Lcom/winlator/container/FileInfo;Ljava/lang/String;)V
@@ -48,7 +48,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$Ap6aVi2vmYHxhT3dff55m9l2-HI(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;Lcom/winlator/container/FileInfo;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->lambda$showListItemMenu$3(Lcom/winlator/container/FileInfo;)V
@@ -57,7 +57,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$BbGThBqCd2HX4re-B6ZAUO9Hdns(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;Lcom/winlator/container/FileInfo;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->lambda$onBindViewHolder$2(Lcom/winlator/container/FileInfo;Landroid/view/View;)V
@@ -66,7 +66,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$eH5YYdY3wMvu63XZFmqiaLa_uak(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;Lcom/winlator/container/FileInfo;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->lambda$onBindViewHolder$0(Lcom/winlator/container/FileInfo;Landroid/view/View;)V
@@ -75,7 +75,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$iBfpRWkmWa3zL_z-5wuHi9dWInM(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;Lcom/winlator/container/FileInfo;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->lambda$onBindViewHolder$1(Lcom/winlator/container/FileInfo;Landroid/view/View;)V
@@ -84,7 +84,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/ContainerFileManagerFragment;Ljava/util/List;)V
-    .locals 0
+    .registers 3
 
     .line 263
     .local p2, "data":Ljava/util/List;, "Ljava/util/List<Lcom/winlator/container/FileInfo;>;"
@@ -100,7 +100,7 @@
 .end method
 
 .method private synthetic lambda$onBindViewHolder$0(Lcom/winlator/container/FileInfo;Landroid/view/View;)V
-    .locals 0
+    .registers 3
     .param p1, "item"    # Lcom/winlator/container/FileInfo;
     .param p2, "v"    # Landroid/view/View;
 
@@ -111,7 +111,7 @@
 .end method
 
 .method private synthetic lambda$onBindViewHolder$1(Lcom/winlator/container/FileInfo;Landroid/view/View;)V
-    .locals 0
+    .registers 3
     .param p1, "item"    # Lcom/winlator/container/FileInfo;
     .param p2, "v"    # Landroid/view/View;
 
@@ -122,7 +122,7 @@
 .end method
 
 .method private synthetic lambda$onBindViewHolder$2(Lcom/winlator/container/FileInfo;Landroid/view/View;)V
-    .locals 0
+    .registers 3
     .param p1, "item"    # Lcom/winlator/container/FileInfo;
     .param p2, "v"    # Landroid/view/View;
 
@@ -133,7 +133,7 @@
 .end method
 
 .method private synthetic lambda$showListItemMenu$3(Lcom/winlator/container/FileInfo;)V
-    .locals 2
+    .registers 4
     .param p1, "file"    # Lcom/winlator/container/FileInfo;
 
     .line 353
@@ -149,7 +149,7 @@
 .end method
 
 .method private synthetic lambda$showListItemMenu$4(Lcom/winlator/container/FileInfo;Ljava/lang/String;)V
-    .locals 1
+    .registers 4
     .param p1, "file"    # Lcom/winlator/container/FileInfo;
     .param p2, "newName"    # Ljava/lang/String;
 
@@ -166,7 +166,7 @@
 .end method
 
 .method private synthetic lambda$showListItemMenu$5(Lcom/winlator/container/FileInfo;Landroid/content/Context;Landroid/view/MenuItem;)Z
-    .locals 5
+    .registers 9
     .param p1, "file"    # Lcom/winlator/container/FileInfo;
     .param p2, "context"    # Landroid/content/Context;
     .param p3, "menuItem"    # Landroid/view/MenuItem;
@@ -180,12 +180,12 @@
     .local v0, "itemId":I
     const/4 v1, 0x1
 
-    sparse-switch v0, :sswitch_data_0
+    sparse-switch v0, :sswitch_data_52
 
-    goto :goto_1
+    goto :goto_50
 
     .line 356
-    :sswitch_0
+    :sswitch_9
     iget-object v2, p0, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->this$0:Lcom/winlator/ContainerFileManagerFragment;
 
     invoke-virtual {v2}, Lcom/winlator/BaseFileManagerFragment;->clearClipboard()V
@@ -202,10 +202,10 @@
     invoke-static {p2, v4, v2, v3}, Lcom/winlator/contentdialog/ContentDialog;->prompt(Landroid/content/Context;ILjava/lang/String;Lcom/winlator/core/Callback;)V
 
     .line 361
-    goto :goto_1
+    goto :goto_50
 
     .line 352
-    :sswitch_1
+    :sswitch_1c
     iget-object v2, p0, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->this$0:Lcom/winlator/ContainerFileManagerFragment;
 
     invoke-virtual {v2}, Lcom/winlator/BaseFileManagerFragment;->clearClipboard()V
@@ -220,14 +220,15 @@
     invoke-static {p2, v3, v2}, Lcom/winlator/contentdialog/ContentDialog;->confirm(Landroid/content/Context;ILjava/lang/Runnable;)V
 
     .line 354
-    goto :goto_1
+    goto :goto_50
 
     .line 366
-    :sswitch_2
+    :sswitch_2d
     new-instance v2, Lcom/winlator/contentdialog/FileInfoDialog;
 
     iget-object v3, p0, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->this$0:Lcom/winlator/ContainerFileManagerFragment;
 
+    # getter for: Lcom/winlator/ContainerFileManagerFragment;->container:Lcom/winlator/container/Container;
     invoke-static {v3}, Lcom/winlator/ContainerFileManagerFragment;->access$700(Lcom/winlator/ContainerFileManagerFragment;)Lcom/winlator/container/Container;
 
     move-result-object v3
@@ -236,57 +237,59 @@
 
     invoke-virtual {v2}, Landroid/app/Dialog;->show()V
 
-    goto :goto_1
+    goto :goto_50
 
     .line 349
-    :sswitch_3
+    :sswitch_3c
     iget-object v2, p0, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->this$0:Lcom/winlator/ContainerFileManagerFragment;
 
     const v3, 0x7f0901dc
 
-    if-ne v0, v3, :cond_0
+    if-ne v0, v3, :cond_45
 
     move v3, v1
 
-    goto :goto_0
+    goto :goto_46
 
-    :cond_0
+    :cond_45
     const/4 v3, 0x0
 
-    :goto_0
+    :goto_46
+    # invokes: Lcom/winlator/ContainerFileManagerFragment;->instantiateClipboard(Lcom/winlator/container/FileInfo;Z)V
     invoke-static {v2, p1, v3}, Lcom/winlator/ContainerFileManagerFragment;->access$800(Lcom/winlator/ContainerFileManagerFragment;Lcom/winlator/container/FileInfo;Z)V
 
     .line 350
-    goto :goto_1
+    goto :goto_50
 
     .line 363
-    :sswitch_4
+    :sswitch_4a
     iget-object v2, p0, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->this$0:Lcom/winlator/ContainerFileManagerFragment;
 
+    # invokes: Lcom/winlator/ContainerFileManagerFragment;->addFavorite(Lcom/winlator/container/FileInfo;)V
     invoke-static {v2, p1}, Lcom/winlator/ContainerFileManagerFragment;->access$900(Lcom/winlator/ContainerFileManagerFragment;Lcom/winlator/container/FileInfo;)V
 
     .line 364
     nop
 
     .line 369
-    :goto_1
+    :goto_50
     return v1
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_52
     .sparse-switch
-        0x7f0901d8 -> :sswitch_4
-        0x7f0901db -> :sswitch_3
-        0x7f0901dc -> :sswitch_3
-        0x7f0901e5 -> :sswitch_2
-        0x7f0901f1 -> :sswitch_1
-        0x7f0901f2 -> :sswitch_0
+        0x7f0901d8 -> :sswitch_4a
+        0x7f0901db -> :sswitch_3c
+        0x7f0901dc -> :sswitch_3c
+        0x7f0901e5 -> :sswitch_2d
+        0x7f0901f1 -> :sswitch_1c
+        0x7f0901f2 -> :sswitch_9
     .end sparse-switch
 .end method
 
 .method private openFile(Lcom/winlator/container/FileInfo;)V
-    .locals 6
+    .registers 8
     .param p1, "file"    # Lcom/winlator/container/FileInfo;
 
     .line 375
@@ -308,31 +311,31 @@
 
     const/4 v3, 0x1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_14
 
     iget-boolean v4, v1, Lcom/winlator/win32/MSLink$LinkInfo;->isDirectory:Z
 
-    if-nez v4, :cond_1
+    if-nez v4, :cond_1b
 
-    :goto_0
+    :goto_12
     move v2, v3
 
-    goto :goto_1
+    goto :goto_1b
 
-    :cond_0
+    :cond_14
     iget-object v4, p1, Lcom/winlator/container/FileInfo;->type:Lcom/winlator/container/FileInfo$Type;
 
     sget-object v5, Lcom/winlator/container/FileInfo$Type;->FILE:Lcom/winlator/container/FileInfo$Type;
 
-    if-ne v4, v5, :cond_1
+    if-ne v4, v5, :cond_1b
 
-    goto :goto_0
+    goto :goto_12
 
     .line 379
     .local v2, "isFile":Z
-    :cond_1
-    :goto_1
-    if-eqz v2, :cond_2
+    :cond_1b
+    :goto_1b
+    if-eqz v2, :cond_3c
 
     .line 380
     new-instance v3, Landroid/content/Intent;
@@ -345,6 +348,7 @@
     .local v3, "intent":Landroid/content/Intent;
     iget-object v4, p0, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->this$0:Lcom/winlator/ContainerFileManagerFragment;
 
+    # getter for: Lcom/winlator/ContainerFileManagerFragment;->container:Lcom/winlator/container/Container;
     invoke-static {v4}, Lcom/winlator/ContainerFileManagerFragment;->access$700(Lcom/winlator/ContainerFileManagerFragment;)Lcom/winlator/container/Container;
 
     move-result-object v4
@@ -367,10 +371,10 @@
 
     .line 384
     .end local v3    # "intent":Landroid/content/Intent;
-    goto :goto_2
+    goto :goto_48
 
     .line 386
-    :cond_2
+    :cond_3c
     iget-object v3, p0, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->this$0:Lcom/winlator/ContainerFileManagerFragment;
 
     iget-object v3, v3, Lcom/winlator/BaseFileManagerFragment;->folderStack:Ljava/util/Stack;
@@ -383,12 +387,12 @@
     invoke-virtual {v3}, Lcom/winlator/ContainerFileManagerFragment;->refreshContent()V
 
     .line 389
-    :goto_2
+    :goto_48
     return-void
 .end method
 
 .method private showListItemMenu(Landroid/view/View;Lcom/winlator/container/FileInfo;)V
-    .locals 7
+    .registers 10
     .param p1, "anchorView"    # Landroid/view/View;
     .param p2, "file"    # Lcom/winlator/container/FileInfo;
 
@@ -411,14 +415,14 @@
 
     const/16 v3, 0x1d
 
-    if-lt v2, v3, :cond_0
+    if-lt v2, v3, :cond_15
 
     const/4 v2, 0x1
 
     invoke-static {v1, v2}, Lcom/winlator/ContainerDetailFragment$$ExternalSyntheticApiModelOutline0;->m(Landroid/widget/PopupMenu;Z)V
 
     .line 329
-    :cond_0
+    :cond_15
     const v2, 0x7f0d0005
 
     invoke-virtual {v1, v2}, Landroid/widget/PopupMenu;->inflate(I)V
@@ -451,7 +455,7 @@
 
     const v5, 0x7f0901d8
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_5d
 
     .line 335
     const v3, 0x7f0901dc
@@ -487,10 +491,10 @@
 
     invoke-interface {v3, v4}, Landroid/view/MenuItem;->setVisible(Z)Landroid/view/MenuItem;
 
-    goto :goto_0
+    goto :goto_78
 
     .line 340
-    :cond_1
+    :cond_5d
     iget-object v3, p0, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->this$0:Lcom/winlator/ContainerFileManagerFragment;
 
     iget-object v3, v3, Lcom/winlator/BaseFileManagerFragment;->folderStack:Ljava/util/Stack;
@@ -509,7 +513,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_78
 
     .line 341
     invoke-interface {v2, v5}, Landroid/view/Menu;->findItem(I)Landroid/view/MenuItem;
@@ -519,8 +523,8 @@
     invoke-interface {v3, v4}, Landroid/view/MenuItem;->setVisible(Z)Landroid/view/MenuItem;
 
     .line 344
-    :cond_2
-    :goto_0
+    :cond_78
+    :goto_78
     new-instance v3, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$$ExternalSyntheticLambda3;
 
     invoke-direct {v3, p0, p2, v0}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$$ExternalSyntheticLambda3;-><init>(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;Lcom/winlator/container/FileInfo;Landroid/content/Context;)V
@@ -537,7 +541,7 @@
 
 # virtual methods
 .method public final getItemCount()I
-    .locals 1
+    .registers 2
 
     .line 321
     iget-object v0, p0, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->data:Ljava/util/List;
@@ -550,7 +554,7 @@
 .end method
 
 .method public bridge synthetic onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V
-    .locals 0
+    .registers 3
 
     .line 243
     check-cast p1, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;
@@ -561,7 +565,7 @@
 .end method
 
 .method public onBindViewHolder(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;I)V
-    .locals 8
+    .registers 11
     .param p1, "holder"    # Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;
     .param p2, "position"    # I
 
@@ -592,7 +596,7 @@
 
     sget-object v4, Lcom/winlator/container/FileInfo$Type;->DRIVE:Lcom/winlator/container/FileInfo$Type;
 
-    if-ne v3, v4, :cond_0
+    if-ne v3, v4, :cond_46
 
     .line 281
     iget-object v3, p0, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->this$0:Lcom/winlator/ContainerFileManagerFragment;
@@ -609,6 +613,7 @@
 
     .line 282
     .local v3, "driveText":Ljava/lang/String;
+    # getter for: Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->title:Landroid/widget/TextView;
     invoke-static {p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->access$100(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/TextView;
 
     move-result-object v4
@@ -639,26 +644,27 @@
 
     .line 283
     .end local v3    # "driveText":Ljava/lang/String;
-    goto :goto_0
+    goto :goto_5d
 
     .line 285
-    :cond_0
+    :cond_46
     invoke-virtual {v1}, Lcom/winlator/container/FileInfo;->getLinkinfo()Lcom/winlator/win32/MSLink$LinkInfo;
 
     move-result-object v3
 
     .line 286
     .local v3, "linkInfo":Lcom/winlator/win32/MSLink$LinkInfo;
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_52
 
     iget-boolean v4, v3, Lcom/winlator/win32/MSLink$LinkInfo;->isDirectory:Z
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_52
 
     sget-object v2, Lcom/winlator/container/FileInfo$Type;->DIRECTORY:Lcom/winlator/container/FileInfo$Type;
 
     .line 287
-    :cond_1
+    :cond_52
+    # getter for: Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->title:Landroid/widget/TextView;
     invoke-static {p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->access$100(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/TextView;
 
     move-result-object v4
@@ -671,7 +677,8 @@
 
     .line 290
     .end local v3    # "linkInfo":Lcom/winlator/win32/MSLink$LinkInfo;
-    :goto_0
+    :goto_5d
+    # getter for: Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->subtitle:Landroid/widget/TextView;
     invoke-static {p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->access$200(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/TextView;
 
     move-result-object v3
@@ -681,6 +688,7 @@
     invoke-virtual {v3, v4}, Landroid/view/View;->setVisibility(I)V
 
     .line 291
+    # getter for: Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->runButton:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->access$300(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v3
@@ -694,7 +702,7 @@
 
     const/4 v4, 0x0
 
-    if-ne v2, v3, :cond_2
+    if-ne v2, v3, :cond_ad
 
     iget-object v3, p0, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->this$0:Lcom/winlator/ContainerFileManagerFragment;
 
@@ -704,9 +712,10 @@
 
     move-result v3
 
-    if-nez v3, :cond_2
+    if-nez v3, :cond_ad
 
     .line 294
+    # getter for: Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->subtitle:Landroid/widget/TextView;
     invoke-static {p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->access$200(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/TextView;
 
     move-result-object v3
@@ -740,21 +749,23 @@
     invoke-virtual {v3, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 295
+    # getter for: Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->subtitle:Landroid/widget/TextView;
     invoke-static {p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->access$200(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/TextView;
 
     move-result-object v3
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setVisibility(I)V
 
-    goto :goto_1
+    goto :goto_d1
 
     .line 297
-    :cond_2
+    :cond_ad
     sget-object v3, Lcom/winlator/container/FileInfo$Type;->FILE:Lcom/winlator/container/FileInfo$Type;
 
-    if-ne v2, v3, :cond_3
+    if-ne v2, v3, :cond_d1
 
     .line 298
+    # getter for: Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->runButton:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->access$300(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v3
@@ -764,6 +775,7 @@
     invoke-virtual {v3, v5}, Landroid/widget/ImageView;->setImageResource(I)V
 
     .line 299
+    # getter for: Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->subtitle:Landroid/widget/TextView;
     invoke-static {p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->access$200(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/TextView;
 
     move-result-object v3
@@ -779,6 +791,7 @@
     invoke-virtual {v3, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 300
+    # getter for: Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->subtitle:Landroid/widget/TextView;
     invoke-static {p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->access$200(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/TextView;
 
     move-result-object v3
@@ -786,13 +799,14 @@
     invoke-virtual {v3, v4}, Landroid/view/View;->setVisibility(I)V
 
     .line 303
-    :cond_3
-    :goto_1
+    :cond_d1
+    :goto_d1
     sget-object v3, Lcom/winlator/container/FileInfo$Type;->FILE:Lcom/winlator/container/FileInfo$Type;
 
-    if-ne v2, v3, :cond_5
+    if-ne v2, v3, :cond_106
 
     .line 304
+    # getter for: Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->imageView:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->access$400(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v3
@@ -802,6 +816,7 @@
     invoke-virtual {v3, v4}, Landroid/widget/ImageView;->setImageResource(I)V
 
     .line 305
+    # getter for: Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->imageView:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->access$400(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v3
@@ -814,16 +829,17 @@
 
     .line 306
     .local v3, "loadIconTask":Lcom/winlator/ContainerFileManagerFragment$LoadIconTask;
-    if-eqz v3, :cond_4
+    if-eqz v3, :cond_ee
 
     invoke-virtual {v3}, Lcom/winlator/ContainerFileManagerFragment$LoadIconTask;->cancel()V
 
     .line 308
-    :cond_4
+    :cond_ee
     new-instance v4, Lcom/winlator/ContainerFileManagerFragment$LoadIconTask;
 
     iget-object v5, p0, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->this$0:Lcom/winlator/ContainerFileManagerFragment;
 
+    # getter for: Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->imageView:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->access$400(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v6
@@ -838,6 +854,7 @@
     invoke-virtual {v3, v1}, Lcom/winlator/ContainerFileManagerFragment$LoadIconTask;->loadAsync(Lcom/winlator/container/FileInfo;)V
 
     .line 310
+    # getter for: Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->imageView:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->access$400(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v4
@@ -846,10 +863,11 @@
 
     .line 311
     .end local v3    # "loadIconTask":Lcom/winlator/ContainerFileManagerFragment$LoadIconTask;
-    goto :goto_2
+    goto :goto_119
 
     .line 312
-    :cond_5
+    :cond_106
+    # getter for: Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->imageView:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->access$400(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v3
@@ -869,7 +887,8 @@
     invoke-virtual {v3, v4}, Landroid/widget/ImageView;->setImageResource(I)V
 
     .line 314
-    :goto_2
+    :goto_119
+    # getter for: Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->imageView:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->access$400(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v3
@@ -881,6 +900,7 @@
     invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 315
+    # getter for: Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->runButton:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->access$300(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v3
@@ -892,6 +912,7 @@
     invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 316
+    # getter for: Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->menuButton:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;->access$600(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v3
@@ -907,7 +928,7 @@
 .end method
 
 .method public bridge synthetic onCreateViewHolder(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;
-    .locals 0
+    .registers 3
 
     .line 243
     invoke-virtual {p0, p1, p2}, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;->onCreateViewHolder(Landroid/view/ViewGroup;I)Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;
@@ -918,7 +939,7 @@
 .end method
 
 .method public onCreateViewHolder(Landroid/view/ViewGroup;I)Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;
-    .locals 4
+    .registers 7
     .param p1, "parent"    # Landroid/view/ViewGroup;
     .param p2, "viewType"    # I
 
@@ -929,18 +950,18 @@
 
     sget-object v1, Lcom/winlator/BaseFileManagerFragment$ViewStyle;->LIST:Lcom/winlator/BaseFileManagerFragment$ViewStyle;
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_c
 
     const v0, 0x7f0c004c
 
-    goto :goto_0
+    goto :goto_f
 
-    :cond_0
+    :cond_c
     const v0, 0x7f0c004a
 
     .line 271
     .local v0, "resource":I
-    :goto_0
+    :goto_f
     new-instance v1, Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;
 
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;

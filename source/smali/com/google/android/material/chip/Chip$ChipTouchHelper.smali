@@ -20,7 +20,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/google/android/material/chip/Chip;Lcom/google/android/material/chip/Chip;)V
-    .locals 0
+    .registers 3
     .param p2, "view"    # Lcom/google/android/material/chip/Chip;
 
     .line 998
@@ -36,21 +36,23 @@
 
 # virtual methods
 .method protected getVirtualViewAt(FF)I
-    .locals 1
+    .registers 4
     .param p1, "x"    # F
     .param p2, "y"    # F
 
     .line 1004
     iget-object v0, p0, Lcom/google/android/material/chip/Chip$ChipTouchHelper;->this$0:Lcom/google/android/material/chip/Chip;
 
+    # invokes: Lcom/google/android/material/chip/Chip;->hasCloseIcon()Z
     invoke-static {v0}, Lcom/google/android/material/chip/Chip;->access$100(Lcom/google/android/material/chip/Chip;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_16
 
     iget-object v0, p0, Lcom/google/android/material/chip/Chip$ChipTouchHelper;->this$0:Lcom/google/android/material/chip/Chip;
 
+    # invokes: Lcom/google/android/material/chip/Chip;->getCloseIconTouchBounds()Landroid/graphics/RectF;
     invoke-static {v0}, Lcom/google/android/material/chip/Chip;->access$200(Lcom/google/android/material/chip/Chip;)Landroid/graphics/RectF;
 
     move-result-object v0
@@ -59,21 +61,21 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_16
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_17
 
-    :cond_0
+    :cond_16
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_17
     return v0
 .end method
 
 .method protected getVisibleVirtualViews(Ljava/util/List;)V
-    .locals 1
+    .registers 3
 
     .line 1011
     .local p1, "virtualViewIds":Ljava/util/List;, "Ljava/util/List<Ljava/lang/Integer;>;"
@@ -88,11 +90,12 @@
     .line 1012
     iget-object v0, p0, Lcom/google/android/material/chip/Chip$ChipTouchHelper;->this$0:Lcom/google/android/material/chip/Chip;
 
+    # invokes: Lcom/google/android/material/chip/Chip;->hasCloseIcon()Z
     invoke-static {v0}, Lcom/google/android/material/chip/Chip;->access$100(Lcom/google/android/material/chip/Chip;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_28
 
     iget-object v0, p0, Lcom/google/android/material/chip/Chip$ChipTouchHelper;->this$0:Lcom/google/android/material/chip/Chip;
 
@@ -100,15 +103,16 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_28
 
     iget-object v0, p0, Lcom/google/android/material/chip/Chip$ChipTouchHelper;->this$0:Lcom/google/android/material/chip/Chip;
 
+    # getter for: Lcom/google/android/material/chip/Chip;->onCloseIconClickListener:Landroid/view/View$OnClickListener;
     invoke-static {v0}, Lcom/google/android/material/chip/Chip;->access$300(Lcom/google/android/material/chip/Chip;)Landroid/view/View$OnClickListener;
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_28
 
     .line 1013
     const/4 v0, 0x1
@@ -120,12 +124,12 @@
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 1015
-    :cond_0
+    :cond_28
     return-void
 .end method
 
 .method protected onPerformActionForVirtualView(IILandroid/os/Bundle;)Z
-    .locals 1
+    .registers 5
     .param p1, "virtualViewId"    # I
     .param p2, "action"    # I
     .param p3, "arguments"    # Landroid/os/Bundle;
@@ -133,10 +137,10 @@
     .line 1075
     const/16 v0, 0x10
 
-    if-ne p2, v0, :cond_1
+    if-ne p2, v0, :cond_17
 
     .line 1076
-    if-nez p1, :cond_0
+    if-nez p1, :cond_d
 
     .line 1077
     iget-object v0, p0, Lcom/google/android/material/chip/Chip$ChipTouchHelper;->this$0:Lcom/google/android/material/chip/Chip;
@@ -148,10 +152,10 @@
     return v0
 
     .line 1078
-    :cond_0
+    :cond_d
     const/4 v0, 0x1
 
-    if-ne p1, v0, :cond_1
+    if-ne p1, v0, :cond_17
 
     .line 1079
     iget-object v0, p0, Lcom/google/android/material/chip/Chip$ChipTouchHelper;->this$0:Lcom/google/android/material/chip/Chip;
@@ -163,14 +167,14 @@
     return v0
 
     .line 1082
-    :cond_1
+    :cond_17
     const/4 v0, 0x0
 
     return v0
 .end method
 
 .method protected onPopulateNodeForHost(Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;)V
-    .locals 1
+    .registers 3
     .param p1, "node"    # Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;
 
     .line 1052
@@ -198,7 +202,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_22
 
     iget-object v0, p0, Lcom/google/android/material/chip/Chip$ChipTouchHelper;->this$0:Lcom/google/android/material/chip/Chip;
 
@@ -206,21 +210,21 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_23
 
-    :cond_0
-    goto :goto_0
+    :cond_22
+    goto :goto_29
 
     .line 1060
-    :cond_1
+    :cond_23
     const-string v0, "android.view.View"
 
     invoke-virtual {p1, v0}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setClassName(Ljava/lang/CharSequence;)V
 
-    goto :goto_2
+    goto :goto_39
 
     .line 1055
-    :goto_0
+    :goto_29
     iget-object v0, p0, Lcom/google/android/material/chip/Chip$ChipTouchHelper;->this$0:Lcom/google/android/material/chip/Chip;
 
     .line 1056
@@ -228,21 +232,21 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_34
 
     const-string v0, "android.widget.CompoundButton"
 
-    goto :goto_1
+    goto :goto_36
 
-    :cond_2
+    :cond_34
     const-string v0, "android.widget.Button"
 
     .line 1055
-    :goto_1
+    :goto_36
     invoke-virtual {p1, v0}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setClassName(Ljava/lang/CharSequence;)V
 
     .line 1062
-    :goto_2
+    :goto_39
     iget-object v0, p0, Lcom/google/android/material/chip/Chip$ChipTouchHelper;->this$0:Lcom/google/android/material/chip/Chip;
 
     invoke-virtual {v0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
@@ -261,7 +265,7 @@
 .end method
 
 .method protected onPopulateNodeForVirtualView(ILandroidx/core/view/accessibility/AccessibilityNodeInfoCompat;)V
-    .locals 6
+    .registers 9
     .param p1, "virtualViewId"    # I
     .param p2, "node"    # Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;
 
@@ -270,7 +274,7 @@
 
     const-string v1, ""
 
-    if-ne p1, v0, :cond_2
+    if-ne p1, v0, :cond_4d
 
     .line 1029
     iget-object v0, p0, Lcom/google/android/material/chip/Chip$ChipTouchHelper;->this$0:Lcom/google/android/material/chip/Chip;
@@ -281,15 +285,15 @@
 
     .line 1030
     .local v0, "closeIconContentDescription":Ljava/lang/CharSequence;
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_11
 
     .line 1031
     invoke-virtual {p2, v0}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    goto :goto_0
+    goto :goto_35
 
     .line 1033
-    :cond_0
+    :cond_11
     iget-object v2, p0, Lcom/google/android/material/chip/Chip$ChipTouchHelper;->this$0:Lcom/google/android/material/chip/Chip;
 
     invoke-virtual {v2}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
@@ -312,11 +316,11 @@
 
     move-result v5
 
-    if-nez v5, :cond_1
+    if-nez v5, :cond_26
 
     move-object v1, v2
 
-    :cond_1
+    :cond_26
     filled-new-array {v1}, [Ljava/lang/Object;
 
     move-result-object v1
@@ -336,9 +340,10 @@
 
     .line 1041
     .end local v2    # "chipText":Ljava/lang/CharSequence;
-    :goto_0
+    :goto_35
     iget-object v1, p0, Lcom/google/android/material/chip/Chip$ChipTouchHelper;->this$0:Lcom/google/android/material/chip/Chip;
 
+    # invokes: Lcom/google/android/material/chip/Chip;->getCloseIconTouchBoundsInt()Landroid/graphics/Rect;
     invoke-static {v1}, Lcom/google/android/material/chip/Chip;->access$500(Lcom/google/android/material/chip/Chip;)Landroid/graphics/Rect;
 
     move-result-object v1
@@ -361,13 +366,14 @@
 
     .line 1044
     .end local v0    # "closeIconContentDescription":Ljava/lang/CharSequence;
-    goto :goto_1
+    goto :goto_57
 
     .line 1045
-    :cond_2
+    :cond_4d
     invoke-virtual {p2, v1}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setContentDescription(Ljava/lang/CharSequence;)V
 
     .line 1046
+    # getter for: Lcom/google/android/material/chip/Chip;->EMPTY_BOUNDS:Landroid/graphics/Rect;
     invoke-static {}, Lcom/google/android/material/chip/Chip;->access$600()Landroid/graphics/Rect;
 
     move-result-object v0
@@ -375,23 +381,24 @@
     invoke-virtual {p2, v0}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setBoundsInParent(Landroid/graphics/Rect;)V
 
     .line 1048
-    :goto_1
+    :goto_57
     return-void
 .end method
 
 .method protected onVirtualViewKeyboardFocusChanged(IZ)V
-    .locals 1
+    .registers 4
     .param p1, "virtualViewId"    # I
     .param p2, "hasFocus"    # Z
 
     .line 1019
     const/4 v0, 0x1
 
-    if-ne p1, v0, :cond_0
+    if-ne p1, v0, :cond_d
 
     .line 1020
     iget-object v0, p0, Lcom/google/android/material/chip/Chip$ChipTouchHelper;->this$0:Lcom/google/android/material/chip/Chip;
 
+    # setter for: Lcom/google/android/material/chip/Chip;->closeIconFocused:Z
     invoke-static {v0, p2}, Lcom/google/android/material/chip/Chip;->access$402(Lcom/google/android/material/chip/Chip;Z)Z
 
     .line 1021
@@ -400,6 +407,6 @@
     invoke-virtual {v0}, Landroid/view/View;->refreshDrawableState()V
 
     .line 1023
-    :cond_0
+    :cond_d
     return-void
 .end method

@@ -32,7 +32,7 @@
 
 # direct methods
 .method private constructor <init>(BLjava/nio/ByteBuffer;I)V
-    .locals 7
+    .registers 11
     .param p1, "type"    # B
     .param p2, "data"    # Ljava/nio/ByteBuffer;
     .param p3, "level"    # I
@@ -101,8 +101,8 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
-    if-ge v1, v0, :cond_4
+    :goto_34
+    if-ge v1, v0, :cond_8d
 
     .line 97
     new-instance v2, Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;
@@ -113,37 +113,41 @@
 
     .line 99
     .local v2, "directoryEntry":Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;
+    # getter for: Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;->name:I
     invoke-static {v2}, Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;->access$100(Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;)I
 
     move-result v4
 
     const/4 v5, 0x0
 
-    if-ne v4, p1, :cond_0
+    if-ne v4, p1, :cond_49
 
+    # getter for: Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;->dataIsDirectory:Z
     invoke-static {v2}, Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;->access$200(Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;)Z
 
     move-result v4
 
-    if-nez v4, :cond_1
+    if-nez v4, :cond_51
 
-    :cond_0
-    if-lez p3, :cond_2
+    :cond_49
+    if-lez p3, :cond_6f
 
+    # getter for: Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;->dataIsDirectory:Z
     invoke-static {v2}, Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;->access$200(Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_6f
 
     .line 100
-    :cond_1
+    :cond_51
     invoke-virtual {p2}, Ljava/nio/Buffer;->position()I
 
     move-result v3
 
     .line 101
     .local v3, "oldPosition":I
+    # getter for: Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;->offsetToData:I
     invoke-static {v2}, Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;->access$300(Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;)I
 
     move-result v4
@@ -157,6 +161,7 @@
 
     invoke-direct {v4, p1, p2, v6}, Lcom/winlator/win32/PEParser$ImageResourceDirectory;-><init>(BLjava/nio/ByteBuffer;I)V
 
+    # setter for: Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;->directory:Lcom/winlator/win32/PEParser$ImageResourceDirectory;
     invoke-static {v2, v4}, Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;->access$402(Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;Lcom/winlator/win32/PEParser$ImageResourceDirectory;)Lcom/winlator/win32/PEParser$ImageResourceDirectory;
 
     .line 103
@@ -169,11 +174,11 @@
 
     .line 106
     .end local v3    # "oldPosition":I
-    goto :goto_1
+    goto :goto_8a
 
     .line 107
-    :cond_2
-    if-lez p3, :cond_3
+    :cond_6f
+    if-lez p3, :cond_8a
 
     .line 108
     invoke-virtual {p2}, Ljava/nio/Buffer;->position()I
@@ -182,6 +187,7 @@
 
     .line 109
     .local v4, "oldPosition":I
+    # getter for: Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;->offsetToData:I
     invoke-static {v2}, Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;->access$300(Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;)I
 
     move-result v6
@@ -208,13 +214,13 @@
     .end local v2    # "directoryEntry":Lcom/winlator/win32/PEParser$ImageResourceDirectoryEntry;
     .end local v3    # "dataEntry":Lcom/winlator/win32/PEParser$ImageResourceDataEntry;
     .end local v4    # "oldPosition":I
-    :cond_3
-    :goto_1
+    :cond_8a
+    :goto_8a
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_34
 
-    :cond_4
+    :cond_8d
     nop
 
     .line 116
@@ -223,7 +229,7 @@
 .end method
 
 .method synthetic constructor <init>(BLjava/nio/ByteBuffer;ILcom/winlator/win32/PEParser$1;)V
-    .locals 0
+    .registers 5
     .param p1, "x0"    # B
     .param p2, "x1"    # Ljava/nio/ByteBuffer;
     .param p3, "x2"    # I
@@ -236,7 +242,7 @@
 .end method
 
 .method static synthetic access$1500(Lcom/winlator/win32/PEParser$ImageResourceDirectory;)Ljava/util/ArrayList;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/win32/PEParser$ImageResourceDirectory;
 
     .line 78

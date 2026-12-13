@@ -26,7 +26,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/renderer/effects/ColorEffect;Lcom/winlator/renderer/material/ShaderMaterial$Uniform;Lcom/winlator/renderer/material/ShaderMaterial$Uniform;Lcom/winlator/renderer/material/ShaderMaterial$Uniform;)V
-    .locals 0
+    .registers 5
     .param p1, "this$0"    # Lcom/winlator/renderer/effects/ColorEffect;
 
     .line 17
@@ -46,7 +46,7 @@
 
 # virtual methods
 .method protected getFragmentShader()Ljava/lang/String;
-    .locals 3
+    .registers 4
 
     .line 20
     const/16 v0, 0xf
@@ -153,7 +153,7 @@
 .end method
 
 .method public use()V
-    .locals 2
+    .registers 3
 
     .line 46
     invoke-super {p0}, Lcom/winlator/renderer/material/ShaderMaterial;->use()V
@@ -163,6 +163,7 @@
 
     iget-object v1, p0, Lcom/winlator/renderer/effects/ColorEffect$1;->this$0:Lcom/winlator/renderer/effects/ColorEffect;
 
+    # getter for: Lcom/winlator/renderer/effects/ColorEffect;->brightness:F
     invoke-static {v1}, Lcom/winlator/renderer/effects/ColorEffect;->access$000(Lcom/winlator/renderer/effects/ColorEffect;)F
 
     move-result v1
@@ -174,6 +175,7 @@
 
     iget-object v1, p0, Lcom/winlator/renderer/effects/ColorEffect$1;->this$0:Lcom/winlator/renderer/effects/ColorEffect;
 
+    # getter for: Lcom/winlator/renderer/effects/ColorEffect;->contrast:F
     invoke-static {v1}, Lcom/winlator/renderer/effects/ColorEffect;->access$100(Lcom/winlator/renderer/effects/ColorEffect;)F
 
     move-result v1
@@ -185,6 +187,7 @@
 
     iget-object v1, p0, Lcom/winlator/renderer/effects/ColorEffect$1;->this$0:Lcom/winlator/renderer/effects/ColorEffect;
 
+    # getter for: Lcom/winlator/renderer/effects/ColorEffect;->gamma:F
     invoke-static {v1}, Lcom/winlator/renderer/effects/ColorEffect;->access$200(Lcom/winlator/renderer/effects/ColorEffect;)F
 
     move-result v1

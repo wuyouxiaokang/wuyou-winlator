@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static bridge synthetic m(Landroid/widget/PopupMenu;Z)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-virtual {p0, p1}, Landroid/widget/PopupMenu;->setForceShowIcon(Z)V

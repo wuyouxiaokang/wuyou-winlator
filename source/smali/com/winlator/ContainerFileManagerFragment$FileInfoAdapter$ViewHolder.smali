@@ -30,7 +30,7 @@
 
 # direct methods
 .method private constructor <init>(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;Landroid/view/View;)V
-    .locals 0
+    .registers 3
     .param p2, "view"    # Landroid/view/View;
 
     .line 253
@@ -99,7 +99,7 @@
 .end method
 
 .method synthetic constructor <init>(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;Landroid/view/View;Lcom/winlator/ContainerFileManagerFragment$1;)V
-    .locals 0
+    .registers 4
     .param p1, "x0"    # Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter;
     .param p2, "x1"    # Landroid/view/View;
     .param p3, "x2"    # Lcom/winlator/ContainerFileManagerFragment$1;
@@ -111,7 +111,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/TextView;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;
 
     .line 246
@@ -121,7 +121,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/TextView;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;
 
     .line 246
@@ -131,7 +131,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/ImageView;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;
 
     .line 246
@@ -141,7 +141,7 @@
 .end method
 
 .method static synthetic access$400(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/ImageView;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;
 
     .line 246
@@ -151,7 +151,7 @@
 .end method
 
 .method static synthetic access$600(Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;)Landroid/widget/ImageView;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ContainerFileManagerFragment$FileInfoAdapter$ViewHolder;
 
     .line 246

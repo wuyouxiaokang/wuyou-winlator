@@ -11,7 +11,7 @@
 .end method
 
 .method public newConnectedClient(JI)Lcom/winlator/xconnector/ConnectedClient;
-    .locals 1
+    .registers 5
     .param p1, "clientPtr"    # J
     .param p3, "fd"    # I
 

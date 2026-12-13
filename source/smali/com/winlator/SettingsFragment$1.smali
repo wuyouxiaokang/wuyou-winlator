@@ -24,7 +24,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/SettingsFragment;Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 0
+    .registers 4
     .param p1, "this$0"    # Lcom/winlator/SettingsFragment;
 
     .line 520
@@ -42,7 +42,7 @@
 
 # virtual methods
 .method public onDeviceAdded(Landroid/media/midi/MidiDeviceInfo;)V
-    .locals 3
+    .registers 5
     .param p1, "device"    # Landroid/media/midi/MidiDeviceInfo;
 
     .line 523
@@ -52,6 +52,7 @@
 
     iget-object v2, p0, Lcom/winlator/SettingsFragment$1;->val$selectedValue:Ljava/lang/String;
 
+    # invokes: Lcom/winlator/SettingsFragment;->loadMIDIInputDeviceSpinner(Landroid/widget/Spinner;Ljava/lang/String;)V
     invoke-static {v0, v1, v2}, Lcom/winlator/SettingsFragment;->access$000(Lcom/winlator/SettingsFragment;Landroid/widget/Spinner;Ljava/lang/String;)V
 
     .line 524
@@ -59,7 +60,7 @@
 .end method
 
 .method public onDeviceRemoved(Landroid/media/midi/MidiDeviceInfo;)V
-    .locals 3
+    .registers 5
     .param p1, "device"    # Landroid/media/midi/MidiDeviceInfo;
 
     .line 528
@@ -69,6 +70,7 @@
 
     iget-object v2, p0, Lcom/winlator/SettingsFragment$1;->val$selectedValue:Ljava/lang/String;
 
+    # invokes: Lcom/winlator/SettingsFragment;->loadMIDIInputDeviceSpinner(Landroid/widget/Spinner;Ljava/lang/String;)V
     invoke-static {v0, v1, v2}, Lcom/winlator/SettingsFragment;->access$000(Lcom/winlator/SettingsFragment;Landroid/widget/Spinner;Ljava/lang/String;)V
 
     .line 529

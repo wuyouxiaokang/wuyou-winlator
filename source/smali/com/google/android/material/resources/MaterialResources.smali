@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static getColorStateList(Landroid/content/Context;Landroid/content/res/TypedArray;I)Landroid/content/res/ColorStateList;
-    .locals 2
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "attributes"    # Landroid/content/res/TypedArray;
     .param p2, "index"    # I
@@ -15,7 +15,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 58
     const/4 v0, 0x0
@@ -26,7 +26,7 @@
 
     .line 59
     .local v0, "resourceId":I
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 60
     invoke-static {p0, v0}, Landroidx/appcompat/content/res/AppCompatResources;->getColorStateList(Landroid/content/Context;I)Landroid/content/res/ColorStateList;
@@ -35,7 +35,7 @@
 
     .line 61
     .local v1, "value":Landroid/content/res/ColorStateList;
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_14
 
     .line 62
     return-object v1
@@ -43,7 +43,7 @@
     .line 69
     .end local v0    # "resourceId":I
     .end local v1    # "value":Landroid/content/res/ColorStateList;
-    :cond_0
+    :cond_14
     nop
 
     .line 76
@@ -55,7 +55,7 @@
 .end method
 
 .method public static getColorStateList(Landroid/content/Context;Landroidx/appcompat/widget/TintTypedArray;I)Landroid/content/res/ColorStateList;
-    .locals 2
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "attributes"    # Landroidx/appcompat/widget/TintTypedArray;
     .param p2, "index"    # I
@@ -65,7 +65,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 87
     const/4 v0, 0x0
@@ -76,7 +76,7 @@
 
     .line 88
     .local v0, "resourceId":I
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 89
     invoke-static {p0, v0}, Landroidx/appcompat/content/res/AppCompatResources;->getColorStateList(Landroid/content/Context;I)Landroid/content/res/ColorStateList;
@@ -85,7 +85,7 @@
 
     .line 90
     .local v1, "value":Landroid/content/res/ColorStateList;
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_14
 
     .line 91
     return-object v1
@@ -93,7 +93,7 @@
     .line 98
     .end local v0    # "resourceId":I
     .end local v1    # "value":Landroid/content/res/ColorStateList;
-    :cond_0
+    :cond_14
     nop
 
     .line 105
@@ -105,7 +105,7 @@
 .end method
 
 .method public static getDimensionPixelSize(Landroid/content/Context;Landroid/content/res/TypedArray;II)I
-    .locals 3
+    .registers 7
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "attributes"    # Landroid/content/res/TypedArray;
     .param p2, "index"    # I
@@ -122,19 +122,19 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_10
 
     iget v1, v0, Landroid/util/TypedValue;->type:I
 
     const/4 v2, 0x2
 
-    if-eq v1, v2, :cond_1
+    if-eq v1, v2, :cond_11
 
-    :cond_0
-    goto :goto_0
+    :cond_10
+    goto :goto_28
 
     .line 173
-    :cond_1
+    :cond_11
     invoke-virtual {p0}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
 
     move-result-object v1
@@ -167,7 +167,7 @@
     .line 170
     .end local v1    # "styledAttrs":Landroid/content/res/TypedArray;
     .end local v2    # "dimension":I
-    :goto_0
+    :goto_28
     invoke-virtual {p1, p2, p3}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
 
     move-result v1
@@ -176,7 +176,7 @@
 .end method
 
 .method public static getDrawable(Landroid/content/Context;Landroid/content/res/TypedArray;I)Landroid/graphics/drawable/Drawable;
-    .locals 2
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "attributes"    # Landroid/content/res/TypedArray;
     .param p2, "index"    # I
@@ -186,7 +186,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 118
     const/4 v0, 0x0
@@ -197,7 +197,7 @@
 
     .line 119
     .local v0, "resourceId":I
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     .line 120
     invoke-static {p0, v0}, Landroidx/appcompat/content/res/AppCompatResources;->getDrawable(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
@@ -206,7 +206,7 @@
 
     .line 121
     .local v1, "value":Landroid/graphics/drawable/Drawable;
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_14
 
     .line 122
     return-object v1
@@ -214,7 +214,7 @@
     .line 126
     .end local v0    # "resourceId":I
     .end local v1    # "value":Landroid/graphics/drawable/Drawable;
-    :cond_0
+    :cond_14
     invoke-virtual {p1, p2}, Landroid/content/res/TypedArray;->getDrawable(I)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
@@ -223,7 +223,7 @@
 .end method
 
 .method static getIndexWithValue(Landroid/content/res/TypedArray;II)I
-    .locals 1
+    .registers 4
     .param p0, "attributes"    # Landroid/content/res/TypedArray;
     .param p1, "a"    # I
     .param p2, "b"    # I
@@ -233,18 +233,18 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     .line 201
     return p1
 
     .line 203
-    :cond_0
+    :cond_7
     return p2
 .end method
 
 .method public static getTextAppearance(Landroid/content/Context;Landroid/content/res/TypedArray;I)Lcom/google/android/material/resources/TextAppearance;
-    .locals 2
+    .registers 5
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "attributes"    # Landroid/content/res/TypedArray;
     .param p2, "index"    # I
@@ -254,7 +254,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_13
 
     .line 138
     const/4 v0, 0x0
@@ -265,7 +265,7 @@
 
     .line 139
     .local v0, "resourceId":I
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_13
 
     .line 140
     new-instance v1, Lcom/google/android/material/resources/TextAppearance;
@@ -276,14 +276,14 @@
 
     .line 143
     .end local v0    # "resourceId":I
-    :cond_0
+    :cond_13
     const/4 v0, 0x0
 
     return-object v0
 .end method
 
 .method public static isFontScaleAtLeast1_3(Landroid/content/Context;)Z
-    .locals 2
+    .registers 3
     .param p0, "context"    # Landroid/content/Context;
 
     .line 183
@@ -301,21 +301,21 @@
 
     cmpl-float v0, v0, v1
 
-    if-ltz v0, :cond_0
+    if-ltz v0, :cond_13
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_14
 
-    :cond_0
+    :cond_13
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_14
     return v0
 .end method
 
 .method public static isFontScaleAtLeast2_0(Landroid/content/Context;)Z
-    .locals 2
+    .registers 3
     .param p0, "context"    # Landroid/content/Context;
 
     .line 190
@@ -333,15 +333,15 @@
 
     cmpl-float v0, v0, v1
 
-    if-ltz v0, :cond_0
+    if-ltz v0, :cond_12
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_13
 
-    :cond_0
+    :cond_12
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_13
     return v0
 .end method

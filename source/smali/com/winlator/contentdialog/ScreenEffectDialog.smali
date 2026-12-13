@@ -23,7 +23,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$GAncEO_2W8V5B00qAuF3ffTdVuY(Lcom/winlator/contentdialog/ScreenEffectDialog;Ljava/lang/String;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/contentdialog/ScreenEffectDialog;->lambda$new$2(Ljava/lang/String;)V
@@ -32,7 +32,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$HyM7Rs-bIqgJC4Wx6sv4WSd0LYQ(Lcom/winlator/contentdialog/ScreenEffectDialog;Lcom/winlator/XServerDisplayActivity;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/contentdialog/ScreenEffectDialog;->lambda$new$1(Lcom/winlator/XServerDisplayActivity;Landroid/view/View;)V
@@ -41,7 +41,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$SlCATfTS3CGfBU-KHBTxpqoO0Ls(Lcom/winlator/contentdialog/ScreenEffectDialog;Ljava/lang/String;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/contentdialog/ScreenEffectDialog;->lambda$new$0(Ljava/lang/String;)V
@@ -50,7 +50,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$ZBGXLIN6HdrBtXFuBAgEQ-hTITo(Lcom/winlator/contentdialog/ScreenEffectDialog;Lcom/winlator/XServerDisplayActivity;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/contentdialog/ScreenEffectDialog;->lambda$new$3(Lcom/winlator/XServerDisplayActivity;Landroid/view/View;)V
@@ -59,7 +59,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$_z5jioc9ydgt8PdXs0OLouEge9E(Lcom/winlator/contentdialog/ScreenEffectDialog;Lcom/winlator/renderer/effects/ColorEffect;Lcom/winlator/renderer/GLRenderer;Lcom/winlator/renderer/effects/FXAAEffect;Lcom/winlator/renderer/effects/CRTEffect;)V
-    .locals 0
+    .registers 5
 
     .line 0
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/winlator/contentdialog/ScreenEffectDialog;->lambda$new$4(Lcom/winlator/renderer/effects/ColorEffect;Lcom/winlator/renderer/GLRenderer;Lcom/winlator/renderer/effects/FXAAEffect;Lcom/winlator/renderer/effects/CRTEffect;)V
@@ -68,7 +68,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$s27uHw1TIvcwZ7iah4bhpHiIMu0(Lcom/winlator/contentdialog/ScreenEffectDialog;Landroid/view/View;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/contentdialog/ScreenEffectDialog;->lambda$new$5(Landroid/view/View;)V
@@ -77,7 +77,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/XServerDisplayActivity;)V
-    .locals 12
+    .registers 14
     .param p1, "activity"    # Lcom/winlator/XServerDisplayActivity;
 
     .line 37
@@ -130,13 +130,13 @@
 
     .line 46
     .local v7, "currentColorEffect":Lcom/winlator/renderer/effects/ColorEffect;
-    if-eqz v7, :cond_0
+    if-eqz v7, :cond_31
 
     move-object v3, v7
 
-    goto :goto_0
+    goto :goto_37
 
-    :cond_0
+    :cond_31
     new-instance v1, Lcom/winlator/renderer/effects/ColorEffect;
 
     invoke-direct {v1}, Lcom/winlator/renderer/effects/ColorEffect;-><init>()V
@@ -145,7 +145,7 @@
 
     .line 47
     .local v3, "colorEffect":Lcom/winlator/renderer/effects/ColorEffect;
-    :goto_0
+    :goto_37
     iget-object v1, v0, Lcom/winlator/renderer/GLRenderer;->effectComposer:Lcom/winlator/renderer/EffectComposer;
 
     const-class v2, Lcom/winlator/renderer/effects/FXAAEffect;
@@ -279,29 +279,29 @@
 
     const/4 v10, 0x0
 
-    if-eqz v8, :cond_1
+    if-eqz v8, :cond_b6
 
     move v4, v2
 
-    goto :goto_1
+    goto :goto_b7
 
-    :cond_1
+    :cond_b6
     move v4, v10
 
-    :goto_1
+    :goto_b7
     invoke-virtual {v1, v4}, Landroid/widget/CompoundButton;->setChecked(Z)V
 
     .line 61
     iget-object v1, p0, Lcom/winlator/contentdialog/ScreenEffectDialog;->cbEnableCRTShader:Landroid/widget/CheckBox;
 
-    if-eqz v9, :cond_2
+    if-eqz v9, :cond_bf
 
-    goto :goto_2
+    goto :goto_c0
 
-    :cond_2
+    :cond_bf
     move v2, v10
 
-    :goto_2
+    :goto_c0
     invoke-virtual {v1, v2}, Landroid/widget/CompoundButton;->setChecked(Z)V
 
     .line 63
@@ -390,7 +390,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/winlator/contentdialog/ScreenEffectDialog;)Landroid/widget/Spinner;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/contentdialog/ScreenEffectDialog;
 
     .line 26
@@ -400,7 +400,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/winlator/contentdialog/ScreenEffectDialog;Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/contentdialog/ScreenEffectDialog;
     .param p1, "x1"    # Ljava/lang/String;
 
@@ -411,7 +411,7 @@
 .end method
 
 .method private addProfile(Ljava/lang/String;Landroid/widget/Spinner;)V
-    .locals 6
+    .registers 9
     .param p1, "newName"    # Ljava/lang/String;
     .param p2, "sProfile"    # Landroid/widget/Spinner;
 
@@ -438,14 +438,14 @@
 
     move-result-object v1
 
-    :goto_0
+    :goto_16
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
     const-string v4, ":"
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_33
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -469,18 +469,18 @@
 
     move-result v5
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_32
 
     return-void
 
     .line 178
     .end local v2    # "profile":Ljava/lang/String;
     .end local v4    # "name":Ljava/lang/String;
-    :cond_0
-    goto :goto_0
+    :cond_32
+    goto :goto_16
 
     .line 179
-    :cond_1
+    :cond_33
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -522,7 +522,7 @@
 .end method
 
 .method private synthetic lambda$new$0(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "name"    # Ljava/lang/String;
 
     .line 76
@@ -535,7 +535,7 @@
 .end method
 
 .method private synthetic lambda$new$1(Lcom/winlator/XServerDisplayActivity;Landroid/view/View;)V
-    .locals 3
+    .registers 6
     .param p1, "activity"    # Lcom/winlator/XServerDisplayActivity;
     .param p2, "v"    # Landroid/view/View;
 
@@ -554,7 +554,7 @@
 .end method
 
 .method private synthetic lambda$new$2(Ljava/lang/String;)V
-    .locals 1
+    .registers 3
     .param p1, "selectedProfile"    # Ljava/lang/String;
 
     .line 83
@@ -567,7 +567,7 @@
 .end method
 
 .method private synthetic lambda$new$3(Lcom/winlator/XServerDisplayActivity;Landroid/view/View;)V
-    .locals 3
+    .registers 6
     .param p1, "activity"    # Lcom/winlator/XServerDisplayActivity;
     .param p2, "v"    # Landroid/view/View;
 
@@ -578,7 +578,7 @@
 
     move-result v0
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_13
 
     iget-object v0, p0, Lcom/winlator/contentdialog/ScreenEffectDialog;->sProfile:Landroid/widget/Spinner;
 
@@ -590,15 +590,15 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_14
 
-    :cond_0
+    :cond_13
     const/4 v0, 0x0
 
     .line 81
     .local v0, "selectedProfile":Ljava/lang/String;
-    :goto_0
-    if-eqz v0, :cond_1
+    :goto_14
+    if-eqz v0, :cond_22
 
     .line 82
     new-instance v1, Lcom/winlator/contentdialog/ScreenEffectDialog$$ExternalSyntheticLambda5;
@@ -609,21 +609,21 @@
 
     invoke-static {p1, v2, v1}, Lcom/winlator/contentdialog/ContentDialog;->confirm(Landroid/content/Context;ILjava/lang/Runnable;)V
 
-    goto :goto_1
+    goto :goto_28
 
     .line 86
-    :cond_1
+    :cond_22
     const v1, 0x7f100133
 
     invoke-static {p1, v1}, Lcom/winlator/core/AppUtils;->showToast(Landroid/content/Context;I)Landroid/widget/Toast;
 
     .line 87
-    :goto_1
+    :goto_28
     return-void
 .end method
 
 .method private synthetic lambda$new$4(Lcom/winlator/renderer/effects/ColorEffect;Lcom/winlator/renderer/GLRenderer;Lcom/winlator/renderer/effects/FXAAEffect;Lcom/winlator/renderer/effects/CRTEffect;)V
-    .locals 5
+    .registers 10
     .param p1, "colorEffect"    # Lcom/winlator/renderer/effects/ColorEffect;
     .param p2, "renderer"    # Lcom/winlator/renderer/GLRenderer;
     .param p3, "fxaaEffect"    # Lcom/winlator/renderer/effects/FXAAEffect;
@@ -658,31 +658,31 @@
 
     cmpl-float v4, v0, v3
 
-    if-nez v4, :cond_0
+    if-nez v4, :cond_21
 
     cmpl-float v3, v1, v3
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_21
 
     const/high16 v3, 0x3f800000    # 1.0f
 
     cmpl-float v3, v2, v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_22
 
-    :cond_0
-    goto :goto_0
+    :cond_21
+    goto :goto_28
 
     .line 101
-    :cond_1
+    :cond_22
     iget-object v3, p2, Lcom/winlator/renderer/GLRenderer;->effectComposer:Lcom/winlator/renderer/EffectComposer;
 
     invoke-virtual {v3, p1}, Lcom/winlator/renderer/EffectComposer;->removeEffect(Lcom/winlator/renderer/effects/Effect;)V
 
-    goto :goto_1
+    goto :goto_3c
 
     .line 95
-    :goto_0
+    :goto_28
     const/high16 v3, 0x42c80000    # 100.0f
 
     div-float v4, v0, v3
@@ -703,17 +703,17 @@
     invoke-virtual {v3, p1}, Lcom/winlator/renderer/EffectComposer;->addEffect(Lcom/winlator/renderer/effects/Effect;)V
 
     .line 103
-    :goto_1
+    :goto_3c
     iget-object v3, p0, Lcom/winlator/contentdialog/ScreenEffectDialog;->cbEnableFXAA:Landroid/widget/CheckBox;
 
     invoke-virtual {v3}, Landroid/widget/CompoundButton;->isChecked()Z
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_51
 
     .line 104
-    if-nez p3, :cond_3
+    if-nez p3, :cond_58
 
     iget-object v3, p2, Lcom/winlator/renderer/GLRenderer;->effectComposer:Lcom/winlator/renderer/EffectComposer;
 
@@ -723,29 +723,29 @@
 
     invoke-virtual {v3, v4}, Lcom/winlator/renderer/EffectComposer;->addEffect(Lcom/winlator/renderer/effects/Effect;)V
 
-    goto :goto_2
+    goto :goto_58
 
     .line 106
-    :cond_2
-    if-eqz p3, :cond_3
+    :cond_51
+    if-eqz p3, :cond_58
 
     iget-object v3, p2, Lcom/winlator/renderer/GLRenderer;->effectComposer:Lcom/winlator/renderer/EffectComposer;
 
     invoke-virtual {v3, p3}, Lcom/winlator/renderer/EffectComposer;->removeEffect(Lcom/winlator/renderer/effects/Effect;)V
 
     .line 108
-    :cond_3
-    :goto_2
+    :cond_58
+    :goto_58
     iget-object v3, p0, Lcom/winlator/contentdialog/ScreenEffectDialog;->cbEnableCRTShader:Landroid/widget/CheckBox;
 
     invoke-virtual {v3}, Landroid/widget/CompoundButton;->isChecked()Z
 
     move-result v3
 
-    if-eqz v3, :cond_4
+    if-eqz v3, :cond_6d
 
     .line 109
-    if-nez p4, :cond_5
+    if-nez p4, :cond_74
 
     iget-object v3, p2, Lcom/winlator/renderer/GLRenderer;->effectComposer:Lcom/winlator/renderer/EffectComposer;
 
@@ -755,19 +755,19 @@
 
     invoke-virtual {v3, v4}, Lcom/winlator/renderer/EffectComposer;->addEffect(Lcom/winlator/renderer/effects/Effect;)V
 
-    goto :goto_3
+    goto :goto_74
 
     .line 111
-    :cond_4
-    if-eqz p4, :cond_5
+    :cond_6d
+    if-eqz p4, :cond_74
 
     iget-object v3, p2, Lcom/winlator/renderer/GLRenderer;->effectComposer:Lcom/winlator/renderer/EffectComposer;
 
     invoke-virtual {v3, p4}, Lcom/winlator/renderer/EffectComposer;->removeEffect(Lcom/winlator/renderer/effects/Effect;)V
 
     .line 113
-    :cond_5
-    :goto_3
+    :cond_74
+    :goto_74
     iget-object v3, p0, Lcom/winlator/contentdialog/ScreenEffectDialog;->sProfile:Landroid/widget/Spinner;
 
     invoke-direct {p0, v3}, Lcom/winlator/contentdialog/ScreenEffectDialog;->saveProfile(Landroid/widget/Spinner;)V
@@ -777,7 +777,7 @@
 .end method
 
 .method private synthetic lambda$new$5(Landroid/view/View;)V
-    .locals 0
+    .registers 2
     .param p1, "v"    # Landroid/view/View;
 
     .line 118
@@ -787,7 +787,7 @@
 .end method
 
 .method private loadProfile(Ljava/lang/String;)V
-    .locals 8
+    .registers 10
     .param p1, "name"    # Ljava/lang/String;
 
     .line 155
@@ -813,14 +813,14 @@
 
     move-result-object v1
 
-    :goto_0
+    :goto_16
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
     nop
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_82
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -846,14 +846,14 @@
 
     move-result v5
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_80
 
     .line 159
     array-length v1, v3
 
     const/4 v5, 0x1
 
-    if-le v1, v5, :cond_1
+    if-le v1, v5, :cond_82
 
     aget-object v1, v3, v5
 
@@ -861,7 +861,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_82
 
     .line 160
     new-instance v1, Lcom/winlator/core/KeyValueSet;
@@ -932,25 +932,25 @@
 
     .line 167
     .end local v1    # "settings":Lcom/winlator/core/KeyValueSet;
-    goto :goto_1
+    goto :goto_82
 
     .line 158
-    :cond_0
+    :cond_80
     nop
 
     .line 170
     .end local v2    # "profile":Ljava/lang/String;
     .end local v3    # "parts":[Ljava/lang/String;
-    goto :goto_0
+    goto :goto_16
 
     .line 171
-    :cond_1
-    :goto_1
+    :cond_82
+    :goto_82
     return-void
 .end method
 
 .method private loadProfileSpinner(Landroid/widget/Spinner;Ljava/lang/String;)V
-    .locals 8
+    .registers 11
     .param p1, "sProfile"    # Landroid/widget/Spinner;
     .param p2, "selectedName"    # Ljava/lang/String;
 
@@ -1020,12 +1020,12 @@
 
     move-result-object v4
 
-    :goto_0
+    :goto_3f
     invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v5
 
-    if-eqz v5, :cond_1
+    if-eqz v5, :cond_62
 
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1054,12 +1054,12 @@
 
     move-result v7
 
-    if-eqz v7, :cond_0
+    if-eqz v7, :cond_5e
 
     move v2, v3
 
     .line 209
-    :cond_0
+    :cond_5e
     nop
 
     .end local v5    # "profile":Ljava/lang/String;
@@ -1067,10 +1067,10 @@
     add-int/lit8 v3, v3, 0x1
 
     .line 210
-    goto :goto_0
+    goto :goto_3f
 
     .line 212
-    :cond_1
+    :cond_62
     new-instance v4, Landroid/widget/ArrayAdapter;
 
     iget-object v5, p0, Lcom/winlator/contentdialog/ScreenEffectDialog;->activity:Lcom/winlator/XServerDisplayActivity;
@@ -1089,7 +1089,7 @@
 .end method
 
 .method private removeProfile(Ljava/lang/String;Landroid/widget/Spinner;)V
-    .locals 6
+    .registers 9
     .param p1, "targetName"    # Ljava/lang/String;
     .param p2, "sProfile"    # Landroid/widget/Spinner;
 
@@ -1116,14 +1116,14 @@
 
     move-result-object v1
 
-    :goto_0
+    :goto_16
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
     nop
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_38
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1149,26 +1149,26 @@
 
     move-result v5
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_36
 
     .line 189
     invoke-virtual {v0, v2}, Ljava/util/AbstractCollection;->remove(Ljava/lang/Object;)Z
 
     .line 190
-    goto :goto_1
+    goto :goto_38
 
     .line 188
-    :cond_0
+    :cond_36
     nop
 
     .line 192
     .end local v2    # "profile":Ljava/lang/String;
     .end local v4    # "name":Ljava/lang/String;
-    goto :goto_0
+    goto :goto_16
 
     .line 193
-    :cond_1
-    :goto_1
+    :cond_38
+    :goto_38
     iget-object v1, p0, Lcom/winlator/contentdialog/ScreenEffectDialog;->preferences:Landroid/content/SharedPreferences;
 
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -1194,7 +1194,7 @@
 .end method
 
 .method private resetSettings()V
-    .locals 2
+    .registers 3
 
     .line 122
     iget-object v0, p0, Lcom/winlator/contentdialog/ScreenEffectDialog;->sbBrightness:Lcom/winlator/widget/SeekBar;
@@ -1232,7 +1232,7 @@
 .end method
 
 .method private saveProfile(Landroid/widget/Spinner;)V
-    .locals 10
+    .registers 12
     .param p1, "sProfile"    # Landroid/widget/Spinner;
 
     .line 131
@@ -1240,7 +1240,7 @@
 
     move-result v0
 
-    if-lez v0, :cond_0
+    if-lez v0, :cond_f
 
     invoke-virtual {p1}, Landroid/widget/AdapterView;->getSelectedItem()Ljava/lang/Object;
 
@@ -1250,15 +1250,15 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_10
 
-    :cond_0
+    :cond_f
     const/4 v0, 0x0
 
     .line 132
     .local v0, "selectedProfile":Ljava/lang/String;
-    :goto_0
-    if-eqz v0, :cond_3
+    :goto_10
+    if-eqz v0, :cond_bd
 
     .line 133
     new-instance v1, Ljava/util/LinkedHashSet;
@@ -1370,12 +1370,12 @@
 
     move-result-object v5
 
-    :goto_1
+    :goto_7d
     invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v6
 
-    if-eqz v6, :cond_2
+    if-eqz v6, :cond_b0
 
     invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1401,7 +1401,7 @@
 
     move-result v9
 
-    if-eqz v9, :cond_1
+    if-eqz v9, :cond_ab
 
     new-instance v9, Ljava/lang/StringBuilder;
 
@@ -1417,21 +1417,21 @@
 
     move-result-object v7
 
-    goto :goto_2
+    goto :goto_ac
 
-    :cond_1
+    :cond_ab
     move-object v7, v6
 
-    :goto_2
+    :goto_ac
     invoke-virtual {v2, v7}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
     .line 146
     .end local v6    # "profile":Ljava/lang/String;
     .end local v8    # "name":Ljava/lang/String;
-    goto :goto_1
+    goto :goto_7d
 
     .line 148
-    :cond_2
+    :cond_b0
     iget-object v5, p0, Lcom/winlator/contentdialog/ScreenEffectDialog;->preferences:Landroid/content/SharedPreferences;
 
     invoke-interface {v5}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -1448,7 +1448,7 @@
     .end local v1    # "oldProfiles":Ljava/util/LinkedHashSet;, "Ljava/util/LinkedHashSet<Ljava/lang/String;>;"
     .end local v2    # "newProfiles":Ljava/util/LinkedHashSet;, "Ljava/util/LinkedHashSet<Ljava/lang/String;>;"
     .end local v3    # "settings":Lcom/winlator/core/KeyValueSet;
-    :cond_3
+    :cond_bd
     iget-object v1, p0, Lcom/winlator/contentdialog/ScreenEffectDialog;->activity:Lcom/winlator/XServerDisplayActivity;
 
     invoke-virtual {v1, v0}, Lcom/winlator/XServerDisplayActivity;->setScreenEffectProfile(Ljava/lang/String;)V

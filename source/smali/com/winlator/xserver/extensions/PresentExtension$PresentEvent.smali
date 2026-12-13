@@ -26,7 +26,7 @@
 
 # direct methods
 .method private constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 53
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,7 +35,7 @@
 .end method
 
 .method synthetic constructor <init>(Lcom/winlator/xserver/extensions/PresentExtension$1;)V
-    .locals 0
+    .registers 2
     .param p1, "x0"    # Lcom/winlator/xserver/extensions/PresentExtension$1;
 
     .line 53
@@ -45,7 +45,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/winlator/xserver/extensions/PresentExtension$PresentEvent;)Lcom/winlator/xserver/Window;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/xserver/extensions/PresentExtension$PresentEvent;
 
     .line 53
@@ -55,7 +55,7 @@
 .end method
 
 .method static synthetic access$002(Lcom/winlator/xserver/extensions/PresentExtension$PresentEvent;Lcom/winlator/xserver/Window;)Lcom/winlator/xserver/Window;
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/xserver/extensions/PresentExtension$PresentEvent;
     .param p1, "x1"    # Lcom/winlator/xserver/Window;
 
@@ -66,7 +66,7 @@
 .end method
 
 .method static synthetic access$100(Lcom/winlator/xserver/extensions/PresentExtension$PresentEvent;)Lcom/winlator/core/Bitmask;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/xserver/extensions/PresentExtension$PresentEvent;
 
     .line 53
@@ -76,7 +76,7 @@
 .end method
 
 .method static synthetic access$102(Lcom/winlator/xserver/extensions/PresentExtension$PresentEvent;Lcom/winlator/core/Bitmask;)Lcom/winlator/core/Bitmask;
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/xserver/extensions/PresentExtension$PresentEvent;
     .param p1, "x1"    # Lcom/winlator/core/Bitmask;
 
@@ -87,7 +87,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/winlator/xserver/extensions/PresentExtension$PresentEvent;)I
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/xserver/extensions/PresentExtension$PresentEvent;
 
     .line 53
@@ -97,7 +97,7 @@
 .end method
 
 .method static synthetic access$202(Lcom/winlator/xserver/extensions/PresentExtension$PresentEvent;I)I
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/xserver/extensions/PresentExtension$PresentEvent;
     .param p1, "x1"    # I
 
@@ -108,7 +108,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/winlator/xserver/extensions/PresentExtension$PresentEvent;)Lcom/winlator/xserver/XClient;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/xserver/extensions/PresentExtension$PresentEvent;
 
     .line 53
@@ -118,7 +118,7 @@
 .end method
 
 .method static synthetic access$302(Lcom/winlator/xserver/extensions/PresentExtension$PresentEvent;Lcom/winlator/xserver/XClient;)Lcom/winlator/xserver/XClient;
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/xserver/extensions/PresentExtension$PresentEvent;
     .param p1, "x1"    # Lcom/winlator/xserver/XClient;
 

@@ -14,7 +14,7 @@
 
 # direct methods
 .method constructor <init>(Landroid/app/Activity;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     iput-object p1, p0, Lcom/wuyou/BootSplash$1;->val$activity:Landroid/app/Activity;
 
@@ -26,53 +26,53 @@
 .end method
 
 .method private static detach(Landroid/view/View;)V
-    .locals 2
+    .registers 3
 
-    if-nez p0, :cond_0
+    if-nez p0, :cond_3
 
     return-void
 
-    :cond_0
+    :cond_3
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v0
 
     instance-of v1, v0, Landroid/view/ViewGroup;
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_10
 
     check-cast v0, Landroid/view/ViewGroup;
 
     invoke-virtual {v0, p0}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    :cond_1
+    :cond_10
     return-void
 .end method
 
 
 # virtual methods
 .method public run()V
-    .locals 4
+    .registers 5
 
     const/4 v0, 0x0
 
-    :try_start_0
+    :try_start_1
     iget-object v0, p0, Lcom/wuyou/BootSplash$1;->val$overlay:Landroid/view/View;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_6
 
     return-void
 
-    :cond_0
+    :cond_6
     invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_d
 
     return-void
 
-    :cond_1
+    :cond_d
     invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -83,13 +83,13 @@
 
     move-result-object v1
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_1e
 
     invoke-static {v0}, Lcom/wuyou/BootSplash$1;->detach(Landroid/view/View;)V
 
     return-void
 
-    :cond_2
+    :cond_1e
     new-instance v2, Lcom/wuyou/BootSplash$1$1;
 
     invoke-direct {v2, p0, v0}, Lcom/wuyou/BootSplash$1$1;-><init>(Lcom/wuyou/BootSplash$1;Landroid/view/View;)V
@@ -97,16 +97,16 @@
     invoke-virtual {v1, v2}, Landroid/view/animation/Animation;->setAnimationListener(Landroid/view/animation/Animation$AnimationListener;)V
 
     invoke-virtual {v0, v1}, Landroid/view/View;->startAnimation(Landroid/view/animation/Animation;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_29
+    .catchall {:try_start_1 .. :try_end_29} :catchall_2a
 
-    goto :goto_0
+    goto :goto_2e
 
-    :catchall_0
+    :catchall_2a
     move-exception v1
 
     invoke-static {v0}, Lcom/wuyou/BootSplash$1;->detach(Landroid/view/View;)V
 
-    :goto_0
+    :goto_2e
     return-void
 .end method

@@ -12,7 +12,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/XServerDisplayActivity;)V
-    .locals 1
+    .registers 3
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -28,7 +28,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 3
+    .registers 4
 
     :try_start_0
     iget-object v0, p0, Lcom/wuyou/WlKeyboardRunnable;->activity:Ljava/lang/ref/WeakReference;
@@ -39,11 +39,11 @@
 
     check-cast v0, Lcom/winlator/XServerDisplayActivity;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_b
 
     return-void
 
-    :cond_0
+    :cond_b
     const-string v1, "WUYOU"
 
     const-string v2, "WlKeyboardRunnable fired"
@@ -63,14 +63,14 @@
     invoke-direct {v2, p0, v0}, Lcom/wuyou/WlKeyboardRunnable$$Lambda;-><init>(Lcom/wuyou/WlKeyboardRunnable;Lcom/winlator/XServerDisplayActivity;)V
 
     invoke-virtual {v1, v2}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_22
+    .catchall {:try_start_0 .. :try_end_22} :catchall_23
 
-    goto :goto_0
+    goto :goto_24
 
-    :catchall_0
+    :catchall_23
     move-exception v0
 
-    :goto_0
+    :goto_24
     return-void
 .end method

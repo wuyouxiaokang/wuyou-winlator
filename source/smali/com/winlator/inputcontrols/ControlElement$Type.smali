@@ -34,7 +34,7 @@
 
 # direct methods
 .method private static synthetic $values()[Lcom/winlator/inputcontrols/ControlElement$Type;
-    .locals 7
+    .registers 7
 
     .line 43
     sget-object v0, Lcom/winlator/inputcontrols/ControlElement$Type;->BUTTON:Lcom/winlator/inputcontrols/ControlElement$Type;
@@ -59,7 +59,7 @@
 .end method
 
 .method static constructor <clinit>()V
-    .locals 3
+    .registers 3
 
     .line 44
     new-instance v0, Lcom/winlator/inputcontrols/ControlElement$Type;
@@ -143,7 +143,7 @@
 .end method
 
 .method private constructor <init>(Ljava/lang/String;I)V
-    .locals 0
+    .registers 3
 
     .line 43
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
@@ -152,7 +152,7 @@
 .end method
 
 .method public static names()[Ljava/lang/String;
-    .locals 6
+    .registers 6
 
     .line 47
     invoke-static {}, Lcom/winlator/inputcontrols/ControlElement$Type;->values()[Lcom/winlator/inputcontrols/ControlElement$Type;
@@ -170,10 +170,10 @@
     const/4 v2, 0x0
 
     .local v2, "i":I
-    :goto_0
+    :goto_8
     array-length v3, v0
 
-    if-ge v2, v3, :cond_0
+    if-ge v2, v3, :cond_1e
 
     aget-object v3, v0, v2
 
@@ -193,16 +193,16 @@
 
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_0
+    goto :goto_8
 
     .line 50
     .end local v2    # "i":I
-    :cond_0
+    :cond_1e
     return-object v1
 .end method
 
 .method public static valueOf(Ljava/lang/String;)Lcom/winlator/inputcontrols/ControlElement$Type;
-    .locals 1
+    .registers 2
     .param p0, "name"    # Ljava/lang/String;
 
     .line 43
@@ -218,7 +218,7 @@
 .end method
 
 .method public static values()[Lcom/winlator/inputcontrols/ControlElement$Type;
-    .locals 1
+    .registers 1
 
     .line 43
     sget-object v0, Lcom/winlator/inputcontrols/ControlElement$Type;->$VALUES:[Lcom/winlator/inputcontrols/ControlElement$Type;

@@ -9,7 +9,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 4
     invoke-static {}, Lcom/winlator/math/XForm;->getInstance()[F
@@ -22,7 +22,7 @@
 .end method
 
 .method public static getInstance()[F
-    .locals 1
+    .registers 1
 
     .line 7
     const/4 v0, 0x6
@@ -37,7 +37,7 @@
 .end method
 
 .method public static identity([F)[F
-    .locals 7
+    .registers 8
     .param p0, "xform"    # [F
 
     .line 11
@@ -63,7 +63,7 @@
 .end method
 
 .method public static makeScale([FFF)[F
-    .locals 7
+    .registers 10
     .param p0, "xform"    # [F
     .param p1, "x"    # F
     .param p2, "y"    # F
@@ -91,7 +91,7 @@
 .end method
 
 .method public static makeTransform([FFFFFF)[F
-    .locals 9
+    .registers 15
     .param p0, "xform"    # [F
     .param p1, "tx"    # F
     .param p2, "ty"    # F
@@ -144,7 +144,7 @@
 .end method
 
 .method public static makeTranslation([FFF)[F
-    .locals 7
+    .registers 10
     .param p0, "xform"    # [F
     .param p1, "x"    # F
     .param p2, "y"    # F
@@ -172,7 +172,7 @@
 .end method
 
 .method public static multiply([F[F[F)[F
-    .locals 20
+    .registers 23
     .param p0, "result"    # [F
     .param p1, "ta"    # [F
     .param p2, "tb"    # [F
@@ -294,7 +294,7 @@
 .end method
 
 .method public static declared-synchronized scale([FFF)[F
-    .locals 2
+    .registers 5
     .param p0, "xform"    # [F
     .param p1, "x"    # F
     .param p2, "y"    # F
@@ -304,7 +304,7 @@
     monitor-enter v0
 
     .line 74
-    :try_start_0
+    :try_start_3
     sget-object v1, Lcom/winlator/math/XForm;->tmpXForm:[F
 
     invoke-static {v1, p1, p2}, Lcom/winlator/math/XForm;->makeScale([FFF)[F
@@ -314,8 +314,8 @@
     invoke-static {p0, p0, v1}, Lcom/winlator/math/XForm;->multiply([F[F[F)[F
 
     move-result-object v1
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_d
+    .catchall {:try_start_3 .. :try_end_d} :catchall_f
 
     monitor-exit v0
 
@@ -324,7 +324,7 @@
     .end local p0    # "xform":[F
     .end local p1    # "x":F
     .end local p2    # "y":F
-    :catchall_0
+    :catchall_f
     move-exception p0
 
     monitor-exit v0
@@ -333,7 +333,7 @@
 .end method
 
 .method public static set([FFFFF)[F
-    .locals 2
+    .registers 7
     .param p0, "xform"    # [F
     .param p1, "tx"    # F
     .param p2, "ty"    # F
@@ -374,7 +374,7 @@
 .end method
 
 .method public static set([FFFFFFF)[F
-    .locals 1
+    .registers 8
     .param p0, "xform"    # [F
     .param p1, "n11"    # F
     .param p2, "n12"    # F
@@ -415,7 +415,7 @@
 .end method
 
 .method public static transformPoint([FFF)[F
-    .locals 1
+    .registers 4
     .param p0, "xform"    # [F
     .param p1, "x"    # F
     .param p2, "y"    # F
@@ -433,7 +433,7 @@
 .end method
 
 .method public static transformPoint([FFF[F)[F
-    .locals 3
+    .registers 7
     .param p0, "xform"    # [F
     .param p1, "x"    # F
     .param p2, "y"    # F

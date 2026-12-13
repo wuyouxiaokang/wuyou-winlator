@@ -51,7 +51,7 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .registers 4
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
 
@@ -65,7 +65,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 5
+    .registers 9
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "attrs"    # Landroid/util/AttributeSet;
     .param p3, "defStyle"    # I
@@ -154,7 +154,7 @@
     iput v2, p0, Lcom/winlator/widget/SeekBar;->colorSecondary:I
 
     .line 63
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_88
 
     .line 64
     sget-object v2, Lcom/winlator/R$styleable;->SeekBar:[I
@@ -229,7 +229,7 @@
 
     .line 75
     .end local v2    # "ta":Landroid/content/res/TypedArray;
-    :cond_0
+    :cond_88
     iget v0, p0, Lcom/winlator/widget/SeekBar;->thumbSize:F
 
     const/high16 v2, 0x40000000    # 2.0f
@@ -249,7 +249,7 @@
 .end method
 
 .method private getScreenCoord()F
-    .locals 4
+    .registers 5
 
     .line 248
     iget v0, p0, Lcom/winlator/widget/SeekBar;->thumbRadius:F
@@ -274,7 +274,7 @@
 .end method
 
 .method private getThumbHoleColor()I
-    .locals 5
+    .registers 6
 
     .line 222
     iget v0, p0, Lcom/winlator/widget/SeekBar;->colorSecondary:I
@@ -331,7 +331,7 @@
 .end method
 
 .method private isInThumbRange(F)Z
-    .locals 2
+    .registers 4
     .param p1, "touchX"    # F
 
     .line 244
@@ -349,21 +349,21 @@
 
     cmpg-float v0, v0, v1
 
-    if-gtz v0, :cond_0
+    if-gtz v0, :cond_12
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_13
 
-    :cond_0
+    :cond_12
     const/4 v0, 0x0
 
-    :goto_0
+    :goto_13
     return v0
 .end method
 
 .method private setNormalizedValue(F)V
-    .locals 6
+    .registers 8
     .param p1, "touchX"    # F
 
     .line 252
@@ -383,12 +383,12 @@
 
     cmpg-float v1, v1, v2
 
-    if-gtz v1, :cond_0
+    if-gtz v1, :cond_e
 
     return-void
 
     .line 254
-    :cond_0
+    :cond_e
     iget v1, p0, Lcom/winlator/widget/SeekBar;->step:F
 
     iget v3, p0, Lcom/winlator/widget/SeekBar;->maxValue:F
@@ -432,7 +432,7 @@
 
 # virtual methods
 .method public getMaxValue()F
-    .locals 1
+    .registers 2
 
     .line 126
     iget v0, p0, Lcom/winlator/widget/SeekBar;->maxValue:F
@@ -441,7 +441,7 @@
 .end method
 
 .method public getMinValue()F
-    .locals 1
+    .registers 2
 
     .line 118
     iget v0, p0, Lcom/winlator/widget/SeekBar;->minValue:F
@@ -450,7 +450,7 @@
 .end method
 
 .method public getOnValueChangeListener()Lcom/winlator/widget/SeekBar$OnValueChangeListener;
-    .locals 1
+    .registers 2
 
     .line 89
     iget-object v0, p0, Lcom/winlator/widget/SeekBar;->onValueChangeListener:Lcom/winlator/widget/SeekBar$OnValueChangeListener;
@@ -459,7 +459,7 @@
 .end method
 
 .method public getStep()F
-    .locals 1
+    .registers 2
 
     .line 106
     iget v0, p0, Lcom/winlator/widget/SeekBar;->step:F
@@ -468,7 +468,7 @@
 .end method
 
 .method public getSuffix()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 81
     iget-object v0, p0, Lcom/winlator/widget/SeekBar;->suffix:Ljava/lang/String;
@@ -477,7 +477,7 @@
 .end method
 
 .method public getValue()F
-    .locals 4
+    .registers 5
 
     .line 97
     iget v0, p0, Lcom/winlator/widget/SeekBar;->minValue:F
@@ -498,7 +498,7 @@
 .end method
 
 .method protected declared-synchronized onDraw(Landroid/graphics/Canvas;)V
-    .locals 22
+    .registers 24
     .param p1, "canvas"    # Landroid/graphics/Canvas;
 
     move-object/from16 v1, p0
@@ -508,7 +508,7 @@
     monitor-enter p0
 
     .line 178
-    :try_start_0
+    :try_start_5
     invoke-super/range {p0 .. p1}, Landroid/view/View;->onDraw(Landroid/graphics/Canvas;)V
 
     .line 180
@@ -524,14 +524,14 @@
 
     .line 182
     .local v3, "height":I
-    if-eqz v2, :cond_6
+    if-eqz v2, :cond_146
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_16
 
-    goto/16 :goto_3
+    goto/16 :goto_146
 
     .line 184
-    :cond_0
+    :cond_16
     int-to-float v4, v3
 
     const/high16 v5, 0x3f000000    # 0.5f
@@ -588,11 +588,11 @@
 
     iget-object v8, v1, Lcom/winlator/widget/SeekBar;->suffix:Ljava/lang/String;
 
-    if-eqz v8, :cond_1
+    if-eqz v8, :cond_53
 
     iget-object v8, v1, Lcom/winlator/widget/SeekBar;->suffix:Ljava/lang/String;
 
-    goto :goto_0
+    goto :goto_55
 
     .line 177
     .end local v2    # "width":I
@@ -600,20 +600,20 @@
     .end local v4    # "centerY":F
     .end local p0    # "this":Lcom/winlator/widget/SeekBar;
     .end local p1    # "canvas":Landroid/graphics/Canvas;
-    :catchall_0
+    :catchall_50
     move-exception v0
 
-    goto/16 :goto_4
+    goto/16 :goto_148
 
     .line 190
     .restart local v2    # "width":I
     .restart local v3    # "height":I
     .restart local v4    # "centerY":F
     .restart local p1    # "canvas":Landroid/graphics/Canvas;
-    :cond_1
+    :cond_53
     const-string v8, ""
 
-    :goto_0
+    :goto_55
     invoke-virtual {v6, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
@@ -634,28 +634,28 @@
 
     const/4 v10, 0x0
 
-    if-gtz v8, :cond_2
+    if-gtz v8, :cond_6e
 
     iget v8, v1, Lcom/winlator/widget/SeekBar;->minValue:F
 
     cmpg-float v8, v8, v9
 
-    if-gez v8, :cond_3
+    if-gez v8, :cond_6f
 
-    :cond_2
-    goto :goto_1
+    :cond_6e
+    goto :goto_70
 
-    :cond_3
+    :cond_6f
     move v7, v10
 
-    :goto_1
+    :goto_70
     const/4 v8, 0x4
 
     add-int/2addr v8, v7
 
     iget-object v7, v1, Lcom/winlator/widget/SeekBar;->suffix:Ljava/lang/String;
 
-    if-eqz v7, :cond_4
+    if-eqz v7, :cond_7d
 
     iget-object v7, v1, Lcom/winlator/widget/SeekBar;->suffix:Ljava/lang/String;
 
@@ -663,12 +663,12 @@
 
     move-result v7
 
-    goto :goto_2
+    goto :goto_7e
 
-    :cond_4
+    :cond_7d
     move v7, v10
 
-    :goto_2
+    :goto_7e
     add-int/2addr v8, v7
 
     .line 192
@@ -805,7 +805,7 @@
     .line 209
     iget-object v12, v1, Lcom/winlator/widget/SeekBar;->glossyEffectGradient:Landroid/graphics/LinearGradient;
 
-    if-nez v12, :cond_5
+    if-nez v12, :cond_119
 
     .line 210
     new-instance v12, Landroid/graphics/LinearGradient;
@@ -822,7 +822,7 @@
 
     new-array v10, v10, [F
 
-    fill-array-data v10, :array_0
+    fill-array-data v10, :array_14a
 
     sget-object v21, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
@@ -851,7 +851,7 @@
     iput-object v12, v1, Lcom/winlator/widget/SeekBar;->glossyEffectGradient:Landroid/graphics/LinearGradient;
 
     .line 212
-    :cond_5
+    :cond_119
     iget-object v10, v1, Lcom/winlator/widget/SeekBar;->paint:Landroid/graphics/Paint;
 
     iget-object v12, v1, Lcom/winlator/widget/SeekBar;->glossyEffectGradient:Landroid/graphics/LinearGradient;
@@ -894,8 +894,8 @@
     iget-object v5, v1, Lcom/winlator/widget/SeekBar;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v11, v4, v10, v5}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_144
+    .catchall {:try_start_5 .. :try_end_144} :catchall_50
 
     .line 219
     monitor-exit p0
@@ -909,8 +909,8 @@
     .end local v8    # "repeatCount":I
     .end local v9    # "cornerRadius":F
     .end local v11    # "screenCoord":F
-    :cond_6
-    :goto_3
+    :cond_146
+    :goto_146
     monitor-exit p0
 
     return-void
@@ -919,12 +919,12 @@
     .end local v2    # "width":I
     .end local v3    # "height":I
     .end local p1    # "canvas":Landroid/graphics/Canvas;
-    :goto_4
+    :goto_148
     monitor-exit p0
 
     throw v0
 
-    :array_0
+    :array_14a
     .array-data 4
         0x3f000000    # 0.5f
         0x3f000000    # 0.5f
@@ -932,7 +932,7 @@
 .end method
 
 .method protected declared-synchronized onMeasure(II)V
-    .locals 5
+    .registers 8
     .param p1, "widthMeasureSpec"    # I
     .param p2, "heightMeasureSpec"    # I
 
@@ -941,7 +941,7 @@
     .line 170
     const/high16 v0, 0x40000000    # 2.0f
 
-    :try_start_0
+    :try_start_3
     invoke-static {v0}, Lcom/winlator/core/UnitUtils;->dpToPx(F)F
 
     move-result v0
@@ -983,8 +983,8 @@
     move-result v4
 
     invoke-virtual {p0, v3, v4}, Landroid/view/View;->setMeasuredDimension(II)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_22
+    .catchall {:try_start_3 .. :try_end_22} :catchall_24
 
     .line 174
     monitor-exit p0
@@ -998,7 +998,7 @@
     .end local p0    # "this":Lcom/winlator/widget/SeekBar;
     .end local p1    # "widthMeasureSpec":I
     .end local p2    # "heightMeasureSpec":I
-    :catchall_0
+    :catchall_24
     move-exception p1
 
     monitor-exit p0
@@ -1007,7 +1007,7 @@
 .end method
 
 .method protected onRestoreInstanceState(Landroid/os/Parcelable;)V
-    .locals 2
+    .registers 4
     .param p1, "parcel"    # Landroid/os/Parcelable;
 
     .line 238
@@ -1039,7 +1039,7 @@
 .end method
 
 .method protected onSaveInstanceState()Landroid/os/Parcelable;
-    .locals 3
+    .registers 4
 
     .line 230
     new-instance v0, Landroid/os/Bundle;
@@ -1068,7 +1068,7 @@
 .end method
 
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
-    .locals 3
+    .registers 5
     .param p1, "event"    # Landroid/view/MotionEvent;
 
     .line 135
@@ -1078,45 +1078,45 @@
 
     const/4 v1, 0x0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_8
 
     return v1
 
     .line 137
-    :cond_0
+    :cond_8
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getAction()I
 
     move-result v0
 
     const/4 v2, 0x1
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_80
 
-    goto :goto_0
+    goto :goto_7e
 
     .line 161
-    :pswitch_0
+    :pswitch_11
     invoke-virtual {p0}, Landroid/view/View;->isPressed()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_1a
 
     invoke-virtual {p0, v1}, Landroid/view/View;->setPressed(Z)V
 
     .line 162
-    :cond_1
+    :cond_1a
     invoke-virtual {p0}, Landroid/view/View;->invalidate()V
 
-    goto :goto_0
+    goto :goto_7e
 
     .line 147
-    :pswitch_1
+    :pswitch_1e
     invoke-virtual {p0}, Landroid/view/View;->isPressed()Z
 
     move-result v0
 
-    if-eqz v0, :cond_5
+    if-eqz v0, :cond_7e
 
     .line 148
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
@@ -1128,15 +1128,15 @@
     .line 149
     invoke-virtual {p0}, Landroid/view/View;->invalidate()V
 
-    goto :goto_0
+    goto :goto_7e
 
     .line 153
-    :pswitch_2
+    :pswitch_2f
     invoke-virtual {p0}, Landroid/view/View;->isPressed()Z
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_3f
 
     .line 154
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
@@ -1149,13 +1149,13 @@
     invoke-virtual {p0, v1}, Landroid/view/View;->setPressed(Z)V
 
     .line 157
-    :cond_2
+    :cond_3f
     invoke-virtual {p0}, Landroid/view/View;->invalidate()V
 
     .line 158
     iget-object v0, p0, Lcom/winlator/widget/SeekBar;->onValueChangeListener:Lcom/winlator/widget/SeekBar$OnValueChangeListener;
 
-    if-eqz v0, :cond_5
+    if-eqz v0, :cond_7e
 
     iget-object v0, p0, Lcom/winlator/widget/SeekBar;->onValueChangeListener:Lcom/winlator/widget/SeekBar$OnValueChangeListener;
 
@@ -1165,10 +1165,10 @@
 
     invoke-interface {v0, p0, v1}, Lcom/winlator/widget/SeekBar$OnValueChangeListener;->onValueChangeListener(Lcom/winlator/widget/SeekBar;F)V
 
-    goto :goto_0
+    goto :goto_7e
 
     .line 139
-    :pswitch_3
+    :pswitch_50
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
@@ -1184,7 +1184,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_3
+    if-nez v0, :cond_66
 
     invoke-super {p0, p1}, Landroid/view/View;->onTouchEvent(Landroid/view/MotionEvent;)Z
 
@@ -1193,7 +1193,7 @@
     return v0
 
     .line 142
-    :cond_3
+    :cond_66
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
@@ -1205,7 +1205,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_7a
 
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -1214,39 +1214,39 @@
     invoke-interface {v0, v2}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
 
     .line 144
-    :cond_4
+    :cond_7a
     invoke-virtual {p0}, Landroid/view/View;->invalidate()V
 
     .line 145
     nop
 
     .line 165
-    :cond_5
-    :goto_0
+    :cond_7e
+    :goto_7e
     return v2
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_80
     .packed-switch 0x0
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
+        :pswitch_50
+        :pswitch_2f
+        :pswitch_1e
+        :pswitch_11
     .end packed-switch
 .end method
 
 .method public declared-synchronized setMaxValue(F)V
-    .locals 0
+    .registers 2
     .param p1, "maxValue"    # F
 
     monitor-enter p0
 
     .line 130
-    :try_start_0
+    :try_start_1
     iput p1, p0, Lcom/winlator/widget/SeekBar;->maxValue:F
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_3
+    .catchall {:try_start_1 .. :try_end_3} :catchall_5
 
     .line 131
     monitor-exit p0
@@ -1256,7 +1256,7 @@
     .line 129
     .end local p0    # "this":Lcom/winlator/widget/SeekBar;
     .end local p1    # "maxValue":F
-    :catchall_0
+    :catchall_5
     move-exception p1
 
     monitor-exit p0
@@ -1265,16 +1265,16 @@
 .end method
 
 .method public declared-synchronized setMinValue(F)V
-    .locals 0
+    .registers 2
     .param p1, "minValue"    # F
 
     monitor-enter p0
 
     .line 122
-    :try_start_0
+    :try_start_1
     iput p1, p0, Lcom/winlator/widget/SeekBar;->minValue:F
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_3
+    .catchall {:try_start_1 .. :try_end_3} :catchall_5
 
     .line 123
     monitor-exit p0
@@ -1284,7 +1284,7 @@
     .line 121
     .end local p0    # "this":Lcom/winlator/widget/SeekBar;
     .end local p1    # "minValue":F
-    :catchall_0
+    :catchall_5
     move-exception p1
 
     monitor-exit p0
@@ -1293,7 +1293,7 @@
 .end method
 
 .method public setOnValueChangeListener(Lcom/winlator/widget/SeekBar$OnValueChangeListener;)V
-    .locals 0
+    .registers 2
     .param p1, "onValueChangeListener"    # Lcom/winlator/widget/SeekBar$OnValueChangeListener;
 
     .line 93
@@ -1304,13 +1304,13 @@
 .end method
 
 .method public declared-synchronized setStep(F)V
-    .locals 5
+    .registers 7
     .param p1, "step"    # F
 
     monitor-enter p0
 
     .line 110
-    :try_start_0
+    :try_start_1
     iput p1, p0, Lcom/winlator/widget/SeekBar;->step:F
 
     .line 111
@@ -1352,16 +1352,16 @@
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    if-le v1, v2, :cond_0
+    if-le v1, v2, :cond_29
 
     const/16 v2, 0x30
 
-    goto :goto_0
+    goto :goto_2b
 
-    :cond_0
+    :cond_29
     const/16 v2, 0x23
 
-    :goto_0
+    :goto_2b
     invoke-static {v2, v1}, Lcom/winlator/core/StringUtils;->repeat(CI)Ljava/lang/String;
 
     move-result-object v2
@@ -1379,8 +1379,8 @@
     invoke-direct {v3, v2}, Ljava/text/DecimalFormat;-><init>(Ljava/lang/String;)V
 
     iput-object v3, p0, Lcom/winlator/widget/SeekBar;->decimalFormat:Ljava/text/DecimalFormat;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_3d
+    .catchall {:try_start_1 .. :try_end_3d} :catchall_3f
 
     .line 115
     monitor-exit p0
@@ -1393,7 +1393,7 @@
     .end local v2    # "format":Ljava/lang/String;
     .end local p0    # "this":Lcom/winlator/widget/SeekBar;
     .end local p1    # "step":F
-    :catchall_0
+    :catchall_3f
     move-exception p1
 
     monitor-exit p0
@@ -1402,16 +1402,16 @@
 .end method
 
 .method public declared-synchronized setSuffix(Ljava/lang/String;)V
-    .locals 0
+    .registers 2
     .param p1, "suffix"    # Ljava/lang/String;
 
     monitor-enter p0
 
     .line 85
-    :try_start_0
+    :try_start_1
     iput-object p1, p0, Lcom/winlator/widget/SeekBar;->suffix:Ljava/lang/String;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_3
+    .catchall {:try_start_1 .. :try_end_3} :catchall_5
 
     .line 86
     monitor-exit p0
@@ -1421,7 +1421,7 @@
     .line 84
     .end local p0    # "this":Lcom/winlator/widget/SeekBar;
     .end local p1    # "suffix":Ljava/lang/String;
-    :catchall_0
+    :catchall_5
     move-exception p1
 
     monitor-exit p0
@@ -1430,13 +1430,13 @@
 .end method
 
 .method public declared-synchronized setValue(F)V
-    .locals 3
+    .registers 5
     .param p1, "value"    # F
 
     monitor-enter p0
 
     .line 101
-    :try_start_0
+    :try_start_1
     iget v0, p0, Lcom/winlator/widget/SeekBar;->step:F
 
     invoke-static {p1, v0}, Lcom/winlator/math/Mathf;->roundTo(FF)F
@@ -1467,8 +1467,8 @@
 
     .line 102
     invoke-virtual {p0}, Landroid/view/View;->postInvalidate()V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_1c
+    .catchall {:try_start_1 .. :try_end_1c} :catchall_1e
 
     .line 103
     monitor-exit p0
@@ -1478,7 +1478,7 @@
     .line 100
     .end local p0    # "this":Lcom/winlator/widget/SeekBar;
     .end local p1    # "value":F
-    :catchall_0
+    :catchall_1e
     move-exception p1
 
     monitor-exit p0

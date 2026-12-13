@@ -26,7 +26,7 @@
 
 # direct methods
 .method public constructor <init>(Ljava/lang/String;)V
-    .locals 4
+    .registers 6
     .param p1, "value"    # Ljava/lang/String;
 
     .line 33
@@ -58,7 +58,7 @@
 
     const/4 v3, 0x1
 
-    if-ge v1, v2, :cond_0
+    if-ge v1, v2, :cond_24
 
     .line 38
     aget-object v1, v0, v3
@@ -74,10 +74,10 @@
 
     iput-object v1, p0, Lcom/winlator/core/WineThemeManager$ThemeInfo;->backgroundType:Lcom/winlator/core/WineThemeManager$BackgroundType;
 
-    goto :goto_0
+    goto :goto_35
 
     .line 42
-    :cond_0
+    :cond_24
     aget-object v1, v0, v3
 
     invoke-static {v1}, Lcom/winlator/core/WineThemeManager$BackgroundType;->valueOf(Ljava/lang/String;)Lcom/winlator/core/WineThemeManager$BackgroundType;
@@ -98,7 +98,7 @@
     iput v1, p0, Lcom/winlator/core/WineThemeManager$ThemeInfo;->backgroundColor:I
 
     .line 46
-    :goto_0
+    :goto_35
     array-length v1, v0
 
     sub-int/2addr v1, v3
@@ -113,29 +113,29 @@
 
     move-result v2
 
-    if-eqz v2, :cond_1
+    if-eqz v2, :cond_43
 
     move-object v2, v1
 
-    goto :goto_1
+    goto :goto_50
 
-    :cond_1
+    :cond_43
     const-string v2, "0"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_4e
 
     const-string v2, "wallpaper-1"
 
-    goto :goto_1
+    goto :goto_50
 
-    :cond_2
+    :cond_4e
     const-string v2, "user-wallpaper"
 
-    :goto_1
+    :goto_50
     iput-object v2, p0, Lcom/winlator/core/WineThemeManager$ThemeInfo;->wallpaperId:Ljava/lang/String;
 
     .line 48

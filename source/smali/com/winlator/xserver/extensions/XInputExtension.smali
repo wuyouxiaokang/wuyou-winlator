@@ -24,7 +24,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$k4ZSA9wTqvuiMQOrefXJ6ZdSUpk(Lcom/winlator/xserver/extensions/XInputExtension;Lcom/winlator/xserver/XClient;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/xserver/extensions/XInputExtension;->lambda$new$0(Lcom/winlator/xserver/XClient;)V
@@ -33,7 +33,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/xserver/XServer;B)V
-    .locals 1
+    .registers 4
     .param p1, "xServer"    # Lcom/winlator/xserver/XServer;
     .param p2, "majorOpcode"    # B
 
@@ -64,7 +64,7 @@
 .end method
 
 .method private getClientPointer(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 4
+    .registers 8
     .param p1, "client"    # Lcom/winlator/xserver/XClient;
     .param p2, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p3, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -83,7 +83,7 @@
     .local v0, "lock":Lcom/winlator/xconnector/XStreamLock;
     const/4 v1, 0x1
 
-    :try_start_0
+    :try_start_9
     invoke-virtual {p3, v1}, Lcom/winlator/xconnector/XOutputStream;->writeByte(B)V
 
     .line 92
@@ -122,45 +122,45 @@
     const/16 v1, 0x14
 
     invoke-virtual {p3, v1}, Lcom/winlator/xconnector/XOutputStream;->writePad(I)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_2f
+    .catchall {:try_start_9 .. :try_end_2f} :catchall_35
 
     .line 99
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_34
 
     invoke-interface {v0}, Lcom/winlator/xconnector/XStreamLock;->close()V
 
     .line 100
     .end local v0    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :cond_0
+    :cond_34
     return-void
 
     .line 90
     .restart local v0    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :catchall_0
+    :catchall_35
     move-exception v1
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_40
 
-    :try_start_1
+    :try_start_38
     invoke-interface {v0}, Lcom/winlator/xconnector/XStreamLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_3b
+    .catchall {:try_start_38 .. :try_end_3b} :catchall_3c
 
-    goto :goto_0
+    goto :goto_40
 
-    :catchall_1
+    :catchall_3c
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_1
-    :goto_0
+    :cond_40
+    :goto_40
     throw v1
 .end method
 
 .method private getExtensionVersion(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 4
+    .registers 8
     .param p1, "client"    # Lcom/winlator/xserver/XClient;
     .param p2, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p3, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -177,7 +177,7 @@
     .local v0, "lock":Lcom/winlator/xconnector/XStreamLock;
     const/4 v1, 0x1
 
-    :try_start_0
+    :try_start_8
     invoke-virtual {p3, v1}, Lcom/winlator/xconnector/XOutputStream;->writeByte(B)V
 
     .line 77
@@ -210,45 +210,45 @@
     const/16 v1, 0x13
 
     invoke-virtual {p3, v1}, Lcom/winlator/xconnector/XOutputStream;->writePad(I)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_28
+    .catchall {:try_start_8 .. :try_end_28} :catchall_2e
 
     .line 84
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_2d
 
     invoke-interface {v0}, Lcom/winlator/xconnector/XStreamLock;->close()V
 
     .line 85
     .end local v0    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :cond_0
+    :cond_2d
     return-void
 
     .line 75
     .restart local v0    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :catchall_0
+    :catchall_2e
     move-exception v1
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_39
 
-    :try_start_1
+    :try_start_31
     invoke-interface {v0}, Lcom/winlator/xconnector/XStreamLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_34
+    .catchall {:try_start_31 .. :try_end_34} :catchall_35
 
-    goto :goto_0
+    goto :goto_39
 
-    :catchall_1
+    :catchall_35
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_1
-    :goto_0
+    :cond_39
+    :goto_39
     throw v1
 .end method
 
 .method private isValidDeviceId(I)Z
-    .locals 1
+    .registers 3
     .param p1, "deviceId"    # I
 
     .line 235
@@ -260,7 +260,7 @@
 
     nop
 
-    if-eq p1, v0, :cond_1
+    if-eq p1, v0, :cond_1d
 
     sget-object v0, Lcom/winlator/xserver/extensions/XInputExtension$DeviceID;->ALL_DEVICES:Lcom/winlator/xserver/extensions/XInputExtension$DeviceID;
 
@@ -271,7 +271,7 @@
 
     nop
 
-    if-eq p1, v0, :cond_1
+    if-eq p1, v0, :cond_1d
 
     sget-object v0, Lcom/winlator/xserver/extensions/XInputExtension$DeviceID;->ALL_MASTER_DEVICES:Lcom/winlator/xserver/extensions/XInputExtension$DeviceID;
 
@@ -280,26 +280,26 @@
 
     move-result v0
 
-    if-ne p1, v0, :cond_0
+    if-ne p1, v0, :cond_1b
 
-    goto :goto_0
+    goto :goto_1d
 
-    :cond_0
+    :cond_1b
     const/4 v0, 0x0
 
-    goto :goto_1
+    goto :goto_1e
 
-    :cond_1
-    :goto_0
+    :cond_1d
+    :goto_1d
     const/4 v0, 0x1
 
     .line 235
-    :goto_1
+    :goto_1e
     return v0
 .end method
 
 .method private synthetic lambda$new$0(Lcom/winlator/xserver/XClient;)V
-    .locals 3
+    .registers 5
     .param p1, "client"    # Lcom/winlator/xserver/XClient;
 
     .line 36
@@ -312,8 +312,8 @@
     add-int/lit8 v0, v0, -0x1
 
     .local v0, "i":I
-    :goto_0
-    if-ltz v0, :cond_1
+    :goto_8
+    if-ltz v0, :cond_20
 
     .line 37
     iget-object v1, p0, Lcom/winlator/xserver/extensions/XInputExtension;->events:Ljava/util/List;
@@ -326,11 +326,12 @@
 
     .line 38
     .local v1, "event":Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;
+    # getter for: Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->client:Lcom/winlator/xserver/XClient;
     invoke-static {v1}, Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->access$000(Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;)Lcom/winlator/xserver/XClient;
 
     move-result-object v2
 
-    if-ne v2, p1, :cond_0
+    if-ne v2, p1, :cond_1d
 
     iget-object v2, p0, Lcom/winlator/xserver/extensions/XInputExtension;->events:Ljava/util/List;
 
@@ -338,12 +339,12 @@
 
     .line 36
     .end local v1    # "event":Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;
-    :cond_0
+    :cond_1d
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_1
+    :cond_20
     nop
 
     .line 40
@@ -352,7 +353,7 @@
 .end method
 
 .method private queryDevice(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 10
+    .registers 14
     .param p1, "client"    # Lcom/winlator/xserver/XClient;
     .param p2, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p3, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -381,7 +382,7 @@
     .local v4, "lock":Lcom/winlator/xconnector/XStreamLock;
     const/4 v5, 0x1
 
-    :try_start_0
+    :try_start_d
     invoke-virtual {p3, v5}, Lcom/winlator/xconnector/XOutputStream;->writeByte(B)V
 
     .line 165
@@ -488,28 +489,28 @@
     const/4 v5, 0x0
 
     .local v5, "i":I
-    :goto_0
+    :goto_6d
     nop
 
-    if-ge v5, v7, :cond_0
+    if-ge v5, v7, :cond_78
 
     invoke-virtual {p3, v6}, Lcom/winlator/xconnector/XOutputStream;->writeInt(I)V
 
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_0
+    goto :goto_6d
 
     .line 163
     .end local v0    # "start":I
     .end local v5    # "i":I
-    :catchall_0
+    :catchall_76
     move-exception v0
 
-    goto :goto_2
+    goto :goto_cf
 
     .line 187
     .restart local v0    # "start":I
-    :cond_0
+    :cond_78
     invoke-virtual {p3}, Lcom/winlator/xconnector/XOutputStream;->length()I
 
     move-result v5
@@ -528,10 +529,10 @@
     const/4 v8, 0x0
 
     .local v8, "i":I
-    :goto_1
+    :goto_84
     const/4 v9, 0x2
 
-    if-ge v8, v9, :cond_1
+    if-ge v8, v9, :cond_bd
 
     .line 191
     sget-object v9, Lcom/winlator/xserver/extensions/XInputExtension$DeviceClass;->VALUATOR_CLASS:Lcom/winlator/xserver/extensions/XInputExtension$DeviceClass;
@@ -591,9 +592,9 @@
     .line 190
     add-int/lit8 v8, v8, 0x1
 
-    goto :goto_1
+    goto :goto_84
 
-    :cond_1
+    :cond_bd
     nop
 
     .line 204
@@ -611,46 +612,46 @@
     .line 205
     .local v6, "deviceInfoLength":S
     invoke-virtual {p3, v1, v6}, Lcom/winlator/xconnector/XOutputStream;->writeIntAt(II)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_c9
+    .catchall {:try_start_d .. :try_end_c9} :catchall_76
 
     .line 206
     .end local v0    # "start":I
     .end local v5    # "deviceClassLength":I
     .end local v6    # "deviceInfoLength":S
-    if-eqz v4, :cond_2
+    if-eqz v4, :cond_ce
 
     invoke-interface {v4}, Lcom/winlator/xconnector/XStreamLock;->close()V
 
     .line 207
     .end local v4    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :cond_2
+    :cond_ce
     return-void
 
     .line 163
     .restart local v4    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :goto_2
-    if-eqz v4, :cond_3
+    :goto_cf
+    if-eqz v4, :cond_d9
 
-    :try_start_1
+    :try_start_d1
     invoke-interface {v4}, Lcom/winlator/xconnector/XStreamLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_d4
+    .catchall {:try_start_d1 .. :try_end_d4} :catchall_d5
 
-    goto :goto_3
+    goto :goto_d9
 
-    :catchall_1
+    :catchall_d5
     move-exception v1
 
     invoke-virtual {v0, v1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_3
-    :goto_3
+    :cond_d9
+    :goto_d9
     throw v0
 .end method
 
 .method private queryVersion(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 4
+    .registers 8
     .param p1, "client"    # Lcom/winlator/xserver/XClient;
     .param p2, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p3, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -669,7 +670,7 @@
     .local v0, "lock":Lcom/winlator/xconnector/XStreamLock;
     const/4 v1, 0x1
 
-    :try_start_0
+    :try_start_9
     invoke-virtual {p3, v1}, Lcom/winlator/xconnector/XOutputStream;->writeByte(B)V
 
     .line 148
@@ -699,45 +700,45 @@
     const/16 v1, 0x14
 
     invoke-virtual {p3, v1}, Lcom/winlator/xconnector/XOutputStream;->writePad(I)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_26
+    .catchall {:try_start_9 .. :try_end_26} :catchall_2c
 
     .line 154
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_2b
 
     invoke-interface {v0}, Lcom/winlator/xconnector/XStreamLock;->close()V
 
     .line 155
     .end local v0    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :cond_0
+    :cond_2b
     return-void
 
     .line 146
     .restart local v0    # "lock":Lcom/winlator/xconnector/XStreamLock;
-    :catchall_0
+    :catchall_2c
     move-exception v1
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_37
 
-    :try_start_1
+    :try_start_2f
     invoke-interface {v0}, Lcom/winlator/xconnector/XStreamLock;->close()V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_32
+    .catchall {:try_start_2f .. :try_end_32} :catchall_33
 
-    goto :goto_0
+    goto :goto_37
 
-    :catchall_1
+    :catchall_33
     move-exception v2
 
     invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_1
-    :goto_0
+    :cond_37
+    :goto_37
     throw v1
 .end method
 
 .method private selectEvents(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 10
+    .registers 14
     .param p1, "client"    # Lcom/winlator/xserver/XClient;
     .param p2, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p3, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -770,17 +771,17 @@
 
     .line 108
     .local v2, "window":Lcom/winlator/xserver/Window;
-    if-eqz v2, :cond_5
+    if-eqz v2, :cond_92
 
     .line 110
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_8c
 
     .line 112
     const/4 v3, 0x0
 
     .local v3, "i":I
-    :goto_0
-    if-ge v3, v1, :cond_3
+    :goto_19
+    if-ge v3, v1, :cond_83
 
     .line 113
     invoke-virtual {p2}, Lcom/winlator/xconnector/XInputStream;->readShort()S
@@ -804,8 +805,8 @@
     const/4 v7, 0x0
 
     .local v7, "j":I
-    :goto_1
-    if-ge v7, v5, :cond_0
+    :goto_29
+    if-ge v7, v5, :cond_37
 
     .line 118
     invoke-virtual {p2}, Lcom/winlator/xconnector/XInputStream;->readInt()I
@@ -822,10 +823,10 @@
     .end local v8    # "value":I
     add-int/lit8 v7, v7, 0x1
 
-    goto :goto_1
+    goto :goto_29
 
     .line 122
-    :cond_0
+    :cond_37
     iget-object v8, p0, Lcom/winlator/xserver/extensions/XInputExtension;->events:Ljava/util/List;
 
     invoke-interface {v8}, Ljava/util/List;->size()I
@@ -836,8 +837,8 @@
 
     .end local v7    # "j":I
     .local v8, "j":I
-    :goto_2
-    if-ltz v8, :cond_2
+    :goto_3f
+    if-ltz v8, :cond_64
 
     .line 123
     iget-object v7, p0, Lcom/winlator/xserver/extensions/XInputExtension;->events:Ljava/util/List;
@@ -850,23 +851,26 @@
 
     .line 124
     .local v7, "event":Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;
+    # getter for: Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->client:Lcom/winlator/xserver/XClient;
     invoke-static {v7}, Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->access$000(Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;)Lcom/winlator/xserver/XClient;
 
     move-result-object v9
 
-    if-ne v9, p1, :cond_1
+    if-ne v9, p1, :cond_61
 
+    # getter for: Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->window:Lcom/winlator/xserver/Window;
     invoke-static {v7}, Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->access$100(Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;)Lcom/winlator/xserver/Window;
 
     move-result-object v9
 
-    if-ne v9, v2, :cond_1
+    if-ne v9, v2, :cond_61
 
+    # getter for: Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->deviceId:I
     invoke-static {v7}, Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->access$200(Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;)I
 
     move-result v9
 
-    if-ne v9, v4, :cond_1
+    if-ne v9, v4, :cond_61
 
     .line 125
     iget-object v9, p0, Lcom/winlator/xserver/extensions/XInputExtension;->events:Ljava/util/List;
@@ -874,18 +878,18 @@
     invoke-interface {v9, v8}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
     .line 126
-    goto :goto_3
+    goto :goto_64
 
     .line 122
     .end local v7    # "event":Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;
-    :cond_1
+    :cond_61
     add-int/lit8 v8, v8, -0x1
 
-    goto :goto_2
+    goto :goto_3f
 
     .line 130
-    :cond_2
-    :goto_3
+    :cond_64
+    :goto_64
     new-instance v7, Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;
 
     const/4 v9, 0x0
@@ -894,15 +898,19 @@
 
     .line 131
     .restart local v7    # "event":Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;
+    # setter for: Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->deviceId:I
     invoke-static {v7, v4}, Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->access$202(Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;I)I
 
     .line 132
+    # setter for: Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->window:Lcom/winlator/xserver/Window;
     invoke-static {v7, v2}, Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->access$102(Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;Lcom/winlator/xserver/Window;)Lcom/winlator/xserver/Window;
 
     .line 133
+    # setter for: Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->client:Lcom/winlator/xserver/XClient;
     invoke-static {v7, p1}, Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->access$002(Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;Lcom/winlator/xserver/XClient;)Lcom/winlator/xserver/XClient;
 
     .line 134
+    # setter for: Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->mask:Lcom/winlator/core/Bitmask;
     invoke-static {v7, v6}, Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->access$402(Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;Lcom/winlator/core/Bitmask;)Lcom/winlator/core/Bitmask;
 
     .line 136
@@ -922,10 +930,10 @@
     .end local v7    # "event":Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_19
 
     .end local v8    # "j":I
-    :cond_3
+    :cond_83
     nop
 
     .line 140
@@ -940,7 +948,7 @@
     return-void
 
     .line 110
-    :cond_4
+    :cond_8c
     new-instance v3, Lcom/winlator/xserver/errors/BadValue;
 
     invoke-direct {v3, v1}, Lcom/winlator/xserver/errors/BadValue;-><init>(I)V
@@ -948,7 +956,7 @@
     throw v3
 
     .line 108
-    :cond_5
+    :cond_92
     new-instance v3, Lcom/winlator/xserver/errors/BadWindow;
 
     invoke-direct {v3, v0}, Lcom/winlator/xserver/errors/BadWindow;-><init>(I)V
@@ -959,7 +967,7 @@
 
 # virtual methods
 .method public getEventCount()B
-    .locals 1
+    .registers 2
 
     .line 69
     const/4 v0, 0x3
@@ -968,7 +976,7 @@
 .end method
 
 .method public getName()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 64
     const-string v0, "XInputExtension"
@@ -977,7 +985,7 @@
 .end method
 
 .method public handleRequest(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
-    .locals 2
+    .registers 6
     .param p1, "client"    # Lcom/winlator/xserver/XClient;
     .param p2, "inputStream"    # Lcom/winlator/xconnector/XInputStream;
     .param p3, "outputStream"    # Lcom/winlator/xconnector/XOutputStream;
@@ -989,7 +997,7 @@
 
     .line 213
     .local v0, "opcode":I
-    sparse-switch v0, :sswitch_data_0
+    sparse-switch v0, :sswitch_data_22
 
     .line 230
     new-instance v1, Lcom/winlator/xserver/errors/BadImplementation;
@@ -999,62 +1007,62 @@
     throw v1
 
     .line 227
-    :sswitch_0
+    :sswitch_d
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/xserver/extensions/XInputExtension;->queryDevice(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
 
     .line 228
-    goto :goto_0
+    goto :goto_21
 
     .line 224
-    :sswitch_1
+    :sswitch_11
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/xserver/extensions/XInputExtension;->queryVersion(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
 
     .line 225
-    goto :goto_0
+    goto :goto_21
 
     .line 221
-    :sswitch_2
+    :sswitch_15
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/xserver/extensions/XInputExtension;->selectEvents(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
 
     .line 222
-    goto :goto_0
+    goto :goto_21
 
     .line 218
-    :sswitch_3
+    :sswitch_19
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/xserver/extensions/XInputExtension;->getClientPointer(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
 
     .line 219
-    goto :goto_0
+    goto :goto_21
 
     .line 215
-    :sswitch_4
+    :sswitch_1d
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/xserver/extensions/XInputExtension;->getExtensionVersion(Lcom/winlator/xserver/XClient;Lcom/winlator/xconnector/XInputStream;Lcom/winlator/xconnector/XOutputStream;)V
 
     .line 216
     nop
 
     .line 232
-    :goto_0
+    :goto_21
     return-void
 
-    :sswitch_data_0
+    :sswitch_data_22
     .sparse-switch
-        0x1 -> :sswitch_4
-        0x2d -> :sswitch_3
-        0x2e -> :sswitch_2
-        0x2f -> :sswitch_1
-        0x30 -> :sswitch_0
+        0x1 -> :sswitch_1d
+        0x2d -> :sswitch_19
+        0x2e -> :sswitch_15
+        0x2f -> :sswitch_11
+        0x30 -> :sswitch_d
     .end sparse-switch
 .end method
 
 .method public onFreeResource(Lcom/winlator/xserver/XResource;)V
-    .locals 3
+    .registers 5
     .param p1, "resource"    # Lcom/winlator/xserver/XResource;
 
     .line 266
     instance-of v0, p1, Lcom/winlator/xserver/Window;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_24
 
     .line 267
     iget-object v0, p0, Lcom/winlator/xserver/extensions/XInputExtension;->events:Ljava/util/List;
@@ -1066,8 +1074,8 @@
     add-int/lit8 v0, v0, -0x1
 
     .local v0, "i":I
-    :goto_0
-    if-ltz v0, :cond_1
+    :goto_c
+    if-ltz v0, :cond_24
 
     .line 268
     iget-object v1, p0, Lcom/winlator/xserver/extensions/XInputExtension;->events:Ljava/util/List;
@@ -1080,11 +1088,12 @@
 
     .line 269
     .local v1, "event":Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;
+    # getter for: Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->window:Lcom/winlator/xserver/Window;
     invoke-static {v1}, Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->access$100(Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;)Lcom/winlator/xserver/Window;
 
     move-result-object v2
 
-    if-ne v2, p1, :cond_0
+    if-ne v2, p1, :cond_21
 
     iget-object v2, p0, Lcom/winlator/xserver/extensions/XInputExtension;->events:Ljava/util/List;
 
@@ -1092,47 +1101,47 @@
 
     .line 267
     .end local v1    # "event":Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;
-    :cond_0
+    :cond_21
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_0
+    goto :goto_c
 
     .line 272
     .end local v0    # "i":I
-    :cond_1
+    :cond_24
     return-void
 .end method
 
 .method public sendRawButtonState(IZ)V
-    .locals 6
+    .registers 9
     .param p1, "buttonCode"    # I
     .param p2, "pressed"    # Z
 
     .line 241
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_6
 
     const v0, 0x8000
 
-    goto :goto_0
+    goto :goto_8
 
-    :cond_0
+    :cond_6
     const/high16 v0, 0x10000
 
     .line 243
     .local v0, "mask":I
-    :goto_0
+    :goto_8
     iget-object v1, p0, Lcom/winlator/xserver/extensions/XInputExtension;->events:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
 
-    :goto_1
+    :goto_e
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_58
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1142,6 +1151,7 @@
 
     .line 244
     .local v2, "event":Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;
+    # getter for: Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->deviceId:I
     invoke-static {v2}, Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->access$200(Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;)I
 
     move-result v3
@@ -1150,8 +1160,9 @@
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_57
 
+    # getter for: Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->mask:Lcom/winlator/core/Bitmask;
     invoke-static {v2}, Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->access$400(Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;)Lcom/winlator/core/Bitmask;
 
     move-result-object v3
@@ -1160,12 +1171,13 @@
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_57
 
     .line 245
-    if-eqz p2, :cond_1
+    if-eqz p2, :cond_44
 
     .line 246
+    # getter for: Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->client:Lcom/winlator/xserver/XClient;
     invoke-static {v2}, Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->access$000(Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;)Lcom/winlator/xserver/XClient;
 
     move-result-object v3
@@ -1184,10 +1196,11 @@
 
     invoke-virtual {v3, v4}, Lcom/winlator/xserver/XClient;->sendEvent(Lcom/winlator/xserver/events/Event;)V
 
-    goto :goto_2
+    goto :goto_57
 
     .line 248
-    :cond_1
+    :cond_44
+    # getter for: Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->client:Lcom/winlator/xserver/XClient;
     invoke-static {v2}, Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->access$000(Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;)Lcom/winlator/xserver/XClient;
 
     move-result-object v3
@@ -1208,17 +1221,17 @@
 
     .line 250
     .end local v2    # "event":Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;
-    :cond_2
-    :goto_2
-    goto :goto_1
+    :cond_57
+    :goto_57
+    goto :goto_e
 
     .line 251
-    :cond_3
+    :cond_58
     return-void
 .end method
 
 .method public sendRawMotion(FF)V
-    .locals 9
+    .registers 12
     .param p1, "dx"    # F
     .param p2, "dy"    # F
 
@@ -1237,12 +1250,12 @@
 
     move-result-object v2
 
-    :goto_0
+    :goto_9
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
-    if-eqz v3, :cond_1
+    if-eqz v3, :cond_49
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1252,6 +1265,7 @@
 
     .line 258
     .local v3, "event":Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;
+    # getter for: Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->deviceId:I
     invoke-static {v3}, Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->access$200(Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;)I
 
     move-result v4
@@ -1260,8 +1274,9 @@
 
     move-result v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_48
 
+    # getter for: Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->mask:Lcom/winlator/core/Bitmask;
     invoke-static {v3}, Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->access$400(Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;)Lcom/winlator/core/Bitmask;
 
     move-result-object v4
@@ -1272,9 +1287,10 @@
 
     move-result v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_48
 
     .line 259
+    # getter for: Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->client:Lcom/winlator/xserver/XClient;
     invoke-static {v3}, Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;->access$000(Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;)Lcom/winlator/xserver/XClient;
 
     move-result-object v4
@@ -1309,10 +1325,10 @@
 
     .line 261
     .end local v3    # "event":Lcom/winlator/xserver/extensions/XInputExtension$XIEvent;
-    :cond_0
-    goto :goto_0
+    :cond_48
+    goto :goto_9
 
     .line 262
-    :cond_1
+    :cond_49
     return-void
 .end method

@@ -17,7 +17,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 6
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -26,7 +26,7 @@
 .end method
 
 .method protected static compileShaders(Ljava/lang/String;Ljava/lang/String;)I
-    .locals 8
+    .registers 10
     .param p0, "vertexShader"    # Ljava/lang/String;
     .param p1, "fragmentShader"    # Ljava/lang/String;
 
@@ -128,7 +128,7 @@
     .line 37
     aget v6, v3, v2
 
-    if-eqz v6, :cond_1
+    if-eqz v6, :cond_a0
 
     .line 40
     invoke-static {v1, v4}, Landroid/opengl/GLES20;->glAttachShader(II)V
@@ -153,7 +153,7 @@
     .line 47
     aget v2, v3, v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_85
 
     .line 50
     invoke-static {v1, v6}, Landroid/opengl/GLES20;->glAttachShader(II)V
@@ -171,7 +171,7 @@
     return v1
 
     .line 48
-    :cond_0
+    :cond_85
     new-instance v2, Ljava/lang/RuntimeException;
 
     new-instance v5, Ljava/lang/StringBuilder;
@@ -198,7 +198,7 @@
 
     .line 38
     .end local v6    # "fragmentShaderId":I
-    :cond_1
+    :cond_a0
     new-instance v2, Ljava/lang/RuntimeException;
 
     new-instance v5, Ljava/lang/StringBuilder;
@@ -225,7 +225,7 @@
 .end method
 
 .method private getUniformLocation(Lcom/winlator/renderer/material/ShaderMaterial$Uniform;)I
-    .locals 2
+    .registers 4
     .param p1, "uniform"    # Lcom/winlator/renderer/material/ShaderMaterial$Uniform;
 
     .line 73
@@ -233,17 +233,17 @@
 
     const/4 v1, -0x1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_8
 
     iget v0, p1, Lcom/winlator/renderer/material/ShaderMaterial$Uniform;->location:I
 
     return v0
 
     .line 74
-    :cond_0
+    :cond_8
     iget v0, p0, Lcom/winlator/renderer/material/ShaderMaterial;->programId:I
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_14
 
     iget v0, p0, Lcom/winlator/renderer/material/ShaderMaterial;->programId:I
 
@@ -253,7 +253,7 @@
 
     move-result v1
 
-    :cond_1
+    :cond_14
     move v0, v1
 
     .line 75
@@ -267,7 +267,7 @@
 
 # virtual methods
 .method public destroy()V
-    .locals 1
+    .registers 2
 
     .line 80
     iget v0, p0, Lcom/winlator/renderer/material/ShaderMaterial;->programId:I
@@ -290,7 +290,7 @@
 .end method
 
 .method public setUniformBool(Lcom/winlator/renderer/material/ShaderMaterial$Uniform;Z)V
-    .locals 0
+    .registers 3
     .param p1, "uniform"    # Lcom/winlator/renderer/material/ShaderMaterial$Uniform;
     .param p2, "value"    # Z
 
@@ -302,7 +302,7 @@
 .end method
 
 .method public setUniformColor(Lcom/winlator/renderer/material/ShaderMaterial$Uniform;I)V
-    .locals 5
+    .registers 8
     .param p1, "uniform"    # Lcom/winlator/renderer/material/ShaderMaterial$Uniform;
     .param p2, "color"    # I
 
@@ -315,7 +315,7 @@
     .local v0, "location":I
     const/4 v1, -0x1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_1f
 
     invoke-static {p2}, Landroid/graphics/Color;->red(I)I
 
@@ -346,12 +346,12 @@
     invoke-static {v0, v1, v3, v4}, Landroid/opengl/GLES20;->glUniform3f(IFFF)V
 
     .line 87
-    :cond_0
+    :cond_1f
     return-void
 .end method
 
 .method public setUniformFloat(Lcom/winlator/renderer/material/ShaderMaterial$Uniform;F)V
-    .locals 2
+    .registers 5
     .param p1, "uniform"    # Lcom/winlator/renderer/material/ShaderMaterial$Uniform;
     .param p2, "value"    # F
 
@@ -364,17 +364,17 @@
     .local v0, "location":I
     const/4 v1, -0x1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_a
 
     invoke-static {v0, p2}, Landroid/opengl/GLES20;->glUniform1f(IF)V
 
     .line 92
-    :cond_0
+    :cond_a
     return-void
 .end method
 
 .method public setUniformFloatArray(Lcom/winlator/renderer/material/ShaderMaterial$Uniform;[F)V
-    .locals 3
+    .registers 6
     .param p1, "uniform"    # Lcom/winlator/renderer/material/ShaderMaterial$Uniform;
     .param p2, "values"    # [F
 
@@ -387,7 +387,7 @@
     .local v0, "location":I
     const/4 v1, -0x1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_c
 
     array-length v1, p2
 
@@ -396,12 +396,12 @@
     invoke-static {v0, v1, p2, v2}, Landroid/opengl/GLES20;->glUniform1fv(II[FI)V
 
     .line 97
-    :cond_0
+    :cond_c
     return-void
 .end method
 
 .method public setUniformInt(Lcom/winlator/renderer/material/ShaderMaterial$Uniform;I)V
-    .locals 2
+    .registers 5
     .param p1, "uniform"    # Lcom/winlator/renderer/material/ShaderMaterial$Uniform;
     .param p2, "value"    # I
 
@@ -414,17 +414,17 @@
     .local v0, "location":I
     const/4 v1, -0x1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_a
 
     invoke-static {v0, p2}, Landroid/opengl/GLES20;->glUniform1i(II)V
 
     .line 102
-    :cond_0
+    :cond_a
     return-void
 .end method
 
 .method public setUniformVec2(Lcom/winlator/renderer/material/ShaderMaterial$Uniform;FF)V
-    .locals 2
+    .registers 6
     .param p1, "uniform"    # Lcom/winlator/renderer/material/ShaderMaterial$Uniform;
     .param p2, "x"    # F
     .param p3, "y"    # F
@@ -438,22 +438,22 @@
     .local v0, "location":I
     const/4 v1, -0x1
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v1, :cond_a
 
     invoke-static {v0, p2, p3}, Landroid/opengl/GLES20;->glUniform2f(IFF)V
 
     .line 111
-    :cond_0
+    :cond_a
     return-void
 .end method
 
 .method public use()V
-    .locals 2
+    .registers 3
 
     .line 68
     iget v0, p0, Lcom/winlator/renderer/material/ShaderMaterial;->programId:I
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_12
 
     invoke-virtual {p0}, Lcom/winlator/renderer/material/ShaderMaterial;->getVertexShader()Ljava/lang/String;
 
@@ -470,7 +470,7 @@
     iput v0, p0, Lcom/winlator/renderer/material/ShaderMaterial;->programId:I
 
     .line 69
-    :cond_0
+    :cond_12
     iget v0, p0, Lcom/winlator/renderer/material/ShaderMaterial;->programId:I
 
     invoke-static {v0}, Landroid/opengl/GLES20;->glUseProgram(I)V

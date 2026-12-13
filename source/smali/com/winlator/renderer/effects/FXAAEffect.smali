@@ -5,7 +5,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 5
     invoke-direct {p0}, Lcom/winlator/renderer/effects/Effect;-><init>()V
@@ -16,7 +16,7 @@
 
 # virtual methods
 .method public createMaterial()Lcom/winlator/renderer/material/ScreenMaterial;
-    .locals 1
+    .registers 2
 
     .line 8
     new-instance v0, Lcom/winlator/renderer/effects/FXAAEffect$1;

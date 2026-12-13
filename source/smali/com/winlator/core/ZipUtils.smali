@@ -5,14 +5,14 @@
 
 # direct methods
 .method public static extract(Ljava/io/File;Ljava/io/File;)Z
-    .locals 9
+    .registers 11
     .param p0, "source"    # Ljava/io/File;
     .param p1, "destination"    # Ljava/io/File;
 
     .line 74
     const/4 v0, 0x0
 
-    :try_start_0
+    :try_start_1
     new-instance v1, Lorg/apache/commons/compress/archivers/zip/ZipFile;
 
     invoke-direct {v1, p0}, Lorg/apache/commons/compress/archivers/zip/ZipFile;-><init>(Ljava/io/File;)V
@@ -25,12 +25,12 @@
 
     .line 76
     .local v2, "entries":Ljava/util/Enumeration;, "Ljava/util/Enumeration<Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;>;"
-    :goto_0
+    :goto_a
     invoke-interface {v2}, Ljava/util/Enumeration;->hasMoreElements()Z
 
     move-result v3
 
-    if-eqz v3, :cond_6
+    if-eqz v3, :cond_88
 
     .line 77
     invoke-interface {v2}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
@@ -55,40 +55,40 @@
 
     move-result v5
 
-    if-eqz v5, :cond_0
+    if-eqz v5, :cond_31
 
     .line 81
     invoke-virtual {v4}, Ljava/io/File;->isDirectory()Z
 
     move-result v5
 
-    if-nez v5, :cond_4
+    if-nez v5, :cond_6c
 
     invoke-virtual {v4}, Ljava/io/File;->mkdirs()Z
 
-    goto :goto_1
+    goto :goto_6c
 
     .line 101
     .end local v1    # "zipFile":Lorg/apache/commons/compress/archivers/zip/ZipFile;
     .end local v2    # "entries":Ljava/util/Enumeration;, "Ljava/util/Enumeration<Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;>;"
     .end local v3    # "entry":Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;
     .end local v4    # "file":Ljava/io/File;
-    :catch_0
+    :catch_2f
     move-exception v1
 
-    goto :goto_5
+    goto :goto_8d
 
     .line 84
     .restart local v1    # "zipFile":Lorg/apache/commons/compress/archivers/zip/ZipFile;
     .restart local v2    # "entries":Ljava/util/Enumeration;, "Ljava/util/Enumeration<Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;>;"
     .restart local v3    # "entry":Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;
     .restart local v4    # "file":Ljava/io/File;
-    :cond_0
+    :cond_31
     invoke-virtual {v3}, Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;->isUnixSymlink()Z
 
     move-result v5
 
-    if-eqz v5, :cond_1
+    if-eqz v5, :cond_43
 
     .line 85
     invoke-virtual {v1, v3}, Lorg/apache/commons/compress/archivers/zip/ZipFile;->getUnixSymlink(Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;)Ljava/lang/String;
@@ -101,19 +101,19 @@
 
     invoke-static {v5, v6}, Lcom/winlator/core/FileUtils;->symlink(Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_1
+    goto :goto_6c
 
     .line 88
-    :cond_1
+    :cond_43
     invoke-virtual {v1, v3}, Lorg/apache/commons/compress/archivers/zip/ZipFile;->getInputStream(Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;)Ljava/io/InputStream;
 
     move-result-object v5
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_47
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_47} :catch_2f
 
     .line 89
     .local v5, "inStream":Ljava/io/InputStream;
-    :try_start_1
+    :try_start_47
     new-instance v6, Ljava/io/BufferedOutputStream;
 
     new-instance v7, Ljava/io/FileOutputStream;
@@ -123,92 +123,92 @@
     const/high16 v8, 0x10000
 
     invoke-direct {v6, v7, v8}, Ljava/io/BufferedOutputStream;-><init>(Ljava/io/OutputStream;I)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_53
+    .catchall {:try_start_47 .. :try_end_53} :catchall_62
 
     .line 90
     .local v6, "outStream":Ljava/io/BufferedOutputStream;
-    :try_start_2
+    :try_start_53
     invoke-static {v5, v6}, Lcom/winlator/core/StreamUtils;->copy(Ljava/io/InputStream;Ljava/io/OutputStream;)Z
 
     move-result v7
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+    :try_end_57
+    .catchall {:try_start_53 .. :try_end_57} :catchall_72
 
-    if-nez v7, :cond_3
+    if-nez v7, :cond_64
 
     .line 91
-    :try_start_3
+    :try_start_59
     invoke-virtual {v6}, Ljava/io/OutputStream;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+    :try_end_5c
+    .catchall {:try_start_59 .. :try_end_5c} :catchall_62
 
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_61
 
-    :try_start_4
+    :try_start_5e
     invoke-virtual {v5}, Ljava/io/InputStream;->close()V
-    :try_end_4
-    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_61
+    .catch Ljava/lang/Exception; {:try_start_5e .. :try_end_61} :catch_2f
 
     .line 90
-    :cond_2
+    :cond_61
     return v0
 
     .line 88
     .end local v6    # "outStream":Ljava/io/BufferedOutputStream;
-    :catchall_0
+    :catchall_62
     move-exception v6
 
-    goto :goto_3
+    goto :goto_7c
 
     .line 91
     .restart local v6    # "outStream":Ljava/io/BufferedOutputStream;
-    :cond_3
-    :try_start_5
+    :cond_64
+    :try_start_64
     invoke-virtual {v6}, Ljava/io/OutputStream;->close()V
-    :try_end_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_0
+    :try_end_67
+    .catchall {:try_start_64 .. :try_end_67} :catchall_62
 
     .end local v6    # "outStream":Ljava/io/BufferedOutputStream;
-    if-eqz v5, :cond_4
+    if-eqz v5, :cond_6c
 
-    :try_start_6
+    :try_start_69
     invoke-virtual {v5}, Ljava/io/InputStream;->close()V
 
     .line 95
     .end local v5    # "inStream":Ljava/io/InputStream;
-    :cond_4
-    :goto_1
+    :cond_6c
+    :goto_6c
     const/16 v5, 0x1f9
 
     invoke-static {v4, v5}, Lcom/winlator/core/FileUtils;->chmod(Ljava/io/File;I)V
-    :try_end_6
-    .catch Ljava/lang/Exception; {:try_start_6 .. :try_end_6} :catch_0
+    :try_end_71
+    .catch Ljava/lang/Exception; {:try_start_69 .. :try_end_71} :catch_2f
 
     .line 96
     .end local v3    # "entry":Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;
     .end local v4    # "file":Ljava/io/File;
-    goto :goto_0
+    goto :goto_a
 
     .line 88
     .restart local v3    # "entry":Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;
     .restart local v4    # "file":Ljava/io/File;
     .restart local v5    # "inStream":Ljava/io/InputStream;
     .restart local v6    # "outStream":Ljava/io/BufferedOutputStream;
-    :catchall_1
+    :catchall_72
     move-exception v7
 
-    :try_start_7
+    :try_start_73
     invoke-virtual {v6}, Ljava/io/OutputStream;->close()V
-    :try_end_7
-    .catchall {:try_start_7 .. :try_end_7} :catchall_2
+    :try_end_76
+    .catchall {:try_start_73 .. :try_end_76} :catchall_77
 
-    goto :goto_2
+    goto :goto_7b
 
-    :catchall_2
+    :catchall_77
     move-exception v8
 
-    :try_start_8
+    :try_start_78
     invoke-virtual {v7, v8}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v1    # "zipFile":Lorg/apache/commons/compress/archivers/zip/ZipFile;
@@ -218,10 +218,10 @@
     .end local v5    # "inStream":Ljava/io/InputStream;
     .end local p0    # "source":Ljava/io/File;
     .end local p1    # "destination":Ljava/io/File;
-    :goto_2
+    :goto_7b
     throw v7
-    :try_end_8
-    .catchall {:try_start_8 .. :try_end_8} :catchall_0
+    :try_end_7c
+    .catchall {:try_start_78 .. :try_end_7c} :catchall_62
 
     .end local v6    # "outStream":Ljava/io/BufferedOutputStream;
     .restart local v1    # "zipFile":Lorg/apache/commons/compress/archivers/zip/ZipFile;
@@ -231,24 +231,24 @@
     .restart local v5    # "inStream":Ljava/io/InputStream;
     .restart local p0    # "source":Ljava/io/File;
     .restart local p1    # "destination":Ljava/io/File;
-    :goto_3
-    if-eqz v5, :cond_5
+    :goto_7c
+    if-eqz v5, :cond_86
 
-    :try_start_9
+    :try_start_7e
     invoke-virtual {v5}, Ljava/io/InputStream;->close()V
-    :try_end_9
-    .catchall {:try_start_9 .. :try_end_9} :catchall_3
+    :try_end_81
+    .catchall {:try_start_7e .. :try_end_81} :catchall_82
 
-    goto :goto_4
+    goto :goto_86
 
-    :catchall_3
+    :catchall_82
     move-exception v7
 
-    :try_start_a
+    :try_start_83
     invoke-virtual {v6, v7}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_5
-    :goto_4
+    :cond_86
+    :goto_86
     nop
 
     .end local p0    # "source":Ljava/io/File;
@@ -261,10 +261,10 @@
     .end local v5    # "inStream":Ljava/io/InputStream;
     .restart local p0    # "source":Ljava/io/File;
     .restart local p1    # "destination":Ljava/io/File;
-    :cond_6
+    :cond_88
     invoke-virtual {v1}, Lorg/apache/commons/compress/archivers/zip/ZipFile;->close()V
-    :try_end_a
-    .catch Ljava/lang/Exception; {:try_start_a .. :try_end_a} :catch_0
+    :try_end_8b
+    .catch Ljava/lang/Exception; {:try_start_83 .. :try_end_8b} :catch_2f
 
     .line 99
     const/4 v0, 0x1
@@ -274,7 +274,7 @@
     .line 101
     .end local v1    # "zipFile":Lorg/apache/commons/compress/archivers/zip/ZipFile;
     .end local v2    # "entries":Ljava/util/Enumeration;, "Ljava/util/Enumeration<Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;>;"
-    :goto_5
+    :goto_8d
     nop
 
     .line 102
@@ -283,7 +283,7 @@
 .end method
 
 .method public static read(Ljava/io/File;Ljava/lang/String;)[B
-    .locals 13
+    .registers 15
     .param p0, "source"    # Ljava/io/File;
     .param p1, "localPath"    # Ljava/lang/String;
 
@@ -300,32 +300,32 @@
     .local v2, "pathIsSuffix":Z
     const/4 v3, 0x0
 
-    :try_start_0
+    :try_start_5
     invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_0
+    if-eqz v4, :cond_d
 
     .line 136
     const/4 v2, 0x1
 
-    goto :goto_0
+    goto :goto_14
 
     .line 138
-    :cond_0
+    :cond_d
     invoke-virtual {p1, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_1
+    if-eqz v4, :cond_14
 
     .line 139
     const/4 v1, 0x1
 
     .line 142
-    :cond_1
-    :goto_0
+    :cond_14
+    :goto_14
     const-string v4, ""
 
     invoke-virtual {p1, v0, v4}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
@@ -353,12 +353,12 @@
 
     .line 147
     .local v5, "entries":Ljava/util/Enumeration;, "Ljava/util/Enumeration<Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;>;"
-    :goto_1
+    :goto_29
     invoke-interface {v5}, Ljava/util/Enumeration;->hasMoreElements()Z
 
     move-result v6
 
-    if-eqz v6, :cond_9
+    if-eqz v6, :cond_9e
 
     .line 148
     invoke-interface {v5}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
@@ -375,13 +375,13 @@
 
     .line 150
     .local v7, "entryName":Ljava/lang/String;
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_42
 
     invoke-virtual {v7, p1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result v8
 
-    goto :goto_2
+    goto :goto_4f
 
     .line 165
     .end local v0    # "dataOutputStream":Ljava/io/ByteArrayOutputStream;
@@ -391,10 +391,10 @@
     .end local v5    # "entries":Ljava/util/Enumeration;, "Ljava/util/Enumeration<Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;>;"
     .end local v6    # "entry":Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;
     .end local v7    # "entryName":Ljava/lang/String;
-    :catch_0
+    :catch_40
     move-exception v0
 
-    goto :goto_6
+    goto :goto_a2
 
     .line 150
     .restart local v0    # "dataOutputStream":Ljava/io/ByteArrayOutputStream;
@@ -404,138 +404,138 @@
     .restart local v5    # "entries":Ljava/util/Enumeration;, "Ljava/util/Enumeration<Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;>;"
     .restart local v6    # "entry":Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;
     .restart local v7    # "entryName":Ljava/lang/String;
-    :cond_2
+    :cond_42
     nop
 
     nop
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_4b
 
     invoke-virtual {v7, p1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v8
 
-    goto :goto_2
+    goto :goto_4f
 
-    :cond_3
+    :cond_4b
     invoke-virtual {v7, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v8
 
-    :goto_2
+    :goto_4f
     nop
 
     .line 152
     .local v8, "match":Z
-    if-eqz v8, :cond_8
+    if-eqz v8, :cond_9d
 
     invoke-virtual {v6}, Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;->isDirectory()Z
 
     move-result v9
 
-    if-nez v9, :cond_8
+    if-nez v9, :cond_9d
 
     invoke-virtual {v6}, Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;->isUnixSymlink()Z
 
     move-result v9
 
-    if-nez v9, :cond_8
+    if-nez v9, :cond_9d
 
     .line 153
     invoke-virtual {v4, v6}, Lorg/apache/commons/compress/archivers/zip/ZipFile;->getInputStream(Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;)Ljava/io/InputStream;
 
     move-result-object v9
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_62
+    .catch Ljava/lang/Exception; {:try_start_5 .. :try_end_62} :catch_40
 
     .line 154
     .local v9, "inStream":Ljava/io/InputStream;
-    :try_start_1
+    :try_start_62
     new-instance v10, Ljava/io/BufferedOutputStream;
 
     const/high16 v11, 0x10000
 
     invoke-direct {v10, v0, v11}, Ljava/io/BufferedOutputStream;-><init>(Ljava/io/OutputStream;I)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_end_69
+    .catchall {:try_start_62 .. :try_end_69} :catchall_78
 
     .line 155
     .local v10, "outStream":Ljava/io/BufferedOutputStream;
-    :try_start_2
+    :try_start_69
     invoke-static {v9, v10}, Lcom/winlator/core/StreamUtils;->copy(Ljava/io/InputStream;Ljava/io/OutputStream;)Z
 
     move-result v11
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+    :try_end_6d
+    .catchall {:try_start_69 .. :try_end_6d} :catchall_87
 
-    if-nez v11, :cond_5
+    if-nez v11, :cond_7a
 
     .line 156
-    :try_start_3
+    :try_start_6f
     invoke-virtual {v10}, Ljava/io/OutputStream;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+    :try_end_72
+    .catchall {:try_start_6f .. :try_end_72} :catchall_78
 
-    if-eqz v9, :cond_4
+    if-eqz v9, :cond_77
 
-    :try_start_4
+    :try_start_74
     invoke-virtual {v9}, Ljava/io/InputStream;->close()V
-    :try_end_4
-    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_0
+    :try_end_77
+    .catch Ljava/lang/Exception; {:try_start_74 .. :try_end_77} :catch_40
 
     .line 155
-    :cond_4
+    :cond_77
     return-object v3
 
     .line 153
     .end local v10    # "outStream":Ljava/io/BufferedOutputStream;
-    :catchall_0
+    :catchall_78
     move-exception v10
 
-    goto :goto_4
+    goto :goto_91
 
     .line 156
     .restart local v10    # "outStream":Ljava/io/BufferedOutputStream;
-    :cond_5
-    :try_start_5
+    :cond_7a
+    :try_start_7a
     invoke-virtual {v10}, Ljava/io/OutputStream;->close()V
-    :try_end_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_0
+    :try_end_7d
+    .catchall {:try_start_7a .. :try_end_7d} :catchall_78
 
     .end local v10    # "outStream":Ljava/io/BufferedOutputStream;
-    if-eqz v9, :cond_6
+    if-eqz v9, :cond_82
 
-    :try_start_6
+    :try_start_7f
     invoke-virtual {v9}, Ljava/io/InputStream;->close()V
 
     .line 158
     .end local v9    # "inStream":Ljava/io/InputStream;
-    :cond_6
+    :cond_82
     invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object v3
-    :try_end_6
-    .catch Ljava/lang/Exception; {:try_start_6 .. :try_end_6} :catch_0
+    :try_end_86
+    .catch Ljava/lang/Exception; {:try_start_7f .. :try_end_86} :catch_40
 
     return-object v3
 
     .line 153
     .restart local v9    # "inStream":Ljava/io/InputStream;
     .restart local v10    # "outStream":Ljava/io/BufferedOutputStream;
-    :catchall_1
+    :catchall_87
     move-exception v11
 
-    :try_start_7
+    :try_start_88
     invoke-virtual {v10}, Ljava/io/OutputStream;->close()V
-    :try_end_7
-    .catchall {:try_start_7 .. :try_end_7} :catchall_2
+    :try_end_8b
+    .catchall {:try_start_88 .. :try_end_8b} :catchall_8c
 
-    goto :goto_3
+    goto :goto_90
 
-    :catchall_2
+    :catchall_8c
     move-exception v12
 
-    :try_start_8
+    :try_start_8d
     invoke-virtual {v11, v12}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     .end local v0    # "dataOutputStream":Ljava/io/ByteArrayOutputStream;
@@ -549,10 +549,10 @@
     .end local v9    # "inStream":Ljava/io/InputStream;
     .end local p0    # "source":Ljava/io/File;
     .end local p1    # "localPath":Ljava/lang/String;
-    :goto_3
+    :goto_90
     throw v11
-    :try_end_8
-    .catchall {:try_start_8 .. :try_end_8} :catchall_0
+    :try_end_91
+    .catchall {:try_start_8d .. :try_end_91} :catchall_78
 
     .end local v10    # "outStream":Ljava/io/BufferedOutputStream;
     .restart local v0    # "dataOutputStream":Ljava/io/ByteArrayOutputStream;
@@ -566,24 +566,24 @@
     .restart local v9    # "inStream":Ljava/io/InputStream;
     .restart local p0    # "source":Ljava/io/File;
     .restart local p1    # "localPath":Ljava/lang/String;
-    :goto_4
-    if-eqz v9, :cond_7
+    :goto_91
+    if-eqz v9, :cond_9b
 
-    :try_start_9
+    :try_start_93
     invoke-virtual {v9}, Ljava/io/InputStream;->close()V
-    :try_end_9
-    .catchall {:try_start_9 .. :try_end_9} :catchall_3
+    :try_end_96
+    .catchall {:try_start_93 .. :try_end_96} :catchall_97
 
-    goto :goto_5
+    goto :goto_9b
 
-    :catchall_3
+    :catchall_97
     move-exception v11
 
-    :try_start_a
+    :try_start_98
     invoke-virtual {v10, v11}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_7
-    :goto_5
+    :cond_9b
+    :goto_9b
     nop
 
     .end local p0    # "source":Ljava/io/File;
@@ -597,14 +597,14 @@
     .end local v9    # "inStream":Ljava/io/InputStream;
     .restart local p0    # "source":Ljava/io/File;
     .restart local p1    # "localPath":Ljava/lang/String;
-    :cond_8
-    goto :goto_1
+    :cond_9d
+    goto :goto_29
 
     .line 162
-    :cond_9
+    :cond_9e
     invoke-virtual {v4}, Lorg/apache/commons/compress/archivers/zip/ZipFile;->close()V
-    :try_end_a
-    .catch Ljava/lang/Exception; {:try_start_a .. :try_end_a} :catch_0
+    :try_end_a1
+    .catch Ljava/lang/Exception; {:try_start_98 .. :try_end_a1} :catch_40
 
     .line 163
     return-object v3
@@ -615,7 +615,7 @@
     .end local v2    # "pathIsSuffix":Z
     .end local v4    # "zipFile":Lorg/apache/commons/compress/archivers/zip/ZipFile;
     .end local v5    # "entries":Ljava/util/Enumeration;, "Ljava/util/Enumeration<Lorg/apache/commons/compress/archivers/zip/ZipArchiveEntry;>;"
-    :goto_6
+    :goto_a2
     nop
 
     .line 166

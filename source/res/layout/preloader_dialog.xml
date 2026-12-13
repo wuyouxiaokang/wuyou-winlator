@@ -5,7 +5,7 @@
         <ProgressBar android:layout_width="46.0dip" android:layout_height="46.0dip" android:layout_marginRight="18.0dip" android:indeterminate="true" android:indeterminateDrawable="?progressBarIndeterminateImage" />
         <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
             <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:id="@id/TextView" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-            <TextView android:textSize="11.0sp" android:textColor="#ff4ad2e0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:text="@string/wl_brand_tagline" android:letterSpacing="0.16" />
+            <TextView android:textSize="11.0sp" android:textColor="?colorPrimaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:text="@string/wl_brand_tagline" android:letterSpacing="0.16" />
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

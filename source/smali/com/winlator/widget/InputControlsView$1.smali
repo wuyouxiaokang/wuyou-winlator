@@ -22,7 +22,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/widget/InputControlsView;F)V
-    .locals 0
+    .registers 3
     .param p1, "this$0"    # Lcom/winlator/widget/InputControlsView;
 
     .line 278
@@ -38,17 +38,19 @@
 
 # virtual methods
 .method public run()V
-    .locals 4
+    .registers 5
 
     .line 281
     iget-object v0, p0, Lcom/winlator/widget/InputControlsView$1;->this$0:Lcom/winlator/widget/InputControlsView;
 
+    # getter for: Lcom/winlator/widget/InputControlsView;->xServer:Lcom/winlator/xserver/XServer;
     invoke-static {v0}, Lcom/winlator/widget/InputControlsView;->access$100(Lcom/winlator/widget/InputControlsView;)Lcom/winlator/xserver/XServer;
 
     move-result-object v0
 
     iget-object v1, p0, Lcom/winlator/widget/InputControlsView$1;->this$0:Lcom/winlator/widget/InputControlsView;
 
+    # getter for: Lcom/winlator/widget/InputControlsView;->mouseMoveOffset:Landroid/graphics/PointF;
     invoke-static {v1}, Lcom/winlator/widget/InputControlsView;->access$000(Lcom/winlator/widget/InputControlsView;)Landroid/graphics/PointF;
 
     move-result-object v1
@@ -67,6 +69,7 @@
 
     iget-object v3, p0, Lcom/winlator/widget/InputControlsView$1;->this$0:Lcom/winlator/widget/InputControlsView;
 
+    # getter for: Lcom/winlator/widget/InputControlsView;->mouseMoveOffset:Landroid/graphics/PointF;
     invoke-static {v3}, Lcom/winlator/widget/InputControlsView;->access$000(Lcom/winlator/widget/InputControlsView;)Landroid/graphics/PointF;
 
     move-result-object v3

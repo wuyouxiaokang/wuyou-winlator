@@ -5,7 +5,7 @@
 
 # direct methods
 .method private constructor <init>()V
-    .locals 0
+    .registers 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -13,13 +13,13 @@
 .end method
 
 .method public static hasAllFilesAccess()Z
-    .locals 2
+    .registers 2
 
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1e
 
-    if-lt v0, v1, :cond_0
+    if-lt v0, v1, :cond_b
 
     invoke-static {}, Landroid/os/Environment;->isExternalStorageManager()Z
 
@@ -27,29 +27,29 @@
 
     return v0
 
-    :cond_0
+    :cond_b
     const/4 v0, 0x1
 
     return v0
 .end method
 
 .method public static requestAllFilesAccess(Landroid/app/Activity;)V
-    .locals 3
+    .registers 4
 
-    if-nez p0, :cond_0
+    if-nez p0, :cond_3
 
     return-void
 
-    :cond_0
+    :cond_3
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1e
 
-    if-ge v0, v1, :cond_1
+    if-ge v0, v1, :cond_a
 
     return-void
 
-    :cond_1
+    :cond_a
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION"

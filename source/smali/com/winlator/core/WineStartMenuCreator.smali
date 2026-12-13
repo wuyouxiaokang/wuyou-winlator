@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static create(Landroid/content/Context;Lcom/winlator/container/Container;)V
-    .locals 5
+    .registers 7
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "container"    # Lcom/winlator/container/Container;
 
@@ -31,7 +31,7 @@
     invoke-static {v1, v0}, Lcom/winlator/core/WineStartMenuCreator;->removeOldMenu(Ljava/io/File;Ljava/io/File;)V
 
     .line 74
-    :try_start_0
+    :try_start_12
     new-instance v2, Lorg/json/JSONArray;
 
     const-string v3, "wine_startmenu.json"
@@ -54,43 +54,43 @@
     const/4 v3, 0x0
 
     .local v3, "i":I
-    :goto_0
+    :goto_25
     invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
 
     move-result v4
 
-    if-ge v3, v4, :cond_0
+    if-ge v3, v4, :cond_37
 
     invoke-virtual {v2, v3}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v4
 
     invoke-static {v4, v0}, Lcom/winlator/core/WineStartMenuCreator;->createMenuEntry(Lorg/json/JSONObject;Ljava/io/File;)V
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_32
+    .catch Lorg/json/JSONException; {:try_start_12 .. :try_end_32} :catch_35
 
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_25
 
     .line 78
     .end local v2    # "data":Lorg/json/JSONArray;
     .end local v3    # "i":I
-    :catch_0
+    :catch_35
     move-exception v2
 
-    goto :goto_1
+    goto :goto_38
 
     .line 76
     .restart local v2    # "data":Lorg/json/JSONArray;
     .restart local v3    # "i":I
-    :cond_0
+    :cond_37
     nop
 
     .line 78
     .end local v2    # "data":Lorg/json/JSONArray;
     .end local v3    # "i":I
-    :goto_1
+    :goto_38
     nop
 
     .line 79
@@ -98,7 +98,7 @@
 .end method
 
 .method private static createMenuEntry(Lorg/json/JSONObject;Ljava/io/File;)V
-    .locals 4
+    .registers 6
     .param p0, "item"    # Lorg/json/JSONObject;
     .param p1, "currentDir"    # Ljava/io/File;
 
@@ -111,7 +111,7 @@
 
     const-string v2, "name"
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_2d
 
     .line 27
     new-instance v1, Ljava/io/File;
@@ -137,12 +137,12 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_1c
     invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_0
+    if-ge v1, v2, :cond_2c
 
     invoke-virtual {v0, v1}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
 
@@ -152,16 +152,16 @@
 
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_1c
 
     .line 32
     .end local v0    # "children":Lorg/json/JSONArray;
     .end local v1    # "i":I
-    :cond_0
-    goto :goto_1
+    :cond_2c
+    goto :goto_84
 
     .line 34
-    :cond_1
+    :cond_2d
     new-instance v0, Ljava/io/File;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -238,7 +238,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_81
 
     invoke-virtual {p0, v2}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
@@ -251,18 +251,18 @@
     iput v2, v1, Lcom/winlator/win32/MSLink$LinkInfo;->showCommand:I
 
     .line 41
-    :cond_2
+    :cond_81
     invoke-static {v1, v0}, Lcom/winlator/win32/MSLink;->createFile(Lcom/winlator/win32/MSLink$LinkInfo;Ljava/io/File;)Z
 
     .line 43
     .end local v0    # "outputFile":Ljava/io/File;
     .end local v1    # "linkInfo":Lcom/winlator/win32/MSLink$LinkInfo;
-    :goto_1
+    :goto_84
     return-void
 .end method
 
 .method private static parseShowCommand(Ljava/lang/String;)I
-    .locals 1
+    .registers 2
     .param p0, "value"    # Ljava/lang/String;
 
     .line 16
@@ -272,7 +272,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_a
 
     .line 17
     const/4 v0, 0x3
@@ -280,14 +280,14 @@
     return v0
 
     .line 19
-    :cond_0
+    :cond_a
     const-string v0, "SW_SHOWMINNOACTIVE"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_14
 
     .line 20
     const/4 v0, 0x7
@@ -295,14 +295,14 @@
     return v0
 
     .line 22
-    :cond_1
+    :cond_14
     const/4 v0, 0x1
 
     return v0
 .end method
 
 .method private static removeMenuEntry(Lorg/json/JSONObject;Ljava/io/File;)V
-    .locals 3
+    .registers 5
     .param p0, "item"    # Lorg/json/JSONObject;
     .param p1, "currentDir"    # Ljava/io/File;
 
@@ -315,7 +315,7 @@
 
     const-string v2, "name"
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_33
 
     .line 47
     new-instance v1, Ljava/io/File;
@@ -338,12 +338,12 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_19
     invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_0
+    if-ge v1, v2, :cond_29
 
     invoke-virtual {v0, v1}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
 
@@ -353,26 +353,26 @@
 
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_19
 
     .line 52
     .end local v1    # "i":I
-    :cond_0
+    :cond_29
     invoke-static {p1}, Lcom/winlator/core/FileUtils;->isEmpty(Ljava/io/File;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_32
 
     invoke-virtual {p1}, Ljava/io/File;->delete()Z
 
     .line 53
     .end local v0    # "children":Lorg/json/JSONArray;
-    :cond_1
-    goto :goto_1
+    :cond_32
+    goto :goto_50
 
     .line 54
-    :cond_2
+    :cond_33
     new-instance v0, Ljava/io/File;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -398,12 +398,12 @@
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
     .line 55
-    :goto_1
+    :goto_50
     return-void
 .end method
 
 .method private static removeOldMenu(Ljava/io/File;Ljava/io/File;)V
-    .locals 3
+    .registers 5
     .param p0, "containerStartMenuFile"    # Ljava/io/File;
     .param p1, "startMenuDir"    # Ljava/io/File;
 
@@ -412,13 +412,13 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_7
 
     return-void
 
     .line 60
-    :cond_0
-    :try_start_0
+    :cond_7
+    :try_start_7
     new-instance v0, Lorg/json/JSONArray;
 
     invoke-static {p0}, Lcom/winlator/core/FileUtils;->readString(Ljava/io/File;)Ljava/lang/String;
@@ -432,46 +432,46 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_11
     invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_23
 
     invoke-virtual {v0, v1}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v2
 
     invoke-static {v2, p1}, Lcom/winlator/core/WineStartMenuCreator;->removeMenuEntry(Lorg/json/JSONObject;Ljava/io/File;)V
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_1e
+    .catch Lorg/json/JSONException; {:try_start_7 .. :try_end_1e} :catch_21
 
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_11
 
     .line 63
     .end local v0    # "data":Lorg/json/JSONArray;
     .end local v1    # "i":I
-    :catch_0
+    :catch_21
     move-exception v0
 
-    goto :goto_1
+    goto :goto_25
 
     .line 61
     .restart local v0    # "data":Lorg/json/JSONArray;
     .restart local v1    # "i":I
-    :cond_1
+    :cond_23
     nop
 
     .line 65
     .end local v0    # "data":Lorg/json/JSONArray;
     .end local v1    # "i":I
-    goto :goto_2
+    goto :goto_29
 
     .line 63
-    :goto_1
+    :goto_25
     nop
 
     .line 64
@@ -480,6 +480,6 @@
 
     .line 66
     .end local v0    # "e":Lorg/json/JSONException;
-    :goto_2
+    :goto_29
     return-void
 .end method

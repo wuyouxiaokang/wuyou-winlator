@@ -35,7 +35,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 3
+    .registers 3
 
     .line 76
     sget v0, Lcom/google/android/material/R$style;->Widget_MaterialComponents_ExtendedFloatingActionButton_Icon:I
@@ -84,7 +84,7 @@
 .end method
 
 .method static synthetic access$200(Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton;)Lcom/google/android/material/floatingactionbutton/MotionStrategy;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton;
 
     .line 74
@@ -96,7 +96,7 @@
 .end method
 
 .method static synthetic access$300(Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton;)Lcom/google/android/material/floatingactionbutton/MotionStrategy;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton;
 
     .line 74
@@ -108,7 +108,7 @@
 .end method
 
 .method static synthetic access$400(Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton;Lcom/google/android/material/floatingactionbutton/MotionStrategy;Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton$OnChangedCallback;)V
-    .locals 0
+    .registers 3
     .param p0, "x0"    # Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton;
     .param p1, "x1"    # Lcom/google/android/material/floatingactionbutton/MotionStrategy;
     .param p2, "x2"    # Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton$OnChangedCallback;
@@ -120,7 +120,7 @@
 .end method
 
 .method static synthetic access$500(Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton;)Lcom/google/android/material/floatingactionbutton/MotionStrategy;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton;
 
     .line 74
@@ -132,7 +132,7 @@
 .end method
 
 .method static synthetic access$600(Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton;)Lcom/google/android/material/floatingactionbutton/MotionStrategy;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton;
 
     .line 74
@@ -144,7 +144,7 @@
 .end method
 
 .method private isOrWillBeShown()Z
-    .locals 4
+    .registers 5
 
     .line 680
     invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
@@ -155,34 +155,34 @@
 
     const/4 v2, 0x1
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_f
 
     .line 682
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton;->animState:I
 
     const/4 v3, 0x2
 
-    if-ne v0, v3, :cond_0
+    if-ne v0, v3, :cond_e
 
     move v1, v2
 
-    :cond_0
+    :cond_e
     return v1
 
     .line 685
-    :cond_1
+    :cond_f
     iget v0, p0, Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton;->animState:I
 
-    if-eq v0, v2, :cond_2
+    if-eq v0, v2, :cond_14
 
     move v1, v2
 
-    :cond_2
+    :cond_14
     return v1
 .end method
 
 .method private performMotion(Lcom/google/android/material/floatingactionbutton/MotionStrategy;Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton$OnChangedCallback;)V
-    .locals 4
+    .registers 7
     .param p1, "strategy"    # Lcom/google/android/material/floatingactionbutton/MotionStrategy;
     .param p2, "callback"    # Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton$OnChangedCallback;
 
@@ -191,20 +191,20 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     .line 635
     return-void
 
     .line 638
-    :cond_0
+    :cond_7
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton;->shouldAnimateVisibilityChange()Z
 
     move-result v0
 
     .line 639
     .local v0, "shouldAnimate":Z
-    if-nez v0, :cond_1
+    if-nez v0, :cond_14
 
     .line 640
     invoke-interface {p1}, Lcom/google/android/material/floatingactionbutton/MotionStrategy;->performNow()V
@@ -216,7 +216,7 @@
     return-void
 
     .line 645
-    :cond_1
+    :cond_14
     const/4 v1, 0x0
 
     invoke-virtual {p0, v1, v1}, Landroid/view/View;->measure(II)V
@@ -243,12 +243,12 @@
 
     move-result-object v2
 
-    :goto_0
+    :goto_2c
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_3c
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -262,10 +262,10 @@
 
     .line 674
     .end local v3    # "l":Landroid/animation/Animator$AnimatorListener;
-    goto :goto_0
+    goto :goto_2c
 
     .line 676
-    :cond_2
+    :cond_3c
     invoke-virtual {v1}, Landroid/animation/Animator;->start()V
 
     .line 677
@@ -273,41 +273,41 @@
 .end method
 
 .method private shouldAnimateVisibilityChange()Z
-    .locals 1
+    .registers 2
 
     .line 700
     invoke-static {p0}, Landroidx/core/view/ViewCompat;->isLaidOut(Landroid/view/View;)Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_10
 
     invoke-direct {p0}, Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton;->isOrWillBeShown()Z
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_18
 
     iget-boolean v0, p0, Lcom/google/android/material/floatingactionbutton/ExtendedFloatingActionButton;->animateShowBeforeLayout:Z
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_18
 
     .line 701
-    :cond_0
+    :cond_10
     invoke-virtual {p0}, Landroid/view/View;->isInEditMode()Z
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_18
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    goto :goto_19
 
-    :cond_1
+    :cond_18
     const/4 v0, 0x0
 
     .line 700
-    :goto_0
+    :goto_19
     return v0
 .end method

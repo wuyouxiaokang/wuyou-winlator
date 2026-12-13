@@ -13,7 +13,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/winlator/xserver/XServer;Lcom/winlator/xconnector/UnixSocketConfig;)V
-    .locals 0
+    .registers 3
     .param p1, "xServer"    # Lcom/winlator/xserver/XServer;
     .param p2, "socketConfig"    # Lcom/winlator/xconnector/UnixSocketConfig;
 
@@ -33,17 +33,17 @@
 
 # virtual methods
 .method public start()V
-    .locals 4
+    .registers 5
 
     .line 22
     iget-object v0, p0, Lcom/winlator/xenvironment/components/XServerComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_5
 
     return-void
 
     .line 23
-    :cond_0
+    :cond_5
     new-instance v0, Lcom/winlator/xconnector/XConnectorEpoll;
 
     iget-object v1, p0, Lcom/winlator/xenvironment/components/XServerComponent;->socketConfig:Lcom/winlator/xconnector/UnixSocketConfig;
@@ -91,12 +91,12 @@
 .end method
 
 .method public stop()V
-    .locals 1
+    .registers 2
 
     .line 32
     iget-object v0, p0, Lcom/winlator/xenvironment/components/XServerComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_c
 
     .line 33
     iget-object v0, p0, Lcom/winlator/xenvironment/components/XServerComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
@@ -109,6 +109,6 @@
     iput-object v0, p0, Lcom/winlator/xenvironment/components/XServerComponent;->connector:Lcom/winlator/xconnector/XConnectorEpoll;
 
     .line 36
-    :cond_0
+    :cond_c
     return-void
 .end method

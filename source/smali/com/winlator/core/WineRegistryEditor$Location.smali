@@ -28,7 +28,7 @@
 
 # direct methods
 .method public constructor <init>(III)V
-    .locals 0
+    .registers 4
     .param p1, "offset"    # I
     .param p2, "start"    # I
     .param p3, "end"    # I
@@ -50,7 +50,7 @@
 .end method
 
 .method static synthetic access$000(Lcom/winlator/core/WineRegistryEditor$Location;)Ljava/lang/Object;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/core/WineRegistryEditor$Location;
 
     .line 33
@@ -60,7 +60,7 @@
 .end method
 
 .method static synthetic access$002(Lcom/winlator/core/WineRegistryEditor$Location;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/core/WineRegistryEditor$Location;
     .param p1, "x1"    # Ljava/lang/Object;
 
@@ -73,7 +73,7 @@
 
 # virtual methods
 .method public equals(Ljava/lang/Object;)Z
-    .locals 4
+    .registers 6
     .param p1, "obj"    # Ljava/lang/Object;
 
     .line 62
@@ -81,12 +81,12 @@
 
     const/4 v1, 0x0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_6
 
     return v1
 
     .line 63
-    :cond_0
+    :cond_6
     move-object v0, p1
 
     check-cast v0, Lcom/winlator/core/WineRegistryEditor$Location;
@@ -97,28 +97,28 @@
 
     iget v3, v0, Lcom/winlator/core/WineRegistryEditor$Location;->offset:I
 
-    if-ne v2, v3, :cond_1
+    if-ne v2, v3, :cond_1c
 
     iget v2, p0, Lcom/winlator/core/WineRegistryEditor$Location;->start:I
 
     iget v3, v0, Lcom/winlator/core/WineRegistryEditor$Location;->start:I
 
-    if-ne v2, v3, :cond_1
+    if-ne v2, v3, :cond_1c
 
     iget v2, p0, Lcom/winlator/core/WineRegistryEditor$Location;->end:I
 
     iget v3, v0, Lcom/winlator/core/WineRegistryEditor$Location;->end:I
 
-    if-ne v2, v3, :cond_1
+    if-ne v2, v3, :cond_1c
 
     const/4 v1, 0x1
 
-    :cond_1
+    :cond_1c
     return v1
 .end method
 
 .method public length()I
-    .locals 2
+    .registers 3
 
     .line 47
     iget v0, p0, Lcom/winlator/core/WineRegistryEditor$Location;->end:I
@@ -131,7 +131,7 @@
 .end method
 
 .method public toIntArray()[I
-    .locals 4
+    .registers 5
 
     .line 57
     iget v0, p0, Lcom/winlator/core/WineRegistryEditor$Location;->offset:I
@@ -150,7 +150,7 @@
 .end method
 
 .method public toString()Ljava/lang/String;
-    .locals 3
+    .registers 4
 
     .line 53
     new-instance v0, Ljava/lang/StringBuilder;

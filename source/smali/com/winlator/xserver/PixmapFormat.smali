@@ -13,7 +13,7 @@
 
 # direct methods
 .method public constructor <init>(III)V
-    .locals 1
+    .registers 5
     .param p1, "depth"    # I
     .param p2, "bitsPerPixel"    # I
     .param p3, "scanlinePad"    # I

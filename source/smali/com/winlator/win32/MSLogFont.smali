@@ -35,7 +35,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 2
+    .registers 3
 
     .line 6
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -98,23 +98,23 @@
 
 # virtual methods
 .method public fromByteArray([B)Lcom/winlator/win32/MSLogFont;
-    .locals 3
+    .registers 5
     .param p1, "byteArray"    # [B
 
     .line 169
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_7
 
     array-length v0, p1
 
     const/16 v1, 0x5c
 
-    if-ge v0, v1, :cond_1
+    if-ge v0, v1, :cond_8
 
-    :cond_0
-    goto :goto_2
+    :cond_7
+    goto :goto_7d
 
     .line 170
-    :cond_1
+    :cond_8
     invoke-static {p1}, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
 
     move-result-object v0
@@ -224,12 +224,12 @@
 
     .line 186
     .local v1, "sb":Ljava/lang/StringBuilder;
-    :goto_0
+    :goto_65
     invoke-virtual {v0}, Ljava/nio/Buffer;->remaining()I
 
     move-result v2
 
-    if-lez v2, :cond_3
+    if-lez v2, :cond_76
 
     .line 187
     invoke-virtual {v0}, Ljava/nio/ByteBuffer;->getChar()C
@@ -238,21 +238,21 @@
 
     .line 188
     .local v2, "chr":C
-    if-nez v2, :cond_2
+    if-nez v2, :cond_72
 
-    goto :goto_1
+    goto :goto_76
 
     .line 189
-    :cond_2
+    :cond_72
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     .line 190
     .end local v2    # "chr":C
-    goto :goto_0
+    goto :goto_65
 
     .line 191
-    :cond_3
-    :goto_1
+    :cond_76
+    :goto_76
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v2
@@ -265,12 +265,12 @@
     .line 169
     .end local v0    # "data":Ljava/nio/ByteBuffer;
     .end local v1    # "sb":Ljava/lang/StringBuilder;
-    :goto_2
+    :goto_7d
     return-object p0
 .end method
 
 .method public getFaceName()Ljava/lang/String;
-    .locals 1
+    .registers 2
 
     .line 140
     iget-object v0, p0, Lcom/winlator/win32/MSLogFont;->faceName:Ljava/lang/String;
@@ -279,7 +279,7 @@
 .end method
 
 .method public setFaceName(Ljava/lang/String;)Lcom/winlator/win32/MSLogFont;
-    .locals 0
+    .registers 2
     .param p1, "faceName"    # Ljava/lang/String;
 
     .line 144
@@ -290,7 +290,7 @@
 .end method
 
 .method public setWeight(I)Lcom/winlator/win32/MSLogFont;
-    .locals 0
+    .registers 2
     .param p1, "weight"    # I
 
     .line 63
@@ -301,7 +301,7 @@
 .end method
 
 .method public toByteArray()[B
-    .locals 3
+    .registers 4
 
     .line 149
     const/16 v0, 0x5c
@@ -386,14 +386,14 @@
     const/4 v1, 0x0
 
     .local v1, "i":I
-    :goto_0
+    :goto_4e
     iget-object v2, p0, Lcom/winlator/win32/MSLogFont;->faceName:Ljava/lang/String;
 
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
     move-result v2
 
-    if-ge v1, v2, :cond_0
+    if-ge v1, v2, :cond_62
 
     iget-object v2, p0, Lcom/winlator/win32/MSLogFont;->faceName:Ljava/lang/String;
 
@@ -405,11 +405,11 @@
 
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_4e
 
     .line 165
     .end local v1    # "i":I
-    :cond_0
+    :cond_62
     invoke-virtual {v0}, Ljava/nio/ByteBuffer;->array()[B
 
     move-result-object v1

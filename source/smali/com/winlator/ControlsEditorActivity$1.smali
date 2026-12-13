@@ -27,7 +27,7 @@
 
 # direct methods
 .method constructor <init>(Lcom/winlator/ControlsEditorActivity;Lcom/winlator/inputcontrols/ControlElement;Ljava/lang/Runnable;)V
-    .locals 0
+    .registers 4
     .param p1, "this$0"    # Lcom/winlator/ControlsEditorActivity;
 
     .line 266
@@ -45,7 +45,7 @@
 
 # virtual methods
 .method public onItemSelected(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
-    .locals 2
+    .registers 8
     .param p2, "view"    # Landroid/view/View;
     .param p3, "position"    # I
     .param p4, "id"    # J
@@ -66,12 +66,12 @@
 
     move-result-object v1
 
-    if-ne v0, v1, :cond_0
+    if-ne v0, v1, :cond_f
 
     return-void
 
     .line 271
-    :cond_0
+    :cond_f
     iget-object v1, p0, Lcom/winlator/ControlsEditorActivity$1;->val$element:Lcom/winlator/inputcontrols/ControlElement;
 
     invoke-virtual {v1, v0}, Lcom/winlator/inputcontrols/ControlElement;->setType(Lcom/winlator/inputcontrols/ControlElement$Type;)V
@@ -79,6 +79,7 @@
     .line 272
     iget-object v1, p0, Lcom/winlator/ControlsEditorActivity$1;->this$0:Lcom/winlator/ControlsEditorActivity;
 
+    # getter for: Lcom/winlator/ControlsEditorActivity;->profile:Lcom/winlator/inputcontrols/ControlsProfile;
     invoke-static {v1}, Lcom/winlator/ControlsEditorActivity;->access$000(Lcom/winlator/ControlsEditorActivity;)Lcom/winlator/inputcontrols/ControlsProfile;
 
     move-result-object v1
@@ -93,6 +94,7 @@
     .line 274
     iget-object v1, p0, Lcom/winlator/ControlsEditorActivity$1;->this$0:Lcom/winlator/ControlsEditorActivity;
 
+    # getter for: Lcom/winlator/ControlsEditorActivity;->inputControlsView:Lcom/winlator/widget/InputControlsView;
     invoke-static {v1}, Lcom/winlator/ControlsEditorActivity;->access$100(Lcom/winlator/ControlsEditorActivity;)Lcom/winlator/widget/InputControlsView;
 
     move-result-object v1
@@ -104,7 +106,7 @@
 .end method
 
 .method public onNothingSelected(Landroid/widget/AdapterView;)V
-    .locals 0
+    .registers 2
 
     .line 278
     .local p1, "parent":Landroid/widget/AdapterView;, "Landroid/widget/AdapterView<*>;"

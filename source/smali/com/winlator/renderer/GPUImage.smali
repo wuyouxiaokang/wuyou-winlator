@@ -19,7 +19,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     .line 19
     const-string v0, "winlator"
@@ -31,7 +31,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/xserver/Drawable;ZZ)V
-    .locals 4
+    .registers 8
     .param p1, "owner"    # Lcom/winlator/xserver/Drawable;
     .param p2, "cpuAccess"    # Z
     .param p3, "useHALPixelFormatBGRA8888"    # Z
@@ -56,7 +56,7 @@
     iput-wide v0, p0, Lcom/winlator/renderer/GPUImage;->hardwareBufferPtr:J
 
     .line 33
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_25
 
     iget-wide v0, p0, Lcom/winlator/renderer/GPUImage;->hardwareBufferPtr:J
 
@@ -64,7 +64,7 @@
 
     cmp-long v0, v0, v2
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_25
 
     .line 34
     iget-wide v0, p0, Lcom/winlator/renderer/GPUImage;->hardwareBufferPtr:J
@@ -81,7 +81,7 @@
     iput-boolean v0, p0, Lcom/winlator/renderer/GPUImage;->locked:Z
 
     .line 37
-    :cond_0
+    :cond_25
     return-void
 .end method
 
@@ -92,7 +92,7 @@
 .end method
 
 .method public static createOrObtain(Lcom/winlator/xserver/XServer;Lcom/winlator/xserver/Drawable;ZZ)Lcom/winlator/renderer/GPUImage;
-    .locals 3
+    .registers 7
     .param p0, "xServer"    # Lcom/winlator/xserver/XServer;
     .param p1, "drawable"    # Lcom/winlator/xserver/Drawable;
     .param p2, "cpuAccess"    # Z
@@ -107,7 +107,7 @@
     .local v0, "texture":Lcom/winlator/renderer/Texture;
     instance-of v1, v0, Lcom/winlator/renderer/GPUImage;
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_22
 
     .line 91
     invoke-virtual {p0}, Lcom/winlator/xserver/XServer;->getRenderer()Lcom/winlator/renderer/GLRenderer;
@@ -138,7 +138,7 @@
 
     .line 96
     .end local v1    # "gpuImage":Lcom/winlator/renderer/GPUImage;
-    :cond_0
+    :cond_22
     move-object v1, v0
 
     check-cast v1, Lcom/winlator/renderer/GPUImage;
@@ -156,10 +156,8 @@
 .end method
 
 .method private setNativeHandle(I)V
-    .locals 0
+    .registers 2
     .param p1, "nativeHandle"    # I
-    .annotation build Landroidx/annotation/Keep;
-    .end annotation
 
     .line 67
     iput p1, p0, Lcom/winlator/renderer/GPUImage;->nativeHandle:I
@@ -169,10 +167,8 @@
 .end method
 
 .method private setStride(S)V
-    .locals 0
+    .registers 2
     .param p1, "stride"    # S
-    .annotation build Landroidx/annotation/Keep;
-    .end annotation
 
     .line 58
     iput-short p1, p0, Lcom/winlator/renderer/GPUImage;->stride:S
@@ -184,7 +180,7 @@
 
 # virtual methods
 .method public allocateTexture(SSLjava/nio/ByteBuffer;)V
-    .locals 3
+    .registers 7
     .param p1, "width"    # S
     .param p2, "height"    # S
     .param p3, "data"    # Ljava/nio/ByteBuffer;
@@ -194,12 +190,12 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_7
 
     return-void
 
     .line 42
-    :cond_0
+    :cond_7
     const/4 v0, 0x0
 
     invoke-super {p0, p1, p2, v0}, Lcom/winlator/renderer/Texture;->allocateTexture(SSLjava/nio/ByteBuffer;)V
@@ -220,7 +216,7 @@
 .end method
 
 .method public destroy()V
-    .locals 3
+    .registers 4
 
     .line 76
     iget-wide v0, p0, Lcom/winlator/renderer/GPUImage;->imageKHRPtr:J
@@ -255,7 +251,7 @@
 .end method
 
 .method public getHardwareBufferPtr()J
-    .locals 2
+    .registers 3
 
     .line 85
     iget-wide v0, p0, Lcom/winlator/renderer/GPUImage;->hardwareBufferPtr:J
@@ -264,7 +260,7 @@
 .end method
 
 .method public getNativeHandle()I
-    .locals 1
+    .registers 2
 
     .line 62
     iget v0, p0, Lcom/winlator/renderer/GPUImage;->nativeHandle:I
@@ -273,7 +269,7 @@
 .end method
 
 .method public getStride()S
-    .locals 1
+    .registers 2
 
     .line 53
     iget-short v0, p0, Lcom/winlator/renderer/GPUImage;->stride:S
@@ -282,7 +278,7 @@
 .end method
 
 .method public getVirtualData()Ljava/nio/ByteBuffer;
-    .locals 1
+    .registers 2
 
     .line 71
     iget-object v0, p0, Lcom/winlator/renderer/GPUImage;->virtualData:Ljava/nio/ByteBuffer;
@@ -291,18 +287,18 @@
 .end method
 
 .method public updateFromDrawable()V
-    .locals 3
+    .registers 4
 
     .line 48
     invoke-virtual {p0}, Lcom/winlator/renderer/Texture;->isAllocated()Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_16
 
     iget-object v0, p0, Lcom/winlator/renderer/Texture;->owner:Lcom/winlator/xserver/Drawable;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_16
 
     iget-object v0, p0, Lcom/winlator/renderer/Texture;->owner:Lcom/winlator/xserver/Drawable;
 
@@ -317,7 +313,7 @@
     invoke-virtual {p0, v0, v1, v2}, Lcom/winlator/renderer/GPUImage;->allocateTexture(SSLjava/nio/ByteBuffer;)V
 
     .line 49
-    :cond_0
+    :cond_16
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/winlator/renderer/Texture;->needsUpdate:Z

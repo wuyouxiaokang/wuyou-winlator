@@ -16,7 +16,7 @@
 
 # direct methods
 .method constructor <init>(Ljava/lang/Class;Ljava/lang/String;)V
-    .locals 0
+    .registers 3
     .param p2, "x1"    # Ljava/lang/String;
 
     .line 424
@@ -29,7 +29,7 @@
 
 # virtual methods
 .method public get(Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;)Ljava/lang/Float;
-    .locals 1
+    .registers 3
     .param p1, "drawable"    # Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;
 
     .line 427
@@ -45,7 +45,7 @@
 .end method
 
 .method public bridge synthetic get(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
+    .registers 2
 
     .line 424
     check-cast p1, Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;
@@ -58,7 +58,7 @@
 .end method
 
 .method public set(Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;Ljava/lang/Float;)V
-    .locals 1
+    .registers 4
     .param p1, "drawable"    # Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;
     .param p2, "value"    # Ljava/lang/Float;
 
@@ -74,7 +74,7 @@
 .end method
 
 .method public bridge synthetic set(Ljava/lang/Object;Ljava/lang/Object;)V
-    .locals 0
+    .registers 3
 
     .line 424
     check-cast p1, Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;

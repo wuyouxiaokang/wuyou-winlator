@@ -23,7 +23,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .registers 1
 
     .line 39
     invoke-direct {p0}, Landroidx/fragment/app/Fragment;-><init>()V
@@ -32,7 +32,7 @@
 .end method
 
 .method static synthetic access$500(Lcom/winlator/ContainersFragment;)Lcom/winlator/core/PreloaderDialog;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ContainersFragment;
 
     .line 39
@@ -42,7 +42,7 @@
 .end method
 
 .method static synthetic access$600(Lcom/winlator/ContainersFragment;)Lcom/winlator/container/ContainerManager;
-    .locals 1
+    .registers 2
     .param p0, "x0"    # Lcom/winlator/ContainersFragment;
 
     .line 39
@@ -52,7 +52,7 @@
 .end method
 
 .method static synthetic access$700(Lcom/winlator/ContainersFragment;)V
-    .locals 0
+    .registers 1
     .param p0, "x0"    # Lcom/winlator/ContainersFragment;
 
     .line 39
@@ -62,7 +62,7 @@
 .end method
 
 .method private loadContainersList()V
-    .locals 3
+    .registers 4
 
     .line 76
     iget-object v0, p0, Lcom/winlator/ContainersFragment;->manager:Lcom/winlator/container/ContainerManager;
@@ -88,7 +88,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1f
 
     iget-object v1, p0, Lcom/winlator/ContainersFragment;->emptyTextView:Landroid/widget/TextView;
 
@@ -97,14 +97,14 @@
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
     .line 79
-    :cond_0
+    :cond_1f
     return-void
 .end method
 
 
 # virtual methods
 .method public onCreate(Landroid/os/Bundle;)V
-    .locals 2
+    .registers 4
     .param p1, "savedInstanceState"    # Landroid/os/Bundle;
 
     .line 47
@@ -131,7 +131,7 @@
 .end method
 
 .method public onCreateOptionsMenu(Landroid/view/Menu;Landroid/view/MenuInflater;)V
-    .locals 1
+    .registers 4
     .param p1, "menu"    # Landroid/view/Menu;
     .param p2, "menuInflater"    # Landroid/view/MenuInflater;
 
@@ -145,17 +145,17 @@
 .end method
 
 .method public onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;
-    .locals 5
+    .registers 9
     .param p1, "inflater"    # Landroid/view/LayoutInflater;
     .param p2, "container"    # Landroid/view/ViewGroup;
     .param p3, "savedInstanceState"    # Landroid/os/Bundle;
 
     .line 63
-    const v0, 0x7f0c0028
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
 
-    const/4 v1, 0x0
+    move-result-object v0
 
-    invoke-virtual {p1, v0, p2, v1}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
+    invoke-static {v0}, Lcom/wuyou/ui/WlContainersScreen;->create(Landroid/content/Context;)Landroid/widget/FrameLayout;
 
     move-result-object v0
 
@@ -230,7 +230,7 @@
 .end method
 
 .method public onOptionsItemSelected(Landroid/view/MenuItem;)Z
-    .locals 4
+    .registers 6
     .param p1, "menuItem"    # Landroid/view/MenuItem;
 
     .line 88
@@ -240,7 +240,7 @@
 
     const v1, 0x7f0901d7
 
-    if-ne v0, v1, :cond_1
+    if-ne v0, v1, :cond_37
 
     .line 89
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
@@ -255,14 +255,14 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_19
 
     const/4 v0, 0x0
 
     return v0
 
     .line 90
-    :cond_0
+    :cond_19
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getParentFragmentManager()Landroidx/fragment/app/FragmentManager;
 
     move-result-object v0
@@ -301,7 +301,7 @@
 
     .line 97
     .end local v0    # "fragmentManager":Landroidx/fragment/app/FragmentManager;
-    :cond_1
+    :cond_37
     invoke-super {p0, p1}, Landroidx/fragment/app/Fragment;->onOptionsItemSelected(Landroid/view/MenuItem;)Z
 
     move-result v0
@@ -310,7 +310,7 @@
 .end method
 
 .method public onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
-    .locals 2
+    .registers 5
     .param p1, "view"    # Landroid/view/View;
     .param p2, "savedInstanceState"    # Landroid/os/Bundle;
 

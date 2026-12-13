@@ -28,7 +28,7 @@
 
 # direct methods
 .method public static synthetic $r8$lambda$0WTaT6LgpjbSiXeVTe9fkfJ9YIU(Lcom/winlator/ContainersFragment$ContainersAdapter;Lcom/winlator/container/Container;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/ContainersFragment$ContainersAdapter;->lambda$onBindViewHolder$0(Lcom/winlator/container/Container;Landroid/view/View;)V
@@ -37,7 +37,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$6f0vF035nI4AcbCoyVWwN3biB6k(Lcom/winlator/ContainersFragment$ContainersAdapter;Lcom/winlator/container/Container;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/ContainersFragment$ContainersAdapter;->lambda$showListItemMenu$5(Lcom/winlator/container/Container;)V
@@ -46,7 +46,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$Do5UuKUyXi8q8VcdNmPIBgKyKbg(Lcom/winlator/ContainersFragment$ContainersAdapter;Lcom/winlator/container/Container;)V
-    .locals 0
+    .registers 2
 
     .line 0
     invoke-direct {p0, p1}, Lcom/winlator/ContainersFragment$ContainersAdapter;->lambda$showListItemMenu$3(Lcom/winlator/container/Container;)V
@@ -55,7 +55,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$HjPFrdGgQl3MxmQ9QbsrvFpjQDE(Lcom/winlator/ContainersFragment$ContainersAdapter;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Lcom/winlator/ContainersFragment$ContainersAdapter;->lambda$showListItemMenu$4()V
@@ -64,7 +64,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$IOsZsCFitVz7J2aeDRErtjs1PEw(Lcom/winlator/ContainersFragment$ContainersAdapter;)V
-    .locals 0
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Lcom/winlator/ContainersFragment$ContainersAdapter;->lambda$showListItemMenu$2()V
@@ -73,7 +73,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$lKZS9aSekRAOmBrhrojSCLhp-3s(Lcom/winlator/ContainersFragment$ContainersAdapter;Lcom/winlator/container/Container;Landroid/view/View;)V
-    .locals 0
+    .registers 3
 
     .line 0
     invoke-direct {p0, p1, p2}, Lcom/winlator/ContainersFragment$ContainersAdapter;->lambda$onBindViewHolder$1(Lcom/winlator/container/Container;Landroid/view/View;)V
@@ -82,7 +82,7 @@
 .end method
 
 .method public static synthetic $r8$lambda$lT57S4FQHPOhHWdXHtJJLClrhLI(Lcom/winlator/ContainersFragment$ContainersAdapter;Lcom/winlator/MainActivity;Lcom/winlator/container/Container;Landroid/view/MenuItem;)Z
-    .locals 0
+    .registers 4
 
     .line 0
     invoke-direct {p0, p1, p2, p3}, Lcom/winlator/ContainersFragment$ContainersAdapter;->lambda$showListItemMenu$6(Lcom/winlator/MainActivity;Lcom/winlator/container/Container;Landroid/view/MenuItem;)Z
@@ -93,7 +93,7 @@
 .end method
 
 .method public constructor <init>(Lcom/winlator/ContainersFragment;Ljava/util/List;)V
-    .locals 0
+    .registers 3
 
     .line 118
     .local p2, "data":Ljava/util/List;, "Ljava/util/List<Lcom/winlator/container/Container;>;"
@@ -109,7 +109,7 @@
 .end method
 
 .method private synthetic lambda$onBindViewHolder$0(Lcom/winlator/container/Container;Landroid/view/View;)V
-    .locals 0
+    .registers 3
     .param p1, "item"    # Lcom/winlator/container/Container;
     .param p2, "view"    # Landroid/view/View;
 
@@ -120,7 +120,7 @@
 .end method
 
 .method private synthetic lambda$onBindViewHolder$1(Lcom/winlator/container/Container;Landroid/view/View;)V
-    .locals 0
+    .registers 3
     .param p1, "item"    # Lcom/winlator/container/Container;
     .param p2, "view"    # Landroid/view/View;
 
@@ -131,11 +131,12 @@
 .end method
 
 .method private synthetic lambda$showListItemMenu$2()V
-    .locals 1
+    .registers 2
 
     .line 159
     iget-object v0, p0, Lcom/winlator/ContainersFragment$ContainersAdapter;->this$0:Lcom/winlator/ContainersFragment;
 
+    # getter for: Lcom/winlator/ContainersFragment;->preloaderDialog:Lcom/winlator/core/PreloaderDialog;
     invoke-static {v0}, Lcom/winlator/ContainersFragment;->access$500(Lcom/winlator/ContainersFragment;)Lcom/winlator/core/PreloaderDialog;
 
     move-result-object v0
@@ -145,6 +146,7 @@
     .line 160
     iget-object v0, p0, Lcom/winlator/ContainersFragment$ContainersAdapter;->this$0:Lcom/winlator/ContainersFragment;
 
+    # invokes: Lcom/winlator/ContainersFragment;->loadContainersList()V
     invoke-static {v0}, Lcom/winlator/ContainersFragment;->access$700(Lcom/winlator/ContainersFragment;)V
 
     .line 161
@@ -152,12 +154,13 @@
 .end method
 
 .method private synthetic lambda$showListItemMenu$3(Lcom/winlator/container/Container;)V
-    .locals 2
+    .registers 4
     .param p1, "container"    # Lcom/winlator/container/Container;
 
     .line 157
     iget-object v0, p0, Lcom/winlator/ContainersFragment$ContainersAdapter;->this$0:Lcom/winlator/ContainersFragment;
 
+    # getter for: Lcom/winlator/ContainersFragment;->preloaderDialog:Lcom/winlator/core/PreloaderDialog;
     invoke-static {v0}, Lcom/winlator/ContainersFragment;->access$500(Lcom/winlator/ContainersFragment;)Lcom/winlator/core/PreloaderDialog;
 
     move-result-object v0
@@ -169,6 +172,7 @@
     .line 158
     iget-object v0, p0, Lcom/winlator/ContainersFragment$ContainersAdapter;->this$0:Lcom/winlator/ContainersFragment;
 
+    # getter for: Lcom/winlator/ContainersFragment;->manager:Lcom/winlator/container/ContainerManager;
     invoke-static {v0}, Lcom/winlator/ContainersFragment;->access$600(Lcom/winlator/ContainersFragment;)Lcom/winlator/container/ContainerManager;
 
     move-result-object v0
@@ -184,11 +188,12 @@
 .end method
 
 .method private synthetic lambda$showListItemMenu$4()V
-    .locals 1
+    .registers 2
 
     .line 168
     iget-object v0, p0, Lcom/winlator/ContainersFragment$ContainersAdapter;->this$0:Lcom/winlator/ContainersFragment;
 
+    # getter for: Lcom/winlator/ContainersFragment;->preloaderDialog:Lcom/winlator/core/PreloaderDialog;
     invoke-static {v0}, Lcom/winlator/ContainersFragment;->access$500(Lcom/winlator/ContainersFragment;)Lcom/winlator/core/PreloaderDialog;
 
     move-result-object v0
@@ -198,6 +203,7 @@
     .line 169
     iget-object v0, p0, Lcom/winlator/ContainersFragment$ContainersAdapter;->this$0:Lcom/winlator/ContainersFragment;
 
+    # invokes: Lcom/winlator/ContainersFragment;->loadContainersList()V
     invoke-static {v0}, Lcom/winlator/ContainersFragment;->access$700(Lcom/winlator/ContainersFragment;)V
 
     .line 170
@@ -205,12 +211,13 @@
 .end method
 
 .method private synthetic lambda$showListItemMenu$5(Lcom/winlator/container/Container;)V
-    .locals 2
+    .registers 4
     .param p1, "container"    # Lcom/winlator/container/Container;
 
     .line 166
     iget-object v0, p0, Lcom/winlator/ContainersFragment$ContainersAdapter;->this$0:Lcom/winlator/ContainersFragment;
 
+    # getter for: Lcom/winlator/ContainersFragment;->preloaderDialog:Lcom/winlator/core/PreloaderDialog;
     invoke-static {v0}, Lcom/winlator/ContainersFragment;->access$500(Lcom/winlator/ContainersFragment;)Lcom/winlator/core/PreloaderDialog;
 
     move-result-object v0
@@ -222,6 +229,7 @@
     .line 167
     iget-object v0, p0, Lcom/winlator/ContainersFragment$ContainersAdapter;->this$0:Lcom/winlator/ContainersFragment;
 
+    # getter for: Lcom/winlator/ContainersFragment;->manager:Lcom/winlator/container/ContainerManager;
     invoke-static {v0}, Lcom/winlator/ContainersFragment;->access$600(Lcom/winlator/ContainersFragment;)Lcom/winlator/container/ContainerManager;
 
     move-result-object v0
@@ -237,7 +245,7 @@
 .end method
 
 .method private synthetic lambda$showListItemMenu$6(Lcom/winlator/MainActivity;Lcom/winlator/container/Container;Landroid/view/MenuItem;)Z
-    .locals 3
+    .registers 7
     .param p1, "activity"    # Lcom/winlator/MainActivity;
     .param p2, "container"    # Lcom/winlator/container/Container;
     .param p3, "menuItem"    # Landroid/view/MenuItem;
@@ -247,12 +255,12 @@
 
     move-result v0
 
-    sparse-switch v0, :sswitch_data_0
+    sparse-switch v0, :sswitch_data_4e
 
-    goto :goto_0
+    goto :goto_4b
 
     .line 165
-    :sswitch_0
+    :sswitch_8
     iget-object v0, p0, Lcom/winlator/ContainersFragment$ContainersAdapter;->this$0:Lcom/winlator/ContainersFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
@@ -268,20 +276,20 @@
     invoke-static {v0, v2, v1}, Lcom/winlator/contentdialog/ContentDialog;->confirm(Landroid/content/Context;ILjava/lang/Runnable;)V
 
     .line 172
-    goto :goto_0
+    goto :goto_4b
 
     .line 174
-    :sswitch_1
+    :sswitch_1a
     new-instance v0, Lcom/winlator/contentdialog/StorageInfoDialog;
 
     invoke-direct {v0, p1, p2}, Lcom/winlator/contentdialog/StorageInfoDialog;-><init>(Landroid/app/Activity;Lcom/winlator/container/Container;)V
 
     invoke-virtual {v0}, Landroid/app/Dialog;->show()V
 
-    goto :goto_0
+    goto :goto_4b
 
     .line 150
-    :sswitch_2
+    :sswitch_23
     new-instance v0, Lcom/winlator/ContainerFileManagerFragment;
 
     iget v1, p2, Lcom/winlator/container/Container;->id:I
@@ -291,10 +299,10 @@
     invoke-virtual {p1, v0}, Lcom/winlator/MainActivity;->showFragment(Landroidx/fragment/app/Fragment;)V
 
     .line 151
-    goto :goto_0
+    goto :goto_4b
 
     .line 153
-    :sswitch_3
+    :sswitch_2e
     new-instance v0, Lcom/winlator/ContainerDetailFragment;
 
     iget v1, p2, Lcom/winlator/container/Container;->id:I
@@ -304,10 +312,10 @@
     invoke-virtual {p1, v0}, Lcom/winlator/MainActivity;->showFragment(Landroidx/fragment/app/Fragment;)V
 
     .line 154
-    goto :goto_0
+    goto :goto_4b
 
     .line 156
-    :sswitch_4
+    :sswitch_39
     iget-object v0, p0, Lcom/winlator/ContainersFragment$ContainersAdapter;->this$0:Lcom/winlator/ContainersFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
@@ -326,25 +334,25 @@
     nop
 
     .line 177
-    :goto_0
+    :goto_4b
     const/4 v0, 0x1
 
     return v0
 
     nop
 
-    :sswitch_data_0
+    :sswitch_data_4e
     .sparse-switch
-        0x7f0901df -> :sswitch_4
-        0x7f0901e0 -> :sswitch_3
-        0x7f0901e3 -> :sswitch_2
-        0x7f0901e5 -> :sswitch_1
-        0x7f0901f1 -> :sswitch_0
+        0x7f0901df -> :sswitch_39
+        0x7f0901e0 -> :sswitch_2e
+        0x7f0901e3 -> :sswitch_23
+        0x7f0901e5 -> :sswitch_1a
+        0x7f0901f1 -> :sswitch_8
     .end sparse-switch
 .end method
 
 .method private runContainer(Lcom/winlator/container/Container;)V
-    .locals 4
+    .registers 6
     .param p1, "container"    # Lcom/winlator/container/Container;
 
     .line 183
@@ -378,7 +386,7 @@
 .end method
 
 .method private showListItemMenu(Landroid/view/View;Lcom/winlator/container/Container;)V
-    .locals 4
+    .registers 7
     .param p1, "anchorView"    # Landroid/view/View;
     .param p2, "container"    # Lcom/winlator/container/Container;
 
@@ -408,14 +416,14 @@
 
     const/16 v3, 0x1d
 
-    if-lt v2, v3, :cond_0
+    if-lt v2, v3, :cond_1d
 
     const/4 v2, 0x1
 
     invoke-static {v1, v2}, Lcom/winlator/ContainerDetailFragment$$ExternalSyntheticApiModelOutline0;->m(Landroid/widget/PopupMenu;Z)V
 
     .line 147
-    :cond_0
+    :cond_1d
     new-instance v2, Lcom/winlator/ContainersFragment$ContainersAdapter$$ExternalSyntheticLambda2;
 
     invoke-direct {v2, p0, v0, p2}, Lcom/winlator/ContainersFragment$ContainersAdapter$$ExternalSyntheticLambda2;-><init>(Lcom/winlator/ContainersFragment$ContainersAdapter;Lcom/winlator/MainActivity;Lcom/winlator/container/Container;)V
@@ -432,7 +440,7 @@
 
 # virtual methods
 .method public final getItemCount()I
-    .locals 1
+    .registers 2
 
     .line 138
     iget-object v0, p0, Lcom/winlator/ContainersFragment$ContainersAdapter;->data:Ljava/util/List;
@@ -445,7 +453,7 @@
 .end method
 
 .method public bridge synthetic onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V
-    .locals 0
+    .registers 3
 
     .line 100
     check-cast p1, Lcom/winlator/ContainersFragment$ContainersAdapter$ViewHolder;
@@ -456,7 +464,7 @@
 .end method
 
 .method public onBindViewHolder(Lcom/winlator/ContainersFragment$ContainersAdapter$ViewHolder;I)V
-    .locals 4
+    .registers 7
     .param p1, "holder"    # Lcom/winlator/ContainersFragment$ContainersAdapter$ViewHolder;
     .param p2, "position"    # I
 
@@ -471,6 +479,7 @@
 
     .line 130
     .local v0, "item":Lcom/winlator/container/Container;
+    # getter for: Lcom/winlator/ContainersFragment$ContainersAdapter$ViewHolder;->imageView:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ContainersFragment$ContainersAdapter$ViewHolder;->access$100(Lcom/winlator/ContainersFragment$ContainersAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v1
@@ -480,6 +489,7 @@
     invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setImageResource(I)V
 
     .line 131
+    # getter for: Lcom/winlator/ContainersFragment$ContainersAdapter$ViewHolder;->title:Landroid/widget/TextView;
     invoke-static {p1}, Lcom/winlator/ContainersFragment$ContainersAdapter$ViewHolder;->access$200(Lcom/winlator/ContainersFragment$ContainersAdapter$ViewHolder;)Landroid/widget/TextView;
 
     move-result-object v1
@@ -491,6 +501,7 @@
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 132
+    # getter for: Lcom/winlator/ContainersFragment$ContainersAdapter$ViewHolder;->runButton:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ContainersFragment$ContainersAdapter$ViewHolder;->access$300(Lcom/winlator/ContainersFragment$ContainersAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v1
@@ -502,6 +513,7 @@
     invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 133
+    # getter for: Lcom/winlator/ContainersFragment$ContainersAdapter$ViewHolder;->menuButton:Landroid/widget/ImageView;
     invoke-static {p1}, Lcom/winlator/ContainersFragment$ContainersAdapter$ViewHolder;->access$400(Lcom/winlator/ContainersFragment$ContainersAdapter$ViewHolder;)Landroid/widget/ImageView;
 
     move-result-object v1
@@ -523,7 +535,7 @@
 
     check-cast v1, Landroid/widget/TextView;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_61
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -551,12 +563,12 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    :cond_0
+    :cond_61
     return-void
 .end method
 
 .method public bridge synthetic onCreateViewHolder(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;
-    .locals 0
+    .registers 3
 
     .line 100
     invoke-virtual {p0, p1, p2}, Lcom/winlator/ContainersFragment$ContainersAdapter;->onCreateViewHolder(Landroid/view/ViewGroup;I)Lcom/winlator/ContainersFragment$ContainersAdapter$ViewHolder;
@@ -567,7 +579,7 @@
 .end method
 
 .method public final onCreateViewHolder(Landroid/view/ViewGroup;I)Lcom/winlator/ContainersFragment$ContainersAdapter$ViewHolder;
-    .locals 4
+    .registers 7
     .param p1, "parent"    # Landroid/view/ViewGroup;
     .param p2, "viewType"    # I
 
@@ -578,15 +590,7 @@
 
     move-result-object v1
 
-    invoke-static {v1}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
-
-    move-result-object v1
-
-    const v2, 0x7f0c0026
-
-    const/4 v3, 0x0
-
-    invoke-virtual {v1, v2, p1, v3}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
+    invoke-static {v1}, Lcom/wuyou/ui/WlContainerItem;->create(Landroid/content/Context;)Landroid/view/View;
 
     move-result-object v1
 

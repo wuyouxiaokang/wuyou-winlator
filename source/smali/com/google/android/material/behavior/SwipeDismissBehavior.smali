@@ -42,7 +42,7 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 2
+    .registers 3
 
     .line 43
     .local p0, "this":Lcom/google/android/material/behavior/SwipeDismissBehavior;, "Lcom/google/android/material/behavior/SwipeDismissBehavior<TV;>;"
@@ -80,7 +80,7 @@
 .end method
 
 .method static clamp(FFF)F
-    .locals 1
+    .registers 4
     .param p0, "min"    # F
     .param p1, "value"    # F
     .param p2, "max"    # F
@@ -98,7 +98,7 @@
 .end method
 
 .method static clamp(III)I
-    .locals 1
+    .registers 4
     .param p0, "min"    # I
     .param p1, "value"    # I
     .param p2, "max"    # I
@@ -116,19 +116,19 @@
 .end method
 
 .method private ensureViewDragHelper(Landroid/view/ViewGroup;)V
-    .locals 2
+    .registers 4
     .param p1, "parent"    # Landroid/view/ViewGroup;
 
     .line 379
     .local p0, "this":Lcom/google/android/material/behavior/SwipeDismissBehavior;, "Lcom/google/android/material/behavior/SwipeDismissBehavior<TV;>;"
     iget-object v0, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior;->viewDragHelper:Landroidx/customview/widget/ViewDragHelper;
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_19
 
     .line 380
     iget-boolean v0, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior;->sensitivitySet:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_11
 
     iget v0, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior;->sensitivity:F
 
@@ -139,9 +139,9 @@
 
     move-result-object v0
 
-    goto :goto_0
+    goto :goto_17
 
-    :cond_0
+    :cond_11
     iget-object v0, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior;->dragCallback:Landroidx/customview/widget/ViewDragHelper$Callback;
 
     .line 383
@@ -149,16 +149,16 @@
 
     move-result-object v0
 
-    :goto_0
+    :goto_17
     iput-object v0, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior;->viewDragHelper:Landroidx/customview/widget/ViewDragHelper;
 
     .line 385
-    :cond_1
+    :cond_19
     return-void
 .end method
 
 .method static fraction(FFF)F
-    .locals 2
+    .registers 5
     .param p0, "startValue"    # F
     .param p1, "endValue"    # F
     .param p2, "value"    # F
@@ -174,7 +174,7 @@
 .end method
 
 .method private updateAccessibilityActions(Landroid/view/View;)V
-    .locals 3
+    .registers 5
     .param p1, "child"    # Landroid/view/View;
 
     .line 409
@@ -188,7 +188,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_16
 
     .line 411
     sget-object v0, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;->ACTION_DISMISS:Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
@@ -202,14 +202,14 @@
     invoke-static {p1, v0, v2, v1}, Landroidx/core/view/ViewCompat;->replaceAccessibilityAction(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;Ljava/lang/CharSequence;Landroidx/core/view/accessibility/AccessibilityViewCommand;)V
 
     .line 436
-    :cond_0
+    :cond_16
     return-void
 .end method
 
 
 # virtual methods
 .method public canSwipeDismissView(Landroid/view/View;)Z
-    .locals 1
+    .registers 3
     .param p1, "view"    # Landroid/view/View;
 
     .line 228
@@ -220,7 +220,7 @@
 .end method
 
 .method public onInterceptTouchEvent(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 4
+    .registers 8
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "event"    # Landroid/view/MotionEvent;
 
@@ -237,19 +237,19 @@
 
     const/4 v2, 0x0
 
-    packed-switch v1, :pswitch_data_0
+    packed-switch v1, :pswitch_data_30
 
-    :pswitch_0
-    goto :goto_0
+    :pswitch_a
+    goto :goto_22
 
     .line 201
-    :pswitch_1
+    :pswitch_b
     iput-boolean v2, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior;->interceptingEvents:Z
 
-    goto :goto_0
+    goto :goto_22
 
     .line 194
-    :pswitch_2
+    :pswitch_e
     nop
 
     .line 195
@@ -278,8 +278,8 @@
     nop
 
     .line 205
-    :goto_0
-    if-eqz v0, :cond_0
+    :goto_22
+    if-eqz v0, :cond_2e
 
     .line 206
     invoke-direct {p0, p1}, Lcom/google/android/material/behavior/SwipeDismissBehavior;->ensureViewDragHelper(Landroid/view/ViewGroup;)V
@@ -294,22 +294,22 @@
     return v1
 
     .line 209
-    :cond_0
+    :cond_2e
     return v2
 
     nop
 
-    :pswitch_data_0
+    :pswitch_data_30
     .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-        :pswitch_1
+        :pswitch_e
+        :pswitch_b
+        :pswitch_a
+        :pswitch_b
     .end packed-switch
 .end method
 
 .method public onLayoutChild(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)Z
-    .locals 2
+    .registers 6
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "layoutDirection"    # I
 
@@ -326,7 +326,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_0
+    if-nez v1, :cond_11
 
     .line 181
     const/4 v1, 0x1
@@ -337,12 +337,12 @@
     invoke-direct {p0, p2}, Lcom/google/android/material/behavior/SwipeDismissBehavior;->updateAccessibilityActions(Landroid/view/View;)V
 
     .line 184
-    :cond_0
+    :cond_11
     return v0
 .end method
 
 .method public onTouchEvent(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 1
+    .registers 5
     .param p1, "parent"    # Landroidx/coordinatorlayout/widget/CoordinatorLayout;
     .param p3, "event"    # Landroid/view/MotionEvent;
 
@@ -351,7 +351,7 @@
     .local p2, "child":Landroid/view/View;, "TV;"
     iget-object v0, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior;->viewDragHelper:Landroidx/customview/widget/ViewDragHelper;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_b
 
     .line 215
     iget-object v0, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior;->viewDragHelper:Landroidx/customview/widget/ViewDragHelper;
@@ -364,14 +364,14 @@
     return v0
 
     .line 218
-    :cond_0
+    :cond_b
     const/4 v0, 0x0
 
     return v0
 .end method
 
 .method public setEndAlphaSwipeDistance(F)V
-    .locals 2
+    .registers 4
     .param p1, "fraction"    # F
 
     .line 160
@@ -391,7 +391,7 @@
 .end method
 
 .method public setStartAlphaSwipeDistance(F)V
-    .locals 2
+    .registers 4
     .param p1, "fraction"    # F
 
     .line 151
@@ -411,7 +411,7 @@
 .end method
 
 .method public setSwipeDirection(I)V
-    .locals 0
+    .registers 2
     .param p1, "direction"    # I
 
     .line 133
